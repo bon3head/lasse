@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title>arXiv query recorded fixture</title>
+  <id>http://arxiv.org/api/query?search_query=cat:cs.LG</id>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00001v2</id>
+    <title>Deep Learning for Tabular Data</title>
+    <author><name>Alice Smith</name></author>
+    <author><name>Bob Jones</name></author>
+    <summary>We study deep learning on tabular data.</summary>
+    <published>2024-01-01T00:00:00Z</published>
+    <updated>2024-01-02T00:00:00Z</updated>
+    <category term="cs.LG"/>
+    <category term="stat.ML"/>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:doi>10.1000/xyz123</arxiv:doi>
+    <link href="http://arxiv.org/abs/2401.00001v2" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2401.00001v2" rel="related" type="application/pdf"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00002v1</id>
+    <title>Attention in Neural Machine Translation</title>
+    <author><name>Carol Danvers</name></author>
+    <summary>Attention mechanisms for NMT.</summary>
+    <published>2024-01-03T00:00:00Z</published>
+    <updated>2024-01-03T00:00:00Z</updated>
+    <category term="cs.CL"/>
+    <arxiv:primary_category term="cs.CL"/>
+    <link href="http://arxiv.org/abs/2401.00002v1" rel="alternate" type="text/html"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00003v1</id>
+    <title>Vision Transformers at Scale</title>
+    <author><name>Dave Lee</name></author>
+    <summary>Scaling ViTs.</summary>
+    <published>2024-01-04T00:00:00Z</published>
+    <updated>2024-01-04T00:00:00Z</updated>
+    <category term="cs.CV"/>
+    <arxiv:primary_category term="cs.CV"/>
+    <link href="http://arxiv.org/abs/2401.00003v1" rel="alternate" type="text/html"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00004v1</id>
+    <title>Planning with World Models</title>
+    <author><name>Erin Ray</name></author>
+    <summary>Model-based RL planning.</summary>
+    <published>2024-01-05T00:00:00Z</published>
+    <updated>2024-01-05T00:00:00Z</updated>
+    <category term="cs.AI"/>
+    <arxiv:primary_category term="cs.AI"/>
+    <link href="http://arxiv.org/abs/2401.00004v1" rel="alternate" type="text/html"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00005v1</id>
+    <title>Bayesian Optimization Revisited</title>
+    <author><name>Frank Wu</name></author>
+    <summary>A fresh look at BayesOpt.</summary>
+    <published>2024-01-06T00:00:00Z</published>
+    <updated>2024-01-06T00:00:00Z</updated>
+    <category term="stat.ML"/>
+    <arxiv:primary_category term="stat.ML"/>
+    <link href="http://arxiv.org/abs/2401.00005v1" rel="alternate" type="text/html"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00001v1</id>
+    <title>Deep Learning for Tabular Data (older version)</title>
+    <author><name>Alice Smith</name></author>
+    <author><name>Bob Jones</name></author>
+    <summary>Older version of the same paper; must dedup against v2.</summary>
+    <published>2023-12-31T00:00:00Z</published>
+    <updated>2023-12-31T00:00:00Z</updated>
+    <category term="cs.LG"/>
+    <arxiv:primary_category term="cs.LG"/>
+    <link href="http://arxiv.org/abs/2401.00001v1" rel="alternate" type="text/html"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00099v1</id>
+    <title>A Pure Quantum Result</title>
+    <author><name>Grace Hopper</name></author>
+    <summary>Not in any target category; must be filtered out.</summary>
+    <published>2024-01-07T00:00:00Z</published>
+    <updated>2024-01-07T00:00:00Z</updated>
+    <category term="quant-ph"/>
+    <arxiv:primary_category term="quant-ph"/>
+    <link href="http://arxiv.org/abs/2401.00099v1" rel="alternate" type="text/html"/>
+  </entry>
+</feed>

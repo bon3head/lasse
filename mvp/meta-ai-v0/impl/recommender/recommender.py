@@ -1,0 +1,434 @@
+"""
+Recommender v1: TF-IDF with cosine similarity and per-tag linear SVM.
+
+Clean-room implementation. No code copied from GPL repositories.
+The design follows public *descriptions* of two baselines named in the
+spec (arXiv Sanity family: linear SVM over TF-IDF of abstracts; NewsIO:
+TF-IDF + cosine with a profile vector updated on like/dislike feedback).
+Any scikit-learn usage follows scikit-learn's own documentation patterns
+(MIT-adjacent BSD-3-Clause), not third-party repos.
+
+Official docs referenced in comments:
+- arXiv API: https://info.arxiv.org/help/api/user-manual.html
+- GitHub REST search: https://docs.github.com/en/rest/search/search?apiVersion=2026-03-10
+- Semantic Scholar Academic Graph API: https://api.semanticscholar.org/api-docs/
+- NewsIO pattern (TF-IDF + cosine + profile update):
+  https://github.com/cmshebeeb/newsio
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from types import MappingProxyType
+from datetime import datetime, timedelta, timezone
+from typing import Dict, List, Sequence, Tuple
+
+import numpy as np
+from scipy.sparse import csr_matrix, vstack
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.svm import LinearSVC
+
+
+# ---------------------------------------------------------------------------
+# Signal weights (spec section 3.2)
+# ---------------------------------------------------------------------------
+# Only positive interactions are observed directly; negative preference must
+# be inferred from explicit dislike actions rather than from absence
+# (spec 3.2). Skip is explicitly 0.0: absence is not dislike.
+_SIGNAL_WEIGHTS_MUTABLE: Dict[str, float] = {
+    "save": 2.0,      # strong positive; user intends reuse
+    "like": 1.0,      # positive topical interest (swipe right)
+    "dwell": 0.3,     # weak positive; dwell > 8s without action
+    "skip": 0.0,      # ambiguous; no update
+    "dislike": -1.0,  # negative topical interest (swipe left)
+}
+# MISSION-CRITICAL: not hackable - immutable view. Runtime mutation raises TypeError.
+SIGNAL_WEIGHTS = MappingProxyType(_SIGNAL_WEIGHTS_MUTABLE)
+
+_VALID_SIGNALS = frozenset(_SIGNAL_WEIGHTS_MUTABLE)
+
+
+# ---------------------------------------------------------------------------
+# Data model
+# ---------------------------------------------------------------------------
+@dataclass
+class Paper:
+    """Minimal paper record used by the recommender.
+
+    The poller (Task Sheet A) ingests arXiv records — title, authors,
+    summary/abstract, timestamps, arXiv ID — via the arXiv API
+    (https://info.arxiv.org/help/api/user-manual.html) and enriches them
+    with citation counts via Semantic Scholar
+    (https://api.semanticscholar.org/api-docs/) and stars/license via
+    GitHub (https://docs.github.com/en/rest/search/search?apiVersion=2026-03-10).
+    Only the fields the ranker needs are modelled here.
+    """
+
+    paper_id: str
+    title: str
+    abstract: str
+    tags: List[str] = field(default_factory=list)
+    published_at: datetime | None = None
+    # Enrichment signals (Semantic Scholar / GitHub), used by cold start
+    # and the detail sheet (MP-D4).
+    citation_velocity: float = 0.0
+    star_velocity: float = 0.0
+    code_url: str = ""
+    license: str = "NOASSERTION"
+    key_results: str = ""
+
+    def text(self) -> str:
+        """Combined text used for TF-IDF features (title + abstract)."""
+        return f"{self.title} {self.abstract}"
+
+
+# ---------------------------------------------------------------------------
+# Vectorizer
+# ---------------------------------------------------------------------------
+class TfidfPaperVectorizer:
+    """TF-IDF over paper title + abstract (spec 3.3 step 1).
+
+    Features are TF-IDF vectors over title and abstract. Wraps
+    scikit-learn's TfidfVectorizer; see scikit-learn docs for the
+    TF-IDF formulation. Follows the NewsIO pattern of converting
+    title + description into TF-IDF vectors
+    (https://github.com/cmshebeeb/newsio).
+    """
+
+    def __init__(
+        self,
+        max_features: int = 5000,
+        ngram_range: Tuple[int, int] = (1, 2),
+        stop_words: str = "english",
+    ) -> None:
+        self._vectorizer = TfidfVectorizer(
+            max_features=max_features,
+            ngram_range=ngram_range,
+            stop_words=stop_words,
+        )
+        self._fitted = False
+
+    def fit(self, papers: Sequence[Paper]) -> "TfidfPaperVectorizer":
+        self._vectorizer.fit([p.text() for p in papers])
+        self._fitted = True
+        return self
+
+    def transform(self, papers: Sequence[Paper]) -> csr_matrix:
+        self._check_fitted()
+        return self._vectorizer.transform([p.text() for p in papers])
+
+    def transform_texts(self, texts: Sequence[str]) -> csr_matrix:
+        self._check_fitted()
+        return self._vectorizer.transform(list(texts))
+
+    def fit_transform(self, papers: Sequence[Paper]) -> csr_matrix:
+        self.fit(papers)
+        return self.transform(papers)
+
+    @property
+    def is_fitted(self) -> bool:
+        return self._fitted
+
+    def _check_fitted(self) -> None:
+        if not self._fitted:
+            raise RuntimeError("TfidfPaperVectorizer must be fitted before transform.")
+
+
+# ---------------------------------------------------------------------------
+# User profile with signal weighting (spec 3.2 / 3.3)
+# ---------------------------------------------------------------------------
+class UserProfile:
+    """Weighted-centroid user profile.
+
+    Implements spec 3.3: "The user profile is the weighted centroid of liked
+    and saved papers minus the centroid of disliked papers", matching the
+    NewsIO approach of averaging liked articles into the profile vector
+    (https://github.com/cmshebeeb/newsio), extended with the spec's
+    five-level signal weights (spec 3.2).
+
+    profile = sum_i w(signal_i) * vec_i / sum_i |w(signal_i)|
+
+    Dividing by the sum of absolute weights keeps the profile on a
+    comparable scale as feedback accumulates.
+    """
+
+    def __init__(self, dim: int) -> None:
+        self.dim = dim
+        self._weighted_sum: np.ndarray = np.zeros(dim, dtype=float)
+        self._abs_weight_total: float = 0.0
+        self.history: List[Tuple[str, str, float]] = []  # (paper_id, signal, weight)
+
+    def update(self, paper_vector: np.ndarray | csr_matrix, signal: str, paper_id: str = "") -> None:
+        """Apply one feedback event to the profile."""
+        if signal not in _VALID_SIGNALS:
+            raise ValueError(f"Unknown signal {signal!r}. Expected one of {sorted(_VALID_SIGNALS)}.")
+        weight = SIGNAL_WEIGHTS[signal]
+        if weight == 0.0:
+            # Skip: ambiguous, absence is not dislike (spec 3.2). No update.
+            self.history.append((paper_id, signal, weight))
+            return
+        vec = np.asarray(paper_vector.todense() if isinstance(paper_vector, csr_matrix) else paper_vector).ravel()
+        if vec.shape[0] != self.dim:
+            raise ValueError(f"Vector dim {vec.shape[0]} != profile dim {self.dim}.")
+        self._weighted_sum += weight * vec
+        self._abs_weight_total += abs(weight)
+        self.history.append((paper_id, signal, weight))
+
+    @property
+    def vector(self) -> np.ndarray | None:
+        """The current profile vector, or None when there is no signal yet."""
+        if self._abs_weight_total == 0.0:
+            return None
+        return self._weighted_sum / self._abs_weight_total
+
+    @property
+    def num_interactions(self) -> int:
+        """Count of non-zero-weight feedback events."""
+        return sum(1 for _, _, w in self.history if w != 0.0)
+
+    def reset(self) -> None:
+        self._weighted_sum = np.zeros(self.dim, dtype=float)
+        self._abs_weight_total = 0.0
+        self.history.clear()
+
+
+# ---------------------------------------------------------------------------
+# Rankers
+# ---------------------------------------------------------------------------
+class CosineRanker:
+    """Rank candidates by cosine similarity to the profile vector.
+
+    Direct implementation of the NewsIO ranking step: compare the user
+    interest vector against candidate TF-IDF vectors by cosine similarity
+    (https://github.com/cmshebeeb/newsio).
+    """
+
+    @staticmethod
+    def score(profile_vector: np.ndarray, candidate_matrix: csr_matrix) -> np.ndarray:
+        """Return cosine-similarity scores, one per candidate row."""
+        sims = cosine_similarity(profile_vector.reshape(1, -1), candidate_matrix)
+        return np.asarray(sims).ravel()
+
+    def rank(
+        self,
+        profile_vector: np.ndarray | None,
+        papers: Sequence[Paper],
+        candidate_matrix: csr_matrix,
+    ) -> List[Tuple[Paper, float]]:
+        if profile_vector is None:
+            raise ValueError("CosineRanker needs a non-empty profile; use cold_start_rank instead.")
+        scores = self.score(profile_vector, candidate_matrix)
+        order = np.argsort(-scores, kind="stable")
+        return [(papers[i], float(scores[i])) for i in order]
+
+
+class PerTagSvmRanker:
+    """One linear SVM per tag, trained over TF-IDF vectors (spec 3.1/3.3).
+
+    Mirrors the arXiv Sanity family described in the spec: linear SVM
+    classifiers trained over TF-IDF vectors of paper abstracts, one per
+    user tag/library. Clean-room implementation using scikit-learn's
+    LinearSVC; no code taken from arXiv Sanity or any GPL source.
+
+    Activation rule (spec 3.4): per-tag SVMs activate after 50 rated
+    papers. Below that threshold, `fit` is a no-op and `score` returns
+    zeros so the hybrid ranker falls back to pure cosine.
+    """
+
+    ACTIVATION_THRESHOLD = 50
+
+    def __init__(self, min_samples_per_tag: int = 5) -> None:
+        self.min_samples_per_tag = min_samples_per_tag
+        self._models: Dict[str, LinearSVC] = {}
+        self._fitted = False
+
+    def fit(
+        self,
+        X: csr_matrix,
+        papers: Sequence[Paper],
+        feedback_weights: Dict[str, float],
+    ) -> "PerTagSvmRanker":
+        """Train one SVM per tag from explicit feedback weights.
+
+        Positive examples for a tag: papers carrying that tag with
+        feedback weight > 0 (like/save/dwell). Negative examples:
+        papers with feedback weight < 0 (dislike), plus papers carrying
+        the tag that the user explicitly disliked.
+        """
+        self._models.clear()
+        self._fitted = False
+        n_rated = sum(1 for w in feedback_weights.values() if w != 0.0)
+        if n_rated < self.ACTIVATION_THRESHOLD:
+            return self  # not activated yet (spec 3.4)
+
+        # Collect all tags present in feedback papers.
+        all_tags: set[str] = set()
+        for p in papers:
+            if p.paper_id in feedback_weights:
+                all_tags.update(p.tags)
+
+        X_dense_needed = X  # LinearSVC accepts sparse input directly.
+        for tag in sorted(all_tags):
+            pos_idx, neg_idx = [], []
+            for i, p in enumerate(papers):
+                w = feedback_weights.get(p.paper_id, 0.0)
+                if w == 0.0:
+                    continue
+                if tag in p.tags:
+                    (pos_idx if w > 0 else neg_idx).append(i)
+                elif w < 0:
+                    # Disliked papers of other tags are negatives too:
+                    # they teach the classifier what the tag is *not*.
+                    neg_idx.append(i)
+            if len(pos_idx) < self.min_samples_per_tag or len(neg_idx) < self.min_samples_per_tag:
+                continue
+            idx = pos_idx + neg_idx
+            y = np.array([1] * len(pos_idx) + [0] * len(neg_idx))
+            clf = LinearSVC(max_iter=2000)
+            clf.fit(X_dense_needed[idx], y)
+            self._models[tag] = clf
+        self._fitted = bool(self._models)
+        return self
+
+    def score(self, X: csr_matrix) -> np.ndarray:
+        """Mean decision-function score across trained tag models."""
+        if not self._fitted or not self._models:
+            return np.zeros(X.shape[0])
+        decisions = np.column_stack([m.decision_function(X) for m in self._models.values()])
+        return decisions.mean(axis=1)
+
+    @property
+    def trained_tags(self) -> List[str]:
+        return sorted(self._models)
+
+
+class HybridRanker:
+    """Blend of cosine similarity and per-tag SVM scores (spec 3.3 v1).
+
+    Final score = alpha * cosine_norm + (1 - alpha) * svm_norm,
+    where each component is min-max normalized to [0, 1] over the
+    candidate set so the blend is scale-invariant.
+    """
+
+    def __init__(self, alpha: float = 0.7, svm_ranker: PerTagSvmRanker | None = None) -> None:
+        if not 0.0 <= alpha <= 1.0:
+            raise ValueError("alpha must be in [0, 1].")
+        self.alpha = alpha
+        self.svm_ranker = svm_ranker or PerTagSvmRanker()
+
+    @staticmethod
+    def _minmax(values: np.ndarray) -> np.ndarray:
+        lo, hi = values.min(), values.max()
+        if hi - lo < 1e-12:
+            return np.zeros_like(values)
+        return (values - lo) / (hi - lo)
+
+    def rank(
+        self,
+        profile_vector: np.ndarray | None,
+        papers: Sequence[Paper],
+        candidate_matrix: csr_matrix,
+    ) -> List[Tuple[Paper, float]]:
+        if profile_vector is None:
+            raise ValueError("HybridRanker needs a non-empty profile; use cold_start_rank instead.")
+        cosine_scores = CosineRanker.score(profile_vector, candidate_matrix)
+        svm_scores = self.svm_ranker.score(candidate_matrix)
+        blended = self.alpha * self._minmax(cosine_scores) + (1 - self.alpha) * self._minmax(svm_scores)
+        order = np.argsort(-blended, kind="stable")
+        return [(papers[i], float(blended[i])) for i in order]
+
+
+# ---------------------------------------------------------------------------
+# Cold start + popularity baseline (spec 3.4)
+# ---------------------------------------------------------------------------
+def _recency_filter(papers: Sequence[Paper], days: int, now: datetime | None = None) -> List[Paper]:
+    now = now or datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=days)
+    recent = []
+    for p in papers:
+        if p.published_at is None:
+            recent.append(p)  # keep undated papers rather than dropping them
+        elif p.published_at >= cutoff:
+            recent.append(p)
+    return recent
+
+
+def _velocity_score(p: Paper, w_cit: float = 0.5, w_star: float = 0.5) -> float:
+    return w_cit * p.citation_velocity + w_star * p.star_velocity
+
+
+def cold_start_rank(
+    papers: Sequence[Paper],
+    top_n: int | None = None,
+    days: int = 7,
+    w_citation: float = 0.5,
+    w_star: float = 0.5,
+    now: datetime | None = None,
+) -> List[Tuple[Paper, float]]:
+    """Cold-start baseline (spec 3.4, MP-D3).
+
+    New users (zero history) receive papers from the last `days` days
+    ranked by a blend of citation velocity (Semantic Scholar,
+    https://api.semanticscholar.org/api-docs/) and GitHub star velocity
+    (https://docs.github.com/en/rest/search/search?apiVersion=2026-03-10).
+    Works with zero user history by construction.
+    """
+    recent = _recency_filter(papers, days, now=now)
+    scored = [(p, _velocity_score(p, w_citation, w_star)) for p in recent]
+    scored.sort(key=lambda t: t[1], reverse=True)
+    return scored[:top_n] if top_n is not None else scored
+
+
+def popularity_baseline_rank(
+    papers: Sequence[Paper],
+    top_n: int | None = None,
+    w_citation: float = 0.5,
+    w_star: float = 0.5,
+) -> List[Tuple[Paper, float]]:
+    """Popularity baseline used as the MP-D1 comparison point.
+
+    Same velocity blend as cold start but *without* the recency filter,
+    so it measures pure popularity ranking over the whole corpus.
+    """
+    scored = [(p, _velocity_score(p, w_citation, w_star)) for p in papers]
+    scored.sort(key=lambda t: t[1], reverse=True)
+    return scored[:top_n] if top_n is not None else scored
+
+
+# ---------------------------------------------------------------------------
+# Per-paper detail (MP-D4)
+# ---------------------------------------------------------------------------
+def get_paper_detail(p: Paper) -> Dict[str, str | float]:
+    """Detail payload for the paper detail sheet (MP-D4).
+
+    Exposes abstract, key results, code link, license, and citation
+    velocity — the five fields the must-pass criterion requires the
+    detail sheet to show.
+    """
+    return {
+        "paper_id": p.paper_id,
+        "title": p.title,
+        "abstract": p.abstract,
+        "key_results": p.key_results,
+        "code_link": p.code_url,
+        "license": p.license,
+        "citation_velocity": p.citation_velocity,
+        "star_velocity": p.star_velocity,
+        "tags": list(p.tags),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------------
+def precision_at_k(ranked_ids: Sequence[str], relevant_ids: Sequence[str], k: int = 10) -> float:
+    """Precision@k over a ranked id list."""
+    if k <= 0:
+        raise ValueError("k must be positive.")
+    relevant = set(relevant_ids)
+    top_k = list(ranked_ids)[:k]
+    if not top_k:
+        return 0.0
+    hits = sum(1 for pid in top_k if pid in relevant)
+    return hits / len(top_k)
