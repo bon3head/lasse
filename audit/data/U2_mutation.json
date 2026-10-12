@@ -1,0 +1,115 @@
+{
+  "unit": "U2",
+  "checkpoint": "QA-2b (written before the A6 NDCG run; A6 deselected)",
+  "code_sha": "201791440c85ec0a8c5fd0969ddf1c4a3e1a30fd",
+  "recommender_sha256": "5038aec8eaefce9782f8e1e2c4eb7cfd84acc27a05a7bc0eda8f79e6947519b5",
+  "tests_sha256": {
+    "test_recommender.py": "66d67aefe1912f80f377b29cebf80b6fc6590015161e982fe69fae4ba3df2fd3",
+    "test_recsys_spec.py": "6bf6efe8dddd621c6aeb4b3b290841c14a116308df8bcc51431a0300b4b2eb1e"
+  },
+  "pytest_args": [
+    "impl/recommender",
+    "-k",
+    "not test_a6"
+  ],
+  "baseline_passes": true,
+  "required_kills": {
+    "RC3": "KILLED",
+    "RC5": "KILLED",
+    "RC6": "KILLED"
+  },
+  "required_kills_ok": true,
+  "mutation_score": "6/6",
+  "mutants": [
+    {
+      "id": "BASELINE",
+      "description": "unmutated control",
+      "status": "SURVIVED",
+      "passed": 25,
+      "failed": 0,
+      "failed_tests": []
+    },
+    {
+      "id": "RC1",
+      "description": "save weight 2.0 -> 0.05",
+      "status": "KILLED",
+      "passed": 21,
+      "failed": 4,
+      "failed_tests": [
+        "impl.recommender.tests.test_recommender::test_signal_weight_values_match_spec",
+        "impl.recommender.tests.test_recommender::test_profile_update_applies_signal_weights",
+        "impl.recommender.tests.test_recommender::test_rank_order_reflects_weighting_save_over_like_over_dwell",
+        "impl.recommender.tests.test_recsys_spec::test_a4_weight_ratios_on_orthogonal_unit_vectors"
+      ]
+    },
+    {
+      "id": "RC2",
+      "description": "dislike weight -1.0 -> +1.0",
+      "status": "KILLED",
+      "passed": 22,
+      "failed": 3,
+      "failed_tests": [
+        "impl.recommender.tests.test_recommender::test_signal_weight_values_match_spec",
+        "impl.recommender.tests.test_recommender::test_dislike_demotes_similar_papers",
+        "impl.recommender.tests.test_recsys_spec::test_a4_weight_ratios_on_orthogonal_unit_vectors"
+      ]
+    },
+    {
+      "id": "RC3",
+      "description": "HybridRanker alpha default 0.7 -> 0.0",
+      "status": "KILLED",
+      "passed": 23,
+      "failed": 2,
+      "failed_tests": [
+        "impl.recommender.tests.test_recsys_spec::test_a1_default_alpha_blend_values_and_order",
+        "impl.recommender.tests.test_recsys_spec::test_a2_coefficient_order_gap_is_two_alpha_minus_one"
+      ]
+    },
+    {
+      "id": "RC4",
+      "description": "CosineRanker.score negated",
+      "status": "KILLED",
+      "passed": 19,
+      "failed": 6,
+      "failed_tests": [
+        "impl.recommender.tests.test_recommender::test_rank_order_reflects_weighting_save_over_like_over_dwell",
+        "impl.recommender.tests.test_recommender::test_dislike_demotes_similar_papers",
+        "impl.recommender.tests.test_recommender::test_mp_d1_precision_beats_baseline_by_20_percent",
+        "impl.recommender.tests.test_recsys_spec::test_a1_default_alpha_blend_values_and_order",
+        "impl.recommender.tests.test_recsys_spec::test_a2_coefficient_order_gap_is_two_alpha_minus_one",
+        "impl.recommender.tests.test_recsys_spec::test_a2_alpha_one_is_cosine_order_and_alpha_zero_is_svm_order"
+      ]
+    },
+    {
+      "id": "RC5",
+      "description": "skip early return removed (zero-weight event falls through to the update path)",
+      "status": "KILLED",
+      "passed": 23,
+      "failed": 2,
+      "failed_tests": [
+        "impl.recommender.tests.test_recsys_spec::test_a3_skip_is_exact_noop_and_logged",
+        "impl.recommender.tests.test_recsys_spec::test_a3_skip_only_profile_has_no_vector"
+      ]
+    },
+    {
+      "id": "RC5-branch",
+      "description": "whole skip branch deleted (equivalence probe: w(skip)=0 makes the fall-through arithmetic identical)",
+      "status": "SURVIVED",
+      "passed": 25,
+      "failed": 0,
+      "failed_tests": []
+    },
+    {
+      "id": "RC6",
+      "description": "blend coefficients swapped",
+      "status": "KILLED",
+      "passed": 22,
+      "failed": 3,
+      "failed_tests": [
+        "impl.recommender.tests.test_recsys_spec::test_a1_default_alpha_blend_values_and_order",
+        "impl.recommender.tests.test_recsys_spec::test_a2_coefficient_order_gap_is_two_alpha_minus_one",
+        "impl.recommender.tests.test_recsys_spec::test_a2_alpha_one_is_cosine_order_and_alpha_zero_is_svm_order"
+      ]
+    }
+  ]
+}
