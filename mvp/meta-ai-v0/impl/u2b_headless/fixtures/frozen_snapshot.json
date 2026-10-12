@@ -1,0 +1,1433 @@
+{
+  "version": 1,
+  "now": "2026-10-12T12:00:00+00:00",
+  "papers": [
+    {
+      "paper_id": "2501.12948",
+      "title": "DeepSeek-R1",
+      "abstract": "We study deepseek-r1 with methods spanning optimization representation learning and large scale training topic0 benchmark0.",
+      "tags": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published_at": "2026-09-12T12:00:00+00:00",
+      "citation_velocity": 0.5,
+      "star_velocity": 0.2,
+      "code_url": "https://github.com/example/2501.12948",
+      "license": "MIT",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2412.19437",
+      "title": "DeepSeek-V3",
+      "abstract": "We study deepseek-v3 with methods spanning optimization representation learning and large scale training topic1 benchmark1.",
+      "tags": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "published_at": "2026-09-13T12:00:00+00:00",
+      "citation_velocity": 0.8,
+      "star_velocity": 0.45,
+      "code_url": "https://github.com/example/2412.19437",
+      "license": "MIT",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2310.06770",
+      "title": "SWE-bench",
+      "abstract": "We study swe-bench with methods spanning optimization representation learning and large scale training topic2 benchmark2.",
+      "tags": [
+        "cs.SE",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-14T12:00:00+00:00",
+      "citation_velocity": 1.1,
+      "star_velocity": 0.7,
+      "code_url": "https://github.com/example/2310.06770",
+      "license": "MIT",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2407.21783",
+      "title": "Llama 3",
+      "abstract": "We study llama 3 with methods spanning optimization representation learning and large scale training topic3 benchmark3.",
+      "tags": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-15T12:00:00+00:00",
+      "citation_velocity": 1.4,
+      "star_velocity": 0.95,
+      "code_url": "https://github.com/example/2407.21783",
+      "license": "MIT",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2312.00752",
+      "title": "Mamba",
+      "abstract": "We study mamba with methods spanning optimization representation learning and large scale training topic4 benchmark4.",
+      "tags": [
+        "cs.LG",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-16T12:00:00+00:00",
+      "citation_velocity": 1.7,
+      "star_velocity": 0.2,
+      "code_url": "https://github.com/example/2312.00752",
+      "license": "MIT",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2412.16720",
+      "title": "OpenAI o1 System Card",
+      "abstract": "We study openai o1 system card with methods spanning optimization representation learning and large scale training topic5 benchmark0.",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-17T12:00:00+00:00",
+      "citation_velocity": 0.5,
+      "star_velocity": 0.45,
+      "code_url": "https://github.com/example/2412.16720",
+      "license": "MIT",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2407.08608",
+      "title": "FlashAttention-3",
+      "abstract": "We study flashattention-3 with methods spanning optimization representation learning and large scale training topic6 benchmark1.",
+      "tags": [
+        "cs.LG",
+        "cs.DC"
+      ],
+      "published_at": "2026-09-18T12:00:00+00:00",
+      "citation_velocity": 0.8,
+      "star_velocity": 0.7,
+      "code_url": "https://github.com/example/2407.08608",
+      "license": "MIT",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2412.15115",
+      "title": "Qwen2.5",
+      "abstract": "We study qwen2.5 with methods spanning optimization representation learning and large scale training topic0 benchmark2.",
+      "tags": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-19T12:00:00+00:00",
+      "citation_velocity": 1.1,
+      "star_velocity": 0.95,
+      "code_url": "https://github.com/example/2412.15115",
+      "license": "MIT",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2405.07987",
+      "title": "Platonic Representation Hypothesis",
+      "abstract": "We study platonic representation hypothesis with methods spanning optimization representation learning and large scale training topic1 benchmark3.",
+      "tags": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "published_at": "2026-09-20T12:00:00+00:00",
+      "citation_velocity": 1.4,
+      "star_velocity": 0.2,
+      "code_url": "https://github.com/example/2405.07987",
+      "license": "MIT",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2305.20050",
+      "title": "Let's Verify Step by Step",
+      "abstract": "We study let's verify step by step with methods spanning optimization representation learning and large scale training topic2 benchmark4.",
+      "tags": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "published_at": "2026-09-21T12:00:00+00:00",
+      "citation_velocity": 1.7,
+      "star_velocity": 0.45,
+      "code_url": "https://github.com/example/2305.20050",
+      "license": "MIT",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10000",
+      "title": "Synthetic corpus paper 0",
+      "abstract": "token0 token1 token2 token3 token4 token5 token6 token7 token8 token9 token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-12T12:00:00+00:00",
+      "citation_velocity": 0.0,
+      "star_velocity": 0.0,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10001",
+      "title": "Synthetic corpus paper 1",
+      "abstract": "token1 token2 token3 token4 token5 token6 token7 token8 token9 token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-13T12:00:00+00:00",
+      "citation_velocity": 0.1,
+      "star_velocity": 0.15,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10002",
+      "title": "Synthetic corpus paper 2",
+      "abstract": "token2 token3 token4 token5 token6 token7 token8 token9 token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-14T12:00:00+00:00",
+      "citation_velocity": 0.2,
+      "star_velocity": 0.3,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10003",
+      "title": "Synthetic corpus paper 3",
+      "abstract": "token3 token4 token5 token6 token7 token8 token9 token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-15T12:00:00+00:00",
+      "citation_velocity": 0.30000000000000004,
+      "star_velocity": 0.44999999999999996,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10004",
+      "title": "Synthetic corpus paper 4",
+      "abstract": "token4 token5 token6 token7 token8 token9 token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-16T12:00:00+00:00",
+      "citation_velocity": 0.4,
+      "star_velocity": 0.6,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10005",
+      "title": "Synthetic corpus paper 5",
+      "abstract": "token5 token6 token7 token8 token9 token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-17T12:00:00+00:00",
+      "citation_velocity": 0.5,
+      "star_velocity": 0.75,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10006",
+      "title": "Synthetic corpus paper 6",
+      "abstract": "token6 token7 token8 token9 token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-18T12:00:00+00:00",
+      "citation_velocity": 0.6000000000000001,
+      "star_velocity": 0.8999999999999999,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10007",
+      "title": "Synthetic corpus paper 7",
+      "abstract": "token7 token8 token9 token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-19T12:00:00+00:00",
+      "citation_velocity": 0.7000000000000001,
+      "star_velocity": 0.0,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10008",
+      "title": "Synthetic corpus paper 8",
+      "abstract": "token8 token9 token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-20T12:00:00+00:00",
+      "citation_velocity": 0.8,
+      "star_velocity": 0.15,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10009",
+      "title": "Synthetic corpus paper 9",
+      "abstract": "token9 token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-21T12:00:00+00:00",
+      "citation_velocity": 0.9,
+      "star_velocity": 0.3,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10010",
+      "title": "Synthetic corpus paper 10",
+      "abstract": "token10 token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-22T12:00:00+00:00",
+      "citation_velocity": 1.0,
+      "star_velocity": 0.44999999999999996,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10011",
+      "title": "Synthetic corpus paper 11",
+      "abstract": "token11 token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-23T12:00:00+00:00",
+      "citation_velocity": 0.0,
+      "star_velocity": 0.6,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10012",
+      "title": "Synthetic corpus paper 12",
+      "abstract": "token12 token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-24T12:00:00+00:00",
+      "citation_velocity": 0.1,
+      "star_velocity": 0.75,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10013",
+      "title": "Synthetic corpus paper 13",
+      "abstract": "token13 token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-25T12:00:00+00:00",
+      "citation_velocity": 0.2,
+      "star_velocity": 0.8999999999999999,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10014",
+      "title": "Synthetic corpus paper 14",
+      "abstract": "token14 token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-26T12:00:00+00:00",
+      "citation_velocity": 0.30000000000000004,
+      "star_velocity": 0.0,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10015",
+      "title": "Synthetic corpus paper 15",
+      "abstract": "token15 token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-27T12:00:00+00:00",
+      "citation_velocity": 0.4,
+      "star_velocity": 0.15,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10016",
+      "title": "Synthetic corpus paper 16",
+      "abstract": "token16 token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-28T12:00:00+00:00",
+      "citation_velocity": 0.5,
+      "star_velocity": 0.3,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10017",
+      "title": "Synthetic corpus paper 17",
+      "abstract": "token17 token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-29T12:00:00+00:00",
+      "citation_velocity": 0.6000000000000001,
+      "star_velocity": 0.44999999999999996,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10018",
+      "title": "Synthetic corpus paper 18",
+      "abstract": "token18 token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-30T12:00:00+00:00",
+      "citation_velocity": 0.7000000000000001,
+      "star_velocity": 0.6,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10019",
+      "title": "Synthetic corpus paper 19",
+      "abstract": "token19 token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-10-01T12:00:00+00:00",
+      "citation_velocity": 0.8,
+      "star_velocity": 0.75,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10020",
+      "title": "Synthetic corpus paper 20",
+      "abstract": "token20 token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-12T12:00:00+00:00",
+      "citation_velocity": 0.9,
+      "star_velocity": 0.8999999999999999,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10021",
+      "title": "Synthetic corpus paper 21",
+      "abstract": "token21 token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-13T12:00:00+00:00",
+      "citation_velocity": 1.0,
+      "star_velocity": 0.0,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10022",
+      "title": "Synthetic corpus paper 22",
+      "abstract": "token22 token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-14T12:00:00+00:00",
+      "citation_velocity": 0.0,
+      "star_velocity": 0.15,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10023",
+      "title": "Synthetic corpus paper 23",
+      "abstract": "token23 token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-15T12:00:00+00:00",
+      "citation_velocity": 0.1,
+      "star_velocity": 0.3,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10024",
+      "title": "Synthetic corpus paper 24",
+      "abstract": "token24 token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-16T12:00:00+00:00",
+      "citation_velocity": 0.2,
+      "star_velocity": 0.44999999999999996,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10025",
+      "title": "Synthetic corpus paper 25",
+      "abstract": "token25 token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-17T12:00:00+00:00",
+      "citation_velocity": 0.30000000000000004,
+      "star_velocity": 0.6,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10026",
+      "title": "Synthetic corpus paper 26",
+      "abstract": "token26 token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-18T12:00:00+00:00",
+      "citation_velocity": 0.4,
+      "star_velocity": 0.75,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10027",
+      "title": "Synthetic corpus paper 27",
+      "abstract": "token27 token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-19T12:00:00+00:00",
+      "citation_velocity": 0.5,
+      "star_velocity": 0.8999999999999999,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10028",
+      "title": "Synthetic corpus paper 28",
+      "abstract": "token28 token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-20T12:00:00+00:00",
+      "citation_velocity": 0.6000000000000001,
+      "star_velocity": 0.0,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10029",
+      "title": "Synthetic corpus paper 29",
+      "abstract": "token29 token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-21T12:00:00+00:00",
+      "citation_velocity": 0.7000000000000001,
+      "star_velocity": 0.15,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10030",
+      "title": "Synthetic corpus paper 30",
+      "abstract": "token30 token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-22T12:00:00+00:00",
+      "citation_velocity": 0.8,
+      "star_velocity": 0.3,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10031",
+      "title": "Synthetic corpus paper 31",
+      "abstract": "token31 token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-23T12:00:00+00:00",
+      "citation_velocity": 0.9,
+      "star_velocity": 0.44999999999999996,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10032",
+      "title": "Synthetic corpus paper 32",
+      "abstract": "token32 token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-24T12:00:00+00:00",
+      "citation_velocity": 1.0,
+      "star_velocity": 0.6,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10033",
+      "title": "Synthetic corpus paper 33",
+      "abstract": "token33 token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-25T12:00:00+00:00",
+      "citation_velocity": 0.0,
+      "star_velocity": 0.75,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10034",
+      "title": "Synthetic corpus paper 34",
+      "abstract": "token34 token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-26T12:00:00+00:00",
+      "citation_velocity": 0.1,
+      "star_velocity": 0.8999999999999999,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10035",
+      "title": "Synthetic corpus paper 35",
+      "abstract": "token35 token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-27T12:00:00+00:00",
+      "citation_velocity": 0.2,
+      "star_velocity": 0.0,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10036",
+      "title": "Synthetic corpus paper 36",
+      "abstract": "token36 token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-28T12:00:00+00:00",
+      "citation_velocity": 0.30000000000000004,
+      "star_velocity": 0.15,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10037",
+      "title": "Synthetic corpus paper 37",
+      "abstract": "token37 token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-29T12:00:00+00:00",
+      "citation_velocity": 0.4,
+      "star_velocity": 0.3,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10038",
+      "title": "Synthetic corpus paper 38",
+      "abstract": "token38 token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-30T12:00:00+00:00",
+      "citation_velocity": 0.5,
+      "star_velocity": 0.44999999999999996,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10039",
+      "title": "Synthetic corpus paper 39",
+      "abstract": "token39 token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-10-01T12:00:00+00:00",
+      "citation_velocity": 0.6000000000000001,
+      "star_velocity": 0.6,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10040",
+      "title": "Synthetic corpus paper 40",
+      "abstract": "token40 token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-12T12:00:00+00:00",
+      "citation_velocity": 0.7000000000000001,
+      "star_velocity": 0.75,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10041",
+      "title": "Synthetic corpus paper 41",
+      "abstract": "token41 token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-13T12:00:00+00:00",
+      "citation_velocity": 0.8,
+      "star_velocity": 0.8999999999999999,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10042",
+      "title": "Synthetic corpus paper 42",
+      "abstract": "token42 token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-14T12:00:00+00:00",
+      "citation_velocity": 0.9,
+      "star_velocity": 0.0,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10043",
+      "title": "Synthetic corpus paper 43",
+      "abstract": "token43 token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-15T12:00:00+00:00",
+      "citation_velocity": 1.0,
+      "star_velocity": 0.15,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10044",
+      "title": "Synthetic corpus paper 44",
+      "abstract": "token44 token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-16T12:00:00+00:00",
+      "citation_velocity": 0.0,
+      "star_velocity": 0.3,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10045",
+      "title": "Synthetic corpus paper 45",
+      "abstract": "token45 token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-17T12:00:00+00:00",
+      "citation_velocity": 0.1,
+      "star_velocity": 0.44999999999999996,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10046",
+      "title": "Synthetic corpus paper 46",
+      "abstract": "token46 token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-18T12:00:00+00:00",
+      "citation_velocity": 0.2,
+      "star_velocity": 0.6,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10047",
+      "title": "Synthetic corpus paper 47",
+      "abstract": "token47 token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-19T12:00:00+00:00",
+      "citation_velocity": 0.30000000000000004,
+      "star_velocity": 0.75,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10048",
+      "title": "Synthetic corpus paper 48",
+      "abstract": "token48 token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-20T12:00:00+00:00",
+      "citation_velocity": 0.4,
+      "star_velocity": 0.8999999999999999,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10049",
+      "title": "Synthetic corpus paper 49",
+      "abstract": "token49 token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-21T12:00:00+00:00",
+      "citation_velocity": 0.5,
+      "star_velocity": 0.0,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10050",
+      "title": "Synthetic corpus paper 50",
+      "abstract": "token50 token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88 token89",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-22T12:00:00+00:00",
+      "citation_velocity": 0.6000000000000001,
+      "star_velocity": 0.15,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10051",
+      "title": "Synthetic corpus paper 51",
+      "abstract": "token51 token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88 token89 token90",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-23T12:00:00+00:00",
+      "citation_velocity": 0.7000000000000001,
+      "star_velocity": 0.3,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10052",
+      "title": "Synthetic corpus paper 52",
+      "abstract": "token52 token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88 token89 token90 token91",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-24T12:00:00+00:00",
+      "citation_velocity": 0.8,
+      "star_velocity": 0.44999999999999996,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10053",
+      "title": "Synthetic corpus paper 53",
+      "abstract": "token53 token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88 token89 token90 token91 token92",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-25T12:00:00+00:00",
+      "citation_velocity": 0.9,
+      "star_velocity": 0.6,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10054",
+      "title": "Synthetic corpus paper 54",
+      "abstract": "token54 token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88 token89 token90 token91 token92 token93",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-26T12:00:00+00:00",
+      "citation_velocity": 1.0,
+      "star_velocity": 0.75,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10055",
+      "title": "Synthetic corpus paper 55",
+      "abstract": "token55 token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88 token89 token90 token91 token92 token93 token94",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-27T12:00:00+00:00",
+      "citation_velocity": 0.0,
+      "star_velocity": 0.8999999999999999,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10056",
+      "title": "Synthetic corpus paper 56",
+      "abstract": "token56 token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88 token89 token90 token91 token92 token93 token94 token95",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-28T12:00:00+00:00",
+      "citation_velocity": 0.1,
+      "star_velocity": 0.0,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10057",
+      "title": "Synthetic corpus paper 57",
+      "abstract": "token57 token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88 token89 token90 token91 token92 token93 token94 token95 token96",
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "published_at": "2026-09-29T12:00:00+00:00",
+      "citation_velocity": 0.2,
+      "star_velocity": 0.15,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10058",
+      "title": "Synthetic corpus paper 58",
+      "abstract": "token58 token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88 token89 token90 token91 token92 token93 token94 token95 token96 token0",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-09-30T12:00:00+00:00",
+      "citation_velocity": 0.30000000000000004,
+      "star_velocity": 0.3,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    },
+    {
+      "paper_id": "2401.10059",
+      "title": "Synthetic corpus paper 59",
+      "abstract": "token59 token60 token61 token62 token63 token64 token65 token66 token67 token68 token69 token70 token71 token72 token73 token74 token75 token76 token77 token78 token79 token80 token81 token82 token83 token84 token85 token86 token87 token88 token89 token90 token91 token92 token93 token94 token95 token96 token0 token1",
+      "tags": [
+        "cs.LG"
+      ],
+      "published_at": "2026-10-01T12:00:00+00:00",
+      "citation_velocity": 0.4,
+      "star_velocity": 0.44999999999999996,
+      "code_url": "",
+      "license": "NOASSERTION",
+      "key_results": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "cold_start_velocity",
+      "categories": [
+        "cs.LG"
+      ],
+      "feedback": [],
+      "candidate_ids": [
+        "2501.12948",
+        "2412.19437",
+        "2310.06770",
+        "2407.21783",
+        "2312.00752",
+        "2412.16720",
+        "2407.08608",
+        "2412.15115",
+        "2405.07987",
+        "2305.20050",
+        "2401.10000",
+        "2401.10001",
+        "2401.10002",
+        "2401.10003",
+        "2401.10004",
+        "2401.10005",
+        "2401.10006",
+        "2401.10007",
+        "2401.10008",
+        "2401.10009",
+        "2401.10010",
+        "2401.10011",
+        "2401.10012",
+        "2401.10013",
+        "2401.10014"
+      ],
+      "seeds": [
+        0,
+        7,
+        42
+      ]
+    },
+    {
+      "scenario_id": "warm_hybrid_mixed_signals",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "feedback": [
+        {
+          "paper_id": "2501.12948",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2412.19437",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2310.06770",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2407.21783",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2312.00752",
+          "signal": "skip"
+        },
+        {
+          "paper_id": "2412.16720",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2407.08608",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2412.15115",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2405.07987",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2305.20050",
+          "signal": "skip"
+        },
+        {
+          "paper_id": "2401.10000",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10001",
+          "signal": "like"
+        }
+      ],
+      "candidate_ids": [
+        "2401.10000",
+        "2401.10001",
+        "2401.10002",
+        "2401.10003",
+        "2401.10004",
+        "2401.10005",
+        "2401.10006",
+        "2401.10007",
+        "2401.10008",
+        "2401.10009",
+        "2401.10010",
+        "2401.10011",
+        "2401.10012",
+        "2401.10013",
+        "2401.10014",
+        "2401.10015",
+        "2401.10016",
+        "2401.10017",
+        "2401.10018",
+        "2401.10019",
+        "2401.10020",
+        "2401.10021",
+        "2401.10022",
+        "2401.10023",
+        "2401.10024",
+        "2401.10025",
+        "2401.10026",
+        "2401.10027",
+        "2401.10028",
+        "2401.10029",
+        "2401.10030",
+        "2401.10031",
+        "2401.10032",
+        "2401.10033",
+        "2401.10034",
+        "2401.10035",
+        "2401.10036",
+        "2401.10037",
+        "2401.10038",
+        "2401.10039",
+        "2401.10040",
+        "2401.10041",
+        "2401.10042",
+        "2401.10043",
+        "2401.10044",
+        "2401.10045",
+        "2401.10046",
+        "2401.10047",
+        "2401.10048",
+        "2401.10049",
+        "2401.10050",
+        "2401.10051",
+        "2401.10052",
+        "2401.10053",
+        "2401.10054",
+        "2401.10055",
+        "2401.10056",
+        "2401.10057",
+        "2401.10058",
+        "2401.10059"
+      ],
+      "seeds": [
+        2026,
+        99
+      ]
+    },
+    {
+      "scenario_id": "warm_svm_threshold",
+      "categories": [
+        "cs.LG"
+      ],
+      "feedback": [
+        {
+          "paper_id": "2501.12948",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2412.19437",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2310.06770",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2407.21783",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2312.00752",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2412.16720",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2407.08608",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2412.15115",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2405.07987",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2305.20050",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10000",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10001",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10002",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10003",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10004",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10005",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10006",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10007",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10008",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10009",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10010",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10011",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10012",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10013",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10014",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10015",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10016",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10017",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10018",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10019",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10020",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10021",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10022",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10023",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10024",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10025",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10026",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10027",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10028",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10029",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10030",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10031",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10032",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10033",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10034",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10035",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10036",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10037",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10038",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10039",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10040",
+          "signal": "dislike"
+        },
+        {
+          "paper_id": "2401.10041",
+          "signal": "dwell"
+        },
+        {
+          "paper_id": "2401.10042",
+          "signal": "save"
+        },
+        {
+          "paper_id": "2401.10043",
+          "signal": "like"
+        },
+        {
+          "paper_id": "2401.10044",
+          "signal": "dislike"
+        }
+      ],
+      "candidate_ids": [
+        "2401.10040",
+        "2401.10041",
+        "2401.10042",
+        "2401.10043",
+        "2401.10044",
+        "2401.10045",
+        "2401.10046",
+        "2401.10047",
+        "2401.10048",
+        "2401.10049",
+        "2401.10050",
+        "2401.10051",
+        "2401.10052",
+        "2401.10053",
+        "2401.10054",
+        "2401.10055",
+        "2401.10056",
+        "2401.10057",
+        "2401.10058",
+        "2401.10059"
+      ],
+      "seeds": [
+        123
+      ]
+    }
+  ]
+}
