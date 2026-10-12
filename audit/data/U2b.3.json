@@ -21,5 +21,71 @@
       "decisions": "save -> signal save, skip -> signal skip",
       "card_fields_shown_to_persona": ["paper_id", "title", "abstract", "tags", "code_url", "license"]
     }
-  }
+  },
+  "persona_agents": {
+    "kind": "local subagents, one per persona, resumed across rounds; each opened only its own /tmp/persona prompt file (persona text + seed table + cards)",
+    "model": "claude-opus-5-5-medium (inherited)",
+    "ids": {
+      "P1": "bc-9e77941b-92c7-54af-8974-185e7b840f45",
+      "P2": "bc-bbb6633e-d667-5786-abca-2795a1057a23",
+      "P3": "bc-6f3154d8-546c-577d-b778-efd834faa0d8",
+      "P4": "bc-cf637c28-92c9-53c2-9ad5-3e10f52c0fae",
+      "P5": "bc-5a9fe022-cc2b-5031-aa55-abe1249b5803"
+    }
+  },
+  "outputs": {
+    "swipe_driver": "audit/data/U2b.3/swipe.py:ff9f09439010344b0708a13af3efe8e9864a338f1a7aaf6af6745f4a1a58ac58",
+    "slates": "audit/data/U2b.3/slates.jsonl:523b1f4d5999c3a4f0204621538a308c117113fb09fb9a6e35250c1c9913452e",
+    "judgments": "audit/data/U2b.3/judgments.jsonl:2d6e31a69f3828887321b0566d841aca8fee51ced613721cef93545665f3f357",
+    "rejected_cites": "audit/data/U2b.3/rejected_cites.jsonl:84186cc7d766cd37d4061e728a2172047646df8a78327616d77a77a97c6690bd",
+    "arxiv_registry": "audit/data/U2b.3/arxiv_registry.json:eea2de55f6314fd36ff45faa452100787d597bad7c69e6fa6e051a8d18f5c2fc",
+    "ci_output": "audit/data/U2b.3/ci_output.txt:302b2ec6824b9374a43fba7b76308f5003835da1ec0a8533ea18fc96b159bd56"
+  },
+  "test_cmd": "python3 -m pytest -q audit/data/U2b.3/test_validate_citations.py && python3 audit/data/U2b.3/validate_citations.py --refresh && python3 audit/data/U2b.3/swipe.py replay",
+  "must_pass": {
+    "every_judgment_cites_real_arxiv_id": true,
+    "persona_specs_hashed_before_any_run": true
+  },
+  "must_pass_evidence": {
+    "validator_live_refresh": "judgments=150 errors=0 verdict=PASS",
+    "validator_offline": "judgments=150 errors=0 verdict=PASS",
+    "validator_tests": "9 passed (repo root and audit/data/U2b.3)",
+    "persona_spec_lock": "65e0c528 in main receipts.log 07:01 PM ET and in pre_run_lock at 1b6ff08, before slates.jsonl first existed"
+  },
+  "metrics": {
+    "judgments": 150,
+    "slates": 15,
+    "replay_drift": 0,
+    "citations_total": 200,
+    "citations_unique_ids": 34,
+    "arxiv_ids_live_checked": 94,
+    "saves": 5,
+    "saves_by_persona": {"P1": 2, "P2": 1, "P3": 0, "P4": 2, "P5": 0},
+    "saved_ids": {"P1": ["2412.19437", "2412.16720"], "P2": ["2412.19437"], "P4": ["2501.12948", "2412.16720"]},
+    "saves_on_synthetic_cards": 0,
+    "synthetic_cards_shown_by_round": {"1": "10/50", "2": "46/50", "3": "50/50"},
+    "saves_by_round": {"1": 4, "2": 1, "3": 0},
+    "round1_mean_pairwise_slate_jaccard": 0.484,
+    "round1_cards_in_all_5_slates": ["2412.19437", "2407.21783", "2412.15115"]
+  },
+  "timings_minutes": {"wall_clock_approx": 40},
+  "iteration": 1,
+  "failures": [
+    {
+      "what": "2 of 50 round-2 judgments failed the locked validator: P1 on 2401.10005 cited 2412.16720 and on 2401.10015 cited 2412.19437 (P1 round-1 saves, real IDs, but neither a P1 seed nor the judged card)",
+      "cause": "builder's round-2 prompt to P1 allowed citing round-1 saves, which contradicts the locked validator rule",
+      "fix": "validator unchanged; P1 re-cited both from its own seeds with decisions unchanged (both skip, so no slate effect; replay drift 0); original lines kept in rejected_cites.jsonl"
+    }
+  ],
+  "findings": [
+    "Snapshot IDs 2401.10000-10059 (60 of 70 cards, titled 'Synthetic corpus paper N') are real arXiv IDs of unrelated papers (e.g. 2401.10000 is a hadron bound-state physics paper). An ID-exists check alone would pass a citation of any of them; the validator therefore requires a title match.",
+    "The snapshot has 10 real-titled papers. After round 1 the feed is mostly synthetic cards (46/50 in round 2, 50/50 in round 3), and personas saved none of them, so persona signal on this snapshot comes from round 1 plus 4 round-2 cards.",
+    "Round-1 slates barely personalize: 5 personas with disjoint seed topics share DeepSeek-V3, Llama 3 and Qwen2.5 in every slate (mean pairwise Jaccard 0.484). Real cards carry templated abstracts ('We study X with methods spanning optimization representation learning ...'), which 9 of 50 round-1 reasons call out.",
+    "In round 3 every persona's 8 exploit slots are in ascending snapshot ID order, consistent with tied scores falling back to stable-sort order. Not verified against scores, because personas never see them.",
+    "Save rate 5/150 overall and 5/44 on real-titled cards. P3 (IR/recsys) and P5 (vision) saved nothing: no snapshot card is in their lane."
+  ],
+  "limitations": [
+    "The builder session read scoring_loop.py; persona agents did not (each opened only its prompt file). Persona isolation rests on that instruction, not on a sandbox.",
+    "Near-miss canary injection and the known-bad recommender canary are Verdict's at review; this unit did not run them."
+  ]
 }

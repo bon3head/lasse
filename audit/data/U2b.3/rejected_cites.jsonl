@@ -1,0 +1,2 @@
+{"persona": "P1", "round": 2, "paper_id": "2401.10005", "decision": "skip", "reason": "The card has no real title or abstract, so there's nothing that resembles the long chain-of-thought RL work in the o1 System Card.", "cites": ["2412.16720"]}
+{"persona": "P1", "round": 2, "paper_id": "2401.10015", "decision": "skip", "reason": "This is synthetic placeholder text with nothing tying it to the reasoning-focused models I saved, like DeepSeek-V3.", "cites": ["2412.19437"]}
