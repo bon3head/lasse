@@ -18,3 +18,9 @@ Any unit: 3 failed iterations or 2x token budget -> stop, return to orchestrator
 
 ## Open, not blocking
 Save weight 2.0 vs brief +3 kept at 2.0. epsilon, half-life untuned until offline replay.
+
+## v1.2 fold-in: META_CLAIMS.md (a923c0e834ab1204a597481d71de6c12c29f435f4242428326094b7e6bfda1c9), U3 only
+- Seed papers come from the canonical IDs in META_CLAIMS. Papers with no arXiv ID (AlphaFold 3, Sora) go through a non-arXiv source path or get dropped; no seed is fabricated.
+- Repo links are resolved live and follow redirects (Qwen2.5 to Qwen3, SWE-bench org move). Stored links are never trusted. A paper with no official code is marked NO_CODE, not linked.
+- Rate limiter must-pass: arXiv delay >= 3.0s, tested with max(d, 3.0) semantics; S2 batch <= 500; GitHub search 30/min and code search 10/min, both with auth, with separate counters.
+- The 9 claims listed as banned in META_CLAIMS stay out of code, docs and specs.
