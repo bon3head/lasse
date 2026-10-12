@@ -64,6 +64,74 @@ test('BLOCK and license-less LINKED cards are filtered; FLAG, ALLOW and no-code 
   assert.deepEqual(ids, ['2610.00006', '2610.00007', '2610.00008', '2610.00009']);
 });
 
+// Minimal DOM: enough for app.js to boot and for codeRow to build nodes.
+class Element {
+  constructor(tagName) {
+    Object.assign(this, { tagName, className: '', children: [], listeners: {}, dataset: {}, style: { setProperty() {} } });
+    this.text = '';
+  }
+  get textContent() {
+    return this.text + this.children.map((c) => c.textContent).join('');
+  }
+  set textContent(value) {
+    this.text = String(value);
+    this.children = [];
+  }
+  append(...nodes) {
+    this.children.push(...nodes.map((n) => (typeof n === 'string' ? { textContent: n, children: [] } : n)));
+  }
+  addEventListener(type, fn) {
+    this.listeners[type] = fn;
+  }
+  matches(selector) {
+    const [tag, ...classes] = selector.split('.');
+    const own = this.className.split(' ');
+    return (!tag || tag === this.tagName) && classes.every((c) => own.includes(c));
+  }
+  querySelectorAll(selector) {
+    return this.children.flatMap((c) => (c instanceof Element ? [...(c.matches(selector) ? [c] : []), ...c.querySelectorAll(selector)] : []));
+  }
+}
+
+const copied = [];
+const page = { deck: new Element('div'), status: new Element('p'), live: new Element('div') };
+Object.assign(globalThis, {
+  location: { search: '' },
+  document: {
+    documentElement: new Element('html'),
+    createElement: (tag) => new Element(tag),
+    getElementById: (id) => page[id],
+    querySelectorAll: () => [],
+  },
+  fetch: async () => ({ ok: true, json: async () => ({ cards: [] }) }),
+});
+Object.defineProperty(globalThis, 'navigator', { value: { clipboard: { writeText: (t) => copied.push(t) } }, configurable: true });
+const { codeRow } = await import('../src/app.js');
+
+test('rendered FLAG row: copyleft chip, clean-room notice text, no copy button', () => {
+  const row = codeRow(Feed.toDeckCards([linked('2610.00011', FLAG)])[0]);
+  assert.deepEqual(row.querySelectorAll('span.chip.flag').map((n) => n.textContent), ['Copyleft — use with care']);
+  const notices = row.querySelectorAll('p.notice').map((n) => n.textContent);
+  assert.equal(notices.length, 1);
+  assert.match(notices[0], /^Clean-room only: GNU General Public License v3\.0 is copyleft\. Do not copy code from o\/2610\.00011/);
+  assert.deepEqual(row.querySelectorAll('button'), []);
+});
+
+test('rendered ALLOW row: one copy button that copies the clone command, no notice', () => {
+  const row = codeRow(linked('2610.00012', ALLOW));
+  const buttons = row.querySelectorAll('button.copy');
+  assert.deepEqual(buttons.map((b) => b.textContent), ['Copy clone command']);
+  buttons[0].listeners.click();
+  assert.deepEqual(copied, ['git clone https://github.com/o/2610.00012.git']);
+  assert.deepEqual(row.querySelectorAll('.notice'), []);
+});
+
+test('rendered no-code row: only the no-code flag', () => {
+  const row = codeRow(card('2610.00013', { code_status: 'NO_CODE' }));
+  assert.deepEqual(row.querySelectorAll('span.chip.nocode').map((n) => n.textContent), ['No code linked']);
+  assert.equal(row.children.length, 1);
+});
+
 test('cards without a code artifact carry the no-code flag and nothing else', () => {
   for (const status of ['NO_CODE', 'UNRESOLVED']) {
     const view = Feed.codeView(card('2610.00010', { code_status: status }));

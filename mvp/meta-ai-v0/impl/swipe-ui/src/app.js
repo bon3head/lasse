@@ -25,7 +25,7 @@ function el(tag, className, text) {
   return node;
 }
 
-function codeRow(card) {
+export function codeRow(card) {
   const view = Feed.codeView(card);
   const row = el('div', 'code');
   if (view.noCodeFlag) {
