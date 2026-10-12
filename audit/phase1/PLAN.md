@@ -123,3 +123,19 @@ U5 runs after U4 and all of U2b. U6 is direction only.
 - Demote: after the Verdict PASS or the finished triage, the next unit or fix-up returns to its base tier with a handoff packet.
 - The kill rule still holds: 3 iterations or 2x budget per unit in total. Promotion never resets the counter, and Verdict stays the only confirmer.
 - Mid tier (Justin, 4:01 PM ET): Lingxi's Engineer Bot may use a mid-tier model, between composer-2.5 and Opus, for middle-road work. That covers U2b.2, U2b.5, U5 QA triage, small fix-ups, and the first promotion step in place of jumping straight to Opus. The choice of model and the reason for it are logged in receipts. This changes no bars or counters.
+
+## v1.17 execution expansion and QA checkpoints (Justin, 4:26 PM ET: "keep shit moving, QA where needed"; the single expansion pass)
+Steering: Grok Bot orchestrates and Lingxi's Engineer Bot steers execution. Plan Auditor gates scope only. Only Verdict confirms. QA checkpoints are in-unit CI stops run by the builder's own scripts. They are not confirmations and they are not new bars. A failing checkpoint stops the unit early, saving budget, and the failure counts as an iteration.
+
+Execution index (this supersedes reading the appended sections in order):
+1. U1: Verdict CONFIRMED at 01db1e76 (4:14 PM ET). It waits only on Justin's merge.
+2. U2 recommender (Opus 5.5). Checkpoints: QA-2a, A1-A7 green before any tuning. QA-2b, the RC3/RC5/RC6 mutation receipt is written before the A6 NDCG run. QA-2c, audit/data/U2.json is present and hashed before the PR opens.
+3. After U2, in parallel:
+   - U3 backend. QA-3a, the recorded-snapshot test is green before the API layer starts. QA-3b, the rate-limit tests (v1.2 values) are green before any live call. QA-3c, bandit shows 0 Medium and the urlopen scheme assert is present before the PR.
+   - U2b.1 headless copy. QA-2b1, the score-parity check runs before any U2b run is allowed.
+4. After U2b.1: U2b.2 (mid tier) and U2b.3 (strong) run in parallel. QA-2b2, a seed-replay check on 3 runs comes before the full sweep.
+5. After U2b.2: U2b.5 (mid tier). QA-2b5, the canary and gold set are labeled and scored first. If more than 1 collector is excluded, stop and report before full labeling.
+6. After U3: U4 swipe UI. QA-4a, the tokens grep and 4.5:1 contrast check run on the first rendered screen before virtualization. QA-4b, a live-feed screenshot with real arXiv IDs comes before the PR.
+7. U5 QA, the final checkpoint: everything re-runs, plus a mutation sample of 90% or more, plus audit/data/*.json present for every unit.
+8. U6 and earned add-ons go through the v1.8-v1.11 routes only.
+Every PR carries a fleet-handoff/1.0 packet. Justin merges each PR.
