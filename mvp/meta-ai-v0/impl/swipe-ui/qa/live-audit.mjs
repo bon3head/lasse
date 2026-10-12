@@ -68,7 +68,8 @@ const page = await evaluate(() => {
     const b = lum(background(n));
     return { text: n.textContent.trim().slice(0, 40), ratio: +((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(2) };
   });
-  const cards = [...document.querySelectorAll('.card')].map((n) => ({ id: n.dataset.id, noCodeFlag: n.querySelector('.chip.nocode') !== null }));
+  const cards = [...document.querySelectorAll('.card')].map((n) => ({ id: n.dataset.id, noCodeFlag: n.querySelector('.chip.nocode') !== null,
+    copyActions: n.querySelectorAll('button.copy').length, notice: n.querySelector('.notice') !== null }));
   return { text, cards, liveRegions: document.querySelectorAll('[aria-live]').length, status: document.getElementById('status').textContent };
 });
 
@@ -97,10 +98,18 @@ const report = {
   rendered_fail_ids: rendered.filter((id) => failIds.includes(id)),
   rendered_unknown_ids: rendered.filter((id) => !byId.has(id)),
   no_code_cards_missing_flag: page.cards.filter((c) => byId.get(c.id)?.code_status !== 'LINKED' && !c.noCodeFlag).map((c) => c.id),
+  copy_action_violations: page.cards.filter((c) => (c.copyActions > 0) !== Boolean(byId.get(c.id)?.license?.code_actions_enabled)).map((c) => c.id),
+  notice_violations: page.cards.filter((c) => c.notice !== Boolean(byId.get(c.id)?.license?.clean_room_notice_required)).map((c) => c.id),
+  rendered_by_license: page.cards.reduce((acc, c) => {
+    const key = byId.get(c.id)?.license?.state || 'no-code';
+    acc[key] = (acc[key] || 0) + 1;
+    return acc;
+  }, {}),
   passing_api_cards_not_rendered: apiCards.filter((c) => !failIds.includes(c.arxiv_id) && !rendered.includes(c.arxiv_id)).map((c) => c.arxiv_id),
 };
 report.pass = report.hex_literals_outside_tokens.length === 0 && report.text_below_4_5.length === 0 && report.aria_live_regions === 1
   && report.rendered_ids.length > 0 && report.rendered_fail_ids.length === 0 && report.rendered_unknown_ids.length === 0
-  && report.no_code_cards_missing_flag.length === 0 && report.passing_api_cards_not_rendered.length === 0;
+  && report.no_code_cards_missing_flag.length === 0 && report.copy_action_violations.length === 0
+  && report.notice_violations.length === 0 && report.passing_api_cards_not_rendered.length === 0;
 console.log(JSON.stringify(report, null, 2));
 process.exitCode = report.pass ? 0 : 1;
