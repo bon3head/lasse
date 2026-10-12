@@ -109,3 +109,9 @@ U2 -> U3 and U2 -> U2b.1. These two run in parallel.
 U2b.1 -> U2b.2, U2b.3 and U2b.5. These three run in parallel; U2b.5 also needs U2B5_RESEARCH.md.
 U3 -> U4.
 U5 runs after U4 and all of U2b. U6 is direction only.
+
+## v1.15 U2b.5 amendments from U2B5_RESEARCH.md (sha256 2e47b8912b7c3e99badc45b884bbd6ec960c0d0a4eeb553c4d77ea5395a10f83). This uses the single allowed research loop; no second round.
+- Agreement: report ordinal and interval Krippendorff's alpha, each with a bootstrap CI. Floor: ordinal alpha >= 0.800 to use labels as tuning ground truth, and 0.667-0.800 for tentative use only. Below 0.667, the labels are reported but can't drive an earned pivot.
+- Size (replaces the unstated count): 5 personas, fixed. Total labels = max(355, n computed from U2b.2's measured sigma_d for a 0.05 NDCG@8 gap at 80% power). Of these, 20% go to the sealed hold-out. Because U2b.5's size now depends on U2b.2's variance, U2b.2 -> U2b.5. The hold-out gap is reported with a CI, and a CI that crosses 0.05 counts as inconclusive, not a pass.
+- Gold set: keep the 10 off-topic canaries as a smoke test, and add 25 gold items spanning grades 0-3 with known labels (method per arXiv 2309.10621). A collector whose gold accuracy is under 70% is excluded and its exclusion is logged.
+- Parallelism map edit: U2b.2 -> U2b.5. U2b.3 still runs in parallel.
