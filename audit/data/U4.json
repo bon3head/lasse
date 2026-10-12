@@ -81,7 +81,11 @@
     "command": "python3 -m impl.backend --db /tmp/lasse-u4.sqlite3 --arxiv 40 --hf 20",
     "fetched_at": "2026-10-12T23:00Z"
   },
-  "reproduce": "cd mvp/meta-ai-v0 && python3 -m impl.backend --db /tmp/u4.sqlite3 &; cd impl/swipe-ui && python3 -m http.server 5173 --bind 127.0.0.1 & node qa/live-audit.mjs http://127.0.0.1:5173/index.html http://127.0.0.1:8000 <fresh-user> shot.png",
+  "reproduce": [
+    "cd mvp/meta-ai-v0 && python3 -m impl.backend --db /tmp/u4.sqlite3 --arxiv 40 --hf 20",
+    "cd mvp/meta-ai-v0/impl/swipe-ui && python3 -m http.server 5173 --bind 127.0.0.1",
+    "cd mvp/meta-ai-v0/impl/swipe-ui && node qa/live-audit.mjs http://127.0.0.1:5173/index.html http://127.0.0.1:8000 <fresh-user> shot.png"
+  ],
   "failures": [
     "iteration 1 screenshot: abstract cut mid-line (flex:1 overrode line clamp); fixed in dcbca43 before the final audit"
   ],
