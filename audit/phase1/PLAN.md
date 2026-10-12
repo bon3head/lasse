@@ -1,0 +1,20 @@
+# Lassë Phase 1 build plan (v1.1, executes as Phase 2)
+Inputs (sha256): FINDINGS.md 550dcfaaa7ae0da3a2e8c63920133508443435b37edd0624960dca425978d5d1 | SCOPE.md c1f2abc3fecab590d782b2424133849b4b1fd2f78a5637bc0b2ef11b9562f5e9 | RECSYS_SPEC.md c130b9187177fa931df862dbb77a33e930af16f2ac4b51f1c92f35e8c7223284 | ROLES.md 2adf90e649e283ab346b681dd36c9f9a43ec4cf8630ac8a53890d504554a3a63
+Supervisor: Lingxi (ROLES #2). Reviewer: Verdict (#6). Gate: Plan Auditor (#5). Merge: Justin only.
+
+## Units (sequential, each its own PR, each verifiable alone)
+U1 (cheap agent, mechanical): rename impl/license-gate -> impl/license_gate, fix imports so every suite runs from its own dir and root; add type:module. Must-pass: poller 32/32, recommender 13/13, license_gate 20/20 from both cwd; `node --test` collects all swipe-ui tests.
+U2 (Opus, high blast): recommender per RECSYS_SPEC A1-A7. Must-pass: A1-A7 green on code; injected mutants RC3, RC5, RC6 each fail >=1 test (mutation receipt); A6 NDCG@8 hybrid >= popularity+0.05 and <0.98.
+U3 (Opus): E2E backend. poller (live arXiv + HF Papers) -> sqlite store -> recommender -> JSON HTTP API; defusedxml; urlopen scheme assert. Must-pass: integration test hits a live endpoint (marked `live`, skipped offline) and a recorded-snapshot test with real assertions on fields; no fixture data served by default; the snapshot test runs in CI by default, live test is extra; bandit 0 Medium.
+U4 (Opus): swipe-ui rewritten against U3 API via fetch: gesture, deck, virtualization, keyboard, one aria-live region; Material/Astryx refs and PSTACK unslop pass are guidance, not must-pass. Must-pass: all colors/spacing come from one tokens file (grep finds no hex literals outside it); 4.5:1 text contrast on the screenshot; reduced swipe suite 100% (deferred tests skipped not deleted, list recorded); screenshot of live feed with real arXiv IDs.
+U5 (cheap agent): QA. Re-run all suites, ruff/mypy clean on touched files, mutation sample >=90% killed on recommender+license_gate, screenshots, receipts.
+
+## Global bar
+Every test has a behavioral assert; no print-only tests; hash-confirm on each handoff in audit/receipts.log.
+
+## Kill criteria
+Budgets per unit (one cloud-agent run each, wall clock): U1 30 min, U2 90 min, U3 120 min, U4 120 min, U5 45 min. "2x budget" means 2x these.
+Any unit: 3 failed iterations or 2x token budget -> stop, return to orchestrator, no pivot without Plan Auditor PASS. Scope additions outside SCOPE.md -> rejected. Cut items (#4 multi-artifact gate, #10 full a11y) stay cut.
+
+## Open, not blocking
+Save weight 2.0 vs brief +3 kept at 2.0. epsilon, half-life untuned until offline replay.

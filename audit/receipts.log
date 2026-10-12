@@ -1,0 +1,5 @@
+2026-10-12 02:51 PM ET phase0 FINDINGS.md sha256=550dcfaaa7ae0da3a2e8c63920133508443435b37edd0624960dca425978d5d1 commit=9ac59f5 manifest=OK verified_by=orchestrator
+2026-10-12 02:52 PM ET phase1 SCOPE.md sha256=c1f2abc3fecab590d782b2424133849b4b1fd2f78a5637bc0b2ef11b9562f5e9 owner=Jolt verified_by=orchestrator
+2026-10-12 02:53 PM ET phase1 RECSYS_SPEC.md sha256=c130b9187177fa931df862dbb77a33e930af16f2ac4b51f1c92f35e8c7223284 owner=Axiom; PLAN.md sha256=ef552006e851b8a06f1a6b628ca9489c1a0f2353fe6dff91ff04df6ace9779da owner=orchestrator
+2026-10-12 02:54 PM ET ROLES.md sha256=2adf90e649e283ab346b681dd36c9f9a43ec4cf8630ac8a53890d504554a3a63 owner=dr eggbot verified_by=orchestrator (backfill)
+2026-10-12 02:54 PM ET PLAN.md v1.1 sha256=640f52ad29bbb4966cd759a21babd8daeacf46ad249eb1ad17a4415f6402d109 gate=PASS(conditional, conditions 1-5 applied) gate_hash=ef552006
