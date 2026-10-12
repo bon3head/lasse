@@ -1,4 +1,4 @@
-# Lassë Phase 1 build plan (v1.3, executes as Phase 2)
+# Lassë Phase 1 build plan (v1.4, executes as Phase 2)
 Inputs (sha256): FINDINGS.md 550dcfaaa7ae0da3a2e8c63920133508443435b37edd0624960dca425978d5d1 | SCOPE.md c1f2abc3fecab590d782b2424133849b4b1fd2f78a5637bc0b2ef11b9562f5e9 | RECSYS_SPEC.md c130b9187177fa931df862dbb77a33e930af16f2ac4b51f1c92f35e8c7223284 | ROLES.md 2adf90e649e283ab346b681dd36c9f9a43ec4cf8630ac8a53890d504554a3a63
 Supervisor: Lingxi (ROLES #2). Reviewer: Verdict (#6). Gate: Plan Auditor (#5). Merge: Justin only.
 
@@ -33,7 +33,7 @@ Runs after U2 merges, in parallel with U3/U4. Read-only on the recommender. U1/U
 - U2b.4: findings only. Any recommender change (save weight, epsilon, half-life) goes into a new plan version and returns to Plan Auditor for a gate.
 Hard rules: testers never edit recommender code. Any mismatch between the copy and the real recommender halts U2b. The existing kill criteria apply.
 
-## v1.3 integrity rules (all units; proposed by Plan Auditor, adopted by orchestrator under Justin's must-pass mandate)
+## v1.4 integrity rules (all units; proposed by Plan Auditor, adopted by orchestrator under Justin's must-pass mandate)
 - Before a unit starts, its must-pass bars, test files, metrics code, seeds, frozen snapshot and persona specs are sha256'd into receipts.log. Any later change voids that unit's PASS.
 - No agent edits tests, thresholds, skip lists or the eval harness inside its own unit. Changing a bar needs a new plan version and a Plan Auditor gate.
 - A sealed hold-out snapshot and seed set is never shown to the builder. Verdict runs it at review. A large gap between hold-out and visible scores fails the unit.
