@@ -41,7 +41,37 @@ SUITES = [
     (MVP / "impl" / "backend", []),
     (MVP, ["impl/poller", "impl/recommender", "impl/license_gate"]),
 ]
-BUILDER_NOTES: list[str] = []
+BUILDER_NOTES = [
+    "No GITHUB_TOKEN on the build box, so every GitHub call was unauthenticated (REST core 60/hour). WindowLimiter "
+    "counts calls in this process only and can't see quota spent elsewhere. When GitHub refuses, the card stays "
+    "UNRESOLVED with no link. The manual boot at 06:17 PM ET showed this: 2610.12453 came back UNRESOLVED with "
+    "8 of 60 calls left that hour. Set GITHUB_TOKEN for real runs.",
+    "The live test makes about 13 GitHub calls. Run unauthenticated more than about 4 times in one hour, its "
+    "Qwen2.5 -> QwenLM/Qwen3 LINKED assert fails on quota, not on code.",
+    "Bandit 0 Medium relies on two nosec comments: B310 on the single urlopen site (poller.py Https.open, right "
+    "after the https scheme check) and B405 on the ElementTree import (types only; parsing uses defusedxml). "
+    "With --ignore-nosec bandit reports 1 Medium (that B310) and 2 Low.",
+    "RECSYS_SPEC 5 calls the license gate a pass/fail filter applied before scoring, but no spec defines pass/fail "
+    "for a paper that has no code or unresolved code. U3 attaches the gate decision (summarize_for_card) to LINKED "
+    "cards and filters no papers out. This needs a spec ruling.",
+    "Code status rules: a META_CLAIMS row with no repo, or an HF githubRepo of null, gives NO_CODE; a GitHub 404 gives "
+    "NO_CODE; papers that arrive only from the arXiv poll get no per-paper HF lookup and stay UNRESOLVED; non-GitHub "
+    "links stay UNRESOLVED.",
+    "Issues semantic/hybrid search is never called, so it has no counter (PLAN L24 'if called'). GitHub search and "
+    "code search counters exist and are tested, but the resolver only uses GET /repos (REST core).",
+    "Cold start runs U2's 7-day recency filter, so the 2023-2025 seed papers never appear in a cold-start slate; they "
+    "enter once the user gives feedback. Semantic Scholar is not wired (optional per SCOPE), so velocities are 0 and "
+    "cold-start order is ingest order.",
+    "SCOPE.md cuts 'a DB' and 'the GitHub search client'. PLAN U3 names a sqlite store and live repo resolution, and "
+    "the plan was followed. No GitHub search client is used.",
+    "Before the pre-edit lock, 4 manual read-only curl GETs (arXiv, HF x2, GitHub) checked response shapes. Unit code "
+    "made its first live call after QA-3b.",
+    "Receipts were first appended to audit/receipts.log. After the 06:17 PM ET correction they moved verbatim into "
+    "audit/data/U3.json, and the branch merged origin/main 7168e8f so receipts.log has zero diff against main. "
+    "Commit SHAs cited in the receipts are unchanged (merge, not rebase).",
+    "The recorded snapshot (impl/backend/tests/snapshots/live_ingest.json, about 339 KB) stores raw response bodies "
+    "keyed by URL. Replay raises on any URL that wasn't recorded, so the snapshot test can't reach the network.",
+]
 
 
 class Evidence:

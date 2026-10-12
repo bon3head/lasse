@@ -1,0 +1,200 @@
+code_sha=648791e2dd4745778a1e3c259fb583a5a9afa4dc
+
+$ (cd mvp/meta-ai-v0 && pytest -v -rs impl/backend)
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 34 items
+
+impl/backend/tests/test_live.py::test_live_endpoint_serves_papers_fetched_in_this_run SKIPPED [  2%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[0.0] PASSED [  5%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[1.0] PASSED [  8%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[2.999] PASSED [ 11%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[3.0] PASSED [ 14%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[4.5] PASSED [ 17%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[10.0] PASSED [ 20%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_calls_are_spaced_by_the_effective_delay[0.0-3.0] PASSED [ 23%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_calls_are_spaced_by_the_effective_delay[4.5-4.5] PASSED [ 26%]
+impl/backend/tests/test_rate_limits_v12.py::test_semantic_scholar_batches_never_exceed_500_ids PASSED [ 29%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_search_is_30_per_minute_authenticated PASSED [ 32%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_code_search_is_10_per_minute_and_requires_auth PASSED [ 35%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_search_and_code_search_have_separate_counters PASSED [ 38%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_core_unauthenticated_allows_60_per_hour_then_waits_out_the_window PASSED [ 41%]
+impl/backend/tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[http://export.arxiv.org/api/query] PASSED [ 44%]
+impl/backend/tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[file:///etc/passwd] PASSED [ 47%]
+impl/backend/tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[ftp://example.org/x] PASSED [ 50%]
+impl/backend/tests/test_rate_limits_v12.py::test_atom_parser_rejects_entity_expansion PASSED [ 52%]
+impl/backend/tests/test_snapshot.py::test_snapshot_seeds_are_the_meta_claims_arxiv_ids_with_arxiv_metadata PASSED [ 55%]
+impl/backend/tests/test_snapshot.py::test_snapshot_repo_links_are_resolved_live_and_follow_redirects PASSED [ 58%]
+impl/backend/tests/test_snapshot.py::test_snapshot_paper_without_official_code_is_no_code_and_unlinked PASSED [ 61%]
+impl/backend/tests/test_snapshot.py::test_snapshot_linked_cards_carry_the_license_gate_decision PASSED [ 64%]
+impl/backend/tests/test_snapshot.py::test_snapshot_store_holds_only_recorded_live_papers PASSED [ 67%]
+impl/backend/tests/test_snapshot.py::test_snapshot_cold_start_slate_is_fresh_papers_with_two_explore_slots PASSED [ 70%]
+impl/backend/tests/test_snapshot.py::test_snapshot_feedback_drives_the_hybrid_ranking PASSED [ 73%]
+impl/backend/tests/test_snapshot.py::test_snapshot_empty_store_serves_an_empty_feed PASSED [ 76%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feed_serves_real_cards_as_json PASSED [ 79%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_is_stored_and_reshapes_the_feed PASSED [ 82%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body0-400] PASSED [ 85%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body1-400] PASSED [ 88%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body2-400] PASSED [ 91%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body3-404] PASSED [ 94%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_paper_detail_and_errors PASSED [ 97%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_server_on_an_empty_store_serves_no_cards PASSED [100%]
+
+---------------- generated xml file: /tmp/tmph4exxn75/junit.xml ----------------
+=========================== short test summary info ============================
+SKIPPED [1] impl/backend/tests/test_live.py:18: live: set LASSE_LIVE=1 to hit arXiv, HF Papers and GitHub
+======================== 33 passed, 1 skipped in 5.25s =========================
+
+exit=0
+
+$ (cd mvp/meta-ai-v0/impl/backend && pytest -v -rs )
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 34 items
+
+tests/test_live.py::test_live_endpoint_serves_papers_fetched_in_this_run SKIPPED [  2%]
+tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[0.0] PASSED [  5%]
+tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[1.0] PASSED [  8%]
+tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[2.999] PASSED [ 11%]
+tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[3.0] PASSED [ 14%]
+tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[4.5] PASSED [ 17%]
+tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[10.0] PASSED [ 20%]
+tests/test_rate_limits_v12.py::test_arxiv_calls_are_spaced_by_the_effective_delay[0.0-3.0] PASSED [ 23%]
+tests/test_rate_limits_v12.py::test_arxiv_calls_are_spaced_by_the_effective_delay[4.5-4.5] PASSED [ 26%]
+tests/test_rate_limits_v12.py::test_semantic_scholar_batches_never_exceed_500_ids PASSED [ 29%]
+tests/test_rate_limits_v12.py::test_github_search_is_30_per_minute_authenticated PASSED [ 32%]
+tests/test_rate_limits_v12.py::test_github_code_search_is_10_per_minute_and_requires_auth PASSED [ 35%]
+tests/test_rate_limits_v12.py::test_github_search_and_code_search_have_separate_counters PASSED [ 38%]
+tests/test_rate_limits_v12.py::test_github_core_unauthenticated_allows_60_per_hour_then_waits_out_the_window PASSED [ 41%]
+tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[http://export.arxiv.org/api/query] PASSED [ 44%]
+tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[file:///etc/passwd] PASSED [ 47%]
+tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[ftp://example.org/x] PASSED [ 50%]
+tests/test_rate_limits_v12.py::test_atom_parser_rejects_entity_expansion PASSED [ 52%]
+tests/test_snapshot.py::test_snapshot_seeds_are_the_meta_claims_arxiv_ids_with_arxiv_metadata PASSED [ 55%]
+tests/test_snapshot.py::test_snapshot_repo_links_are_resolved_live_and_follow_redirects PASSED [ 58%]
+tests/test_snapshot.py::test_snapshot_paper_without_official_code_is_no_code_and_unlinked PASSED [ 61%]
+tests/test_snapshot.py::test_snapshot_linked_cards_carry_the_license_gate_decision PASSED [ 64%]
+tests/test_snapshot.py::test_snapshot_store_holds_only_recorded_live_papers PASSED [ 67%]
+tests/test_snapshot.py::test_snapshot_cold_start_slate_is_fresh_papers_with_two_explore_slots PASSED [ 70%]
+tests/test_snapshot.py::test_snapshot_feedback_drives_the_hybrid_ranking PASSED [ 73%]
+tests/test_snapshot.py::test_snapshot_empty_store_serves_an_empty_feed PASSED [ 76%]
+tests/test_snapshot.py::test_snapshot_http_feed_serves_real_cards_as_json PASSED [ 79%]
+tests/test_snapshot.py::test_snapshot_http_feedback_is_stored_and_reshapes_the_feed PASSED [ 82%]
+tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body0-400] PASSED [ 85%]
+tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body1-400] PASSED [ 88%]
+tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body2-400] PASSED [ 91%]
+tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body3-404] PASSED [ 94%]
+tests/test_snapshot.py::test_snapshot_http_paper_detail_and_errors PASSED [ 97%]
+tests/test_snapshot.py::test_snapshot_http_server_on_an_empty_store_serves_no_cards PASSED [100%]
+
+---------------- generated xml file: /tmp/tmp1gin72vd/junit.xml ----------------
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_live.py:18: live: set LASSE_LIVE=1 to hit arXiv, HF Papers and GitHub
+======================== 33 passed, 1 skipped in 4.76s =========================
+
+exit=0
+
+$ (cd mvp/meta-ai-v0 && pytest -v -rs impl/poller impl/recommender impl/license_gate)
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 78 items
+
+impl/poller/tests/test_enrichment.py::TestBatching::test_batch_size_is_500 PASSED [  1%]
+impl/poller/tests/test_enrichment.py::TestBatching::test_duplicate_ids_not_refetched PASSED [  2%]
+impl/poller/tests/test_enrichment.py::TestBatching::test_ids_sent_as_arxiv_prefixed PASSED [  3%]
+impl/poller/tests/test_enrichment.py::TestBatching::test_large_input_chunked_into_500s PASSED [  5%]
+impl/poller/tests/test_enrichment.py::TestMapping::test_fields_mapped PASSED [  6%]
+impl/poller/tests/test_enrichment.py::TestMapping::test_missing_records_absent PASSED [  7%]
+impl/poller/tests/test_enrichment.py::TestRetry::test_transient_failure_retried PASSED [  8%]
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_96_percent_passes_mp_b2 PASSED [ 10%]
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_below_target_fails_gate PASSED [ 11%]
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_empty_request_is_vacuously_covered PASSED [ 12%]
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_full_coverage PASSED [ 14%]
+impl/poller/tests/test_poller.py::TestSearchQuery::test_all_five_categories_in_query PASSED [ 15%]
+impl/poller/tests/test_poller.py::TestSearchQuery::test_target_categories_constant PASSED [ 16%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_breadth_all_five_categories_present PASSED [ 17%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_entry_fields PASSED [ 19%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_entry_missing_id_raises PASSED [ 20%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_malformed_feed_raises PASSED [ 21%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_parses_all_entries PASSED [ 23%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_wrong_root_raises PASSED [ 24%]
+impl/poller/tests/test_poller.py::TestCategoryFilter::test_off_target_category_removed PASSED [ 25%]
+impl/poller/tests/test_poller.py::TestDeduplicator::test_distinct_ids_kept PASSED [ 26%]
+impl/poller/tests/test_poller.py::TestDeduplicator::test_version_variants_dedup PASSED [ 28%]
+impl/poller/tests/test_poller.py::TestPoliteDelay::test_first_call_not_delayed PASSED [ 29%]
+impl/poller/tests/test_poller.py::TestPoliteDelay::test_three_second_delay_between_calls PASSED [ 30%]
+impl/poller/tests/test_poller.py::TestRetry::test_malformed_feed_retried_then_succeeds PASSED [ 32%]
+impl/poller/tests/test_poller.py::TestRetry::test_persistent_malformed_raises PASSED [ 33%]
+impl/poller/tests/test_poller.py::TestPoll::test_poll_dedups_across_pages PASSED [ 34%]
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_auth_budget_is_30_per_minute PASSED [ 35%]
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_limiter_paces_auth_search PASSED [ 37%]
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_limiter_paces_unauth_search PASSED [ 38%]
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_rate_limiter_rejects_nonpositive PASSED [ 39%]
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_unauth_budget_is_10_per_minute PASSED [ 41%]
+impl/recommender/tests/test_recommender.py::test_signal_weight_values_match_spec PASSED [ 42%]
+impl/recommender/tests/test_recommender.py::test_profile_update_applies_signal_weights PASSED [ 43%]
+impl/recommender/tests/test_recommender.py::test_rank_order_reflects_weighting_save_over_like_over_dwell PASSED [ 44%]
+impl/recommender/tests/test_recommender.py::test_dislike_demotes_similar_papers PASSED [ 46%]
+impl/recommender/tests/test_recommender.py::test_skip_leaves_profile_unchanged PASSED [ 47%]
+impl/recommender/tests/test_recommender.py::test_unknown_signal_raises PASSED [ 48%]
+impl/recommender/tests/test_recommender.py::test_cold_start_with_empty_profile PASSED [ 50%]
+impl/recommender/tests/test_recommender.py::test_cold_start_empty_corpus_returns_empty PASSED [ 51%]
+impl/recommender/tests/test_recommender.py::test_ranker_requires_profile_and_points_to_cold_start PASSED [ 52%]
+impl/recommender/tests/test_recommender.py::test_get_paper_detail_exposes_required_fields PASSED [ 53%]
+impl/recommender/tests/test_recommender.py::test_precision_at_k_basic PASSED [ 55%]
+impl/recommender/tests/test_recommender.py::test_mp_d1_precision_beats_baseline_by_20_percent PASSED [ 56%]
+impl/recommender/tests/test_recommender.py::test_per_tag_svm_inactive_below_threshold PASSED [ 57%]
+impl/recommender/tests/test_recsys_spec.py::test_a1_default_alpha_blend_values_and_order PASSED [ 58%]
+impl/recommender/tests/test_recsys_spec.py::test_a2_coefficient_order_gap_is_two_alpha_minus_one PASSED [ 60%]
+impl/recommender/tests/test_recsys_spec.py::test_a2_alpha_one_is_cosine_order_and_alpha_zero_is_svm_order PASSED [ 61%]
+impl/recommender/tests/test_recsys_spec.py::test_a3_skip_is_exact_noop_and_logged PASSED [ 62%]
+impl/recommender/tests/test_recsys_spec.py::test_a3_skip_only_profile_has_no_vector PASSED [ 64%]
+impl/recommender/tests/test_recsys_spec.py::test_a4_weight_ratios_on_orthogonal_unit_vectors PASSED [ 65%]
+impl/recommender/tests/test_recsys_spec.py::test_a5_exploration_slots_count_positions_and_determinism PASSED [ 66%]
+impl/recommender/tests/test_recsys_spec.py::test_a6_hybrid_beats_popularity_without_saturating PASSED [ 67%]
+impl/recommender/tests/test_recsys_spec.py::test_a7_alpha_out_of_range_raises[-0.01] PASSED [ 69%]
+impl/recommender/tests/test_recsys_spec.py::test_a7_alpha_out_of_range_raises[1.01] PASSED [ 70%]
+impl/recommender/tests/test_recsys_spec.py::test_a7_all_equal_component_minmaxes_to_zero PASSED [ 71%]
+impl/recommender/tests/test_recsys_spec.py::test_a7_zero_weight_profile_routes_to_cold_start[events0] PASSED [ 73%]
+impl/recommender/tests/test_recsys_spec.py::test_a7_zero_weight_profile_routes_to_cold_start[events1] PASSED [ 74%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_apache PASSED [ 75%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants 
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants PASSED [ 76%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_mit PASSED [ 78%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel 
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel PASSED [ 79%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_none_payload PASSED [ 80%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_null_license PASSED [ 82%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_unknown_spdx_is_conservative PASSED [ 83%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family 
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family PASSED [ 84%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_gpl3 PASSED [ 85%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_key_fallback PASSED [ 87%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_normalization_case_whitespace PASSED [ 88%]
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions 
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions PASSED [ 89%]
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged 
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged PASSED [ 91%]
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed 
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed PASSED [ 92%]
+impl/license_gate/test_license_gate.py::TestChips::test_block_chip_labels_no_permission PASSED [ 93%]
+impl/license_gate/test_license_gate.py::TestChips::test_chip_tones PASSED [ 94%]
+impl/license_gate/test_license_gate.py::TestChips::test_summarize_for_card_shows_license_first PASSED [ 96%]
+impl/license_gate/test_license_gate.py::TestCleanRoomNotice::test_flag_result_carries_notice PASSED [ 97%]
+impl/license_gate/test_license_gate.py::TestCleanRoomNotice::test_template_constant_documented PASSED [ 98%]
+impl/license_gate/test_license_gate.py::TestCleanRoomNotice::test_template_has_required_sections PASSED [100%]
+
+---------------- generated xml file: /tmp/tmp0_azjkcc/junit.xml ----------------
+==================== 78 passed, 30 subtests passed in 3.00s ====================
+
+exit=0
+
+$ (cd mvp/meta-ai-v0 && bandit -r impl -x '*/tests/*,*/test_*.py')
+LOW B101 impl/recommender/evaluation.py:130 Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+severity={"HIGH": 0, "MEDIUM": 0, "LOW": 1}
