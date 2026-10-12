@@ -108,6 +108,7 @@
       "stream_order": "audit/data/U2b.3/blind/stream_order.txt:98ef88daf0b26402db8af62a648b53f892b1caeb47a00237e7e6f77a28046ae7",
       "arxiv_registry": "audit/data/U2b.3/blind/arxiv_registry.json:79a34dd9b9efd3ed15f5af8e30d32a99a86c9c31a9bc2d9bb79ff701937bd628"
     },
+    "R2": "Justin approved max 5 agents, 7:22 PM ET Oct 12 2026 | agents_used=3 (builder + 2 persona agents) | cap_at_run_time=3",
     "agents": {
       "count_total": 3,
       "builder": "bc-bcb266db-3b99-5d88-bc23-59cfcb7360d9",
