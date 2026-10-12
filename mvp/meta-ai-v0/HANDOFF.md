@@ -34,7 +34,7 @@ impl/swipe-ui/
   src/accessibility.js
   src/designTokens.js
   src/types.ts
-  tests/run-tests.js
+  tests/run-tests.cjs
 ```
 
 No `__pycache__` in zip. No build artifacts.
@@ -91,7 +91,7 @@ Full test suites:
 - `python3 -m pytest impl/poller/tests/ -q`
 - `python3 -m pytest impl/recommender/tests/ -q`
 - `python3 -m pytest impl/license_gate/test_license_gate.py -q`
-- `node impl/swipe-ui/tests/run-tests.js`
+- `node --test impl/swipe-ui/tests`
 
 ## 5. Stack — no lock-in
 

@@ -2,7 +2,7 @@
 
 /**
  * Dependency-free test runner for the swipe-ui scaffold.
- * Run: `npm test` (or `node tests/run-tests.js`). No install step.
+ * Run: `npm test` (or `node tests/run-tests.cjs`). No install step.
  *
  * Suites map to must-pass criteria:
  *  gestures      -> MP-Q6 (documented onSwipe / onCardLeftScreen semantics)
@@ -31,7 +31,7 @@ const {
   createLiveAnnouncer,
   designTokens,
   a11yPairs,
-} = require('../src/index');
+} = require('../src/index.js');
 
 let passed = 0;
 let failed = 0;
