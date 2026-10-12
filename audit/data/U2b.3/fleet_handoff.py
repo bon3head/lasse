@@ -33,13 +33,13 @@ def main() -> None:
     if git("status", "--porcelain", "--", "audit/data/U2b.3.json", "audit/data/U2b.3/blind"):
         raise SystemExit("uncommitted U2b.3 outputs; commit before generating the packet")
     data = json.loads(DATA.read_text())
-    it2 = data["iteration_2"]
+    it3 = data["iteration_3"]
     main_log = git("show", "origin/main:audit/receipts.log").splitlines()
     receipts = [line for line in main_log if "U2b.3" in line]
     open_findings = [{"source": "receipts.log", "kind": "verdict_fail", "line": line} for line in receipts if "verdict=FAIL" in line]
     open_findings += [{"source": "audit/data/U2b.3.json", "kind": kind, "line": line}
                       for kind, key in (("failure", "failures"), ("finding", "findings"), ("limitation", "limitations"))
-                      for line in (json.dumps(x, sort_keys=True) if isinstance(x, dict) else x for x in it2[key])]
+                      for line in (json.dumps(x, sort_keys=True) if isinstance(x, dict) else x for x in it3[key])]
     packet = {
         "schema": "fleet-handoff/1.0",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -50,7 +50,8 @@ def main() -> None:
         "main_sha": git("rev-parse", "origin/main"),
         "ci_output_sha256": sha256(CI_OUTPUT),
         "data_file": f"audit/data/U2b.3.json:{sha256(DATA)}",
-        "agent_count": it2["agents"]["count_total"],
+        "agent_count": it3["agents"]["count_this_iteration"],
+        "agents_by_persona": {p: v["agent"] for p, v in sorted(it3["agents_by_persona"].items())},
         "receipts": receipts,
         "open_findings": open_findings,
     }
