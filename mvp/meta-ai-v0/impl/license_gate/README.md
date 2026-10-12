@@ -12,7 +12,7 @@ actions on unlicensed repositories**.
 ## Layout
 
 ```
-/mnt/data/impl/license-gate/
+/mnt/data/impl/license_gate/
   README.md            — this file
   license_gate.py      — main module (resolver, chips, gating, notice)
   test_license_gate.py — matrix + gating tests (MP-B4 verification)

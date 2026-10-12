@@ -24,7 +24,7 @@ impl/recommender/
   recommender.py                 # TF-IDF + cosine + per-tag SVM, immutable weights
   evaluation.py                  # multi-seed (42,7,123) MP-D1
   tests/
-impl/license-gate/
+impl/license_gate/
   license_gate.py                # ALLOW/FLAG/BLOCK, immutable, deny-by-default
   test_license_gate.py
 impl/swipe-ui/
@@ -47,7 +47,7 @@ No `__pycache__` in zip. No build artifacts.
    - MP-Q3 → `impl/poller/poller.py:ArxivPoller.__init__`
    - MP-B3 → `impl/poller/rate_limits.py:github_search_limiter`
    - MP-D2 → `impl/recommender/recommender.py:SIGNAL_WEIGHTS`
-   - MP-B4 → `impl/license-gate/license_gate.py`
+   - MP-B4 → `impl/license_gate/license_gate.py`
    - MP-Q1 → `impl/swipe-ui/src/virtualization.js`
    - MP-D1 → `impl/recommender/evaluation.py`
 
@@ -90,7 +90,7 @@ import('./impl/swipe-ui/src/virtualization.js').then(m=>{
 Full test suites:
 - `python3 -m pytest impl/poller/tests/ -q`
 - `python3 -m pytest impl/recommender/tests/ -q`
-- `python3 -m pytest impl/license-gate/test_license_gate.py -q`
+- `python3 -m pytest impl/license_gate/test_license_gate.py -q`
 - `node impl/swipe-ui/tests/run-tests.js`
 
 ## 5. Stack — no lock-in
@@ -99,7 +99,7 @@ Full test suites:
 |------|------|---------|
 | poller | stdlib only | MIT |
 | recommender | numpy, scipy, scikit-learn | BSD-3 |
-| license-gate | stdlib only | MIT |
+| license_gate | stdlib only | MIT |
 | swipe-ui | zero deps, Node 16+ | MIT |
 
 No vendor APIs required to audit. Live runs need network only for arXiv/S2/GitHub.
