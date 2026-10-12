@@ -15,10 +15,86 @@
       "mvp/meta-ai-v0/impl/backend/tests/test_snapshot.py": "74e74dbe267ea6465f73948b97aee749050104839969a082e047de6295f1f479"
     }
   },
-  "must_pass": {},
-  "metrics": {},
-  "timings_seconds": {},
+  "must_pass": {
+    "qa_2b2_seed_replay": true,
+    "full_sweep_reproducible": true,
+    "summary_carries_sha256": true,
+    "acceptance_tests_green": true
+  },
+  "metrics": {
+    "pytest_passed": 5,
+    "qa_replay_seeds": [
+      42,
+      7,
+      123
+    ],
+    "qa_replay_summary_sha256": {
+      "42": "4398a503a441c6d3d2a08845e552b4c2687ae0e5140351339fd1de16e4d30735",
+      "7": "50382db507bdf3c0de2bc75504e3ce6e4cbb3c90df92ea3f499ac9823861481d",
+      "123": "1f3b9f6d7e72f363a8e6db5d1dfeea0144cd1ea34f9e84291953985276f6a89d"
+    },
+    "full_sweep_summary_sha256": "df844940f4b1ad8dc302031ebd7f4fad706746f34d534fb43f599cfe1478c844",
+    "aggregate": {
+      "coverage": 0.4387755102040816,
+      "diversity": 0.20860604525498141,
+      "collapse_round": 1,
+      "ndcg_at_8": {
+        "mean": 1.0,
+        "std": 0.0,
+        "sigma_d": 0.0
+      }
+    },
+    "output_dir": "mvp/meta-ai-v0/impl/u2b2/output"
+  },
+  "timings_seconds": {
+    "pytest": 5.58
+  },
   "iteration": 1,
   "failures": [],
-  "findings": []
+  "findings": [
+    {
+      "kind": "u2_recency_excludes_seed_papers_cold_start",
+      "unfixed": true,
+      "evidence": {
+        "cutoff": "2026-10-05T12:00:00+00:00",
+        "meta_claims_arxiv_ids_in_snapshot": [
+          "2305.20050",
+          "2310.06770",
+          "2312.00752",
+          "2401.10000",
+          "2401.10001",
+          "2405.07987",
+          "2407.08608",
+          "2407.21783",
+          "2412.15115",
+          "2412.16720",
+          "2412.19437",
+          "2501.12948"
+        ],
+        "papers_before_cutoff_count": 45,
+        "papers_before_cutoff_excluded_from_cold_start": [
+          "2401.10015",
+          "2401.10016",
+          "2401.10017",
+          "2401.10018",
+          "2401.10019",
+          "2401.10020",
+          "2401.10021",
+          "2401.10022",
+          "2401.10023",
+          "2401.10024",
+          "2401.10025",
+          "2401.10026",
+          "2401.10027",
+          "2401.10028",
+          "2401.10029"
+        ],
+        "cold_start_candidate_count": 25,
+        "note": "cold_start_rank (scoring_loop.cold_start_rank, days=7) drops every paper with published_at before the cutoff. META_CLAIMS frontier seeds use real arXiv IDs whose publication years are 2023-2025, so in production ingest they are excluded from the zero-history feed until the user rates newer papers."
+      }
+    }
+  ],
+  "ci_output_sha256": "10edf57a228a293fc281f498351233a637d519778ccf4768e084fd688f47e1f4",
+  "head_sha": "4eeac3948b9cc163262e3b8a7f913a587106fbf4",
+  "branch": "cursor/u2b2-simulation-9c1a"
 }

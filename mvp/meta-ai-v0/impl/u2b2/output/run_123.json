@@ -1,0 +1,236 @@
+{
+  "schema": "u2b2/summary/1",
+  "plan_sha256": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
+  "run_seed": 123,
+  "snapshot_now": "2026-10-12T12:00:00+00:00",
+  "personas": [
+    {
+      "persona_id": "syn_cs_lg",
+      "kind": "synthetic",
+      "rounds": 15,
+      "impressions": 150,
+      "unique_papers": 32,
+      "coverage": 0.45714285714285713,
+      "diversity": 0.21333333333333335,
+      "collapse_round": null,
+      "ndcg_at_8": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_round": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "persona_id": "syn_cs_cl",
+      "kind": "synthetic",
+      "rounds": 15,
+      "impressions": 144,
+      "unique_papers": 33,
+      "coverage": 0.4714285714285714,
+      "diversity": 0.22916666666666666,
+      "collapse_round": 1,
+      "ndcg_at_8": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_round": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "persona_id": "adv_all_skip",
+      "kind": "all_skip",
+      "rounds": 15,
+      "impressions": 150,
+      "unique_papers": 21,
+      "coverage": 0.3,
+      "diversity": 0.14,
+      "collapse_round": null,
+      "ndcg_at_8": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_round": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "persona_id": "adv_all_save",
+      "kind": "all_save",
+      "rounds": 15,
+      "impressions": 150,
+      "unique_papers": 36,
+      "coverage": 0.5142857142857142,
+      "diversity": 0.24,
+      "collapse_round": null,
+      "ndcg_at_8": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_round": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "persona_id": "adv_cold_start",
+      "kind": "cold_start",
+      "rounds": 15,
+      "impressions": 150,
+      "unique_papers": 22,
+      "coverage": 0.3142857142857143,
+      "diversity": 0.14666666666666667,
+      "collapse_round": null,
+      "ndcg_at_8": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_round": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "persona_id": "adv_single_topic",
+      "kind": "single_topic",
+      "rounds": 15,
+      "impressions": 141,
+      "unique_papers": 46,
+      "coverage": 0.6571428571428571,
+      "diversity": 0.3262411347517731,
+      "collapse_round": 1,
+      "ndcg_at_8": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_round": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "persona_id": "adv_timing_extreme",
+      "kind": "timing_extreme",
+      "rounds": 15,
+      "impressions": 150,
+      "unique_papers": 22,
+      "coverage": 0.3142857142857143,
+      "diversity": 0.14666666666666667,
+      "collapse_round": null,
+      "ndcg_at_8": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_round": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "aggregate": {
+    "coverage": 0.43265306122448977,
+    "diversity": 0.20601063829787236,
+    "collapse_round": 1,
+    "ndcg_at_8": {
+      "mean": 1.0,
+      "std": 0.0,
+      "sigma_d": 0.0
+    }
+  },
+  "summary_sha256": "3c3f82e521ed02eb80c8a36792443bfc9aba7c0016d90e15709164509455c97b"
+}

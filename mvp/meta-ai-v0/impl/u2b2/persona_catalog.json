@@ -1,0 +1,46 @@
+{
+  "schema": "u2b2/persona-catalog/1",
+  "rounds_per_persona": 15,
+  "collapse_share_threshold": 0.6,
+  "personas": [
+    {
+      "persona_id": "syn_cs_lg",
+      "kind": "synthetic",
+      "categories": ["cs.LG"],
+      "preference_seed": 11
+    },
+    {
+      "persona_id": "syn_cs_cl",
+      "kind": "synthetic",
+      "categories": ["cs.CL"],
+      "preference_seed": 22
+    },
+    {
+      "persona_id": "adv_all_skip",
+      "kind": "all_skip",
+      "categories": ["cs.LG", "cs.AI"]
+    },
+    {
+      "persona_id": "adv_all_save",
+      "kind": "all_save",
+      "categories": ["cs.LG", "cs.AI"]
+    },
+    {
+      "persona_id": "adv_cold_start",
+      "kind": "cold_start",
+      "categories": ["cs.LG"]
+    },
+    {
+      "persona_id": "adv_single_topic",
+      "kind": "single_topic",
+      "categories": ["cs.SE"],
+      "topic_tag": "cs.SE"
+    },
+    {
+      "persona_id": "adv_timing_extreme",
+      "kind": "timing_extreme",
+      "categories": ["cs.LG"],
+      "target_age_days": 6.75
+    }
+  ]
+}
