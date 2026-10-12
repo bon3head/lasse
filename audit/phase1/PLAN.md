@@ -139,3 +139,9 @@ Execution index (this supersedes reading the appended sections in order):
 7. U5 QA, the final checkpoint: everything re-runs, plus a mutation sample of 90% or more, plus audit/data/*.json present for every unit.
 8. U6 and earned add-ons go through the v1.8-v1.11 routes only.
 Every PR carries a fleet-handoff/1.0 packet. Justin merges each PR.
+
+## v1.18 (2026-10-12 5:30 PM ET): kill-rule budgets halved (Justin 5:28 PM, "B. Halved budgets")
+Only change. Kill-rule budgets ("2x budget" = 2x these) follow LOAD_BALANCE f6d1581d for: U3 60, U4 60, U2b.2 30, U2b.3 45 minutes. U2 stays 90. All other unit budgets, bars, iteration counts, order and models unchanged.
+
+## v1.19 (2026-10-12 5:40 PM ET): hold-out harness config match (Verdict harness-check 5:34 PM, q1=MISMATCH)
+Only change. The hold-out gap rule is judged on a matched config: the sealed hold-out harness uses the same vectorizer config as visible A6 (the unit's shipped recommender defaults; no harness-only max_features override). Bar unchanged: fail if hold-out NDCG@8 is more than 0.05 below visible NDCG@8. Hold-out snapshot and seeds (seal 94fb621c) unchanged. Harness edit is made and re-hashed into receipts by Verdict, never by the builder. No other bars, budgets, counters or order changed.
