@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lassë</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-page); color: var(--color-text); font: var(--font-body)/1.45 system-ui, sans-serif; }
+  main { display: grid; justify-items: center; gap: var(--space-md); padding: var(--space-lg) var(--space-md); }
+  h1 { margin: 0; font-size: var(--font-title); }
+  .status { margin: 0; color: var(--color-textMuted); font-size: var(--font-small); }
+  .deck { position: relative; width: min(100%, var(--card-width)); height: var(--card-height); outline-offset: var(--space-xs); }
+  .deck:focus-visible { outline: var(--space-xs) solid var(--color-accent); border-radius: var(--card-radius); }
+  .card { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg);
+    background: var(--color-surface); border: var(--space-line) solid var(--color-outline); border-radius: var(--card-radius);
+    overflow: hidden; touch-action: none; user-select: none; }
+  .card:not(:first-child) { visibility: hidden; }
+  .card.flying { transition: transform var(--fly-off-ms) ease-in; }
+  .card h2 { margin: 0; font-size: var(--font-title); line-height: 1.25; }
+  .meta { margin: 0; color: var(--color-textMuted); font-size: var(--font-small); }
+  .abstract { margin: 0; flex: 1; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 10; }
+  .card.expanded .abstract { overflow: auto; display: block; }
+  .code { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); font-size: var(--font-small); }
+  .chip { padding: var(--space-xs) var(--space-sm); border-radius: var(--chip-radius); font-weight: 600; }
+  .chip.allow { color: var(--chip-allow-fg); background: var(--chip-allow-bg); }
+  .chip.flag { color: var(--chip-flag-fg); background: var(--chip-flag-bg); }
+  .chip.nocode { color: var(--chip-nocode-fg); background: var(--chip-nocode-bg); }
+  .overlay { position: absolute; top: var(--space-md); right: var(--space-md); color: var(--color-onAccent); background: var(--color-accent); }
+  .overlay:empty { display: none; }
+  a { color: var(--color-accent); }
+  .actions { display: flex; gap: var(--space-sm); }
+  .actions button { padding: var(--space-sm) var(--space-md); border: 0; border-radius: var(--chip-radius);
+    background: var(--color-accent); color: var(--color-onAccent); font: inherit; cursor: pointer; }
+  .sr-only { position: absolute; width: var(--space-line); height: var(--space-line); overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lassë</h1>
+  <p class="status" id="status">Loading feed…</p>
+  <div class="deck" id="deck" tabindex="0" role="region"
+       aria-label="Paper deck. Right arrow likes, left arrow dismisses, up arrow saves, Enter shows details."></div>
+  <div class="actions">
+    <button type="button" data-direction="left">Dismiss</button>
+    <button type="button" data-direction="up">Save</button>
+    <button type="button" data-direction="right">Like</button>
+  </div>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
