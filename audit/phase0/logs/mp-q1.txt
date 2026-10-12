@@ -1,0 +1,6 @@
+=== MP-Q1 snippet ===
+PASS MP-Q1
+(node:110151) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/paper-swipe/mvp/meta-ai-v0/impl/swipe-ui/src/virtualization.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/paper-swipe/mvp/meta-ai-v0/impl/swipe-ui/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

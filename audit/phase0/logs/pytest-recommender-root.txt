@@ -1,0 +1,24 @@
+=== recommender from meta-ai-v0 root ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.1.1, pluggy-1.6.0 -- /workspace/.venv-lasse/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/paper-swipe/mvp/meta-ai-v0
+plugins: platformdirs-4.13.0
+collecting ... collected 13 items
+
+impl/recommender/tests/test_recommender.py::test_signal_weight_values_match_spec PASSED [  7%]
+impl/recommender/tests/test_recommender.py::test_profile_update_applies_signal_weights PASSED [ 15%]
+impl/recommender/tests/test_recommender.py::test_rank_order_reflects_weighting_save_over_like_over_dwell PASSED [ 23%]
+impl/recommender/tests/test_recommender.py::test_dislike_demotes_similar_papers PASSED [ 30%]
+impl/recommender/tests/test_recommender.py::test_skip_leaves_profile_unchanged PASSED [ 38%]
+impl/recommender/tests/test_recommender.py::test_unknown_signal_raises PASSED [ 46%]
+impl/recommender/tests/test_recommender.py::test_cold_start_with_empty_profile PASSED [ 53%]
+impl/recommender/tests/test_recommender.py::test_cold_start_empty_corpus_returns_empty PASSED [ 61%]
+impl/recommender/tests/test_recommender.py::test_ranker_requires_profile_and_points_to_cold_start PASSED [ 69%]
+impl/recommender/tests/test_recommender.py::test_get_paper_detail_exposes_required_fields PASSED [ 76%]
+impl/recommender/tests/test_recommender.py::test_precision_at_k_basic PASSED [ 84%]
+impl/recommender/tests/test_recommender.py::test_mp_d1_precision_beats_baseline_by_20_percent PASSED [ 92%]
+impl/recommender/tests/test_recommender.py::test_per_tag_svm_inactive_below_threshold PASSED [100%]
+
+============================== 13 passed in 0.82s ==============================
+REC_ROOT_EXIT:0

@@ -1,0 +1,125 @@
+=== PYTHON TEST FILES ===
+
+FILE: license-gate/test_license_gate.py
+  test_functions=20 real_asserts=48 zero_assert_tests=0 only_print=0 tautological_tests=0 meaningful=20
+    test_allow_mit: asserts=3
+    test_allow_apache: asserts=1
+    test_allow_bsd_variants: asserts=2
+    test_flag_gpl3: asserts=5
+    test_flag_copyleft_family: asserts=2
+    test_block_null_license: asserts=3
+    test_block_noassertion_sentinel: asserts=2
+    test_block_none_payload: asserts=2
+    test_block_unknown_spdx_is_conservative: asserts=1
+    test_key_fallback: asserts=2
+    test_normalization_case_whitespace: asserts=2
+    test_every_code_action_blocked_when_unlicensed: asserts=4
+    test_every_code_action_blocked_when_flagged: asserts=3
+    test_allow_permits_actions: asserts=3
+    test_chip_tones: asserts=3
+    test_block_chip_labels_no_permission: asserts=2
+    test_summarize_for_card_shows_license_first: asserts=4
+    test_template_has_required_sections: asserts=1
+    test_template_constant_documented: asserts=1
+    test_flag_result_carries_notice: asserts=2
+
+FILE: poller/tests/test_enrichment.py
+  test_functions=11 real_asserts=24 zero_assert_tests=0 only_print=0 tautological_tests=0 meaningful=11
+    test_batch_size_is_500: asserts=1
+    test_large_input_chunked_into_500s: asserts=2
+    test_ids_sent_as_arxiv_prefixed: asserts=1
+    test_duplicate_ids_not_refetched: asserts=2
+    test_fields_mapped: asserts=4
+    test_missing_records_absent: asserts=2
+    test_transient_failure_retried: asserts=2
+    test_full_coverage: asserts=3
+    test_96_percent_passes_mp_b2: asserts=3
+    test_below_target_fails_gate: asserts=2
+    test_empty_request_is_vacuously_covered: asserts=2
+
+FILE: poller/tests/test_poller.py
+  test_functions=16 real_asserts=28 zero_assert_tests=0 only_print=0 tautological_tests=0 meaningful=16
+    test_all_five_categories_in_query: asserts=1
+    test_target_categories_constant: asserts=1
+    test_parses_all_entries: asserts=1
+    test_entry_fields: asserts=7
+    test_breadth_all_five_categories_present: asserts=1
+    test_malformed_feed_raises: asserts=1
+    test_wrong_root_raises: asserts=1
+    test_entry_missing_id_raises: asserts=1
+    test_off_target_category_removed: asserts=2
+    test_version_variants_dedup: asserts=2
+    test_distinct_ids_kept: asserts=2
+    test_three_second_delay_between_calls: asserts=2
+    test_first_call_not_delayed: asserts=1
+    test_malformed_feed_retried_then_succeeds: asserts=2
+    test_persistent_malformed_raises: asserts=1
+    test_poll_dedups_across_pages: asserts=2
+
+FILE: poller/tests/test_rate_limits.py
+  test_functions=5 real_asserts=5 zero_assert_tests=0 only_print=0 tautological_tests=0 meaningful=5
+    test_auth_budget_is_30_per_minute: asserts=1
+    test_unauth_budget_is_10_per_minute: asserts=1
+    test_limiter_paces_auth_search: asserts=1
+    test_limiter_paces_unauth_search: asserts=1
+    test_rate_limiter_rejects_nonpositive: asserts=1
+
+FILE: recommender/tests/test_recommender.py
+  test_functions=13 real_asserts=33 zero_assert_tests=0 only_print=0 tautological_tests=0 meaningful=13
+    test_signal_weight_values_match_spec: asserts=3
+    test_profile_update_applies_signal_weights: asserts=2
+    test_rank_order_reflects_weighting_save_over_like_over_dwell: asserts=2
+    test_dislike_demotes_similar_papers: asserts=2
+    test_skip_leaves_profile_unchanged: asserts=1
+    test_unknown_signal_raises: asserts=2
+    test_cold_start_with_empty_profile: asserts=3
+    test_cold_start_empty_corpus_returns_empty: asserts=1
+    test_ranker_requires_profile_and_points_to_cold_start: asserts=2
+    test_get_paper_detail_exposes_required_fields: asserts=5
+    test_precision_at_k_basic: asserts=5
+    test_mp_d1_precision_beats_baseline_by_20_percent: asserts=3
+    test_per_tag_svm_inactive_below_threshold: asserts=2
+
+=== JS TEST FILE ===
+FILE: swipe-ui/tests/run-tests.js
+  test_functions=36 real_asserts=115 zero_assert_tests=0 only_print=0 tautological_tests=0 meaningful=36
+    GESTURE_ACTION_MAP: right=like, left=dismiss, up=save, down=null: asserts=4
+    getActionForDirection mirrors the documented map: asserts=4
+    classifyGesture: right/left/up/down by dominant axis: asserts=4
+    classifyGesture: small quick press is a tap (expand): asserts=1
+    classifyGesture: short slow drag is not a swipe (spring back): asserts=2
+    classifyGesture: fast flick commits below the distance threshold: asserts=2
+    dragRotation is clamped for 60fps-safe transforms: asserts=2
+    gestureSemanticsTable documents all five outcomes: asserts=6
+    500-card feed mounts at most 30 nodes: asserts=4
+    small feed mounts exactly its size: asserts=1
+    shift() removes the head and tracks recycled ids for node reuse: asserts=5
+    append() grows the feed without growing the DOM window: asserts=2
+    onNeedMore fires once per level at the low watermark (infinite scroll): asserts=2
+    swipe right commits like: onSwipe -> onCardLeftScreen, in order: asserts=4
+    swipe left commits dismiss; swipe up commits save: asserts=2
+    swipe down springs back: no callbacks, card stays on top: asserts=3
+    tap expands: onExpand fires, no swipe callbacks: asserts=3
+    one swipe action per card: settled card cannot swipe again: asserts=4
+    pointerDown on a non-top card is rejected (one gesture at a time): asserts=4
+    keyboard: arrows swipe, Enter/Space expand (WCAG operability): asserts=8
+    swipeProgrammatically uses the same commit path as gestures: asserts=4
+    MP-Q2: exactly one swipe affordance per card; nested swipeables rejected: asserts=4
+    announcer records the committed action for screen readers: asserts=1
+    infinite scroll: deck forwards onNeedMore when the feed runs low: asserts=3
+    ANTI-GAMING: deck config cannot raise the DOM cap above 30: asserts=2
+    ANTI-GAMING: frozen gesture map resists mutation: asserts=3
+    commitSwipe rejects undocumented directions with zero callbacks: asserts=6
+    STRESS: 300 rapid swipes keep every invariant (throughput evidence): asserts=11
+    ACTION_LABELS names all four actions: asserts=1
+    KEYBOARD_DIRECTION_MAP covers the full gesture map: asserts=2
+    describeCardPosition is screen-reader friendly: asserts=1
+    prefersReducedMotion is safe without a DOM (defaults to false): asserts=1
+    createLiveAnnouncer records messages without a DOM: asserts=1
+    designTokens covers cards, chips, sheets, toasts: asserts=4
+    chip license states cover allow / flag / block: asserts=2
+    all a11yPairs meet WCAG 2.1 AA contrast (>= 4.5:1): asserts=2
+
+=== OVERALL ===
+total_tests=101 meaningful=101 zero_assert=0 only_print=0 tautological_tests=0 total_assert_stmts=253
+meaningful_test_ratio=1.0000

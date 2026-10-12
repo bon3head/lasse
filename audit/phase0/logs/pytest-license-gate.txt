@@ -1,0 +1,971 @@
+=== license-gate from own dir ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.1.1, pluggy-1.6.0 -- /workspace/.venv-lasse/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate
+plugins: platformdirs-4.13.0
+collecting ... collected 20 items
+
+test_license_gate.py::TestLicenseMatrix::test_allow_apache ERROR         [  5%]
+test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants ERROR   [ 10%]
+test_license_gate.py::TestLicenseMatrix::test_allow_mit ERROR            [ 15%]
+test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel ERROR [ 20%]
+test_license_gate.py::TestLicenseMatrix::test_block_none_payload ERROR   [ 25%]
+test_license_gate.py::TestLicenseMatrix::test_block_null_license ERROR   [ 30%]
+test_license_gate.py::TestLicenseMatrix::test_block_unknown_spdx_is_conservative ERROR [ 35%]
+test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family ERROR [ 40%]
+test_license_gate.py::TestLicenseMatrix::test_flag_gpl3 ERROR            [ 45%]
+test_license_gate.py::TestLicenseMatrix::test_key_fallback ERROR         [ 50%]
+test_license_gate.py::TestLicenseMatrix::test_normalization_case_whitespace ERROR [ 55%]
+test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions ERROR [ 60%]
+test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged ERROR [ 65%]
+test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed ERROR [ 70%]
+test_license_gate.py::TestChips::test_block_chip_labels_no_permission ERROR [ 75%]
+test_license_gate.py::TestChips::test_chip_tones ERROR                   [ 80%]
+test_license_gate.py::TestChips::test_summarize_for_card_shows_license_first ERROR [ 85%]
+test_license_gate.py::TestCleanRoomNotice::test_flag_result_carries_notice ERROR [ 90%]
+test_license_gate.py::TestCleanRoomNotice::test_template_constant_documented ERROR [ 95%]
+test_license_gate.py::TestCleanRoomNotice::test_template_has_required_sections ERROR [100%]
+
+==================================== ERRORS ====================================
+____________ ERROR at setup of TestLicenseMatrix.test_allow_apache _____________
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+_________ ERROR at setup of TestLicenseMatrix.test_allow_bsd_variants __________
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+______________ ERROR at setup of TestLicenseMatrix.test_allow_mit ______________
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+_____ ERROR at setup of TestLicenseMatrix.test_block_noassertion_sentinel ______
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+_________ ERROR at setup of TestLicenseMatrix.test_block_none_payload __________
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+_________ ERROR at setup of TestLicenseMatrix.test_block_null_license __________
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+_ ERROR at setup of TestLicenseMatrix.test_block_unknown_spdx_is_conservative __
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+________ ERROR at setup of TestLicenseMatrix.test_flag_copyleft_family _________
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+______________ ERROR at setup of TestLicenseMatrix.test_flag_gpl3 ______________
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+____________ ERROR at setup of TestLicenseMatrix.test_key_fallback _____________
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+____ ERROR at setup of TestLicenseMatrix.test_normalization_case_whitespace ____
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+_ ERROR at setup of TestZeroCodeActionsOnUnlicensed.test_allow_permits_actions _
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+_ ERROR at setup of TestZeroCodeActionsOnUnlicensed.test_every_code_action_blocked_when_flagged _
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+_ ERROR at setup of TestZeroCodeActionsOnUnlicensed.test_every_code_action_blocked_when_unlicensed _
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+_______ ERROR at setup of TestChips.test_block_chip_labels_no_permission _______
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+_________________ ERROR at setup of TestChips.test_chip_tones __________________
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+___ ERROR at setup of TestChips.test_summarize_for_card_shows_license_first ____
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+____ ERROR at setup of TestCleanRoomNotice.test_flag_result_carries_notice _____
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+___ ERROR at setup of TestCleanRoomNotice.test_template_constant_documented ____
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+__ ERROR at setup of TestCleanRoomNotice.test_template_has_required_sections ___
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+__init__.py:3: in <module>
+    from .license_gate import (
+E   ImportError: attempted relative import with no known parent package
+
+The above exception was the direct cause of the following exception:
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:361: in from_call
+    result: TResult | None = func()
+                             ^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/logging.py:858: in pytest_runtest_setup
+    yield
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:529: in setup
+    raise exc[0].with_traceback(exc[1])
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/runner.py:536: in setup
+    col.setup()
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:678: in setup
+    init_mod = importtestmodule(self.path / "__init__.py", self.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/.venv-lasse/lib/python3.13/site-packages/_pytest/python.py:538: in importtestmodule
+    raise nodes.Collector.CollectError(
+E   _pytest.nodes.Collector.CollectError: ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/license-gate/__init__.py'.
+E   Hint: make sure your test modules/packages have valid Python names.
+E   Traceback:
+E   /usr/lib/python3.13/importlib/__init__.py:88: in import_module
+E       return _bootstrap._gcd_import(name[level:], package, level)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   __init__.py:3: in <module>
+E       from .license_gate import (
+E   E   ImportError: attempted relative import with no known parent package
+=========================== short test summary info ============================
+ERROR test_license_gate.py::TestLicenseMatrix::test_allow_apache - _pytest.no...
+ERROR test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants - _pyt...
+ERROR test_license_gate.py::TestLicenseMatrix::test_allow_mit - _pytest.nodes...
+ERROR test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel
+ERROR test_license_gate.py::TestLicenseMatrix::test_block_none_payload - _pyt...
+ERROR test_license_gate.py::TestLicenseMatrix::test_block_null_license - _pyt...
+ERROR test_license_gate.py::TestLicenseMatrix::test_block_unknown_spdx_is_conservative
+ERROR test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family - _p...
+ERROR test_license_gate.py::TestLicenseMatrix::test_flag_gpl3 - _pytest.nodes...
+ERROR test_license_gate.py::TestLicenseMatrix::test_key_fallback - _pytest.no...
+ERROR test_license_gate.py::TestLicenseMatrix::test_normalization_case_whitespace
+ERROR test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions
+ERROR test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged
+ERROR test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed
+ERROR test_license_gate.py::TestChips::test_block_chip_labels_no_permission
+ERROR test_license_gate.py::TestChips::test_chip_tones - _pytest.nodes.Collec...
+ERROR test_license_gate.py::TestChips::test_summarize_for_card_shows_license_first
+ERROR test_license_gate.py::TestCleanRoomNotice::test_flag_result_carries_notice
+ERROR test_license_gate.py::TestCleanRoomNotice::test_template_constant_documented
+ERROR test_license_gate.py::TestCleanRoomNotice::test_template_has_required_sections
+============================== 20 errors in 1.08s ==============================
+LG_EXIT:0

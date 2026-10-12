@@ -1,0 +1,6 @@
+/workspace/paper-swipe/mvp/meta-ai-v0/impl/recommender/recommender.py:273: error: Need type annotation for "pos_idx" (hint: "pos_idx: list[<type>] = ...")  [var-annotated]
+/workspace/paper-swipe/mvp/meta-ai-v0/impl/recommender/recommender.py:273: error: Need type annotation for "neg_idx" (hint: "neg_idx: list[<type>] = ...")  [var-annotated]
+/workspace/paper-swipe/mvp/meta-ai-v0/impl/recommender/recommender.py:322: error: Need type annotation for "lo"  [var-annotated]
+/workspace/paper-swipe/mvp/meta-ai-v0/impl/recommender/recommender.py:322: error: Need type annotation for "hi"  [var-annotated]
+/workspace/paper-swipe/mvp/meta-ai-v0/impl/recommender/recommender.py:418: error: Dict entry 8 has incompatible type "str": "list[str]"; expected "str": "str | float"  [dict-item]
+Found 5 errors in 1 file (checked 6 source files)

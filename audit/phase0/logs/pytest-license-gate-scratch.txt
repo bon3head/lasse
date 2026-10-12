@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.1.1, pluggy-1.6.0 -- /workspace/.venv-lasse/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/lasse-audit-scratch/license_gate_pkg
+plugins: platformdirs-4.13.0
+collecting ... collected 20 items
+
+test_license_gate.py::TestLicenseMatrix::test_allow_apache PASSED        [  5%]
+test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants 
+test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants PASSED  [ 10%]
+test_license_gate.py::TestLicenseMatrix::test_allow_mit PASSED           [ 15%]
+test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel 
+test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel PASSED [ 20%]
+test_license_gate.py::TestLicenseMatrix::test_block_none_payload PASSED  [ 25%]
+test_license_gate.py::TestLicenseMatrix::test_block_null_license PASSED  [ 30%]
+test_license_gate.py::TestLicenseMatrix::test_block_unknown_spdx_is_conservative PASSED [ 35%]
+test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family 
+test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family PASSED [ 40%]
+test_license_gate.py::TestLicenseMatrix::test_flag_gpl3 PASSED           [ 45%]
+test_license_gate.py::TestLicenseMatrix::test_key_fallback PASSED        [ 50%]
+test_license_gate.py::TestLicenseMatrix::test_normalization_case_whitespace PASSED [ 55%]
+test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions 
+test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions PASSED [ 60%]
+test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged 
+test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged PASSED [ 65%]
+test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed 
+test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed PASSED [ 70%]
+test_license_gate.py::TestChips::test_block_chip_labels_no_permission PASSED [ 75%]
+test_license_gate.py::TestChips::test_chip_tones PASSED                  [ 80%]
+test_license_gate.py::TestChips::test_summarize_for_card_shows_license_first PASSED [ 85%]
+test_license_gate.py::TestCleanRoomNotice::test_flag_result_carries_notice PASSED [ 90%]
+test_license_gate.py::TestCleanRoomNotice::test_template_constant_documented PASSED [ 95%]
+test_license_gate.py::TestCleanRoomNotice::test_template_has_required_sections PASSED [100%]
+
+==================== 20 passed, 30 subtests passed in 0.03s ====================

@@ -1,0 +1,124 @@
+=== swipe-ui ===
+
+[gestures] MP-Q6: documented gesture semantics
+FAIL - GESTURE_ACTION_MAP: right=like, left=dismiss, up=save, down=null
+       Cannot read properties of undefined (reading 'right')
+FAIL - getActionForDirection mirrors the documented map
+       getActionForDirection is not a function
+FAIL - classifyGesture: right/left/up/down by dominant axis
+       Expected values to be strictly deep-equal:
++ actual - expected
+
++ 'right'
+- {
+-   direction: 'right',
+-   kind: 'swipe'
+- }
+FAIL - classifyGesture: small quick press is a tap (expand)
+       Expected values to be strictly deep-equal:
++ actual - expected
+
++ 'tap'
+- {
+-   kind: 'tap'
+- }
+FAIL - classifyGesture: short slow drag is not a swipe (spring back)
+       Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 'none'
+FAIL - classifyGesture: fast flick commits below the distance threshold
+       Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 'swipe'
+FAIL - dragRotation is clamped for 60fps-safe transforms
+       dragRotation is not a function
+FAIL - gestureSemanticsTable documents all five outcomes
+       gestureSemanticsTable is not a function
+
+[virtualization] MP-Q1: max 30 cards in DOM, infinite scroll
+FAIL - 500-card feed mounts at most 30 nodes
+       Expected values to be strictly equal:
+
+undefined !== 30
+
+FAIL - small feed mounts exactly its size
+       Expected values to be strictly equal:
+
+undefined !== 7
+
+FAIL - shift() removes the head and tracks recycled ids for node reuse
+       store.shift is not a function
+FAIL - append() grows the feed without growing the DOM window
+       store.append is not a function
+FAIL - onNeedMore fires once per level at the low watermark (infinite scroll)
+       store.shift is not a function
+
+[deck] MP-Q2 single action per card; MP-Q6 callback ordering
+FAIL - swipe right commits like: onSwipe -> onCardLeftScreen, in order
+       deck.pointerDown is not a function
+FAIL - swipe left commits dismiss; swipe up commits save
+       deck.pointerDown is not a function
+FAIL - swipe down springs back: no callbacks, card stays on top
+       deck.pointerDown is not a function
+FAIL - tap expands: onExpand fires, no swipe callbacks
+       deck.pointerDown is not a function
+FAIL - one swipe action per card: settled card cannot swipe again
+       Expected values to be strictly equal:
+
+false !== true
+
+FAIL - pointerDown on a non-top card is rejected (one gesture at a time)
+       deck.pointerDown is not a function
+FAIL - keyboard: arrows swipe, Enter/Space expand (WCAG operability)
+       deck.keyAction is not a function
+FAIL - swipeProgrammatically uses the same commit path as gestures
+       requestAnimationFrame is not defined
+FAIL - MP-Q2: exactly one swipe affordance per card; nested swipeables rejected
+       Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- true
+FAIL - announcer records the committed action for screen readers
+       requestAnimationFrame is not defined
+FAIL - infinite scroll: deck forwards onNeedMore when the feed runs low
+       requestAnimationFrame is not defined
+FAIL - ANTI-GAMING: deck config cannot raise the DOM cap above 30
+       deck.domNodeCount is not a function
+FAIL - ANTI-GAMING: frozen gesture map resists mutation
+       getActionForDirection is not a function
+FAIL - commitSwipe rejects undocumented directions with zero callbacks
+       deck.getTopCard is not a function
+FAIL - STRESS: 300 rapid swipes keep every invariant (throughput evidence)
+       deck.domNodeCount is not a function
+
+[accessibility] MP-Q4: WCAG 2.1 AA
+FAIL - ACTION_LABELS names all four actions
+       Cannot read properties of undefined (reading 'like')
+FAIL - KEYBOARD_DIRECTION_MAP covers the full gesture map
+       Cannot convert undefined or null to object
+FAIL - describeCardPosition is screen-reader friendly
+       describeCardPosition is not a function
+FAIL - prefersReducedMotion is safe without a DOM (defaults to false)
+       prefersReducedMotion is not a function
+FAIL - createLiveAnnouncer records messages without a DOM
+       createLiveAnnouncer is not a function
+
+[tokens] MP-B5: cards/chips/sheets/toasts; contrast AA
+FAIL - designTokens covers cards, chips, sheets, toasts
+       Cannot read properties of undefined (reading 'card')
+FAIL - chip license states cover allow / flag / block
+       Cannot read properties of undefined (reading 'chip')
+FAIL - all a11yPairs meet WCAG 2.1 AA contrast (>= 4.5:1)
+       Cannot read properties of undefined (reading 'length')
+
+0 passed, 36 failed
+(node:110328) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/paper-swipe/mvp/meta-ai-v0/impl/swipe-ui/src/SwipeDeck.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/paper-swipe/mvp/meta-ai-v0/impl/swipe-ui/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+SWIPE_EXIT:0

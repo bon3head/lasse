@@ -1,0 +1,26 @@
+test_block_chip_labels_no_permission (test_license_gate.TestChips.test_block_chip_labels_no_permission) ... ok
+test_chip_tones (test_license_gate.TestChips.test_chip_tones) ... ok
+test_summarize_for_card_shows_license_first (test_license_gate.TestChips.test_summarize_for_card_shows_license_first) ... ok
+test_flag_result_carries_notice (test_license_gate.TestCleanRoomNotice.test_flag_result_carries_notice) ... ok
+test_template_constant_documented (test_license_gate.TestCleanRoomNotice.test_template_constant_documented) ... ok
+test_template_has_required_sections (test_license_gate.TestCleanRoomNotice.test_template_has_required_sections) ... ok
+test_allow_apache (test_license_gate.TestLicenseMatrix.test_allow_apache) ... ok
+test_allow_bsd_variants (test_license_gate.TestLicenseMatrix.test_allow_bsd_variants) ... ok
+test_allow_mit (test_license_gate.TestLicenseMatrix.test_allow_mit) ... ok
+test_block_noassertion_sentinel (test_license_gate.TestLicenseMatrix.test_block_noassertion_sentinel) ... ok
+test_block_none_payload (test_license_gate.TestLicenseMatrix.test_block_none_payload) ... ok
+test_block_null_license (test_license_gate.TestLicenseMatrix.test_block_null_license)
+Unlicensed repo (license: null) -> BLOCK with zero code actions. ... ok
+test_block_unknown_spdx_is_conservative (test_license_gate.TestLicenseMatrix.test_block_unknown_spdx_is_conservative) ... ok
+test_flag_copyleft_family (test_license_gate.TestLicenseMatrix.test_flag_copyleft_family) ... ok
+test_flag_gpl3 (test_license_gate.TestLicenseMatrix.test_flag_gpl3) ... ok
+test_key_fallback (test_license_gate.TestLicenseMatrix.test_key_fallback) ... ok
+test_normalization_case_whitespace (test_license_gate.TestLicenseMatrix.test_normalization_case_whitespace) ... ok
+test_allow_permits_actions (test_license_gate.TestZeroCodeActionsOnUnlicensed.test_allow_permits_actions) ... ok
+test_every_code_action_blocked_when_flagged (test_license_gate.TestZeroCodeActionsOnUnlicensed.test_every_code_action_blocked_when_flagged) ... ok
+test_every_code_action_blocked_when_unlicensed (test_license_gate.TestZeroCodeActionsOnUnlicensed.test_every_code_action_blocked_when_unlicensed) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.001s
+
+OK

@@ -1,0 +1,5 @@
+=== MP-B4 snippet ===
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    from impl.license_gate.license_gate import resolve_license, LicenseState
+ModuleNotFoundError: No module named 'impl.license_gate'

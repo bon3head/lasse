@@ -1,0 +1,21 @@
+=== swipe export inventory ===
+FILE /workspace/paper-swipe/mvp/meta-ai-v0/impl/swipe-ui/src/SwipeDeck.js
+11:export class SwipeDeck {
+FILE /workspace/paper-swipe/mvp/meta-ai-v0/impl/swipe-ui/src/accessibility.js
+4:export const KEY_MAP = Object.freeze({
+11:export function announce(msg) {
+16:export function prefersReducedMotion() {
+FILE /workspace/paper-swipe/mvp/meta-ai-v0/impl/swipe-ui/src/designTokens.js
+5:export const tokens = Object.freeze({
+15:export const HARD_DOM_CAP_REEXPORT = 30;
+FILE /workspace/paper-swipe/mvp/meta-ai-v0/impl/swipe-ui/src/gestures.js
+8:export const GESTURE_MAP = Object.freeze({
+17:export function classifyGesture(dx, dy, velocity, dtMs) {
+24:export function isValidSwipe(dir) {
+FILE /workspace/paper-swipe/mvp/meta-ai-v0/impl/swipe-ui/src/index.js
+1:export * from './SwipeDeck.js';
+2:export * from './virtualization.js';
+3:export * from './gestures.js';
+FILE /workspace/paper-swipe/mvp/meta-ai-v0/impl/swipe-ui/src/virtualization.js
+8:export const HARD_DOM_CAP = 30;
+11:export class VirtualizedDeck {

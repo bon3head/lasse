@@ -1,0 +1,24 @@
+=== recommender from own dir ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.1.1, pluggy-1.6.0 -- /workspace/.venv-lasse/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/paper-swipe/mvp/meta-ai-v0/impl/recommender
+plugins: platformdirs-4.13.0
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_recommender.py __________________
+ImportError while importing test module '/workspace/paper-swipe/mvp/meta-ai-v0/impl/recommender/tests/test_recommender.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_recommender.py:25: in <module>
+    from impl.recommender.evaluation import evaluate
+E   ModuleNotFoundError: No module named 'impl'
+=========================== short test summary info ============================
+ERROR tests/test_recommender.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.21s ===============================
+REC_OWN_EXIT:0

@@ -1,0 +1,1 @@
+license-gate contains __init__.py but is not a valid Python package name

@@ -1,0 +1,256 @@
+=== Hardcoded / fixture / mock / live-API indicators ===
+
+FILE: license-gate/README.md
+  [arxiv URL] L93: - arXiv API user's manual — https://info.arxiv.org/help/api/user-manual.html
+  [S2 API] L96: - Semantic Scholar Academic Graph API — https://api.semanticscholar.org/api-docs/
+  [GitHub API] L47: "https://api.github.com/repos/owner/repo",
+  [OpenAlex] L97: - OpenAlex API — https://docs.openalex.org/
+  [HTTP client call] L46: payload = requests.get(
+
+FILE: license-gate/license_gate.py
+  [arxiv URL] L21: https://info.arxiv.org/help/api/user-manual.html
+  [arxiv URL] L44: # https://info.arxiv.org/help/api/user-manual.html
+  [arxiv URL] L45: "arxiv": "https://info.arxiv.org/help/api/user-manual.html",
+  [S2 API] L27: https://api.semanticscholar.org/api-docs/
+  [S2 API] L56: # https://api.semanticscholar.org/api-docs/
+  [S2 API] L57: "semantic_scholar": "https://api.semanticscholar.org/api-docs/",
+  [OpenAlex] L29: https://docs.openalex.org/
+  [OpenAlex] L59: # https://docs.openalex.org/
+  [OpenAlex] L60: "openalex": "https://docs.openalex.org/",
+  [star/citation fields] L58: # Second enrichment source for citation signals.
+
+FILE: poller/README.md
+  [arxiv URL] L9: - arXiv API User's Manual — https://info.arxiv.org/help/api/user-manual.html
+  [S2 API] L10: - Semantic Scholar Academic Graph API — https://api.semanticscholar.org/api-docs/
+  [S2 API] L19: | `enrichment.py` | `SemanticScholarClient`: batch enrichment, 500 IDs/call, 95% coverage gate |
+  [S2 API] L35: from enrichment import SemanticScholarClient, coverage_report, passes_coverage_gate
+  [S2 API] L40: client = SemanticScholarClient()
+  [OpenAlex] L12: - OpenAlex (downstream enrichment, not yet implemented) — https://docs.openalex.org/
+  [fixture path] L22: | `fixtures/sample_atom.xml` | Recorded Atom feed spanning all five categories |
+  [fixture path] L22: | `fixtures/sample_atom.xml` | Recorded Atom feed spanning all five categories |
+  [fixture path] L67: | MP-B1 | arXiv poller retrieves across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML | `tests/test_poller.py::TestAtomParser::tes
+  [fixture path] L67: | MP-B1 | arXiv poller retrieves across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML | `tests/test_poller.py::TestAtomParser::tes
+  [mock/fake keyword] L22: | `fixtures/sample_atom.xml` | Recorded Atom feed spanning all five categories |
+  [mock/fake keyword] L67: | MP-B1 | arXiv poller retrieves across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML | `tests/test_poller.py::TestAtomParser::tes
+  [arxiv category] L55: `cs.LG, cs.CL, cs.CV, cs.AI, stat.ML` (primary or cross-listed).
+  [arxiv category] L55: `cs.LG, cs.CL, cs.CV, cs.AI, stat.ML` (primary or cross-listed).
+  [arxiv category] L55: `cs.LG, cs.CL, cs.CV, cs.AI, stat.ML` (primary or cross-listed).
+  [arxiv category] L55: `cs.LG, cs.CL, cs.CV, cs.AI, stat.ML` (primary or cross-listed).
+  [arxiv category] L55: `cs.LG, cs.CL, cs.CV, cs.AI, stat.ML` (primary or cross-listed).
+  [arxiv category] L67: | MP-B1 | arXiv poller retrieves across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML | `tests/test_poller.py::TestAtomParser::tes
+  [arxiv category] L67: | MP-B1 | arXiv poller retrieves across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML | `tests/test_poller.py::TestAtomParser::tes
+  [arxiv category] L67: | MP-B1 | arXiv poller retrieves across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML | `tests/test_poller.py::TestAtomParser::tes
+  [arxiv category] L67: | MP-B1 | arXiv poller retrieves across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML | `tests/test_poller.py::TestAtomParser::tes
+  [arxiv category] L67: | MP-B1 | arXiv poller retrieves across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML | `tests/test_poller.py::TestAtomParser::tes
+
+FILE: poller/enrichment.py
+  [S2 API] L8: - Semantic Scholar Academic Graph API: https://api.semanticscholar.org/api-docs/
+  [S2 API] L23: # Batch paper endpoint. Docs: https://api.semanticscholar.org/api-docs/
+  [S2 API] L24: S2_BATCH_URL = "https://api.semanticscholar.org/graph/v1/paper/batch"
+  [S2 API] L31: # https://api.semanticscholar.org/api-docs/
+  [S2 API] L72: class SemanticScholarClient:
+  [S2 API] L90: # https://api.semanticscholar.org/api-docs/
+  [HTTP client call] L19: import urllib.request
+  [HTTP client call] L58: req = urllib.request.Request(
+  [HTTP client call] L64: with urllib.request.urlopen(req, timeout=timeout) as resp:
+  [feed/url fetch] L19: import urllib.request
+  [feed/url fetch] L58: req = urllib.request.Request(
+  [feed/url fetch] L64: with urllib.request.urlopen(req, timeout=timeout) as resp:
+  [feed/url fetch] L64: with urllib.request.urlopen(req, timeout=timeout) as resp:
+  [star/citation fields] L3: Takes arXiv IDs from the poller and enriches them with citation counts,
+  [star/citation fields] L4: influential citations, and external IDs (DOI/code links) via the Semantic
+  [star/citation fields] L33: "title,citationCount,influentialCitationCount,externalIds,openAccessPdf,url"
+  [star/citation fields] L33: "title,citationCount,influentialCitationCount,externalIds,openAccessPdf,url"
+  [star/citation fields] L50: citation_count: int = 0
+  [star/citation fields] L51: influential_citation_count: int = 0
+  [star/citation fields] L127: citation_count=record.get("citationCount") or 0,
+  [star/citation fields] L127: citation_count=record.get("citationCount") or 0,
+  [star/citation fields] L128: influential_citation_count=record.get("influentialCitationCount") or 0,
+  [star/citation fields] L128: influential_citation_count=record.get("influentialCitationCount") or 0,
+
+FILE: poller/fixtures/sample_atom.xml
+  [arxiv URL] L2: <feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  [arxiv URL] L4: <id>http://arxiv.org/api/query?search_query=cat:cs.LG</id>
+  [arxiv URL] L6: <id>http://arxiv.org/abs/2401.00001v2</id>
+  [arxiv URL] L17: <link href="http://arxiv.org/abs/2401.00001v2" rel="alternate" type="text/html"/>
+  [arxiv URL] L18: <link title="pdf" href="http://arxiv.org/pdf/2401.00001v2" rel="related" type="application/pdf"/>
+  [arxiv URL] L21: <id>http://arxiv.org/abs/2401.00002v1</id>
+  [arxiv URL] L29: <link href="http://arxiv.org/abs/2401.00002v1" rel="alternate" type="text/html"/>
+  [arxiv URL] L32: <id>http://arxiv.org/abs/2401.00003v1</id>
+  [arxiv URL] L40: <link href="http://arxiv.org/abs/2401.00003v1" rel="alternate" type="text/html"/>
+  [arxiv URL] L43: <id>http://arxiv.org/abs/2401.00004v1</id>
+  [arxiv URL] L51: <link href="http://arxiv.org/abs/2401.00004v1" rel="alternate" type="text/html"/>
+  [arxiv URL] L54: <id>http://arxiv.org/abs/2401.00005v1</id>
+  [arxiv URL] L62: <link href="http://arxiv.org/abs/2401.00005v1" rel="alternate" type="text/html"/>
+  [arxiv URL] L65: <id>http://arxiv.org/abs/2401.00001v1</id>
+  [arxiv URL] L74: <link href="http://arxiv.org/abs/2401.00001v1" rel="alternate" type="text/html"/>
+  [arxiv URL] L77: <id>http://arxiv.org/abs/2401.00099v1</id>
+  [arxiv URL] L85: <link href="http://arxiv.org/abs/2401.00099v1" rel="alternate" type="text/html"/>
+  [mock/fake keyword] L3: <title>arXiv query recorded fixture</title>
+  [arxiv category] L4: <id>http://arxiv.org/api/query?search_query=cat:cs.LG</id>
+  [arxiv category] L13: <category term="cs.LG"/>
+  [arxiv category] L14: <category term="stat.ML"/>
+  [arxiv category] L15: <arxiv:primary_category term="cs.LG"/>
+  [arxiv category] L27: <category term="cs.CL"/>
+  [arxiv category] L28: <arxiv:primary_category term="cs.CL"/>
+  [arxiv category] L38: <category term="cs.CV"/>
+  [arxiv category] L39: <arxiv:primary_category term="cs.CV"/>
+  [arxiv category] L49: <category term="cs.AI"/>
+  [arxiv category] L50: <arxiv:primary_category term="cs.AI"/>
+  [arxiv category] L60: <category term="stat.ML"/>
+  [arxiv category] L61: <arxiv:primary_category term="stat.ML"/>
+  [arxiv category] L72: <category term="cs.LG"/>
+  [arxiv category] L73: <arxiv:primary_category term="cs.LG"/>
+
+FILE: poller/poller.py
+  [arxiv URL] L8: - arXiv API User's Manual: https://info.arxiv.org/help/api/user-manual.html
+  [arxiv URL] L29: # https. https://info.arxiv.org/help/api/user-manual.html
+  [arxiv URL] L30: ARXIV_API_URL = "https://export.arxiv.org/api/query"
+  [arxiv URL] L34: # the service. https://info.arxiv.org/help/api/user-manual.html
+  [arxiv URL] L36: # https://info.arxiv.org/help/api/user-manual.html
+  [arxiv URL] L53: ARXIV_NS = "{http://arxiv.org/schemas/atom}"
+  [arxiv URL] L56: # http://arxiv.org/abs/2401.12345v2
+  [arxiv URL] L90: https://info.arxiv.org/help/api/user-manual.html
+  [arxiv URL] L221: # https://info.arxiv.org/help/api/user-manual.html
+  [arxiv URL] L245: # https://info.arxiv.org/help/api/user-manual.html
+  [S2 API] L9: - Semantic Scholar Academic Graph API: https://api.semanticscholar.org/api-docs/
+  [HTTP client call] L19: import urllib.request
+  [HTTP client call] L197: req = urllib.request.Request(url, headers={"User-Agent": "paper-swipe-poller/0.1"})
+  [HTTP client call] L198: with urllib.request.urlopen(req, timeout=timeout) as resp:
+  [feed/url fetch] L18: import urllib.parse
+  [feed/url fetch] L19: import urllib.request
+  [feed/url fetch] L197: req = urllib.request.Request(url, headers={"User-Agent": "paper-swipe-poller/0.1"})
+  [feed/url fetch] L198: with urllib.request.urlopen(req, timeout=timeout) as resp:
+  [feed/url fetch] L198: with urllib.request.urlopen(req, timeout=timeout) as resp:
+  [feed/url fetch] L251: return ARXIV_API_URL + "?" + urllib.parse.urlencode(params)
+  [arxiv category] L41: TARGET_CATEGORIES = ("cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML")
+  [arxiv category] L41: TARGET_CATEGORIES = ("cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML")
+  [arxiv category] L41: TARGET_CATEGORIES = ("cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML")
+  [arxiv category] L41: TARGET_CATEGORIES = ("cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML")
+  [arxiv category] L41: TARGET_CATEGORIES = ("cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML")
+
+FILE: poller/rate_limits.py
+  [arxiv URL] L6: https://info.arxiv.org/help/api/user-manual.html
+  [S2 API] L13: https://api.semanticscholar.org/api-docs/
+  [mock/fake keyword] L36: # GitHub caps search at 1,000 results per query (4,000 repos scanned).
+
+FILE: poller/tests/test_enrichment.py
+  [S2 API] L15: SemanticScholarClient,
+  [S2 API] L57: client = SemanticScholarClient(
+  [S2 API] L72: client = SemanticScholarClient(post=post, sleeper=lambda s: None)
+  [S2 API] L78: client = SemanticScholarClient(
+  [S2 API] L88: client = SemanticScholarClient(
+  [S2 API] L99: client = SemanticScholarClient(
+  [S2 API] L110: client = SemanticScholarClient(
+  [S2 API] L120: client = SemanticScholarClient(
+  [star/citation fields] L40: "citationCount": 10,
+  [star/citation fields] L41: "influentialCitationCount": 2,
+  [star/citation fields] L92: self.assertEqual(e.citation_count, 10)
+  [star/citation fields] L93: self.assertEqual(e.influential_citation_count, 2)
+  [mock/fake keyword] L22: """Fake S2 batch POST. Records batch sizes; can fail or omit records."""
+
+FILE: poller/tests/test_poller.py
+  [arxiv URL] L73: self.assertEqual(p.pdf_url, "http://arxiv.org/pdf/2401.00001v2")
+  [fixture path] L24: "fixtures", "sample_atom.xml")
+  [mock/fake keyword] L3: MP-B1: breadth across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML (recorded fixture).
+  [mock/fake keyword] L23: FIXTURE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+  [mock/fake keyword] L24: "fixtures", "sample_atom.xml")
+  [mock/fake keyword] L31: class FakeClock:
+  [mock/fake keyword] L44: def load_fixture():
+  [mock/fake keyword] L45: with open(FIXTURE, "rb") as fh:
+  [mock/fake keyword] L62: papers = parse_atom_feed(load_fixture())
+  [mock/fake keyword] L66: papers = parse_atom_feed(load_fixture())
+  [mock/fake keyword] L78: papers = parse_atom_feed(load_fixture())
+  [mock/fake keyword] L102: papers = parse_atom_feed(load_fixture())
+  [mock/fake keyword] L112: papers = parse_atom_feed(load_fixture())
+  [mock/fake keyword] L120: papers = parse_atom_feed(load_fixture())
+  [mock/fake keyword] L130: fc = FakeClock()
+  [mock/fake keyword] L146: fc = FakeClock()
+  [mock/fake keyword] L156: fc = FakeClock()
+  [mock/fake keyword] L157: feed = load_fixture()
+  [mock/fake keyword] L170: fc = FakeClock()
+  [mock/fake keyword] L180: fc = FakeClock()
+  [mock/fake keyword] L181: feed = load_fixture()
+  [arxiv category] L3: MP-B1: breadth across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML (recorded fixture).
+  [arxiv category] L3: MP-B1: breadth across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML (recorded fixture).
+  [arxiv category] L3: MP-B1: breadth across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML (recorded fixture).
+  [arxiv category] L3: MP-B1: breadth across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML (recorded fixture).
+  [arxiv category] L3: MP-B1: breadth across cs.LG, cs.CL, cs.CV, cs.AI, stat.ML (recorded fixture).
+  [arxiv category] L52: for cat in ("cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML"):
+  [arxiv category] L52: for cat in ("cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML"):
+  [arxiv category] L52: for cat in ("cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML"):
+  [arxiv category] L52: for cat in ("cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML"):
+  [arxiv category] L52: for cat in ("cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML"):
+  [arxiv category] L57: {"cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML"})
+  [arxiv category] L57: {"cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML"})
+  [arxiv category] L57: {"cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML"})
+  [arxiv category] L57: {"cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML"})
+  [arxiv category] L57: {"cs.LG", "cs.CL", "cs.CV", "cs.AI", "stat.ML"})
+  [arxiv category] L71: self.assertEqual(p.primary_category, "cs.LG")
+  [arxiv category] L72: self.assertIn("stat.ML", p.categories)
+
+FILE: poller/tests/test_rate_limits.py
+  [mock/fake keyword] L17: class FakeClock:
+  [mock/fake keyword] L39: fc = FakeClock()
+  [mock/fake keyword] L47: fc = FakeClock()
+
+FILE: recommender/README.md
+  [arxiv URL] L91: - arXiv API user manual: https://info.arxiv.org/help/api/user-manual.html
+  [S2 API] L93: - Semantic Scholar Academic Graph API: https://api.semanticscholar.org/api-docs/
+  [star/citation fields] L20: citation-velocity + GitHub-star-velocity blend (`cold_start_rank`).
+  [star/citation fields] L85: | MP-D3 | cold start ranks recent papers by citation/star velocity with zero history | `cold_start_rank` + `test_cold_st
+  [star/citation fields] L86: | MP-D4 | detail exposes abstract, key results, code link, license, citation velocity | `get_paper_detail` + `test_get_p
+  [mock/fake keyword] L21: 5. **Evaluation** — `evaluation.py` builds a synthetic two-topic corpus
+  [mock/fake keyword] L36: ├── evaluation.py          # synthetic offline eval reporting precision@10 (MP-D1)
+  [mock/fake keyword] L102: - Synthetic evaluation is a gate, not a guarantee: rerun on real held-out
+
+FILE: recommender/evaluation.py
+  [arxiv URL] L17: https://info.arxiv.org/help/api/user-manual.html
+  [star/citation fields] L6: (citation/star velocity) is uncorrelated with — actually slightly
+  [star/citation fields] L84: # Citation/star velocity: mostly uncorrelated with relevance, with a
+  [star/citation fields] L96: citation_velocity=max(0.0, cit),
+  [mock/fake keyword] L4: Builds a synthetic corpus with a fixed seed where relevance is topical
+  [mock/fake keyword] L16: - arXiv API (source of synthetic paper fields):
+  [mock/fake keyword] L69: def build_synthetic_corpus(seed: int = SEED) -> tuple[list[Paper], set[str]]:
+  [mock/fake keyword] L100: key_results="synthetic key results",
+  [mock/fake keyword] L109: papers, relevant = build_synthetic_corpus(seed)
+
+FILE: recommender/recommender.py
+  [arxiv URL] L12: - arXiv API: https://info.arxiv.org/help/api/user-manual.html
+  [arxiv URL] L61: (https://info.arxiv.org/help/api/user-manual.html) and enriches them
+  [S2 API] L14: - Semantic Scholar Academic Graph API: https://api.semanticscholar.org/api-docs/
+  [S2 API] L63: (https://api.semanticscholar.org/api-docs/) and stars/license via
+  [S2 API] L373: https://api.semanticscholar.org/api-docs/) and GitHub star velocity
+  [star/citation fields] L62: with citation counts via Semantic Scholar
+  [star/citation fields] L75: citation_velocity: float = 0.0
+  [star/citation fields] L358: return w_cit * p.citation_velocity + w_star * p.star_velocity
+  [star/citation fields] L365: w_citation: float = 0.5,
+  [star/citation fields] L372: ranked by a blend of citation velocity (Semantic Scholar,
+  [star/citation fields] L378: scored = [(p, _velocity_score(p, w_citation, w_star)) for p in recent]
+  [star/citation fields] L386: w_citation: float = 0.5,
+  [star/citation fields] L394: scored = [(p, _velocity_score(p, w_citation, w_star)) for p in papers]
+  [star/citation fields] L405: Exposes abstract, key results, code link, license, and citation
+  [star/citation fields] L416: "citation_velocity": p.citation_velocity,
+  [star/citation fields] L416: "citation_velocity": p.citation_velocity,
+
+FILE: recommender/tests/test_recommender.py
+  [star/citation fields] L9: license, and citation velocity.
+  [star/citation fields] L148: citation_velocity=10.0, star_velocity=5.0),
+  [star/citation fields] L150: citation_velocity=1.0, star_velocity=1.0),
+  [star/citation fields] L152: citation_velocity=999.0, star_velocity=999.0),  # stale: excluded
+  [star/citation fields] L182: citation_velocity=4.2,
+  [star/citation fields] L185: for required in ("abstract", "key_results", "code_link", "license", "citation_velocity"):
+  [star/citation fields] L190: assert detail["citation_velocity"] == 4.2
+
+FILE: swipe-ui/src/types.ts
+  [star/citation fields] L34: /** Citations-per-day velocity from Semantic Scholar / OpenAlex enrichment. */
+  [star/citation fields] L35: citationVelocity?: number;
+  [arxiv category] L28: /** arXiv categories, e.g. ["cs.LG", "cs.CL"]. */
+  [arxiv category] L28: /** arXiv categories, e.g. ["cs.LG", "cs.CL"]. */
+
+FILE: swipe-ui/tests/run-tests.js
+  [sample paper title] L55: title: `Paper ${i}: Attention Is All You Need (revisited ${i})`,
+  [arxiv category] L59: categories: ['cs.LG'],
+
+=== Swipe UI backend wiring check ===
+Done scan.

@@ -1,0 +1,2 @@
+=== MP-D2 snippet ===
+PASS MP-D2

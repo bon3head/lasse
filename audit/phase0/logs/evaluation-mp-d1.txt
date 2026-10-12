@@ -1,0 +1,32 @@
+=== Recommender v1 offline evaluation (MP-D1) - multi-seed ===
+--- seed 42 ---
+seed: 42
+k: 10
+n_papers: 200
+n_train_likes: 20
+n_held_out: 80
+precision@k_recommender: 1.0
+precision@k_baseline: 0.1
+relative_lift: 9.0
+passes_MP-D1: True
+--- seed 7 ---
+seed: 7
+k: 10
+n_papers: 200
+n_train_likes: 20
+n_held_out: 80
+precision@k_recommender: 1.0
+precision@k_baseline: 0.4
+relative_lift: 1.5
+passes_MP-D1: True
+--- seed 123 ---
+seed: 123
+k: 10
+n_papers: 200
+n_train_likes: 20
+n_held_out: 80
+precision@k_recommender: 1.0
+precision@k_baseline: 0.1
+relative_lift: 9.0
+passes_MP-D1: True
+PASS: MP-D1 satisfied on all 3 seeds.

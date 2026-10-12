@@ -1,0 +1,3 @@
+=== MP-Q3 snippet ===
+PASS MP-Q3
+EXIT:0

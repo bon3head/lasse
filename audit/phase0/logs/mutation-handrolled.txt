@@ -1,0 +1,30 @@
+=== LICENSE GATE MUTANTS ===
+[KILLED] LG1_skip_allow: Disable ALLOW branch | 15 failed, 15 passed, 20 subtests passed in 0.02s
+[KILLED] LG2_skip_flag: Disable FLAG branch | 8 failed, 17 passed, 25 subtests passed in 0.05s
+[KILLED] LG3_default_allow: Default BLOCK -> ALLOW in resolve_state | 6 failed, 19 passed, 25 subtests passed in 0.02s
+[KILLED] LG4_flag_allows_all: FLAG grants all code actions | 6 failed, 19 passed, 25 subtests passed in 0.02s
+[KILLED] LG5_block_allows_all: BLOCK grants all code actions | 7 failed, 18 passed, 25 subtests passed in 0.03s
+
+=== LICENSE GATE BASELINE (unmutated scratch) ===
+[SURVIVED] LG0_baseline: Baseline control (should SURVIVE = tests pass) | 20 passed, 30 subtests passed in 0.02s
+
+=== RECOMMENDER MUTANTS ===
+[KILLED] RC1_save_weight_tiny: save weight 2.0 -> 0.05 | 3 failed, 10 passed in 0.86s
+[KILLED] RC2_dislike_positive: dislike -1.0 -> +1.0 | 2 failed, 11 passed in 0.84s
+[SURVIVED] RC3_alpha_zero: HybridRanker alpha default 0.7 -> 0.0 | 13 passed in 0.78s
+[KILLED] RC4_cosine_negate: CosineRanker.score returns negated similarity | 3 failed, 10 passed in 0.78s
+[PATTERN MISS] RC5_skip_updates: trying fuzzy...
+[SKIP] RC5_skip_updates: pattern not found
+RC5 context: 'weight = SIGNAL_WEIGHTS[signal]\n        if weight == 0.0:\n            # Skip: ambiguous, absence is not dislike (spec 3.2). No update.\n            self.history.append((paper_id, signal, weight))\n            return\n        vec = np.'
+
+=== MUTATION SUMMARY ===
+applied=9 killed=8 survived=1
+mutation_score=88.89%
+  SURVIVED: recommender/RC3_alpha_zero — HybridRanker alpha default 0.7 -> 0.0 | 13 passed in 0.78s
+  BASELINE: SURVIVED (expect SURVIVED) | 20 passed, 30 subtests passed in 0.02s
+[SURVIVED] RC5_skip_always_updates: Remove skip/zero-weight early return | 13 passed in 0.78s
+[SURVIVED] RC6_blend_swap: Swap cosine/SVM blend coefficients | 13 passed in 0.80s
+
+Revised applied count note: original 9 applied (1 skip RC5) + RC5/RC6 replacements
+Final score with RC5+RC6 replacing skipped RC5:
+Prior: 8 killed / 9 applied (RC3 survived); plus RC5/RC6 results above
