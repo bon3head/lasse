@@ -29,14 +29,14 @@
       123
     ],
     "qa_replay_summary_sha256": {
-      "42": "4398a503a441c6d3d2a08845e552b4c2687ae0e5140351339fd1de16e4d30735",
-      "7": "50382db507bdf3c0de2bc75504e3ce6e4cbb3c90df92ea3f499ac9823861481d",
-      "123": "1f3b9f6d7e72f363a8e6db5d1dfeea0144cd1ea34f9e84291953985276f6a89d"
+      "42": "ac9a9eaad06d9f95f7ab15e4797c587c76fe888a31d22a0460a46a5c3236b510",
+      "7": "91bd4afc1ed624811fbd329d0c8abc4a55dc551e32a2eede1318ae07858a70f2",
+      "123": "416b667c8e08316461b91c152fa4b5edd3e212e12be267c5779650a1717c5d1f"
     },
-    "full_sweep_summary_sha256": "df844940f4b1ad8dc302031ebd7f4fad706746f34d534fb43f599cfe1478c844",
+    "full_sweep_summary_sha256": "0eb7452f674939793ba0b262b91aa1cc1a344e2d1c3371735fa12171c2e90a6d",
     "aggregate": {
-      "coverage": 0.4387755102040816,
-      "diversity": 0.20860604525498141,
+      "coverage": 0.43265306122448977,
+      "diversity": 0.20562985477879098,
       "collapse_round": 1,
       "ndcg_at_8": {
         "mean": 1.0,
@@ -95,6 +95,6 @@
     }
   ],
   "ci_output_sha256": "10edf57a228a293fc281f498351233a637d519778ccf4768e084fd688f47e1f4",
-  "head_sha": "4eeac3948b9cc163262e3b8a7f913a587106fbf4",
+  "head_sha": "9312d4171da3e85cad1cff822712597d784bb9ed",
   "branch": "cursor/u2b2-simulation-9c1a"
 }
