@@ -26,17 +26,24 @@ function el(tag, className, text) {
 }
 
 function codeRow(card) {
+  const view = Feed.codeView(card);
   const row = el('div', 'code');
-  if (!Feed.hasCode(card)) {
-    row.append(el('span', 'chip nocode', 'No code linked'));
+  if (view.noCodeFlag) {
+    row.append(el('span', 'chip nocode', view.noCodeFlag));
     return row;
   }
-  row.append(el('span', `chip ${card.license.state}`, card.license.chip.label));
-  const link = el('a', '', card.repo);
-  link.href = card.code_url;
+  const link = el('a', '', view.repo);
+  link.href = view.url;
   link.target = '_blank';
   link.rel = 'noopener';
-  row.append(link);
+  row.append(el('span', `chip ${view.chip.state}`, view.chip.label), link);
+  for (const action of view.copyActions) {
+    const button = el('button', 'copy', action.label);
+    button.type = 'button';
+    button.addEventListener('click', () => navigator.clipboard.writeText(action.text));
+    row.append(button);
+  }
+  if (view.notice) row.append(el('p', 'notice', view.notice));
   return row;
 }
 
@@ -125,7 +132,7 @@ async function loadPage() {
 
 deckEl.addEventListener('pointerdown', (e) => {
   const node = e.target.closest('.card');
-  if (e.target.closest('a') || !node || !deck.pointerDown(node.dataset.id, e.clientX, e.clientY, e.timeStamp)) return;
+  if (e.target.closest('a, button') || !node || !deck.pointerDown(node.dataset.id, e.clientX, e.clientY, e.timeStamp)) return;
   node.setPointerCapture(e.pointerId);
 });
 deckEl.addEventListener('pointermove', (e) => deck.pointerMove(e.clientX, e.clientY, e.timeStamp));

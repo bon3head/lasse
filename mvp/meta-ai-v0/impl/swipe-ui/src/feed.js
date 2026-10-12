@@ -12,6 +12,22 @@ export class Feed {
     return !Feed.hasCode(card) || (card.license != null && card.license.state !== 'block');
   }
 
+  // What a card may show about its code: the gate chip, the clean-room notice, and copy actions.
+  static codeView(card) {
+    if (!Feed.hasCode(card)) return { noCodeFlag: 'No code linked', chip: null, notice: null, copyActions: [] };
+    const { license } = card;
+    return {
+      noCodeFlag: null,
+      chip: { label: license.chip.label, state: license.state },
+      repo: card.repo,
+      url: card.code_url,
+      notice: license.clean_room_notice_required
+        ? `Clean-room only: ${license.license_name} is copyleft. Do not copy code from ${card.repo} into proprietary code; use it as a dependency or reimplement from the paper.`
+        : null,
+      copyActions: license.code_actions_enabled ? [{ label: 'Copy clone command', text: `git clone ${card.code_url}.git` }] : [],
+    };
+  }
+
   static toDeckCards(apiCards) {
     return apiCards.filter(Feed.passesLicense).map((card) => ({ ...card, id: card.arxiv_id }));
   }
