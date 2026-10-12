@@ -1,4 +1,4 @@
-# Lassë Phase 1 build plan (v1.1, executes as Phase 2)
+# Lassë Phase 1 build plan (v1.2, executes as Phase 2)
 Inputs (sha256): FINDINGS.md 550dcfaaa7ae0da3a2e8c63920133508443435b37edd0624960dca425978d5d1 | SCOPE.md c1f2abc3fecab590d782b2424133849b4b1fd2f78a5637bc0b2ef11b9562f5e9 | RECSYS_SPEC.md c130b9187177fa931df862dbb77a33e930af16f2ac4b51f1c92f35e8c7223284 | ROLES.md 2adf90e649e283ab346b681dd36c9f9a43ec4cf8630ac8a53890d504554a3a63
 Supervisor: Lingxi (ROLES #2). Reviewer: Verdict (#6). Gate: Plan Auditor (#5). Merge: Justin only.
 
@@ -14,7 +14,7 @@ Every test has a behavioral assert; no print-only tests; hash-confirm on each ha
 
 ## Kill criteria
 Budgets per unit (one cloud-agent run each, wall clock): U1 30 min, U2 90 min, U3 120 min, U4 120 min, U5 45 min. "2x budget" means 2x these.
-Any unit: 3 failed iterations or 2x token budget -> stop, return to orchestrator, no pivot without Plan Auditor PASS. Scope additions outside SCOPE.md -> rejected. Cut items (#4 multi-artifact gate, #10 full a11y) stay cut.
+Any unit: 3 failed iterations or 2x budget -> stop, return to orchestrator, no pivot without Plan Auditor PASS. Scope additions outside SCOPE.md -> rejected. Cut items (#4 multi-artifact gate, #10 full a11y) stay cut.
 
 ## Open, not blocking
 Save weight 2.0 vs brief +3 kept at 2.0. epsilon, half-life untuned until offline replay.
@@ -22,5 +22,5 @@ Save weight 2.0 vs brief +3 kept at 2.0. epsilon, half-life untuned until offlin
 ## v1.2 fold-in: META_CLAIMS.md (a923c0e834ab1204a597481d71de6c12c29f435f4242428326094b7e6bfda1c9), U3 only
 - Seed papers come from the canonical IDs in META_CLAIMS. Papers with no arXiv ID (AlphaFold 3, Sora) go through a non-arXiv source path or get dropped; no seed is fabricated.
 - Repo links are resolved live and follow redirects (Qwen2.5 to Qwen3, SWE-bench org move). Stored links are never trusted. A paper with no official code is marked NO_CODE, not linked.
-- Rate limiter must-pass: arXiv delay >= 3.0s, tested with max(d, 3.0) semantics; S2 batch <= 500; GitHub search 30/min and code search 10/min, both with auth, with separate counters.
+- Rate limiter must-pass: arXiv delay >= 3.0s, tested with max(d, 3.0) semantics; S2 batch <= 500; GitHub search 30/min and code search 10/min, both with auth, with separate counters. Issues semantic/hybrid search, if called, gets its own 10/min counter.
 - The 9 claims listed as banned in META_CLAIMS stay out of code, docs and specs.
