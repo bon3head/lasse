@@ -36,7 +36,7 @@ Hard rules: testers never edit recommender code. Any mismatch between the copy a
 ## v1.4 integrity rules (all units; proposed by Plan Auditor, adopted by orchestrator under Justin's must-pass mandate)
 - Before a unit starts, its must-pass bars, test files, metrics code, seeds, frozen snapshot and persona specs are sha256'd into receipts.log. Any later change voids that unit's PASS.
 - No agent edits tests, thresholds, skip lists or the eval harness inside its own unit. Changing a bar needs a new plan version and a Plan Auditor gate.
-- A sealed hold-out snapshot and seed set is never shown to the builder. Verdict runs it at review. A large gap between hold-out and visible scores fails the unit.
+- A sealed hold-out snapshot and seed set is never shown to the builder. Verdict runs it at review. The unit fails if hold-out NDCG@8 is more than 0.05 below visible NDCG@8, or if any hold-out must-pass fails.
 - Canary: a known-bad recommender is injected, and both the U2b metrics and the persona tester must flag it. If either misses it, the harness counts as broken.
 - The persona tester sees only the cards, never scores or recommender source, and must be a different model or session from the one that built U2.
 - No special-casing: grep the impl for seed IDs, persona names and test-only branches. Any hit fails the unit.

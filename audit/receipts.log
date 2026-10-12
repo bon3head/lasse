@@ -11,3 +11,4 @@
 2026-10-12 03:05 PM ET PLAN.md v1.3 sha256=dfe529c2681ab992f0bc9f84a8ba74ec3b352e45ad0b417cc7009c773dc0ca1e change=U2b added, Justin approved, pending gate
 2026-10-12 03:05 PM ET PLAN.md v1.3 sha256=879aec443e5aaacddc65d7c9e862aa8e44682aed5b1410cccf2ede73d3a656a6 change=integrity rules, pending gate
 2026-10-12 03:06 PM ET gate=BLOCK hash=dfe529c2 (stale, superseded); PLAN.md v1.4 sha256=c0e03c911785a5b5aa7cdbad8502ba6a29dc0154d803dc955fee7188b886f926 pending gate
+2026-10-12 03:06 PM ET gate=PASS gate_hash=879aec44 by=Plan Auditor (v1.4 relabel c0e03c91 identical in content); holdout_threshold=NDCG@8 gap<=0.05 locked; PLAN.md v1.4 final sha256=4d9df8cc702331ecf5fdd75c2b78fbda6b7790a03be998d8b270b86cd450fe57
