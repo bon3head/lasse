@@ -32,6 +32,8 @@ Checked 2026-10-12 against Cursor public docs. Sources (fetch times ET):
 - Max runtime: UNKNOWN. Long-running mode was removed from the web, so web-started agents run in standard mode [S, release-notes]. The standard-mode time limit isn't documented.
 
 ## 3. Per-unit table
+**INERT until Justin approves:** every USD figure in this doc (per-unit $ caps and the $60 ceiling) and every minute budget (including U2's 90 min) is INERT until Justin approves.
+
 Usage cap: when a unit hits its minute budget, the kill rule (§4) applies. The USD figure is a PROPOSED per-unit spend cap.
 
 | Unit | Tier | Model id | Why | Budget (min / USD) | Max parallel |
@@ -53,15 +55,17 @@ Order: U1 → U2 → {U3 ∥ U2b.1} → {U3/U4 ∥ U2b.2 ∥ U2b.3} → U2b.5 af
 
 ## 4. Promotion and demotion triggers (plan v1.16)
 - Promote on 2 Verdict FAILs, or on 1 FAIL plus a data regression.
+- Log the resolved model id string on every dispatch.
 - Ladder: cheap → mid (claude-sonnet-5-5 high) → strong (claude-opus-5-5).
 - Before swapping, log the swap and the trigger hashes (the failing Verdict output and the regression evidence).
 - The promoted agent only finishes or triages. It brings no helper agents, and Verdict stays the only confirmer.
 - After the promoted step, demote back to the unit's base tier with a `fleet-handoff/1.0` packet.
 - Kill rule: 3 iterations or 2x budget, whichever comes first. Counters never reset across promotions or demotions.
-- Stall (PROPOSED): no commit or push for 20 min, OR the same failing command repeated 3 times. A stall counts as one FAIL for promotion.
+- Stall (PROPOSED): no commit or push for 20 min, OR the same failing command repeated 3 times. ~~A stall counts as one FAIL for promotion.~~ A stall is logged, Justin is notified, and the work queues FIFO; it gets NO promotion credit.
 
 ## 5. Hard ceilings
-- Concurrent agents: min(3, Cursor's documented limit) = 3. The docs give no numeric cap [C], so 3 governs.
-- Total build ceiling (PROPOSED): $60 of usage across all units, about the sum of the §3 caps plus promotion headroom. Rationale: Opus 5.5 at $4/$20 per M tokens [M] means about 1M output tokens ≈ $20. [M] puts daily Agent users at $60–$100/mo total. Actual token counts per unit: UNKNOWN, so this is a guardrail, not an estimate.
+- Concurrent agents: min(3, Cursor's documented limit) = 3. The docs give no numeric cap [C], so 3 governs. When it's hit, queue new work FIFO.
+- Total build ceiling (PROPOSED, INERT until Justin approves): $60 of usage across all units, about the sum of the §3 caps plus promotion headroom. Rationale: Opus 5.5 at $4/$20 per M tokens [M] means about 1M output tokens ≈ $20. [M] puts daily Agent users at $60–$100/mo total. Actual token counts per unit: UNKNOWN, so this is a guardrail, not an estimate.
 - Also set the Cursor Cloud Agents spend limit [C] at or below the ceiling. Exact value: Justin's choice.
 - When any ceiling is hit, queue the pending work FIFO and notify Justin. Never silently skip or downgrade a model.
+
