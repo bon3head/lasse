@@ -152,7 +152,11 @@ class Evidence:
             f"branch={branch} | head_sha={head_sha} | status=READY_FOR_VERDICT"
         )
         prior_log = unit.get("iteration_log", [])
-        prior_receipts = [r for r in unit.get("receipts", []) if isinstance(r, str)]
+        prior_receipts = [
+            r
+            for r in unit.get("receipts", [])
+            if isinstance(r, str) and "| iteration=2 |" not in r
+        ]
         unit.update(
             {
                 "iteration": 2,

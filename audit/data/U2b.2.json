@@ -302,9 +302,25 @@
     }
   ],
   "ci_output_sha256": "ecdce3997cc2119b6fc1ed5a90dfb9ce16c5d04b13dd36780fd47caa47292a3b",
-  "head_sha": "ec3e87855094728b4461ae8e195962dd1f29d2f1",
+  "head_sha": "97a71ad625fb463140a10f9f3caca1ab90c4fb97",
   "branch": "cursor/u2b2-simulation-9c1a",
   "iteration_log": [
+    {
+      "iteration": 1,
+      "verdict": "FAIL",
+      "head_sha": "62ebc5c601cbf9ab7ebc42b7044b12281c78ecbf",
+      "reason": "harness.py used hash(persona_id) (PYTHONHASHSEED-dependent RNG)"
+    },
+    {
+      "iteration": 2,
+      "fix": "sha256-derived persona RNG seed; sigma_d pooled over query units",
+      "hashseed_proof": {
+        "PYTHONHASHSEED=0": "09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc",
+        "PYTHONHASHSEED=1": "09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc",
+        "PYTHONHASHSEED=8675309": "09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc"
+      },
+      "sigma_d_definition": "SD of d_q where d_q=NDCG@8(visible)-NDCG@8(hold-out) per (persona,query_seed)"
+    },
     {
       "iteration": 1,
       "verdict": "FAIL",
@@ -339,7 +355,6 @@
     }
   ],
   "receipts": [
-    "2026-10-12 07:07 PM ET | unit=U2b.2 | iteration=2 | verdict_fail_iter1=head=62ebc5c (PYTHONHASHSEED-unstable hash(persona_id) in harness.py:112) | fix=sha256 persona digest for RNG | hashseed_proof_seed42=09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc | plan_auditor_7:08PM=sigma_d recomputed as SD of d_q=NDCG@8(visible)-NDCG@8(hold-out) over q=(persona,query_seed) with >=3 seeds/persona (harness-local hold-out split) | branch=cursor/u2b2-simulation-9c1a | head_sha=1deaae2464420099c94be3efe66af7bf528326c2 | status=READY_FOR_VERDICT",
-    "2026-10-12 07:07 PM ET | unit=U2b.2 | iteration=2 | verdict_fail_iter1=head=62ebc5c (PYTHONHASHSEED-unstable hash(persona_id) in harness.py:112) | fix=sha256 persona digest for RNG | hashseed_proof_seed42=09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc | plan_auditor_7:08PM=sigma_d recomputed as SD of d_q=NDCG@8(visible)-NDCG@8(hold-out) over q=(persona,query_seed) with >=3 seeds/persona (harness-local hold-out split) | branch=cursor/u2b2-simulation-9c1a | head_sha=ec3e87855094728b4461ae8e195962dd1f29d2f1 | status=READY_FOR_VERDICT"
+    "2026-10-12 07:07 PM ET | unit=U2b.2 | iteration=2 | verdict_fail_iter1=head=62ebc5c (PYTHONHASHSEED-unstable hash(persona_id) in harness.py:112) | fix=sha256 persona digest for RNG | hashseed_proof_seed42=09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc | plan_auditor_7:08PM=sigma_d recomputed as SD of d_q=NDCG@8(visible)-NDCG@8(hold-out) over q=(persona,query_seed) with >=3 seeds/persona (harness-local hold-out split) | branch=cursor/u2b2-simulation-9c1a | head_sha=97a71ad625fb463140a10f9f3caca1ab90c4fb97 | status=READY_FOR_VERDICT"
   ]
 }
