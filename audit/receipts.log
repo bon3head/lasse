@@ -19,3 +19,6 @@
 2026-10-12 03:08 PM ET PLAN.md sha256=a4a80f08cb6d7de2029cd0ec85521a35135459b8e1a58b97cac732f7b08f23c6 change=ROLES input hash bump to 1e6258b7 status=pending gate
 2026-10-12 03:08 PM ET gate=PASS gate_hash=a4a80f08cb6d7de2029cd0ec85521a35135459b8e1a58b97cac732f7b08f23c6 by=Plan Auditor (diff from 4d9df8cc: ROLES input hash only, verified on disk)
 2026-10-12 03:09 PM ET JUSTIN: 'All approved. Carry on. Don't forgot the full trajectory' (orchestrator chat). Covers ROLES 1e6258b7 Gate supremacy edit and PLAN a4a80f08. Final deliverable: full-trajectory analysis after U5.
+2026-10-12 03:14 PM ET holdout lasse-v1 sealed sha256=94fb621c103cb7c72556283acaa3a09b93734f9680fa157e7b9833415f44e904 files=5 owner=Verdict location=verdict-private (not in repo) seeds_disjoint_from=42,7,123
+2026-10-12 03:15 PM ET ROLES.md sha256=50b0fa63b4422e89d53ccb1e8b843bb96fc07e122598ffcffe1d86366ad86bc3 change=no-role-duplication, Justin's order, written_by=Plan Auditor
+2026-10-12 03:15 PM ET PLAN.md sha256=6092cfa7d288805a72f7b5e67d2c68b2d353c2722faa0a79f278f523cce03f8c change=ROLES input hash bump only, written_by=Plan Auditor; gate=PASS gate_hash=6092cfa7d288805a72f7b5e67d2c68b2d353c2722faa0a79f278f523cce03f8c by=Plan Auditor

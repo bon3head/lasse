@@ -46,3 +46,11 @@ No agent may override, bypass, pre-empt or work around Plan Auditor (#5). Only J
 4. No unit, build, ship, scrape or pivot starts without a logged Plan Auditor PASS on its exact hash.
 5. Only Justin or Plan Auditor can close or waive a gate.
 6. Breaking any rule stops the work, and the unit returns to Plan Auditor.
+
+## No role duplication (Justin's direct order, Oct 12, 2026, 3:14 PM ET)
+Each duty has exactly one owner. No other agent performs it, signs it off or records it.
+- Plan Auditor (#5): pre-action gate, all PLAN.md edits, and closing a gate. Does not re-run tests or confirm results.
+- Verdict (#6): the only agent that re-runs must-pass checks from a clean checkout, runs the sealed hold-out, and confirms a unit done. Self-reported or builder-reported PASS never counts.
+- Builders and the supervisor (#2) build and report. They don't gate, edit the plan, or confirm their own units.
+- Orchestrator (Grok Bot) enforces this split. Any duty done by a non-owner is void and goes back to its owner.
+- Merge: Justin only.
