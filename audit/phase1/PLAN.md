@@ -122,3 +122,4 @@ U5 runs after U4 and all of U2b. U6 is direction only.
 - Scope: finish or triage only. No bar changes, no new scope, and no extra helper agents.
 - Demote: after the Verdict PASS or the finished triage, the next unit or fix-up returns to its base tier with a handoff packet.
 - The kill rule still holds: 3 iterations or 2x budget per unit in total. Promotion never resets the counter, and Verdict stays the only confirmer.
+- Mid tier (Justin, 4:01 PM ET): Lingxi's Engineer Bot may use a mid-tier model, between composer-2.5 and Opus, for middle-road work. That covers U2b.2, U2b.5, U5 QA triage, small fix-ups, and the first promotion step in place of jumping straight to Opus. The choice of model and the reason for it are logged in receipts. This changes no bars or counters.
