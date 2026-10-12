@@ -4,209 +4,409 @@
     "coverage": 0.4163265306122449,
     "diversity": 0.19794748395812226,
     "ndcg_at_8": {
+      "degenerate_unit_count": 9,
       "mean": 1.0,
+      "non_degenerate_unit_count": 12,
       "per_persona_sigma_d": {
-        "adv_all_save": 0.0,
-        "adv_all_skip": 0.0,
-        "adv_cold_start": 0.0,
+        "adv_all_save": 0.27498509789942455,
         "adv_single_topic": 0.0,
-        "adv_timing_extreme": 0.0,
         "syn_cs_cl": 0.0,
-        "syn_cs_lg": 0.0
+        "syn_cs_lg": 0.13092345988517634
       },
       "query_seeds_per_persona": 3,
+      "query_unit_count": 21,
       "query_units": [
         {
-          "d_q": 0.0,
+          "candidates_after_visible_exclusion": 40,
+          "d_q": -0.1776461331976086,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 9,
+          "eval_visible_positives": 0,
           "holdout_events": 73,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 22,
+          "ndcg_holdout": 0.1776461331976086,
+          "ndcg_visible": 0.0,
           "persona_id": "syn_cs_lg",
+          "query_offset": 0,
           "query_seed": 3215028909,
-          "visible_events": 77
+          "visible_events": 77,
+          "visible_positives": 30
         },
         {
-          "d_q": 0.0,
+          "candidates_after_visible_exclusion": 51,
+          "d_q": -0.4351085316587033,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 15,
+          "eval_visible_positives": 0,
           "holdout_events": 87,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 26,
+          "ndcg_holdout": 0.4351085316587033,
+          "ndcg_visible": 0.0,
           "persona_id": "syn_cs_lg",
+          "query_offset": 1,
           "query_seed": 602289959,
-          "visible_events": 63
+          "visible_events": 63,
+          "visible_positives": 19
         },
         {
-          "d_q": 0.0,
+          "candidates_after_visible_exclusion": 42,
+          "d_q": -0.2650531012930031,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 7,
+          "eval_visible_positives": 0,
           "holdout_events": 78,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 19,
+          "ndcg_holdout": 0.2650531012930031,
+          "ndcg_visible": 0.0,
           "persona_id": "syn_cs_lg",
+          "query_offset": 2,
           "query_seed": 2302830679,
-          "visible_events": 72
+          "visible_events": 72,
+          "visible_positives": 28
         },
         {
+          "candidates_after_visible_exclusion": 46,
           "d_q": 0.0,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 66,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 4,
+          "ndcg_holdout": 0.0,
+          "ndcg_visible": 0.0,
           "persona_id": "syn_cs_cl",
+          "query_offset": 0,
           "query_seed": 1255004612,
-          "visible_events": 78
+          "visible_events": 78,
+          "visible_positives": 4
         },
         {
+          "candidates_after_visible_exclusion": 48,
           "d_q": 0.0,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 70,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 4,
+          "ndcg_holdout": 0.0,
+          "ndcg_visible": 0.0,
           "persona_id": "syn_cs_cl",
+          "query_offset": 1,
           "query_seed": 3599663710,
-          "visible_events": 74
+          "visible_events": 74,
+          "visible_positives": 4
         },
         {
+          "candidates_after_visible_exclusion": 51,
           "d_q": 0.0,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 76,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 4,
+          "ndcg_holdout": 0.0,
+          "ndcg_visible": 0.0,
           "persona_id": "syn_cs_cl",
+          "query_offset": 2,
           "query_seed": 358767732,
-          "visible_events": 68
+          "visible_events": 68,
+          "visible_positives": 4
         },
         {
+          "candidates_after_visible_exclusion": 52,
           "d_q": 0.0,
+          "degenerate": true,
+          "degenerate_reason": [
+            "no_visible_positives",
+            "no_holdout_positives"
+          ],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 72,
+          "holdout_positives": 0,
           "ndcg_holdout": 0.0,
           "ndcg_visible": 0.0,
           "persona_id": "adv_all_skip",
+          "query_offset": 0,
           "query_seed": 1150687856,
-          "visible_events": 78
+          "visible_events": 78,
+          "visible_positives": 0
         },
         {
+          "candidates_after_visible_exclusion": 52,
           "d_q": 0.0,
+          "degenerate": true,
+          "degenerate_reason": [
+            "no_visible_positives",
+            "no_holdout_positives"
+          ],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 74,
+          "holdout_positives": 0,
           "ndcg_holdout": 0.0,
           "ndcg_visible": 0.0,
           "persona_id": "adv_all_skip",
+          "query_offset": 1,
           "query_seed": 1663352501,
-          "visible_events": 76
+          "visible_events": 76,
+          "visible_positives": 0
         },
         {
+          "candidates_after_visible_exclusion": 55,
           "d_q": 0.0,
+          "degenerate": true,
+          "degenerate_reason": [
+            "no_visible_positives",
+            "no_holdout_positives"
+          ],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 68,
+          "holdout_positives": 0,
           "ndcg_holdout": 0.0,
           "ndcg_visible": 0.0,
           "persona_id": "adv_all_skip",
+          "query_offset": 2,
           "query_seed": 3281649855,
-          "visible_events": 82
+          "visible_events": 82,
+          "visible_positives": 0
         },
         {
-          "d_q": 0.0,
+          "candidates_after_visible_exclusion": 50,
+          "d_q": -0.5149030702211514,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 12,
+          "eval_visible_positives": 0,
           "holdout_events": 85,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 24,
+          "ndcg_holdout": 0.5149030702211514,
+          "ndcg_visible": 0.0,
           "persona_id": "adv_all_save",
+          "query_offset": 0,
           "query_seed": 970173714,
-          "visible_events": 65
+          "visible_events": 65,
+          "visible_positives": 20
         },
         {
+          "candidates_after_visible_exclusion": 45,
           "d_q": 0.0,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 7,
+          "eval_visible_positives": 0,
           "holdout_events": 68,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 19,
+          "ndcg_holdout": 0.0,
+          "ndcg_visible": 0.0,
           "persona_id": "adv_all_save",
+          "query_offset": 1,
           "query_seed": 1263997932,
-          "visible_events": 82
+          "visible_events": 82,
+          "visible_positives": 25
         },
         {
-          "d_q": 0.0,
+          "candidates_after_visible_exclusion": 48,
+          "d_q": -0.0901000086523677,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 9,
+          "eval_visible_positives": 0,
           "holdout_events": 69,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 21,
+          "ndcg_holdout": 0.0901000086523677,
+          "ndcg_visible": 0.0,
           "persona_id": "adv_all_save",
+          "query_offset": 2,
           "query_seed": 1996704937,
-          "visible_events": 81
+          "visible_events": 81,
+          "visible_positives": 22
         },
         {
+          "candidates_after_visible_exclusion": 51,
           "d_q": 0.0,
+          "degenerate": true,
+          "degenerate_reason": [
+            "no_visible_positives",
+            "no_holdout_positives"
+          ],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 71,
+          "holdout_positives": 0,
           "ndcg_holdout": 0.0,
           "ndcg_visible": 0.0,
           "persona_id": "adv_cold_start",
+          "query_offset": 0,
           "query_seed": 160005007,
-          "visible_events": 79
+          "visible_events": 79,
+          "visible_positives": 0
         },
         {
+          "candidates_after_visible_exclusion": 52,
           "d_q": 0.0,
+          "degenerate": true,
+          "degenerate_reason": [
+            "no_visible_positives",
+            "no_holdout_positives"
+          ],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 79,
+          "holdout_positives": 0,
           "ndcg_holdout": 0.0,
           "ndcg_visible": 0.0,
           "persona_id": "adv_cold_start",
+          "query_offset": 1,
           "query_seed": 213361271,
-          "visible_events": 71
+          "visible_events": 71,
+          "visible_positives": 0
         },
         {
+          "candidates_after_visible_exclusion": 51,
           "d_q": 0.0,
+          "degenerate": true,
+          "degenerate_reason": [
+            "no_visible_positives",
+            "no_holdout_positives"
+          ],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 82,
+          "holdout_positives": 0,
           "ndcg_holdout": 0.0,
           "ndcg_visible": 0.0,
           "persona_id": "adv_cold_start",
+          "query_offset": 2,
           "query_seed": 2393280366,
-          "visible_events": 68
+          "visible_events": 68,
+          "visible_positives": 0
         },
         {
+          "candidates_after_visible_exclusion": 38,
           "d_q": 0.0,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 72,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 1,
+          "ndcg_holdout": 0.0,
+          "ndcg_visible": 0.0,
           "persona_id": "adv_single_topic",
+          "query_offset": 0,
           "query_seed": 130458903,
-          "visible_events": 69
+          "visible_events": 69,
+          "visible_positives": 1
         },
         {
+          "candidates_after_visible_exclusion": 42,
           "d_q": 0.0,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 74,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 1,
+          "ndcg_holdout": 0.0,
+          "ndcg_visible": 0.0,
           "persona_id": "adv_single_topic",
+          "query_offset": 1,
           "query_seed": 998318342,
-          "visible_events": 67
+          "visible_events": 67,
+          "visible_positives": 1
         },
         {
+          "candidates_after_visible_exclusion": 37,
           "d_q": 0.0,
+          "degenerate": false,
+          "degenerate_reason": [],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 76,
-          "ndcg_holdout": 1.0,
-          "ndcg_visible": 1.0,
+          "holdout_positives": 1,
+          "ndcg_holdout": 0.0,
+          "ndcg_visible": 0.0,
           "persona_id": "adv_single_topic",
+          "query_offset": 2,
           "query_seed": 607741303,
-          "visible_events": 65
+          "visible_events": 65,
+          "visible_positives": 1
         },
         {
+          "candidates_after_visible_exclusion": 52,
           "d_q": 0.0,
+          "degenerate": true,
+          "degenerate_reason": [
+            "no_visible_positives",
+            "no_holdout_positives"
+          ],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 71,
+          "holdout_positives": 0,
           "ndcg_holdout": 0.0,
           "ndcg_visible": 0.0,
           "persona_id": "adv_timing_extreme",
+          "query_offset": 0,
           "query_seed": 3233687392,
-          "visible_events": 79
+          "visible_events": 79,
+          "visible_positives": 0
         },
         {
+          "candidates_after_visible_exclusion": 52,
           "d_q": 0.0,
+          "degenerate": true,
+          "degenerate_reason": [
+            "no_visible_positives",
+            "no_holdout_positives"
+          ],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 73,
+          "holdout_positives": 0,
           "ndcg_holdout": 0.0,
           "ndcg_visible": 0.0,
           "persona_id": "adv_timing_extreme",
+          "query_offset": 1,
           "query_seed": 2796389825,
-          "visible_events": 77
+          "visible_events": 77,
+          "visible_positives": 0
         },
         {
+          "candidates_after_visible_exclusion": 52,
           "d_q": 0.0,
+          "degenerate": true,
+          "degenerate_reason": [
+            "no_visible_positives",
+            "no_holdout_positives"
+          ],
+          "eval_holdout_positives": 0,
+          "eval_visible_positives": 0,
           "holdout_events": 82,
+          "holdout_positives": 0,
           "ndcg_holdout": 0.0,
           "ndcg_visible": 0.0,
           "persona_id": "adv_timing_extreme",
+          "query_offset": 2,
           "query_seed": 1785761618,
-          "visible_events": 68
+          "visible_events": 68,
+          "visible_positives": 0
         }
       ],
-      "sigma_d": 0.0,
+      "sigma_d": 0.18614426937674916,
+      "sigma_d_by_query_offset": {
+        "0": 0.24274624650324375,
+        "1": 0.21755426582935164,
+        "2": 0.12495029036678083
+      },
       "std": 0.0
     }
   },
@@ -433,5 +633,5 @@
   "run_seed": 7,
   "schema": "u2b2/summary/1",
   "snapshot_now": "2026-10-12T12:00:00+00:00",
-  "summary_sha256": "62b1d1456ae9c0f187b61668d1562380054e9c381c630a08c6b2a18286308926"
+  "summary_sha256": "2793530d5662903ddd28d14c4d5e1c3694469403e2422713c4fde5a5014aec51"
 }

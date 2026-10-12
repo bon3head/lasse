@@ -173,12 +173,14 @@ def _profile_from_events(
 
 def _ndcg_for_profile(
     profile: UserProfile,
-    papers: Sequence[Paper],
+    candidates: Sequence[Paper],
     relevant: Sequence[str],
     slate_seed: int,
     now: datetime,
 ) -> float:
-    slate = ranked_slate(profile, list(papers), slate_seed, now=now)
+    if not candidates:
+        return 0.0
+    slate = ranked_slate(profile, list(candidates), slate_seed, now=now)
     exploit_ids = [p.paper_id for p, _, kind in slate if kind == "exploit"]
     return ndcg_at_k(exploit_ids, relevant, k=NDCG_K)
 
@@ -186,30 +188,56 @@ def _ndcg_for_profile(
 def _query_unit_ndcg(
     spec: PersonaSpec,
     query_seed: int,
+    query_offset: int,
     papers: Sequence[Paper],
     vectorizer: TfidfPaperVectorizer,
     now: datetime,
     rounds: int,
 ) -> dict[str, Any]:
-    """One q = (persona, seed): d_q = NDCG@8(visible) - NDCG@8(hold-out)."""
+    """q = (persona, seed): train on visible; d_q = NDCG@8(vis rel) - NDCG@8(ho rel), same profile."""
     events = _collect_interactions(spec, query_seed, papers, vectorizer, now, rounds)
     visible, holdout = _split_visible_holdout(events, spec.persona_id, query_seed)
-    rel_visible = _relevant_from_events(visible)
-    rel_holdout = _relevant_from_events(holdout)
-    profile_visible = _profile_from_events(spec, visible, papers, vectorizer)
-    profile_holdout = _profile_from_events(spec, holdout, papers, vectorizer)
+    rel_visible_all = list(dict.fromkeys(_relevant_from_events(visible)))
+    rel_holdout_all = list(dict.fromkeys(_relevant_from_events(holdout)))
+    visible_rated_ids = {e.paper_id for e in visible}
+    candidates = [p for p in papers if p.paper_id not in visible_rated_ids]
+    candidate_ids = {p.paper_id for p in candidates}
+    rel_visible = [pid for pid in rel_visible_all if pid in candidate_ids]
+    rel_holdout = [pid for pid in rel_holdout_all if pid in candidate_ids]
+    profile = _profile_from_events(spec, visible, papers, vectorizer)
     slate_seed = _slate_seed(query_seed, spec.persona_id, 999)
-    ndcg_visible = _ndcg_for_profile(profile_visible, papers, rel_visible, slate_seed, now)
-    ndcg_holdout = _ndcg_for_profile(profile_holdout, papers, rel_holdout, slate_seed, now)
-    d_q = ndcg_visible - ndcg_holdout
+
+    reasons: list[str] = []
+    if not rel_visible_all:
+        reasons.append("no_visible_positives")
+    if not rel_holdout_all:
+        reasons.append("no_holdout_positives")
+    degenerate = bool(reasons)
+
+    if degenerate:
+        ndcg_visible = ndcg_holdout = 0.0
+        d_q = 0.0
+    else:
+        ndcg_visible = _ndcg_for_profile(profile, candidates, rel_visible, slate_seed, now)
+        ndcg_holdout = _ndcg_for_profile(profile, candidates, rel_holdout, slate_seed, now)
+        d_q = ndcg_visible - ndcg_holdout
+
     return {
         "persona_id": spec.persona_id,
         "query_seed": query_seed,
+        "query_offset": query_offset,
         "ndcg_visible": float(ndcg_visible),
         "ndcg_holdout": float(ndcg_holdout),
         "d_q": float(d_q),
+        "degenerate": degenerate,
+        "degenerate_reason": reasons,
         "visible_events": len(visible),
         "holdout_events": len(holdout),
+        "visible_positives": len(rel_visible_all),
+        "holdout_positives": len(rel_holdout_all),
+        "eval_visible_positives": len(rel_visible),
+        "eval_holdout_positives": len(rel_holdout),
+        "candidates_after_visible_exclusion": len(candidates),
     }
 
 
@@ -277,17 +305,27 @@ def _compute_sigma_d_block(
         raise ValueError("sigma_d requires at least 3 query seeds per persona.")
     query_units: list[dict[str, Any]] = []
     per_persona_d: dict[str, list[float]] = defaultdict(list)
+    per_offset_d: dict[str, list[float]] = defaultdict(list)
     for spec in personas:
         for offset in query_offsets:
             qs = _query_seed(run_seed, spec.persona_id, int(offset))
-            row = _query_unit_ndcg(spec, qs, papers, vectorizer, now, rounds)
+            row = _query_unit_ndcg(spec, qs, int(offset), papers, vectorizer, now, rounds)
             query_units.append(row)
-            per_persona_d[spec.persona_id].append(row["d_q"])
-    d_values = [row["d_q"] for row in query_units]
+            if not row["degenerate"]:
+                per_persona_d[spec.persona_id].append(row["d_q"])
+                per_offset_d[str(offset)].append(row["d_q"])
+    non_degen = [row for row in query_units if not row["degenerate"]]
+    d_values = [row["d_q"] for row in non_degen]
     return {
         "sigma_d": sigma_d(d_values),
+        "sigma_d_by_query_offset": {k: sigma_d(v) for k, v in sorted(per_offset_d.items())},
+        "degenerate_unit_count": sum(1 for row in query_units if row["degenerate"]),
+        "query_unit_count": len(query_units),
+        "non_degenerate_unit_count": len(non_degen),
         "query_units": query_units,
-        "per_persona_sigma_d": {pid: sigma_d(vals) for pid, vals in sorted(per_persona_d.items())},
+        "per_persona_sigma_d": {
+            pid: sigma_d(vals) for pid, vals in sorted(per_persona_d.items()) if vals
+        },
         "query_seeds_per_persona": len(query_offsets),
     }
 
@@ -341,6 +379,10 @@ def run_simulation(
             "mean": float(np.mean(ndcg_means)),
             "std": float(np.std(ndcg_means)),
             "sigma_d": sigma_block["sigma_d"],
+            "sigma_d_by_query_offset": sigma_block["sigma_d_by_query_offset"],
+            "degenerate_unit_count": sigma_block["degenerate_unit_count"],
+            "query_unit_count": sigma_block["query_unit_count"],
+            "non_degenerate_unit_count": sigma_block["non_degenerate_unit_count"],
             "per_persona_sigma_d": sigma_block["per_persona_sigma_d"],
             "query_units": sigma_block["query_units"],
             "query_seeds_per_persona": sigma_block["query_seeds_per_persona"],

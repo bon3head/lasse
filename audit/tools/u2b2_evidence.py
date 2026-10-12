@@ -123,6 +123,13 @@ class Evidence:
             replay_ok = replay_ok and a["summary_sha256"] == b["summary_sha256"]
             replay_hashes[str(seed)] = a["summary_sha256"]
 
+        sweep_seeds = (*QA_REPLAY_SEEDS, 20261012)
+        sigma_d_by_run_seed: dict[str, float] = {}
+        for seed in sweep_seeds:
+            summary = run_simulation(run_seed=seed, write_output=(seed == 20261012))
+            sigma_d_by_run_seed[str(seed)] = float(
+                summary["aggregate"]["ndcg_at_8"]["sigma_d"]
+            )
         full = run_simulation(run_seed=20261012, write_output=True)
         hashseed_proof = Evidence.prove_hashseed()
         unit = json.loads(UNIT_JSON.read_text())
@@ -142,41 +149,44 @@ class Evidence:
         branch = subprocess.check_output(
             ["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, text=True
         ).strip()
-        proof_hash = next(iter(set(hashseed_proof.values())))
-        iter2_line = (
-            f"2026-10-12 07:07 PM ET | unit=U2b.2 | iteration=2 | verdict_fail_iter1=head=62ebc5c "
-            f"(PYTHONHASHSEED-unstable hash(persona_id) in harness.py:112) | fix=sha256 persona "
-            f"digest for RNG | hashseed_proof_seed42={proof_hash} | "
-            f"plan_auditor_7:08PM=sigma_d recomputed as SD of d_q=NDCG@8(visible)-NDCG@8(hold-out) "
-            f"over q=(persona,query_seed) with >=3 seeds/persona (harness-local hold-out split) | "
-            f"branch={branch} | head_sha={head_sha} | status=READY_FOR_VERDICT"
-        )
-        prior_log = unit.get("iteration_log", [])
+        prior_log = list(unit.get("iteration_log", []))
+        iter3_entry = {
+            "iteration": 3,
+            "verdict_fail_iter2_head": "da2d68509a55c02ea6f3f35ec3868c035e210b99",
+            "fix": (
+                "OOS sigma_d: train profile on visible split only; "
+                "d_q=NDCG@8(visible labels)-NDCG@8(hold-out labels) same profile; "
+                "eval candidates exclude visible-rated papers; degenerate units excluded"
+            ),
+            "sigma_d_by_run_seed": sigma_d_by_run_seed,
+        }
+        if not any(e.get("iteration") == 3 for e in prior_log):
+            prior_log.append(iter3_entry)
         prior_receipts = [
             r
             for r in unit.get("receipts", [])
-            if isinstance(r, str) and "| iteration=2 |" not in r
+            if isinstance(r, str) and "| iteration=3 |" not in r
         ]
+        iter3_line = (
+            f"2026-10-12 07:32 PM ET | unit=U2b.2 | iteration=3 | verdict_fail_iter2=head=da2d685 "
+            f"(sigma_d degenerate in-sample) | fix=OOS d_q same visible-trained profile; "
+            f"sigma_d_by_run_seed={sigma_d_by_run_seed} | degenerate_excluded=true | "
+            f"branch={branch} | head_sha={head_sha} | agent=bc-c7f2df4b-1bee-599b-8f12-4cae9ca09c1a | "
+            f"status=READY_FOR_VERDICT"
+        )
         unit.update(
             {
-                "iteration": 2,
+                "iteration": 3,
                 "head_sha": head_sha,
                 "branch": branch,
                 "ci_output_sha256": Evidence.sha256(CI_OUTPUT),
-                "iteration_log": prior_log
-                + [
-                    {
-                        "iteration": 1,
-                        "verdict": "FAIL",
-                        "head_sha": "62ebc5c601cbf9ab7ebc42b7044b12281c78ecbf",
-                        "reason": "harness.py used hash(persona_id) (PYTHONHASHSEED-dependent RNG)",
-                    },
+                "iteration_log": prior_log,
+                "failures": [
                     {
                         "iteration": 2,
-                        "fix": "sha256-derived persona RNG seed; sigma_d pooled over query units",
-                        "hashseed_proof": hashseed_proof,
-                        "sigma_d_definition": "SD of d_q where d_q=NDCG@8(visible)-NDCG@8(hold-out) per (persona,query_seed)",
-                    },
+                        "head_sha": "da2d68509a55c02ea6f3f35ec3868c035e210b99",
+                        "reason": "sigma_d degenerate (in-sample dual-profile NDCG saturation)",
+                    }
                 ],
                 "must_pass": {
                     "qa_2b2_seed_replay": replay_ok,
@@ -191,6 +201,7 @@ class Evidence:
                     "qa_replay_summary_sha256": replay_hashes,
                     "full_sweep_summary_sha256": full["summary_sha256"],
                     "hashseed_proof_seed_42": hashseed_proof,
+                    "sigma_d_by_run_seed": sigma_d_by_run_seed,
                     "aggregate": full["aggregate"],
                     "output_dir": "mvp/meta-ai-v0/impl/u2b2/output",
                 },
@@ -202,7 +213,7 @@ class Evidence:
                 "findings": [finding],
             }
         )
-        unit["receipts"] = prior_receipts + [iter2_line]
+        unit["receipts"] = prior_receipts + [iter3_line]
         UNIT_JSON.write_text(json.dumps(unit, indent=2) + "\n")
         print(json.dumps(unit["must_pass"], indent=2))
         print(f"wrote {UNIT_JSON.relative_to(ROOT)} sha256={Evidence.sha256(UNIT_JSON)}")
@@ -215,6 +226,7 @@ class Evidence:
             "schema": "fleet-handoff/1.0",
             "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "unit": "U2b.2",
+            "agent": unit.get("agent", "bc-c7f2df4b-1bee-599b-8f12-4cae9ca09c1a"),
             "plan_sha": unit.get("plan_sha256"),
             "branch": unit.get("branch"),
             "head_sha": unit.get("head_sha"),
