@@ -254,7 +254,10 @@ class Evidence:
     @staticmethod
     def handoff() -> None:
         lines = RECEIPTS.read_text().splitlines()
-        unit_lines = [line for line in lines if "unit=U2 " in line or "unit=U2|" in line]
+        unit_lines = [
+            line for line in lines
+            if ("unit=U2 " in line or "unit=U2|" in line) and "fleet-handoff/1.0" not in line
+        ]
         lock = next(line for line in unit_lines if "phase=pre-edit-lock" in line)
         unit = json.loads(UNIT_JSON.read_text())
         open_findings = [{"source": "audit/data/U2.json", **f} for f in unit["findings"]] + [
