@@ -33,7 +33,6 @@ impl/swipe-ui/
   src/gestures.js                # frozen map
   src/accessibility.js
   src/designTokens.js
-  src/types.ts
   tests/run-tests.js
 ```
 
