@@ -1,14 +1,21 @@
 {
  "schema": "fleet-handoff/1.0",
- "generated_at": "2026-10-12T23:33:52Z",
+ "generated_at": "2026-10-12T23:42:07Z",
  "unit": "U2b.3",
  "plan_sha": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
  "branch": "cursor/u2b3-personas-60d9",
- "head_sha": "63b3504a09c197a214170ea603af51b3bfa2c73c",
- "main_sha": "a769ed6eb218891002edf21437711a0757692bbb",
+ "head_sha": "32eceab3adc1187dbad68fd30b718180f7a0b626",
+ "main_sha": "9b19220b1f8d0a4cd9ffe3aa2834e302fc8189f0",
  "ci_output_sha256": "a87cda7e4fbf1fb0afe5fef9e734ce3b72ab11107eb85cd0ba61087261988fbd",
- "data_file": "audit/data/U2b.3.json:99a41534abd185390ef31950a426d6b4c0b948a46a32fc2fb028b6d997f62d76",
- "agent_count": 3,
+ "data_file": "audit/data/U2b.3.json:0181aced254f7301ab1fbd6cd15deedd017c1ec3a77e36e5d168deb2387525f3",
+ "agent_count": 4,
+ "agents_by_persona": {
+  "P1": "bc-84e02260-2d55-531d-b96f-f130e648edc8",
+  "P2": "bc-efe49d9a-3dc1-5d18-86a4-8c87afe75b9b",
+  "P3": "bc-016d3067-e27e-541a-9021-c451302db086",
+  "P4": "bc-d61297a3-6736-5519-9c44-484dd5a77807",
+  "P5": "bc-bb496e35-e02f-55b2-a6a3-2bd4a7e77033"
+ },
  "receipts": [
   "2026-10-12 05:23 PM ET review FLEET_DIRECTIVE.md sha256=e43cb41eb2cf95a79acd659668261c10f0969ca6efbeee3e45cb51867e37d5e8 main=2a1487c plan=ba3faf6f lb=f6d1581d class=brief-addendum (Justin directive, no plan version); gate=PASS gate_hash=e43cb41eb2cf95a79acd659668261c10f0969ca6efbeee3e45cb51867e37d5e8 by=Plan Auditor, reconciliations: (1) stall: LB 20-min stall = log+FIFO; directive 30-min no-heartbeat = STALLED, Justin decides; both apply, directive governs on overlap (2) token budget/abort: token counts UNKNOWN on subscription; proxy = agent-minutes + Opus dispatch caps; parallel stages (U3||U2b.1, U2b.2||U2b.3) cannot satisfy gate until Justin approves minute budgets; U2 single-agent not blocked (3) U2b.5 five collectors exceeds R2 cap 3: covered by Justin's direct U2b.5 order, at hard ceiling 5, never more; R5 gain line required pre-spawn (4) quota poller + weekly rollup: owner unassigned, flag to Justin",
   "2026-10-12 05:27 PM ET independence U2b.2||U2b.3 plan=ba3faf6f verdict=PASS conditional by=Plan Auditor: both read-only on U2b.1 headless copy + frozen snapshot (PLAN L31-32, L136); no output crossing. Fence: separate output dirs, copy+snapshot read-only (hash checked before/after each run)",
@@ -41,28 +48,23 @@
   },
   {
    "source": "audit/data/U2b.3.json",
-   "kind": "failure",
-   "line": "{\"effect\": \"self-reported; the check only verified keys and that each reason cites an ID, and changed no line; P1 and P2 were already written before P3 began\", \"what\": \"Persona agent A ran a format check after P3 that re-read P1.jsonl and P2.jsonl, breaking its rule against re-opening a finished persona's output\"}"
+   "kind": "finding",
+   "line": "All three new agents report the stream persona_text adds a 'Skips ...' sentence absent from the builder copy, and that they did not adopt it."
   },
   {
    "source": "audit/data/U2b.3.json",
    "kind": "finding",
-   "line": "Every stream's persona_text adds one 'Skips ...' sentence that the builder copy 65e0c528 lacks (P1 'Skips general LM scaling and fine-tuning tricks.', P2 'Skips architecture/theory papers with no efficiency result.', P3 'Skips general NLP pretraining.', P4 'Skips code models with no agent or eval loop.', P5 'Skips generative image synthesis.'), and P4's says 'code-eval' where 65e0c528 says 'code benchmarks'. Because persona input is the builder copy only, persona agents were told not to adopt the extra text, and both report they did not."
-  },
-  {
-   "source": "audit/data/U2b.3.json",
-   "kind": "finding",
-   "line": "P5 saved 2112.10752 (Latent Diffusion) in all 9 streams on the builder-copy persona; the stream-only sentence 'Skips generative image synthesis.' would have excluded it. P4 saved 2203.13474 (CodeGen) in all 9 streams."
+   "line": "Re-run P5 in a fresh context skipped 2112.10752 in all 9 streams, citing that diffusion papers are not about learned features; the iteration-2 P5, which followed P4 in the same context, had saved it in all 9."
   },
   {
    "source": "audit/data/U2b.3.json",
    "kind": "limitation",
-   "line": "One agent played 2 or 3 personas in sequence. Per-persona context was separated by instruction and file order, not by a context reset, which the 3-agent cap does not allow with this tooling."
+   "line": "Isolation is by instruction and file layout, not a sandbox. P3's agent reports one accidental read of /dev/null, which holds no data."
   },
   {
    "source": "audit/data/U2b.3.json",
    "kind": "limitation",
-   "line": "The builder read main receipts.log lines 127-144 (pre-launch hash lookup), which describe the canary design. No persona agent saw them; the builder did not label, reorder or analyze streams by type."
+   "line": "The builder read main receipts.log lines 127-144, which describe the canary design. No persona agent saw them."
   }
  ]
 }
