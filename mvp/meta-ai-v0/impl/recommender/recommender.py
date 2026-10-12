@@ -153,11 +153,27 @@ class UserProfile:
     comparable scale as feedback accumulates.
     """
 
-    def __init__(self, dim: int) -> None:
+    def __init__(
+        self,
+        dim: int,
+        vectorizer: TfidfPaperVectorizer | None = None,
+        categories: Sequence[str] = (),
+    ) -> None:
         self.dim = dim
+        self.vectorizer = vectorizer
+        # The user's 3-5 picked arXiv categories; cold start ranks inside them (RECSYS_SPEC 6).
+        self.categories = frozenset(categories)
         self._weighted_sum: np.ndarray = np.zeros(dim, dtype=float)
         self._abs_weight_total: float = 0.0
         self.history: List[Tuple[str, str, float]] = []  # (paper_id, signal, weight)
+        self.rated: Dict[str, Tuple[Paper, float]] = {}  # paper_id -> (paper, weight), SVM training data
+
+    def record(self, paper: Paper, signal: str) -> None:
+        """Vectorize `paper` with the profile's vectorizer and apply `signal` to it."""
+        if self.vectorizer is None:
+            raise RuntimeError("UserProfile.record needs a fitted vectorizer.")
+        self.update(self.vectorizer.transform([paper]), signal, paper_id=paper.paper_id)
+        self.rated[paper.paper_id] = (paper, SIGNAL_WEIGHTS[signal])
 
     def update(self, paper_vector: np.ndarray | csr_matrix, signal: str, paper_id: str = "") -> None:
         """Apply one feedback event to the profile."""
@@ -191,6 +207,7 @@ class UserProfile:
         self._weighted_sum = np.zeros(self.dim, dtype=float)
         self._abs_weight_total = 0.0
         self.history.clear()
+        self.rated.clear()
 
 
 # ---------------------------------------------------------------------------
@@ -285,7 +302,8 @@ class PerTagSvmRanker:
                 continue
             idx = pos_idx + neg_idx
             y = np.array([1] * len(pos_idx) + [0] * len(neg_idx))
-            clf = LinearSVC(max_iter=2000)
+            # Pinned: liblinear's dual solver shuffles, and slates must reproduce from `seed` alone.
+            clf = LinearSVC(max_iter=2000, random_state=0)
             clf.fit(X_dense_needed[idx], y)
             self._models[tag] = clf
         self._fitted = bool(self._models)
@@ -397,6 +415,71 @@ def popularity_baseline_rank(
 
 
 # ---------------------------------------------------------------------------
+# Slate: freshness + exploration (RECSYS_SPEC 5 and 7)
+# ---------------------------------------------------------------------------
+class SlateBuilder:
+    """K-slot slate with floor(epsilon*K) seeded explore slots at fixed positions."""
+
+    K = 10
+    EPSILON = 0.2
+    EXPLORE_POSITIONS = (3, 7)  # 0-indexed, i.e. slate positions 4 and 8; never position 1
+    HALF_LIFE_DAYS = 14.0
+
+    @staticmethod
+    def freshness(paper: Paper, now: datetime) -> float:
+        """fresh = 2^(-age / 14 d). Undated papers count as fresh, matching the recency filter."""
+        if paper.published_at is None:
+            return 1.0
+        age_days = max((now - paper.published_at).total_seconds() / 86400.0, 0.0)
+        return 2.0 ** (-age_days / SlateBuilder.HALF_LIFE_DAYS)
+
+    @staticmethod
+    def assemble(ranked: Sequence[Tuple[Paper, float]], seed: int) -> List[Tuple[Paper, float, str]]:
+        """Top K-m of `ranked` exploit; m explore drawn uniformly from the rest with `seed`."""
+        n_exploit = SlateBuilder.K - int(SlateBuilder.EPSILON * SlateBuilder.K)
+        slate = [(p, s, "exploit") for p, s in ranked[:n_exploit]]
+        rest = ranked[n_exploit:]
+        n_explore = min(len(SlateBuilder.EXPLORE_POSITIONS), len(rest))
+        picks = np.random.default_rng(seed).choice(len(rest), size=n_explore, replace=False)
+        for pos, i in zip(SlateBuilder.EXPLORE_POSITIONS, picks):
+            paper, score = rest[i]
+            slate.insert(min(pos, len(slate)), (paper, score, "explore"))
+        return slate
+
+
+def ranked_slate(
+    profile: UserProfile,
+    candidates: Sequence[Paper],
+    seed: int,
+    now: datetime | None = None,
+) -> List[Tuple[Paper, float, str]]:
+    """Ranked slate of (paper, score, "exploit" | "explore") for one user.
+
+    Z = 0 routes to velocity cold start inside the profile's categories
+    (RECSYS_SPEC 6). Otherwise exploit score r = b * fresh, where b is the
+    HybridRanker blend (RECSYS_SPEC 5). Candidates must already have passed
+    the license gate, which is a filter before scoring, not a multiplier.
+    """
+    now = now or datetime.now(timezone.utc)
+    if profile.vector is None:
+        in_categories = [p for p in candidates if not profile.categories or profile.categories & set(p.tags)]
+        return SlateBuilder.assemble(cold_start_rank(in_categories, now=now), seed)
+    if profile.vectorizer is None:
+        raise RuntimeError("ranked_slate needs a profile built with a fitted vectorizer.")
+
+    rated = [p for p, _ in profile.rated.values()]
+    svm = PerTagSvmRanker().fit(
+        profile.vectorizer.transform(rated),
+        rated,
+        {pid: w for pid, (_, w) in profile.rated.items()},
+    )
+    blended = HybridRanker(svm_ranker=svm).rank(profile.vector, candidates, profile.vectorizer.transform(candidates))
+    scored = [(p, b * SlateBuilder.freshness(p, now)) for p, b in blended]
+    scored.sort(key=lambda t: -t[1])
+    return SlateBuilder.assemble(scored, seed)
+
+
+# ---------------------------------------------------------------------------
 # Per-paper detail (MP-D4)
 # ---------------------------------------------------------------------------
 def get_paper_detail(p: Paper) -> Dict[str, str | float]:
@@ -432,3 +515,17 @@ def precision_at_k(ranked_ids: Sequence[str], relevant_ids: Sequence[str], k: in
         return 0.0
     hits = sum(1 for pid in top_k if pid in relevant)
     return hits / len(top_k)
+
+
+class RankingMetrics:
+    """Rank-aware offline metrics (RECSYS_SPEC A6)."""
+
+    @staticmethod
+    def ndcg_at_k(ranked_ids: Sequence[str], relevant_ids: Sequence[str], k: int = 10) -> float:
+        """Binary-gain NDCG@k: DCG over the top k, divided by the DCG of an ideal ranking."""
+        if k <= 0:
+            raise ValueError("k must be positive.")
+        relevant = set(relevant_ids)
+        dcg = sum(1.0 / np.log2(i + 2) for i, pid in enumerate(list(ranked_ids)[:k]) if pid in relevant)
+        ideal = sum(1.0 / np.log2(i + 2) for i in range(min(len(relevant), k)))
+        return dcg / ideal if ideal > 0 else 0.0
