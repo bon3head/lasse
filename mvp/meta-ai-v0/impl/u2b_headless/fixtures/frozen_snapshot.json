@@ -10,7 +10,7 @@
         "cs.LG",
         "cs.CL"
       ],
-      "published_at": "2026-09-12T12:00:00+00:00",
+      "published_at": "2026-10-12T12:00:00+00:00",
       "citation_velocity": 0.5,
       "star_velocity": 0.2,
       "code_url": "https://github.com/example/2501.12948",
@@ -25,7 +25,7 @@
         "cs.LG",
         "cs.CL"
       ],
-      "published_at": "2026-09-13T12:00:00+00:00",
+      "published_at": "2026-10-11T11:00:00+00:00",
       "citation_velocity": 0.8,
       "star_velocity": 0.45,
       "code_url": "https://github.com/example/2412.19437",
@@ -40,7 +40,7 @@
         "cs.SE",
         "cs.LG"
       ],
-      "published_at": "2026-09-14T12:00:00+00:00",
+      "published_at": "2026-10-10T10:00:00+00:00",
       "citation_velocity": 1.1,
       "star_velocity": 0.7,
       "code_url": "https://github.com/example/2310.06770",
@@ -55,7 +55,7 @@
         "cs.CL",
         "cs.LG"
       ],
-      "published_at": "2026-09-15T12:00:00+00:00",
+      "published_at": "2026-10-09T09:00:00+00:00",
       "citation_velocity": 1.4,
       "star_velocity": 0.95,
       "code_url": "https://github.com/example/2407.21783",
@@ -70,7 +70,7 @@
         "cs.LG",
         "cs.LG"
       ],
-      "published_at": "2026-09-16T12:00:00+00:00",
+      "published_at": "2026-10-08T08:00:00+00:00",
       "citation_velocity": 1.7,
       "star_velocity": 0.2,
       "code_url": "https://github.com/example/2312.00752",
@@ -85,7 +85,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "published_at": "2026-09-17T12:00:00+00:00",
+      "published_at": "2026-10-07T07:00:00+00:00",
       "citation_velocity": 0.5,
       "star_velocity": 0.45,
       "code_url": "https://github.com/example/2412.16720",
@@ -100,7 +100,7 @@
         "cs.LG",
         "cs.DC"
       ],
-      "published_at": "2026-09-18T12:00:00+00:00",
+      "published_at": "2026-10-12T06:00:00+00:00",
       "citation_velocity": 0.8,
       "star_velocity": 0.7,
       "code_url": "https://github.com/example/2407.08608",
@@ -115,7 +115,7 @@
         "cs.CL",
         "cs.LG"
       ],
-      "published_at": "2026-09-19T12:00:00+00:00",
+      "published_at": "2026-10-11T05:00:00+00:00",
       "citation_velocity": 1.1,
       "star_velocity": 0.95,
       "code_url": "https://github.com/example/2412.15115",
@@ -130,7 +130,7 @@
         "cs.LG",
         "cs.AI"
       ],
-      "published_at": "2026-09-20T12:00:00+00:00",
+      "published_at": "2026-10-10T04:00:00+00:00",
       "citation_velocity": 1.4,
       "star_velocity": 0.2,
       "code_url": "https://github.com/example/2405.07987",
@@ -145,7 +145,7 @@
         "cs.LG",
         "cs.AI"
       ],
-      "published_at": "2026-09-21T12:00:00+00:00",
+      "published_at": "2026-10-09T03:00:00+00:00",
       "citation_velocity": 1.7,
       "star_velocity": 0.45,
       "code_url": "https://github.com/example/2305.20050",
@@ -160,7 +160,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "published_at": "2026-09-12T12:00:00+00:00",
+      "published_at": "2026-10-08T02:00:00+00:00",
       "citation_velocity": 0.0,
       "star_velocity": 0.0,
       "code_url": "",
@@ -174,7 +174,7 @@
       "tags": [
         "cs.LG"
       ],
-      "published_at": "2026-09-13T12:00:00+00:00",
+      "published_at": "2026-10-07T01:00:00+00:00",
       "citation_velocity": 0.1,
       "star_velocity": 0.15,
       "code_url": "",
@@ -188,7 +188,7 @@
       "tags": [
         "cs.LG"
       ],
-      "published_at": "2026-09-14T12:00:00+00:00",
+      "published_at": "2026-10-12T12:00:00+00:00",
       "citation_velocity": 0.2,
       "star_velocity": 0.3,
       "code_url": "",
@@ -203,7 +203,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "published_at": "2026-09-15T12:00:00+00:00",
+      "published_at": "2026-10-11T11:00:00+00:00",
       "citation_velocity": 0.30000000000000004,
       "star_velocity": 0.44999999999999996,
       "code_url": "",
@@ -217,7 +217,7 @@
       "tags": [
         "cs.LG"
       ],
-      "published_at": "2026-09-16T12:00:00+00:00",
+      "published_at": "2026-10-10T10:00:00+00:00",
       "citation_velocity": 0.4,
       "star_velocity": 0.6,
       "code_url": "",
@@ -231,7 +231,7 @@
       "tags": [
         "cs.LG"
       ],
-      "published_at": "2026-09-17T12:00:00+00:00",
+      "published_at": "2026-10-09T09:00:00+00:00",
       "citation_velocity": 0.5,
       "star_velocity": 0.75,
       "code_url": "",
@@ -246,7 +246,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "published_at": "2026-09-18T12:00:00+00:00",
+      "published_at": "2026-10-08T08:00:00+00:00",
       "citation_velocity": 0.6000000000000001,
       "star_velocity": 0.8999999999999999,
       "code_url": "",
@@ -260,7 +260,7 @@
       "tags": [
         "cs.LG"
       ],
-      "published_at": "2026-09-19T12:00:00+00:00",
+      "published_at": "2026-10-07T07:00:00+00:00",
       "citation_velocity": 0.7000000000000001,
       "star_velocity": 0.0,
       "code_url": "",
@@ -274,7 +274,7 @@
       "tags": [
         "cs.LG"
       ],
-      "published_at": "2026-09-20T12:00:00+00:00",
+      "published_at": "2026-10-12T06:00:00+00:00",
       "citation_velocity": 0.8,
       "star_velocity": 0.15,
       "code_url": "",
@@ -289,7 +289,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "published_at": "2026-09-21T12:00:00+00:00",
+      "published_at": "2026-10-11T05:00:00+00:00",
       "citation_velocity": 0.9,
       "star_velocity": 0.3,
       "code_url": "",
@@ -303,7 +303,7 @@
       "tags": [
         "cs.LG"
       ],
-      "published_at": "2026-09-22T12:00:00+00:00",
+      "published_at": "2026-10-10T04:00:00+00:00",
       "citation_velocity": 1.0,
       "star_velocity": 0.44999999999999996,
       "code_url": "",
@@ -317,7 +317,7 @@
       "tags": [
         "cs.LG"
       ],
-      "published_at": "2026-09-23T12:00:00+00:00",
+      "published_at": "2026-10-09T03:00:00+00:00",
       "citation_velocity": 0.0,
       "star_velocity": 0.6,
       "code_url": "",
@@ -332,7 +332,7 @@
         "cs.AI",
         "cs.LG"
       ],
-      "published_at": "2026-09-24T12:00:00+00:00",
+      "published_at": "2026-10-08T02:00:00+00:00",
       "citation_velocity": 0.1,
       "star_velocity": 0.75,
       "code_url": "",
@@ -346,7 +346,7 @@
       "tags": [
         "cs.LG"
       ],
-      "published_at": "2026-09-25T12:00:00+00:00",
+      "published_at": "2026-10-07T01:00:00+00:00",
       "citation_velocity": 0.2,
       "star_velocity": 0.8999999999999999,
       "code_url": "",
@@ -360,7 +360,7 @@
       "tags": [
         "cs.LG"
       ],
-      "published_at": "2026-09-26T12:00:00+00:00",
+      "published_at": "2026-10-12T12:00:00+00:00",
       "citation_velocity": 0.30000000000000004,
       "star_velocity": 0.0,
       "code_url": "",

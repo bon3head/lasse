@@ -2,22 +2,34 @@
   "unit": "U2b.1",
   "plan_sha256": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
   "recommender_pin_sha256": "5038aec8eaefce9782f8e1e2c4eb7cfd84acc27a05a7bc0eda8f79e6947519b5",
-  "frozen_snapshot_sha256": "db4cf64980ea0639d272881178939b7e833de1e2ecfb61bfca6f5f1a9ffe2685",
+  "frozen_snapshot_sha256": "2bd576a76eaf6a828e54913dd56e21d1f5e70dc410dffc9cf4bd701e895062a4",
   "agent": "bc-8020d68c-fec3-5ebd-b8a6-25cc19514b5b",
   "model": "composer-2.5",
-  "ci_output_sha256": "b0d4b5160f1fe6c2f50a0892ff998dafa5ff2ae6bce1fbb0012544f6fff0567c",
+  "ci_output_sha256": "b28261d06bdc576f060462c4b85ce18cfbf2a6a251d07accbfcd3edcccbab8e5",
   "must_pass": {
     "score_parity_on_frozen_snapshot": true,
-    "qa_2b1_parity_check": true
+    "qa_2b1_parity_check": true,
+    "parity_both_cwds": true
   },
   "metrics": {
-    "parity_tests_passed": 1,
+    "parity_tests_passed": 2,
+    "parity_runs": [
+      {
+        "cwd": "mvp/meta-ai-v0",
+        "exit_code": 0
+      },
+      {
+        "cwd": "mvp/meta-ai-v0/impl/u2b_headless",
+        "exit_code": 0
+      }
+    ],
     "snapshot_paper_count": 70,
     "scenario_count": 3
   },
   "timings_seconds": {
-    "parity_pytest": 0.91
+    "parity_pytest": 1.78
   },
+  "iteration": 1,
   "failures": [],
   "findings": []
 }

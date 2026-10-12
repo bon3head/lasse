@@ -49,6 +49,8 @@ def _run_pair(snapshot, scenario):
     for seed in scenario.seeds:
         ref_slate = ref_ranked_slate(ref_profile, ref_candidates, seed, now=ref_snap.now)
         copy_slate = copy_ranked_slate(copy_profile, copy_candidates, seed, now=copy_snap.now)
+        assert len(ref_slate) == 10
+        assert len(copy_slate) == 10
         assert slate_rows(ref_slate) == slate_rows(copy_slate)
         rows.append({"seed": seed, "slate": slate_rows(ref_slate)})
     return rows

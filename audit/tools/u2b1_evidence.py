@@ -24,6 +24,11 @@ CI_OUTPUT = DATA / "U2b.1_ci_output.txt"
 UNIT_JSON = DATA / "U2b.1.json"
 SNAPSHOT = MVP / "impl" / "u2b_headless" / "fixtures" / "frozen_snapshot.json"
 PYTEST = [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-v"]
+PARITY_TEST = "impl/u2b_headless/tests/test_score_parity.py"
+RUNS = (
+    ("mvp/meta-ai-v0", PARITY_TEST),
+    ("mvp/meta-ai-v0/impl/u2b_headless", "tests/test_score_parity.py"),
+)
 
 
 class Evidence:
@@ -38,32 +43,47 @@ class Evidence:
     @staticmethod
     def tests() -> None:
         DATA.mkdir(parents=True, exist_ok=True)
-        lines = []
+        lines: list[str] = []
         t0 = time.time()
-        proc = subprocess.run(
-            PYTEST + ["impl/u2b_headless/tests/test_score_parity.py"],
-            cwd=MVP,
-            capture_output=True,
-            text=True,
-        )
+        exit_code = 0
+        for cwd_rel, test_path in RUNS:
+            cwd = ROOT / cwd_rel
+            lines.append(f"=== cwd={cwd_rel} ===\n")
+            proc = subprocess.run(
+                PYTEST + [test_path],
+                cwd=cwd,
+                capture_output=True,
+                text=True,
+            )
+            lines.append(proc.stdout)
+            lines.append(proc.stderr)
+            lines.append(f"exit_code={proc.returncode}\n\n")
+            if proc.returncode != 0:
+                exit_code = proc.returncode
         wall = time.time() - t0
-        lines.append(proc.stdout)
-        lines.append(proc.stderr)
-        lines.append(f"\nexit_code={proc.returncode} wall_seconds={wall:.2f}\n")
+        lines.append(f"overall_exit_code={exit_code} wall_seconds={wall:.2f}\n")
         CI_OUTPUT.write_text("".join(lines))
         print(CI_OUTPUT.read_text())
         print(f"wrote {CI_OUTPUT.relative_to(ROOT)} sha256={Evidence.sha256(CI_OUTPUT)}")
-        if proc.returncode != 0:
-            raise SystemExit(proc.returncode)
+        if exit_code != 0:
+            raise SystemExit(exit_code)
 
     @staticmethod
     def data() -> None:
         ci_text = CI_OUTPUT.read_text()
-        passed = " passed" in ci_text and "failed" not in ci_text.split("passed")[0]
-        m = re.search(r"(\d+) passed", ci_text)
-        n_passed = int(m.group(1)) if m else 0
+        run_blocks = re.findall(
+            r"=== cwd=(.*?) ===\n(.*?)exit_code=(\d+)",
+            ci_text,
+            flags=re.DOTALL,
+        )
+        both_cwds = len(run_blocks) == 2 and all(code == "0" for _, _, code in run_blocks)
+        passed_counts = [int(m.group(1)) for m in re.finditer(r"(\d+) passed", ci_text)]
+        n_passed = sum(passed_counts)
+        passed = both_cwds and len(passed_counts) == 2 and all(n >= 1 for n in passed_counts)
         lock = next(
-            line for line in RECEIPTS.read_text().splitlines() if "unit=U2b.1" in line and "pre-edit-lock" in line
+            line
+            for line in reversed(RECEIPTS.read_text().splitlines())
+            if "unit=U2b.1" in line and "pre-edit-lock" in line
         )
         payload = {
             "unit": "U2b.1",
@@ -74,15 +94,20 @@ class Evidence:
             "model": re.search(r"model=([^\s|]+)", lock).group(1),
             "ci_output_sha256": Evidence.sha256(CI_OUTPUT),
             "must_pass": {
-                "score_parity_on_frozen_snapshot": passed and n_passed >= 1,
-                "qa_2b1_parity_check": passed and n_passed >= 1,
+                "score_parity_on_frozen_snapshot": passed,
+                "qa_2b1_parity_check": passed,
+                "parity_both_cwds": both_cwds,
             },
             "metrics": {
                 "parity_tests_passed": n_passed,
+                "parity_runs": [{"cwd": cwd, "exit_code": int(code)} for cwd, _, code in run_blocks],
                 "snapshot_paper_count": len(json.loads(SNAPSHOT.read_text())["papers"]),
                 "scenario_count": len(json.loads(SNAPSHOT.read_text())["scenarios"]),
             },
-            "timings_seconds": {"parity_pytest": float(re.search(r"wall_seconds=([\d.]+)", ci_text).group(1))},
+            "timings_seconds": {
+                "parity_pytest": float(re.search(r"wall_seconds=([\d.]+)", ci_text).group(1))
+            },
+            "iteration": 2 if "iteration=2" in lock else 1,
             "failures": [] if passed else [{"kind": "pytest", "detail": "parity suite not green"}],
             "findings": [],
         }
@@ -98,7 +123,7 @@ class Evidence:
             for line in lines
             if "unit=U2b.1" in line and "fleet-handoff/1.0" not in line
         ]
-        lock = next(line for line in unit_lines if "pre-edit-lock" in line)
+        lock = next(line for line in reversed(unit_lines) if "pre-edit-lock" in line)
         unit = json.loads(UNIT_JSON.read_text())
         open_findings = [
             {"source": "audit/data/U2b.1.json", **f} for f in unit.get("findings", [])

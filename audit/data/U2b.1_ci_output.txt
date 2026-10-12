@@ -1,3 +1,4 @@
+=== cwd=mvp/meta-ai-v0 ===
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
 rootdir: /workspace/mvp/meta-ai-v0
@@ -7,5 +8,18 @@ collecting ... collected 1 item
 impl/u2b_headless/tests/test_score_parity.py::test_score_parity_all_frozen_scenarios PASSED [100%]
 
 ============================== 1 passed in 0.66s ===============================
+exit_code=0
 
-exit_code=0 wall_seconds=0.91
+=== cwd=mvp/meta-ai-v0/impl/u2b_headless ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+tests/test_score_parity.py::test_score_parity_all_frozen_scenarios PASSED [100%]
+
+============================== 1 passed in 0.65s ===============================
+exit_code=0
+
+overall_exit_code=0 wall_seconds=1.78
