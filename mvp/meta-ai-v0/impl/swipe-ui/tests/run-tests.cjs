@@ -2,7 +2,7 @@
 
 /**
  * Dependency-free test runner for the swipe-ui scaffold.
- * Run: `npm test` (or `node tests/run-tests.js`). No install step.
+ * Run: `npm test` (or `node tests/run-tests.cjs`). No install step.
  *
  * Suites map to must-pass criteria:
  *  gestures      -> MP-Q6 (documented onSwipe / onCardLeftScreen semantics)
@@ -14,38 +14,48 @@
 
 const assert = require('assert').strict;
 
-const {
-  SwipeDeck,
-  classifyGesture,
-  getActionForDirection,
-  dragRotation,
-  gestureSemanticsTable,
-  GESTURE_ACTION_MAP,
-  VirtualizedDeck,
-  MAX_DOM_CARDS,
-  HARD_DOM_CAP,
-  ACTION_LABELS,
-  KEYBOARD_DIRECTION_MAP,
-  describeCardPosition,
-  prefersReducedMotion,
-  createLiveAnnouncer,
-  designTokens,
-  a11yPairs,
-} = require('../src/index');
+const checks = [];
 
-let passed = 0;
-let failed = 0;
+let SwipeDeck;
+let classifyGesture;
+let getActionForDirection;
+let dragRotation;
+let gestureSemanticsTable;
+let GESTURE_ACTION_MAP;
+let VirtualizedDeck;
+let MAX_DOM_CARDS;
+let HARD_DOM_CAP;
+let ACTION_LABELS;
+let KEYBOARD_DIRECTION_MAP;
+let describeCardPosition;
+let prefersReducedMotion;
+let createLiveAnnouncer;
+let designTokens;
+let a11yPairs;
+
+function setApi(api) {
+  ({
+    SwipeDeck,
+    classifyGesture,
+    getActionForDirection,
+    dragRotation,
+    gestureSemanticsTable,
+    GESTURE_ACTION_MAP,
+    VirtualizedDeck,
+    MAX_DOM_CARDS,
+    HARD_DOM_CAP,
+    ACTION_LABELS,
+    KEYBOARD_DIRECTION_MAP,
+    describeCardPosition,
+    prefersReducedMotion,
+    createLiveAnnouncer,
+    designTokens,
+    a11yPairs,
+  } = api);
+}
 
 function test(name, fn) {
-  try {
-    fn();
-    passed += 1;
-    console.log(`ok   - ${name}`);
-  } catch (e) {
-    failed += 1;
-    console.error(`FAIL - ${name}`);
-    console.error(`       ${e && e.message ? e.message : e}`);
-  }
+  checks.push({ name, fn });
 }
 
 /** @param {number} i */
@@ -461,6 +471,31 @@ test('all a11yPairs meet WCAG 2.1 AA contrast (>= 4.5:1)', () => {
   }
 });
 
-// ------------------------------------------------------------------- summary --
-console.log(`\n${passed} passed, ${failed} failed`);
-process.exitCode = failed === 0 ? 0 : 1;
+async function loadApi() {
+  setApi(await import('../src/index.js'));
+}
+
+async function runHarness() {
+  await loadApi();
+  let passed = 0;
+  let failed = 0;
+  for (const { name, fn } of checks) {
+    try {
+      fn();
+      passed += 1;
+      console.log(`ok   - ${name}`);
+    } catch (e) {
+      failed += 1;
+      console.error(`FAIL - ${name}`);
+      console.error(`       ${e && e.message ? e.message : e}`);
+    }
+  }
+  console.log(`\n${passed} passed, ${failed} failed`);
+  process.exitCode = failed === 0 ? 0 : 1;
+}
+
+if (require.main === module) {
+  runHarness();
+}
+
+module.exports = { checks, setApi, loadApi };
