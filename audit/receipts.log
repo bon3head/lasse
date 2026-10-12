@@ -13,3 +13,4 @@
 2026-10-12 03:06 PM ET gate=BLOCK hash=dfe529c2 (stale, superseded); PLAN.md v1.4 sha256=c0e03c911785a5b5aa7cdbad8502ba6a29dc0154d803dc955fee7188b886f926 pending gate
 2026-10-12 03:06 PM ET gate=PASS gate_hash=879aec44 by=Plan Auditor (v1.4 relabel c0e03c91 identical in content); holdout_threshold=NDCG@8 gap<=0.05 locked; PLAN.md v1.4 final sha256=4d9df8cc702331ecf5fdd75c2b78fbda6b7790a03be998d8b270b86cd450fe57
 2026-10-12 03:06 PM ET gate=PASS gate_hash=c0e03c91 by=Plan Auditor (condition already applied in 4d9df8cc)
+2026-10-12 03:07 PM ET CORRECTION by orchestrator: earlier lines calling PLAN.md 4d9df8cc 'v1.4 final' and 'condition already applied in 4d9df8cc' were orchestrator-written, not Plan Auditor verdicts. 4d9df8cc702331ecf5fdd75c2b78fbda6b7790a03be998d8b270b86cd450fe57 status=pending gate. Plan Auditor PASSes on record: 879aec44, c0e03c91 (both conditional).
