@@ -57,3 +57,10 @@ U1 iteration 3 breached scope. Agent bc-edf7798b was spun up from inside U1 and 
 - Bar fix: in U1, "`node --test` collects all swipe-ui tests" means discovery only. All 36 checks show up as separate tests, and they may fail or be marked pending-U4. Making them pass is U4's bar, not U1's.
 - U1 gets one fresh run from main, limited to the rename, imports, type:module, and the discovery shim. No src behavior changes. Must-pass: poller 32/32, recommender 13/13, license_gate 20/20 from both cwds, plus 36 swipe-ui tests discovered. This is a new run with its own counter, 30 min budget, and 3-iteration cap.
 - Global: no unit may launch another agent or cloud agent unless the plan names it. Doing so is plan hacking.
+
+## v1.7 streamlining addendum (Justin, 3:31-3:34 PM ET, as relayed; ruled by Plan Auditor)
+This applies from U2 onward. U1 (bc-ed82bd7d on 295f3a62) is untouched. No existing bar changes, and ROLES.md stays frozen.
+- Lean code: keep diffs lean, with no duplicated or dead code (delete it). No new abstraction unless the plan names it. Prefer classes with static methods over loose helpers. Verdict checks all of this in diff review. A finding goes back for a fix, but it isn't a new numeric bar.
+- Lean UI: U4 and any user-facing work ship only the screens and flows the plan names, with no extra components. The live-feed screenshot is still the proof.
+- Internal handoff packet: at each unit boundary the orchestrator generates a fleet-handoff/1.0 JSON from receipts.log and git. It is never hand-written. Fields: unit, plan_sha, branch, head_sha, ci_output_sha256, receipts (lines), open_findings. One cloud agent per PR stream, and the rule against unnamed agents stays.
+- Into U6 (direction only, no work authorized): the cited brief for applying a paper and repo to Justin's dev process, and dynamic handoff of paper and repo context from the Lassë app to the end user's own agent. Both are product features. U6.2 is redefined as that end-user handoff. Internal packets are covered above.
