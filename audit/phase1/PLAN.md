@@ -115,3 +115,10 @@ U5 runs after U4 and all of U2b. U6 is direction only.
 - Size (replaces the unstated count): 5 personas, fixed. Total labels = max(355, n computed from U2b.2's measured sigma_d for a 0.05 NDCG@8 gap at 80% power). Of these, 20% go to the sealed hold-out. Because U2b.5's size now depends on U2b.2's variance, U2b.2 -> U2b.5. The hold-out gap is reported with a CI, and a CI that crosses 0.05 counts as inconclusive, not a pass.
 - Gold set: keep the 10 off-topic canaries as a smoke test, and add 25 gold items spanning grades 0-3 with known labels (method per arXiv 2309.10621). A collector whose gold accuracy is under 70% is excluded and its exclusion is logged.
 - Parallelism map edit: U2b.2 -> U2b.5. U2b.3 still runs in parallel.
+
+## v1.16 earned model promotion (Justin's order, 3:59 PM ET, relayed by Lingxi's Engineer Bot; extends the v1.13b model-swap rule)
+- Trigger, hashed in receipts: 2 Verdict FAILs on the same unit, or 1 FAIL plus a regression in audit/data/<unit>.json.
+- Promote: the same agent continues on a higher-tier model through a logged swap. If that isn't possible, one named higher-tier agent continues, with a fleet-handoff packet in and out.
+- Scope: finish or triage only. No bar changes, no new scope, and no extra helper agents.
+- Demote: after the Verdict PASS or the finished triage, the next unit or fix-up returns to its base tier with a handoff packet.
+- The kill rule still holds: 3 iterations or 2x budget per unit in total. Promotion never resets the counter, and Verdict stays the only confirmer.
