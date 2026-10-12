@@ -24,7 +24,7 @@
     "iteration": 2,
     "ruling": "audit/receipts.log:125 (Plan Auditor 7:07 PM ET): fail = BLOCK incl. unlicensed, filtered; FLAG passes with 'Copyleft — use with care' chip + clean-room notice + no copy actions; ALLOW passes; no code passes with no-code flag",
     "started_at": "2026-10-12T23:12Z",
-    "code_done_at": "2026-10-12T23:20Z",
+    "code_done_at": "2026-10-12T23:14Z",
     "code_sha": "946db46",
     "commits": {
       "5797414": "clean-room notice from license.clean_room_notice_required; copy actions gated on license.code_actions_enabled; new tests/license-card.test.mjs",
@@ -200,7 +200,7 @@
   "iteration_3": {
     "iteration": 3,
     "started_at": "2026-10-12T23:21Z",
-    "code_done_at": "2026-10-12T23:31Z",
+    "code_done_at": "2026-10-12T23:23Z",
     "code_sha": "01a06e8534e46a86cfec4a362834968516a54b63",
     "commits": {
       "7c54b90": "codeRow exported in place (app.js line numbers unchanged); 3 render tests through app.js codeRow on a DOM stub in tests/license-card.test.mjs; qa/render-mutants.mjs",
@@ -324,6 +324,9 @@
     },
     "backend_suite": "impl/backend/tests: 33 passed, 1 skipped (live, opt-in)",
     "live_audit_output_sha256": "fc156674b289d634188b5cf507a43322bcf6026d43e539fff619c2c7a4261ad5",
-    "failures": []
+    "failures": [],
+    "corrections": [
+      "iteration_2.code_done_at 23:20Z -> 23:14Z and iteration_3.code_done_at 23:31Z -> 23:23Z, both now taken from git commit times of 946db46 and 01a06e8 (the earlier values were estimates); caught by the handoff generator's generated_at check"
+    ]
   }
 }
