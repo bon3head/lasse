@@ -8,9 +8,13 @@ license_gate.py module docstring / DOCS table.
 Run: python -m unittest test_license_gate -v
 """
 
+import sys
 import unittest
+from pathlib import Path
 
-from license_gate import (
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from license_gate import (  # noqa: E402
     CLEAN_ROOM_NOTICE_TEMPLATE,
     CODE_ACTIONS,
     LicenseResult,

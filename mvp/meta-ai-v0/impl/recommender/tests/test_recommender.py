@@ -20,7 +20,7 @@ from scipy.sparse import csr_matrix
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from impl.recommender.evaluation import evaluate
 from impl.recommender.recommender import (

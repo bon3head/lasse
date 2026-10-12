@@ -1,10 +1,11 @@
 {
   "name": "@paper-swipe-aggregator/swipe-ui",
   "version": "0.1.0",
+  "type": "module",
   "description": "Swipe deck with infinite scroll and virtualization (Task Sheet C). Clean-room implementation, zero dependencies.",
   "main": "src/index.js",
   "scripts": {
-    "test": "node tests/run-tests.js"
+    "test": "node tests/run-tests.cjs"
   },
   "license": "MIT",
   "engines": {
