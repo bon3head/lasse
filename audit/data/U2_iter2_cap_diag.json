@@ -1,0 +1,228 @@
+{
+  "unit": "U2",
+  "iteration": 2,
+  "purpose": "STALL evidence: does spec/reference-justified regularization make hybrid NDCG@8 robust to capped TF-IDF?",
+  "fixture": "test_recsys_spec._a6_corpus/_a6_user_split on corpus seeds != A6_SEED",
+  "corpus_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "users_per_corpus": 40,
+  "caps": [
+    "None",
+    "1000",
+    "300",
+    "100",
+    "50",
+    "30"
+  ],
+  "variants": {
+    "current": {},
+    "reference_svm_and_tfidf": {
+      "svm": {
+        "C": 0.01,
+        "class_weight": "balanced"
+      },
+      "tfidf": {
+        "sublinear_tf": true
+      }
+    },
+    "reference_svm_only": {
+      "svm": {
+        "C": 0.01,
+        "class_weight": "balanced"
+      }
+    },
+    "sublinear_tf_only": {
+      "tfidf": {
+        "sublinear_tf": true
+      }
+    }
+  },
+  "script_sha256": "ad1e1466702ed760414ab8a27831772464dc0f8bd5f921d4229135e77fda7be9",
+  "summary": {
+    "current": {
+      "None": {
+        "mean_ndcg8": 0.8018,
+        "se": 0.011,
+        "paired_diff_vs_current": 0.0,
+        "paired_diff_se": 0.0
+      },
+      "1000": {
+        "mean_ndcg8": 0.8008,
+        "se": 0.0114,
+        "paired_diff_vs_current": 0.0,
+        "paired_diff_se": 0.0
+      },
+      "300": {
+        "mean_ndcg8": 0.7967,
+        "se": 0.0113,
+        "paired_diff_vs_current": 0.0,
+        "paired_diff_se": 0.0
+      },
+      "100": {
+        "mean_ndcg8": 0.7938,
+        "se": 0.0108,
+        "paired_diff_vs_current": 0.0,
+        "paired_diff_se": 0.0
+      },
+      "50": {
+        "mean_ndcg8": 0.7822,
+        "se": 0.0116,
+        "paired_diff_vs_current": 0.0,
+        "paired_diff_se": 0.0
+      },
+      "30": {
+        "mean_ndcg8": 0.7549,
+        "se": 0.0118,
+        "paired_diff_vs_current": 0.0,
+        "paired_diff_se": 0.0
+      },
+      "drop_default_to_cap": {
+        "1000": 0.001,
+        "300": 0.0052,
+        "100": 0.008,
+        "50": 0.0197,
+        "30": 0.0469
+      }
+    },
+    "reference_svm_and_tfidf": {
+      "None": {
+        "mean_ndcg8": 0.789,
+        "se": 0.0111,
+        "paired_diff_vs_current": -0.0128,
+        "paired_diff_se": 0.0042
+      },
+      "1000": {
+        "mean_ndcg8": 0.7964,
+        "se": 0.0113,
+        "paired_diff_vs_current": -0.0044,
+        "paired_diff_se": 0.0039
+      },
+      "300": {
+        "mean_ndcg8": 0.7932,
+        "se": 0.0113,
+        "paired_diff_vs_current": -0.0034,
+        "paired_diff_se": 0.0041
+      },
+      "100": {
+        "mean_ndcg8": 0.7897,
+        "se": 0.011,
+        "paired_diff_vs_current": -0.0041,
+        "paired_diff_se": 0.0042
+      },
+      "50": {
+        "mean_ndcg8": 0.7812,
+        "se": 0.0115,
+        "paired_diff_vs_current": -0.001,
+        "paired_diff_se": 0.0046
+      },
+      "30": {
+        "mean_ndcg8": 0.7484,
+        "se": 0.0119,
+        "paired_diff_vs_current": -0.0065,
+        "paired_diff_se": 0.0049
+      },
+      "drop_default_to_cap": {
+        "1000": -0.0073,
+        "300": -0.0042,
+        "100": -0.0007,
+        "50": 0.0079,
+        "30": 0.0407
+      }
+    },
+    "reference_svm_only": {
+      "None": {
+        "mean_ndcg8": 0.7949,
+        "se": 0.0109,
+        "paired_diff_vs_current": -0.0069,
+        "paired_diff_se": 0.0032
+      },
+      "1000": {
+        "mean_ndcg8": 0.7966,
+        "se": 0.0113,
+        "paired_diff_vs_current": -0.0042,
+        "paired_diff_se": 0.0029
+      },
+      "300": {
+        "mean_ndcg8": 0.7952,
+        "se": 0.0109,
+        "paired_diff_vs_current": -0.0015,
+        "paired_diff_se": 0.0028
+      },
+      "100": {
+        "mean_ndcg8": 0.7951,
+        "se": 0.0107,
+        "paired_diff_vs_current": 0.0012,
+        "paired_diff_se": 0.0031
+      },
+      "50": {
+        "mean_ndcg8": 0.7785,
+        "se": 0.0116,
+        "paired_diff_vs_current": -0.0037,
+        "paired_diff_se": 0.0032
+      },
+      "30": {
+        "mean_ndcg8": 0.7533,
+        "se": 0.0118,
+        "paired_diff_vs_current": -0.0016,
+        "paired_diff_se": 0.0041
+      },
+      "drop_default_to_cap": {
+        "1000": -0.0016,
+        "300": -0.0003,
+        "100": -0.0001,
+        "50": 0.0165,
+        "30": 0.0416
+      }
+    },
+    "sublinear_tf_only": {
+      "None": {
+        "mean_ndcg8": 0.7963,
+        "se": 0.0111,
+        "paired_diff_vs_current": -0.0055,
+        "paired_diff_se": 0.0036
+      },
+      "1000": {
+        "mean_ndcg8": 0.8015,
+        "se": 0.011,
+        "paired_diff_vs_current": 0.0007,
+        "paired_diff_se": 0.0036
+      },
+      "300": {
+        "mean_ndcg8": 0.7963,
+        "se": 0.0111,
+        "paired_diff_vs_current": -0.0003,
+        "paired_diff_se": 0.0038
+      },
+      "100": {
+        "mean_ndcg8": 0.7881,
+        "se": 0.0109,
+        "paired_diff_vs_current": -0.0057,
+        "paired_diff_se": 0.004
+      },
+      "50": {
+        "mean_ndcg8": 0.7747,
+        "se": 0.0114,
+        "paired_diff_vs_current": -0.0074,
+        "paired_diff_se": 0.0044
+      },
+      "30": {
+        "mean_ndcg8": 0.7524,
+        "se": 0.0117,
+        "paired_diff_vs_current": -0.0025,
+        "paired_diff_se": 0.0043
+      },
+      "drop_default_to_cap": {
+        "1000": -0.0052,
+        "300": 0.0,
+        "100": 0.0082,
+        "50": 0.0216,
+        "30": 0.044
+      }
+    }
+  }
+}

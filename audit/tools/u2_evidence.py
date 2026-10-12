@@ -260,6 +260,12 @@ class Evidence:
         open_findings = [{"source": "audit/data/U2.json", **f} for f in unit["findings"]] + [
             {"source": "receipts.log", "kind": "verdict_pending", "line": line}
             for line in unit_lines if "READY_FOR_VERDICT" in line
+        ] + [
+            {"source": "receipts.log", "kind": "verdict_fail", "line": line}
+            for line in lines if "review U2" in line and "verdict=FAIL" in line
+        ] + [
+            {"source": "receipts.log", "kind": "stall", "line": line}
+            for line in unit_lines if "status=STALL" in line
         ]
         packet = {
             "schema": "fleet-handoff/1.0",
