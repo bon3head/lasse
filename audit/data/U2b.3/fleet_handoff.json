@@ -1,13 +1,13 @@
 {
  "schema": "fleet-handoff/1.0",
- "generated_at": "2026-10-12T23:31:47Z",
+ "generated_at": "2026-10-12T23:32:47Z",
  "unit": "U2b.3",
  "plan_sha": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
  "branch": "cursor/u2b3-personas-60d9",
- "head_sha": "267a24eb85960cd860fd57e2822072d3561e5f00",
+ "head_sha": "44bf0b1f0c0b610859ef6d93d941c95270795e00",
  "main_sha": "a769ed6eb218891002edf21437711a0757692bbb",
  "ci_output_sha256": "a87cda7e4fbf1fb0afe5fef9e734ce3b72ab11107eb85cd0ba61087261988fbd",
- "data_file": "audit/data/U2b.3.json:c74a1f4ec4f2f95476a3ec04a57772fee9552e72a8d2fd5e2b669690c71adcd1",
+ "data_file": "audit/data/U2b.3.json:35e17bacae0e919801f150380e082744e753255b970cb23a533967ebcd1e0c21",
  "agent_count": 3,
  "receipts": [
   "2026-10-12 05:23 PM ET review FLEET_DIRECTIVE.md sha256=e43cb41eb2cf95a79acd659668261c10f0969ca6efbeee3e45cb51867e37d5e8 main=2a1487c plan=ba3faf6f lb=f6d1581d class=brief-addendum (Justin directive, no plan version); gate=PASS gate_hash=e43cb41eb2cf95a79acd659668261c10f0969ca6efbeee3e45cb51867e37d5e8 by=Plan Auditor, reconciliations: (1) stall: LB 20-min stall = log+FIFO; directive 30-min no-heartbeat = STALLED, Justin decides; both apply, directive governs on overlap (2) token budget/abort: token counts UNKNOWN on subscription; proxy = agent-minutes + Opus dispatch caps; parallel stages (U3||U2b.1, U2b.2||U2b.3) cannot satisfy gate until Justin approves minute budgets; U2 single-agent not blocked (3) U2b.5 five collectors exceeds R2 cap 3: covered by Justin's direct U2b.5 order, at hard ceiling 5, never more; R5 gain line required pre-spawn (4) quota poller + weekly rollup: owner unassigned, flag to Justin",
