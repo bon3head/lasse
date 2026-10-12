@@ -22,6 +22,7 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 from impl.license_gate import resolve_license, summarize_for_card
 from impl.poller.poller import ArxivPoller, Https, Paper as ArxivPaper
 from impl.poller.rate_limits import GithubRateLimits
+from impl.recommender.recommender import Paper, TfidfPaperVectorizer, UserProfile, ranked_slate
 
 META_CLAIMS = Path(__file__).resolve().parents[4] / "audit" / "phase1" / "META_CLAIMS.md"
 META_CLAIMS_SHA256 = "a923c0e834ab1204a597481d71de6c12c29f435f4242428326094b7e6bfda1c9"
@@ -224,3 +225,35 @@ class Ingest:
             "by_code_status": {s: sum(c.code_status == s for c in cards) for s in ("LINKED", "NO_CODE", "UNRESOLVED")},
             "hf_error": hf_error,
         }
+
+
+class Feed:
+    """Store -> U2 recommender. Replays the user's stored events, then slates the papers they haven't rated."""
+
+    def __init__(self, store: PaperStore, now: Callable[[], datetime] = lambda: datetime.now(timezone.utc)) -> None:
+        self.store = store
+        self.now = now
+
+    @staticmethod
+    def to_paper(card: Card) -> Paper:
+        published = datetime.fromisoformat(card.published.replace("Z", "+00:00")) if card.published else None
+        return Paper(paper_id=card.arxiv_id, title=card.title, abstract=card.abstract,
+                     tags=list(card.categories), published_at=published)
+
+    def slate(self, user_id: str, seed: int, categories: Sequence[str] = ()) -> List[dict]:
+        cards = {c.arxiv_id: c for c in self.store.cards()}
+        events = self.store.events(user_id)
+        rated = {arxiv_id for arxiv_id, _ in events}
+        if not cards.keys() - rated:
+            return []
+        papers = {arxiv_id: Feed.to_paper(c) for arxiv_id, c in cards.items()}
+        vectorizer = TfidfPaperVectorizer().fit(list(papers.values()))
+        dim = vectorizer.transform(list(papers.values())[:1]).shape[1]
+        profile = UserProfile(dim, vectorizer=vectorizer, categories=categories)
+        for arxiv_id, signal in events:
+            profile.record(papers[arxiv_id], signal)
+        candidates = [p for arxiv_id, p in papers.items() if arxiv_id not in rated]
+        return [
+            {**asdict(cards[p.paper_id]), "score": round(score, 6), "slot": slot}
+            for p, score, slot in ranked_slate(profile, candidates, seed=seed, now=self.now())
+        ]
