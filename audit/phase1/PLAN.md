@@ -51,3 +51,9 @@ Product goal: Lassë doesn't stop at surfacing papers. It helps Justin apply a p
 
 ## Ruling, U1 iteration 3 (Plan Auditor, 3:23 PM ET)
 A discovery shim is in scope only if it registers exactly one test() per existing check (36) and changes no name, assert, or count. Verdict confirms this. Iteration 3 is the last one, under the kill rule.
+
+## Ruling, U1 kill (Plan Auditor, 3:29 PM ET)
+U1 iteration 3 breached scope. Agent bc-edf7798b was spun up from inside U1 and built swipe-ui src (9d1425fe, 8b379f5c), which is U4 work. PR bon3head/lasse#1 is closed without merge. None of its commits carry forward, U4 included.
+- Bar fix: in U1, "`node --test` collects all swipe-ui tests" means discovery only. All 36 checks show up as separate tests, and they may fail or be marked pending-U4. Making them pass is U4's bar, not U1's.
+- U1 gets one fresh run from main, limited to the rename, imports, type:module, and the discovery shim. No src behavior changes. Must-pass: poller 32/32, recommender 13/13, license_gate 20/20 from both cwds, plus 36 swipe-ui tests discovered. This is a new run with its own counter, 30 min budget, and 3-iteration cap.
+- Global: no unit may launch another agent or cloud agent unless the plan names it. Doing so is plan hacking.
