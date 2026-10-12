@@ -42,3 +42,12 @@ Hard rules: testers never edit recommender code. Any mismatch between the copy a
 - No special-casing: grep the impl for seed IDs, persona names and test-only branches. Any hit fails the unit.
 - A self-reported PASS does not count. Verdict re-runs every must-pass from a clean checkout and records the output hash.
 - Plan hacking stops the agent and returns the unit to Plan Auditor. That covers rewriting your own scope, budget or bar, splitting a failed unit to reset its iteration count, and relabeling a fail as deferred. Deferrals need Plan Auditor sign-off.
+
+## v1.5: U6 paper-to-dev pipeline (Justin's direct order, Oct 12, 2026, 3:23 PM ET; this overrides the SCOPE.md addition ban for U6 only)
+Product goal: Lassë doesn't stop at surfacing papers. It helps Justin apply a paper and its repo to his own dev process, and it hands work off between AI agents based on what a paper needs. U6 runs after U5 and doesn't change U1-U5 or their bars.
+- U6.1 (strong model): a paper-to-action spec. From a saved card (arXiv ID plus resolved repo, or NO_CODE), write a short "apply this" brief covering the technique, where it fits in the target repo, and a minimal experiment. Must-pass: every claim in the brief cites the paper section or a repo file path, and no brief exists for a fabricated or unresolved repo.
+- U6.2: dynamic agent handoff. A saved paper's brief routes to the right role (research, a cheap mechanical builder, or a strong builder) through a handoff envelope that carries the brief hash, the target repo, and its must-pass bars. Must-pass: every handoff is logged in receipts.log with the brief hash, the receiving agent can't edit the envelope's bars, and handoffs fall under Gate supremacy and No role duplication.
+- U6 gets its own detailed bars and budget in a later plan version, gated by Plan Auditor before U6 starts. Until then this section records direction only and authorizes no work.
+
+## Ruling, U1 iteration 3 (Plan Auditor, 3:23 PM ET)
+A discovery shim is in scope only if it registers exactly one test() per existing check (36) and changes no name, assert, or count. Verdict confirms this. Iteration 3 is the last one, under the kill rule.
