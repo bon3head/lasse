@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -22,6 +22,7 @@ QA_REPLAY_SEEDS: tuple[int, ...] = (42, 7, 123)
 CATALOG_PATH = Path(__file__).resolve().parent / "persona_catalog.json"
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
 NDCG_K = 8
+_POSITIVE_SIGNALS = frozenset({"save", "like", "dwell"})
 
 
 @dataclass(frozen=True)
@@ -32,6 +33,13 @@ class PersonaSpec:
     preference_seed: int = 0
     topic_tag: str = ""
     target_age_days: float = 0.0
+
+
+@dataclass(frozen=True)
+class InteractionEvent:
+    paper_id: str
+    signal: str
+    round_idx: int
 
 
 def _load_catalog() -> dict[str, Any]:
@@ -59,6 +67,17 @@ def _personas_from_catalog(kinds: Iterable[str] | None = None) -> list[PersonaSp
 
 def _slate_seed(run_seed: int, persona_id: str, round_idx: int) -> int:
     payload = f"{run_seed}:{persona_id}:{round_idx}".encode()
+    return int(hashlib.sha256(payload).hexdigest()[:8], 16)
+
+
+def _persona_rng_seed(run_seed: int, persona_id: str, preference_seed: int) -> int:
+    """Stable across processes (never use hash() — PYTHONHASHSEED-dependent)."""
+    payload = f"{run_seed}:{persona_id}:{preference_seed}".encode()
+    return int(hashlib.sha256(payload).hexdigest()[:8], 16)
+
+
+def _query_seed(run_seed: int, persona_id: str, offset: int) -> int:
+    payload = f"query:{run_seed}:{persona_id}:{offset}".encode()
     return int(hashlib.sha256(payload).hexdigest()[:8], 16)
 
 
@@ -92,10 +111,106 @@ def _signal_for_paper(
         if abs(age_days - spec.target_age_days) <= 0.5:
             return "save"
         return "skip"
-    # synthetic: stochastic but seed-stable via per-paper draw
     if _relevant_ids(paper, spec):
         return "save" if rng.random() < 0.65 else "like"
     return "dislike" if rng.random() < 0.35 else "skip"
+
+
+def _collect_interactions(
+    spec: PersonaSpec,
+    run_seed: int,
+    papers: Sequence[Paper],
+    vectorizer: TfidfPaperVectorizer,
+    now: datetime,
+    rounds: int,
+) -> list[InteractionEvent]:
+    dim = vectorizer.transform(papers[:1]).shape[1]
+    profile = UserProfile(dim=dim, vectorizer=vectorizer, categories=spec.categories)
+    rng = np.random.default_rng(_persona_rng_seed(run_seed, spec.persona_id, spec.preference_seed))
+    events: list[InteractionEvent] = []
+    for round_idx in range(rounds):
+        seed = _slate_seed(run_seed, spec.persona_id, round_idx)
+        slate = ranked_slate(profile, list(papers), seed, now=now)
+        for paper, _score, _kind in slate:
+            signal = _signal_for_paper(paper, spec, rng, now)
+            profile.record(paper, signal)
+            events.append(InteractionEvent(paper.paper_id, signal, round_idx))
+    return events
+
+
+def _split_visible_holdout(
+    events: Sequence[InteractionEvent],
+    persona_id: str,
+    query_seed: int,
+) -> tuple[list[InteractionEvent], list[InteractionEvent]]:
+    """Harness-local hold-out: deterministic per (persona, query seed), not sealed U2."""
+    visible: list[InteractionEvent] = []
+    holdout: list[InteractionEvent] = []
+    for idx, event in enumerate(events):
+        payload = f"{query_seed}:{persona_id}:{idx}".encode()
+        bucket = int(hashlib.sha256(payload).hexdigest()[:8], 16) % 2
+        (visible if bucket == 0 else holdout).append(event)
+    return visible, holdout
+
+
+def _relevant_from_events(events: Sequence[InteractionEvent]) -> list[str]:
+    return [e.paper_id for e in events if e.signal in _POSITIVE_SIGNALS]
+
+
+def _profile_from_events(
+    spec: PersonaSpec,
+    events: Sequence[InteractionEvent],
+    papers: Sequence[Paper],
+    vectorizer: TfidfPaperVectorizer,
+) -> UserProfile:
+    dim = vectorizer.transform(papers[:1]).shape[1]
+    profile = UserProfile(dim=dim, vectorizer=vectorizer, categories=spec.categories)
+    by_id = {p.paper_id: p for p in papers}
+    for event in events:
+        profile.record(by_id[event.paper_id], event.signal)
+    return profile
+
+
+def _ndcg_for_profile(
+    profile: UserProfile,
+    papers: Sequence[Paper],
+    relevant: Sequence[str],
+    slate_seed: int,
+    now: datetime,
+) -> float:
+    slate = ranked_slate(profile, list(papers), slate_seed, now=now)
+    exploit_ids = [p.paper_id for p, _, kind in slate if kind == "exploit"]
+    return ndcg_at_k(exploit_ids, relevant, k=NDCG_K)
+
+
+def _query_unit_ndcg(
+    spec: PersonaSpec,
+    query_seed: int,
+    papers: Sequence[Paper],
+    vectorizer: TfidfPaperVectorizer,
+    now: datetime,
+    rounds: int,
+) -> dict[str, Any]:
+    """One q = (persona, seed): d_q = NDCG@8(visible) - NDCG@8(hold-out)."""
+    events = _collect_interactions(spec, query_seed, papers, vectorizer, now, rounds)
+    visible, holdout = _split_visible_holdout(events, spec.persona_id, query_seed)
+    rel_visible = _relevant_from_events(visible)
+    rel_holdout = _relevant_from_events(holdout)
+    profile_visible = _profile_from_events(spec, visible, papers, vectorizer)
+    profile_holdout = _profile_from_events(spec, holdout, papers, vectorizer)
+    slate_seed = _slate_seed(query_seed, spec.persona_id, 999)
+    ndcg_visible = _ndcg_for_profile(profile_visible, papers, rel_visible, slate_seed, now)
+    ndcg_holdout = _ndcg_for_profile(profile_holdout, papers, rel_holdout, slate_seed, now)
+    d_q = ndcg_visible - ndcg_holdout
+    return {
+        "persona_id": spec.persona_id,
+        "query_seed": query_seed,
+        "ndcg_visible": float(ndcg_visible),
+        "ndcg_holdout": float(ndcg_holdout),
+        "d_q": float(d_q),
+        "visible_events": len(visible),
+        "holdout_events": len(holdout),
+    }
 
 
 def _simulate_persona(
@@ -109,7 +224,7 @@ def _simulate_persona(
 ) -> dict[str, Any]:
     dim = vectorizer.transform(papers[:1]).shape[1]
     profile = UserProfile(dim=dim, vectorizer=vectorizer, categories=spec.categories)
-    rng = np.random.default_rng(run_seed + spec.preference_seed + hash(spec.persona_id) % 10_000)
+    rng = np.random.default_rng(_persona_rng_seed(run_seed, spec.persona_id, spec.preference_seed))
 
     relevant_pool = [p.paper_id for p in papers if _relevant_ids(p, spec)]
     impressions: list[str] = []
@@ -149,6 +264,34 @@ def _simulate_persona(
     }
 
 
+def _compute_sigma_d_block(
+    personas: Sequence[PersonaSpec],
+    run_seed: int,
+    papers: Sequence[Paper],
+    vectorizer: TfidfPaperVectorizer,
+    now: datetime,
+    rounds: int,
+    query_offsets: Sequence[int],
+) -> dict[str, Any]:
+    if len(query_offsets) < 3:
+        raise ValueError("sigma_d requires at least 3 query seeds per persona.")
+    query_units: list[dict[str, Any]] = []
+    per_persona_d: dict[str, list[float]] = defaultdict(list)
+    for spec in personas:
+        for offset in query_offsets:
+            qs = _query_seed(run_seed, spec.persona_id, int(offset))
+            row = _query_unit_ndcg(spec, qs, papers, vectorizer, now, rounds)
+            query_units.append(row)
+            per_persona_d[spec.persona_id].append(row["d_q"])
+    d_values = [row["d_q"] for row in query_units]
+    return {
+        "sigma_d": sigma_d(d_values),
+        "query_units": query_units,
+        "per_persona_sigma_d": {pid: sigma_d(vals) for pid, vals in sorted(per_persona_d.items())},
+        "query_seeds_per_persona": len(query_offsets),
+    }
+
+
 def run_simulation(
     run_seed: int,
     persona_kinds: Iterable[str] | None = None,
@@ -164,6 +307,7 @@ def run_simulation(
     vectorizer = TfidfPaperVectorizer().fit(snapshot.papers)
     rounds = int(catalog["rounds_per_persona"])
     collapse_threshold = float(catalog["collapse_share_threshold"])
+    query_offsets = tuple(int(x) for x in catalog.get("query_seed_offsets", [0, 1, 2]))
 
     persona_rows = [
         _simulate_persona(
@@ -178,6 +322,16 @@ def run_simulation(
         for spec in personas
     ]
 
+    sigma_block = _compute_sigma_d_block(
+        personas,
+        run_seed,
+        snapshot.papers,
+        vectorizer,
+        snapshot.now,
+        rounds,
+        query_offsets,
+    )
+
     ndcg_means = [row["ndcg_at_8"]["mean"] for row in persona_rows]
     aggregate = {
         "coverage": float(np.mean([row["coverage"] for row in persona_rows])),
@@ -186,7 +340,10 @@ def run_simulation(
         "ndcg_at_8": {
             "mean": float(np.mean(ndcg_means)),
             "std": float(np.std(ndcg_means)),
-            "sigma_d": sigma_d(ndcg_means),
+            "sigma_d": sigma_block["sigma_d"],
+            "per_persona_sigma_d": sigma_block["per_persona_sigma_d"],
+            "query_units": sigma_block["query_units"],
+            "query_seeds_per_persona": sigma_block["query_seeds_per_persona"],
         },
     }
 
@@ -206,7 +363,7 @@ def run_simulation(
     if write_output:
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         out_path = OUTPUT_DIR / f"run_{run_seed}.json"
-        out_path.write_text(json.dumps(body, indent=2) + "\n")
+        out_path.write_text(json.dumps(body, indent=2, sort_keys=True) + "\n")
 
     return body
 

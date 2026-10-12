@@ -10,7 +10,7 @@ impl/u2b2/tests/test_u2b2_bars.py::test_qa_2b2_seed_replay_matches_twice[123] PA
 impl/u2b2/tests/test_u2b2_bars.py::test_full_sweep_all_personas_reproducible PASSED [ 80%]
 impl/u2b2/tests/test_u2b2_bars.py::test_summary_metrics_are_numeric PASSED [100%]
 
-============================== 5 passed in 5.29s ===============================
+============================== 5 passed in 23.65s ==============================
 
-wall_seconds=5.58
+wall_seconds=23.94
 exit_code=0

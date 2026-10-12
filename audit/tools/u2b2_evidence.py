@@ -3,13 +3,16 @@
 Usage (from repo root):
   python3 audit/tools/u2b2_evidence.py tests
   python3 audit/tools/u2b2_evidence.py sweep
+  python3 audit/tools/u2b2_evidence.py prove-hashseed
   python3 audit/tools/u2b2_evidence.py data
+  python3 audit/tools/u2b2_evidence.py handoff
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -20,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MVP = ROOT / "mvp" / "meta-ai-v0"
 DATA = ROOT / "audit" / "data"
 CI_OUTPUT = DATA / "U2b.2_ci_output.txt"
+HANDOFF_JSON = DATA / "U2b.2_handoff.json"
 UNIT_JSON = DATA / "U2b.2.json"
 PYTEST = [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-v"]
 TEST_PATH = "impl/u2b2/tests/test_u2b2_bars.py"
@@ -75,6 +79,33 @@ class Evidence:
         print("wrote summaries under impl/u2b2/output/")
 
     @staticmethod
+    def prove_hashseed() -> dict[str, str]:
+        """Run seed 42 in fresh processes with distinct PYTHONHASHSEED values."""
+        Evidence.verify_upstream()
+        script = (
+            "import sys; sys.path.insert(0, r'%s'); "
+            "from impl.u2b2.harness import run_simulation; "
+            "print(run_simulation(run_seed=42)['summary_sha256'])"
+        ) % MVP
+        hashes: dict[str, str] = {}
+        for label, env_seed in (("0", "0"), ("1", "1"), ("random", "8675309")):
+            proc = subprocess.run(
+                [sys.executable, "-c", script],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                env={**os.environ, "PYTHONHASHSEED": env_seed},
+            )
+            if proc.returncode != 0:
+                raise SystemExit(proc.stderr or proc.stdout)
+            hashes[f"PYTHONHASHSEED={env_seed}"] = proc.stdout.strip()
+        unique = set(hashes.values())
+        if len(unique) != 1:
+            raise SystemExit(f"hashseed proof failed: {hashes}")
+        print(json.dumps(hashes, indent=2))
+        return hashes
+
+    @staticmethod
     def data() -> None:
         sys.path.insert(0, str(MVP))
         from impl.u2b2.harness import QA_REPLAY_SEEDS, cold_start_excludes_outside_recency_window, run_simulation
@@ -93,6 +124,7 @@ class Evidence:
             replay_hashes[str(seed)] = a["summary_sha256"]
 
         full = run_simulation(run_seed=20261012, write_output=True)
+        hashseed_proof = Evidence.prove_hashseed()
         unit = json.loads(UNIT_JSON.read_text())
         lock = unit.get("lock", {})
         test_sha = Evidence.sha256(ROOT / ACCEPTANCE_TEST)
@@ -106,26 +138,55 @@ class Evidence:
             "evidence": cold_start_excludes_outside_recency_window(),
         }
 
+        head_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        branch = subprocess.check_output(
+            ["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+        proof_hash = next(iter(set(hashseed_proof.values())))
+        iter2_line = (
+            f"2026-10-12 07:07 PM ET | unit=U2b.2 | iteration=2 | verdict_fail_iter1=head=62ebc5c "
+            f"(PYTHONHASHSEED-unstable hash(persona_id) in harness.py:112) | fix=sha256 persona "
+            f"digest for RNG | hashseed_proof_seed42={proof_hash} | "
+            f"plan_auditor_7:08PM=sigma_d recomputed as SD of d_q=NDCG@8(visible)-NDCG@8(hold-out) "
+            f"over q=(persona,query_seed) with >=3 seeds/persona (harness-local hold-out split) | "
+            f"branch={branch} | head_sha={head_sha} | status=READY_FOR_VERDICT"
+        )
+        prior_log = unit.get("iteration_log", [])
+        prior_receipts = [r for r in unit.get("receipts", []) if isinstance(r, str)]
         unit.update(
             {
-                "head_sha": subprocess.check_output(
-                    ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-                ).strip(),
-                "branch": subprocess.check_output(
-                    ["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, text=True
-                ).strip(),
+                "iteration": 2,
+                "head_sha": head_sha,
+                "branch": branch,
                 "ci_output_sha256": Evidence.sha256(CI_OUTPUT),
+                "iteration_log": prior_log
+                + [
+                    {
+                        "iteration": 1,
+                        "verdict": "FAIL",
+                        "head_sha": "62ebc5c601cbf9ab7ebc42b7044b12281c78ecbf",
+                        "reason": "harness.py used hash(persona_id) (PYTHONHASHSEED-dependent RNG)",
+                    },
+                    {
+                        "iteration": 2,
+                        "fix": "sha256-derived persona RNG seed; sigma_d pooled over query units",
+                        "hashseed_proof": hashseed_proof,
+                        "sigma_d_definition": "SD of d_q where d_q=NDCG@8(visible)-NDCG@8(hold-out) per (persona,query_seed)",
+                    },
+                ],
                 "must_pass": {
                     "qa_2b2_seed_replay": replay_ok,
                     "full_sweep_reproducible": True,
                     "summary_carries_sha256": bool(full.get("summary_sha256")),
                     "acceptance_tests_green": passed,
+                    "cross_process_hashseed_proof": len(set(hashseed_proof.values())) == 1,
                 },
                 "metrics": {
                     "pytest_passed": n_passed,
                     "qa_replay_seeds": list(QA_REPLAY_SEEDS),
                     "qa_replay_summary_sha256": replay_hashes,
                     "full_sweep_summary_sha256": full["summary_sha256"],
+                    "hashseed_proof_seed_42": hashseed_proof,
                     "aggregate": full["aggregate"],
                     "output_dir": "mvp/meta-ai-v0/impl/u2b2/output",
                 },
@@ -137,13 +198,39 @@ class Evidence:
                 "findings": [finding],
             }
         )
+        unit["receipts"] = prior_receipts + [iter2_line]
         UNIT_JSON.write_text(json.dumps(unit, indent=2) + "\n")
         print(json.dumps(unit["must_pass"], indent=2))
         print(f"wrote {UNIT_JSON.relative_to(ROOT)} sha256={Evidence.sha256(UNIT_JSON)}")
 
+    @staticmethod
+    def handoff() -> None:
+        unit = json.loads(UNIT_JSON.read_text())
+        open_findings = [{"source": "audit/data/U2b.2.json", **f} for f in unit.get("findings", [])]
+        packet = {
+            "schema": "fleet-handoff/1.0",
+            "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "unit": "U2b.2",
+            "plan_sha": unit.get("plan_sha256"),
+            "branch": unit.get("branch"),
+            "head_sha": unit.get("head_sha"),
+            "ci_output_sha256": unit.get("ci_output_sha256"),
+            "receipts": [r for r in unit.get("receipts", []) if isinstance(r, str)],
+            "open_findings": open_findings,
+        }
+        HANDOFF_JSON.write_text(json.dumps(packet, separators=(",", ":"), ensure_ascii=False) + "\n")
+        print(json.dumps(packet, separators=(",", ":"), ensure_ascii=False))
+        print(f"wrote {HANDOFF_JSON.relative_to(ROOT)} sha256={Evidence.sha256(HANDOFF_JSON)}")
+
 
 if __name__ == "__main__":
-    commands = {"tests": Evidence.tests, "sweep": Evidence.sweep, "data": Evidence.data}
+    commands = {
+        "tests": Evidence.tests,
+        "sweep": Evidence.sweep,
+        "prove-hashseed": Evidence.prove_hashseed,
+        "data": Evidence.data,
+        "handoff": Evidence.handoff,
+    }
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         raise SystemExit(__doc__)
     commands[sys.argv[1]]()

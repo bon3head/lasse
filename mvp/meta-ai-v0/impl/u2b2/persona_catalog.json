@@ -2,6 +2,7 @@
   "schema": "u2b2/persona-catalog/1",
   "rounds_per_persona": 15,
   "collapse_share_threshold": 0.6,
+  "query_seed_offsets": [0, 1, 2],
   "personas": [
     {
       "persona_id": "syn_cs_lg",
