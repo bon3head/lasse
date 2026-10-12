@@ -19,7 +19,8 @@
     "qa_2b2_seed_replay": true,
     "full_sweep_reproducible": true,
     "summary_carries_sha256": true,
-    "acceptance_tests_green": true
+    "acceptance_tests_green": true,
+    "cross_process_hashseed_proof": true
   },
   "metrics": {
     "pytest_passed": 5,
@@ -29,27 +30,233 @@
       123
     ],
     "qa_replay_summary_sha256": {
-      "42": "f9f01a9df845a58b69b2b218e4ed3adf17c5369b7d5b5c4ac11126bba10a88cb",
-      "7": "29a14a17c9f0ca656a915410163b3a0cc70e689273c5e364457e61c4c0209fd9",
-      "123": "89c0ced674c7c70858760f43b30f0f206bbdbe525efec5aa725cfe94e4658afe"
+      "42": "09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc",
+      "7": "62b1d1456ae9c0f187b61668d1562380054e9c381c630a08c6b2a18286308926",
+      "123": "aa9ce006ea322d1fec14fe263ddfb2e8bc7dc2a9f5f225709e611e89935cbc29"
     },
-    "full_sweep_summary_sha256": "b9a32262e1c603c591b81ddd5af60ca8e38c4d5530ae709b7dd783d1e38a97c6",
+    "full_sweep_summary_sha256": "b8515b3cb8cab776fdbd13f6b5f7a18cfcf60990fad128749cdcc46b22dbce7b",
+    "hashseed_proof_seed_42": {
+      "PYTHONHASHSEED=0": "09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc",
+      "PYTHONHASHSEED=1": "09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc",
+      "PYTHONHASHSEED=8675309": "09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc"
+    },
     "aggregate": {
-      "coverage": 0.43265306122448977,
-      "diversity": 0.20566953731847346,
+      "coverage": 0.4346938775510204,
+      "diversity": 0.206661600810537,
       "collapse_round": 1,
       "ndcg_at_8": {
         "mean": 1.0,
         "std": 0.0,
-        "sigma_d": 0.0
+        "sigma_d": 0.017412595857451987,
+        "per_persona_sigma_d": {
+          "adv_all_save": 0.0,
+          "adv_all_skip": 0.0,
+          "adv_cold_start": 0.0,
+          "adv_single_topic": 0.0,
+          "adv_timing_extreme": 0.0,
+          "syn_cs_cl": 0.0,
+          "syn_cs_lg": 0.04606939831889146
+        },
+        "query_units": [
+          {
+            "persona_id": "syn_cs_lg",
+            "query_seed": 4207823241,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 82,
+            "holdout_events": 68
+          },
+          {
+            "persona_id": "syn_cs_lg",
+            "query_seed": 2885328678,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 74,
+            "holdout_events": 76
+          },
+          {
+            "persona_id": "syn_cs_lg",
+            "query_seed": 183520904,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 0.9202054614375518,
+            "d_q": 0.07979453856244823,
+            "visible_events": 72,
+            "holdout_events": 78
+          },
+          {
+            "persona_id": "syn_cs_cl",
+            "query_seed": 642252239,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 78,
+            "holdout_events": 66
+          },
+          {
+            "persona_id": "syn_cs_cl",
+            "query_seed": 1132108667,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 60,
+            "holdout_events": 84
+          },
+          {
+            "persona_id": "syn_cs_cl",
+            "query_seed": 1543193658,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 73,
+            "holdout_events": 71
+          },
+          {
+            "persona_id": "adv_all_skip",
+            "query_seed": 1417539513,
+            "ndcg_visible": 0.0,
+            "ndcg_holdout": 0.0,
+            "d_q": 0.0,
+            "visible_events": 72,
+            "holdout_events": 78
+          },
+          {
+            "persona_id": "adv_all_skip",
+            "query_seed": 909082657,
+            "ndcg_visible": 0.0,
+            "ndcg_holdout": 0.0,
+            "d_q": 0.0,
+            "visible_events": 67,
+            "holdout_events": 83
+          },
+          {
+            "persona_id": "adv_all_skip",
+            "query_seed": 3117126088,
+            "ndcg_visible": 0.0,
+            "ndcg_holdout": 0.0,
+            "d_q": 0.0,
+            "visible_events": 74,
+            "holdout_events": 76
+          },
+          {
+            "persona_id": "adv_all_save",
+            "query_seed": 1068501416,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 73,
+            "holdout_events": 77
+          },
+          {
+            "persona_id": "adv_all_save",
+            "query_seed": 1169394014,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 81,
+            "holdout_events": 69
+          },
+          {
+            "persona_id": "adv_all_save",
+            "query_seed": 2201706594,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 76,
+            "holdout_events": 74
+          },
+          {
+            "persona_id": "adv_cold_start",
+            "query_seed": 3088548023,
+            "ndcg_visible": 0.0,
+            "ndcg_holdout": 0.0,
+            "d_q": 0.0,
+            "visible_events": 71,
+            "holdout_events": 79
+          },
+          {
+            "persona_id": "adv_cold_start",
+            "query_seed": 2796151074,
+            "ndcg_visible": 0.0,
+            "ndcg_holdout": 0.0,
+            "d_q": 0.0,
+            "visible_events": 67,
+            "holdout_events": 83
+          },
+          {
+            "persona_id": "adv_cold_start",
+            "query_seed": 1174733786,
+            "ndcg_visible": 0.0,
+            "ndcg_holdout": 0.0,
+            "d_q": 0.0,
+            "visible_events": 70,
+            "holdout_events": 80
+          },
+          {
+            "persona_id": "adv_single_topic",
+            "query_seed": 3755453615,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 68,
+            "holdout_events": 73
+          },
+          {
+            "persona_id": "adv_single_topic",
+            "query_seed": 306091981,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 70,
+            "holdout_events": 71
+          },
+          {
+            "persona_id": "adv_single_topic",
+            "query_seed": 2690735329,
+            "ndcg_visible": 1.0,
+            "ndcg_holdout": 1.0,
+            "d_q": 0.0,
+            "visible_events": 78,
+            "holdout_events": 63
+          },
+          {
+            "persona_id": "adv_timing_extreme",
+            "query_seed": 4276242840,
+            "ndcg_visible": 0.0,
+            "ndcg_holdout": 0.0,
+            "d_q": 0.0,
+            "visible_events": 84,
+            "holdout_events": 66
+          },
+          {
+            "persona_id": "adv_timing_extreme",
+            "query_seed": 2558436164,
+            "ndcg_visible": 0.0,
+            "ndcg_holdout": 0.0,
+            "d_q": 0.0,
+            "visible_events": 72,
+            "holdout_events": 78
+          },
+          {
+            "persona_id": "adv_timing_extreme",
+            "query_seed": 2450817210,
+            "ndcg_visible": 0.0,
+            "ndcg_holdout": 0.0,
+            "d_q": 0.0,
+            "visible_events": 76,
+            "holdout_events": 74
+          }
+        ],
+        "query_seeds_per_persona": 3
       }
     },
     "output_dir": "mvp/meta-ai-v0/impl/u2b2/output"
   },
   "timings_seconds": {
-    "pytest": 5.58
+    "pytest": 23.94
   },
-  "iteration": 1,
+  "iteration": 2,
   "failures": [],
   "findings": [
     {
@@ -94,7 +301,28 @@
       }
     }
   ],
-  "ci_output_sha256": "10edf57a228a293fc281f498351233a637d519778ccf4768e084fd688f47e1f4",
-  "head_sha": "37144adf582bab9ba20fdd63dd29dd0c1c441486",
-  "branch": "cursor/u2b2-simulation-9c1a"
+  "ci_output_sha256": "ecdce3997cc2119b6fc1ed5a90dfb9ce16c5d04b13dd36780fd47caa47292a3b",
+  "head_sha": "1deaae2464420099c94be3efe66af7bf528326c2",
+  "branch": "cursor/u2b2-simulation-9c1a",
+  "iteration_log": [
+    {
+      "iteration": 1,
+      "verdict": "FAIL",
+      "head_sha": "62ebc5c601cbf9ab7ebc42b7044b12281c78ecbf",
+      "reason": "harness.py used hash(persona_id) (PYTHONHASHSEED-dependent RNG)"
+    },
+    {
+      "iteration": 2,
+      "fix": "sha256-derived persona RNG seed; sigma_d pooled over query units",
+      "hashseed_proof": {
+        "PYTHONHASHSEED=0": "09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc",
+        "PYTHONHASHSEED=1": "09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc",
+        "PYTHONHASHSEED=8675309": "09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc"
+      },
+      "sigma_d_definition": "SD of d_q where d_q=NDCG@8(visible)-NDCG@8(hold-out) per (persona,query_seed)"
+    }
+  ],
+  "receipts": [
+    "2026-10-12 07:07 PM ET | unit=U2b.2 | iteration=2 | verdict_fail_iter1=head=62ebc5c (PYTHONHASHSEED-unstable hash(persona_id) in harness.py:112) | fix=sha256 persona digest for RNG | hashseed_proof_seed42=09d2e69bcc57495bc74b5eff3d5ba52299bfaaaae3ab5b361cded24a308f53dc | plan_auditor_7:08PM=sigma_d recomputed as SD of d_q=NDCG@8(visible)-NDCG@8(hold-out) over q=(persona,query_seed) with >=3 seeds/persona (harness-local hold-out split) | branch=cursor/u2b2-simulation-9c1a | head_sha=1deaae2464420099c94be3efe66af7bf528326c2 | status=READY_FOR_VERDICT"
+  ]
 }
