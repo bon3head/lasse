@@ -1,5 +1,5 @@
 # Lassë Phase 1 build plan (v1.4, executes as Phase 2)
-Inputs (sha256): FINDINGS.md 550dcfaaa7ae0da3a2e8c63920133508443435b37edd0624960dca425978d5d1 | SCOPE.md c1f2abc3fecab590d782b2424133849b4b1fd2f78a5637bc0b2ef11b9562f5e9 | RECSYS_SPEC.md c130b9187177fa931df862dbb77a33e930af16f2ac4b51f1c92f35e8c7223284 | ROLES.md 2adf90e649e283ab346b681dd36c9f9a43ec4cf8630ac8a53890d504554a3a63
+Inputs (sha256): FINDINGS.md 550dcfaaa7ae0da3a2e8c63920133508443435b37edd0624960dca425978d5d1 | SCOPE.md c1f2abc3fecab590d782b2424133849b4b1fd2f78a5637bc0b2ef11b9562f5e9 | RECSYS_SPEC.md c130b9187177fa931df862dbb77a33e930af16f2ac4b51f1c92f35e8c7223284 | ROLES.md 1e6258b7cad93223bd4bca4bfa672b7f4158d5c7947f8a9103ac814a018ee3a9
 Supervisor: Lingxi (ROLES #2). Reviewer: Verdict (#6). Gate: Plan Auditor (#5). Merge: Justin only.
 
 ## Units (sequential, each its own PR, each verifiable alone)

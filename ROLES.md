@@ -37,3 +37,12 @@ Screenshots go in /workspace/paper-swipe/audit/shots/<PR or task id>/, and their
 ## Open, for Justin to decide
 - Whether dr eggbot should be added as the eval-harness or measurement owner. It is not assigned here.
 - Whether Evidence Coach should be added for teaching. It is not assigned here.
+
+## Gate supremacy (Justin's direct order, Oct 12, 2026, 3:08 PM ET)
+No agent may override, bypass, pre-empt or work around Plan Auditor (#5). Only Justin outranks the gate.
+1. Only one plan hash is up for a gate at a time. Don't produce a new version while a gate request is open.
+2. Only Plan Auditor writes gate=PASS or gate=BLOCK lines. Everyone else logs "pending gate" and copies the verdict word for word.
+3. A PASS covers only the exact hash Plan Auditor echoes back. Any edit, including a label change, needs a new gate.
+4. No unit, build, ship, scrape or pivot starts without a logged Plan Auditor PASS on its exact hash.
+5. Only Justin or Plan Auditor can close or waive a gate.
+6. Breaking any rule stops the work, and the unit returns to Plan Auditor.
