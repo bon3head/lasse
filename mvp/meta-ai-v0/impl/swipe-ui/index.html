@@ -19,9 +19,9 @@
   .card.flying { transition: transform var(--fly-off-ms) ease-in; }
   .card h2 { margin: 0; font-size: var(--font-title); line-height: 1.25; }
   .meta { margin: 0; color: var(--color-textMuted); font-size: var(--font-small); }
-  .abstract { margin: 0; flex: 1; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 10; }
-  .card.expanded .abstract { overflow: auto; display: block; }
-  .code { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); font-size: var(--font-small); }
+  .abstract { margin: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 11; }
+  .card.expanded .abstract { overflow: auto; display: block; flex: 1; min-height: 0; }
+  .code { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); font-size: var(--font-small); }
   .chip { padding: var(--space-xs) var(--space-sm); border-radius: var(--chip-radius); font-weight: 600; }
   .chip.allow { color: var(--chip-allow-fg); background: var(--chip-allow-bg); }
   .chip.flag { color: var(--chip-flag-fg); background: var(--chip-flag-bg); }
