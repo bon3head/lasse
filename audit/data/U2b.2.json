@@ -1,0 +1,24 @@
+{
+  "unit": "U2b.2",
+  "plan_sha256": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
+  "agent": "bc-c7f2df4b-1bee-599b-8f12-4cae9ca09c1a",
+  "model": "composer-2.5",
+  "start_sha": "71b9697281bdd643d38403f92e5d473a9cd9b0be",
+  "lock": {
+    "acceptance_tests": {
+      "mvp/meta-ai-v0/impl/u2b2/tests/test_u2b2_bars.py": "723389fc922224241049564561b7a64d28a554e7c41cdea0a4fe0620ead11e90"
+    },
+    "upstream_readonly": {
+      "mvp/meta-ai-v0/impl/u2b_headless/scoring_loop.py": "6e9fc9a8379155136cf6d7a370996493a2940d090cc232a5cd105838c21a5b80",
+      "mvp/meta-ai-v0/impl/u2b_headless/fixtures/frozen_snapshot.json": "2bd576a76eaf6a828e54913dd56e21d1f5e70dc410dffc9cf4bd701e895062a4",
+      "mvp/meta-ai-v0/impl/u2b_headless/tests/test_score_parity.py": "f71ac34b6264b1c4fad36466868fea55086ed0c364f4a910e0a3c5bfb0746302",
+      "mvp/meta-ai-v0/impl/backend/tests/test_snapshot.py": "74e74dbe267ea6465f73948b97aee749050104839969a082e047de6295f1f479"
+    }
+  },
+  "must_pass": {},
+  "metrics": {},
+  "timings_seconds": {},
+  "iteration": 1,
+  "failures": [],
+  "findings": []
+}
