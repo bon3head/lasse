@@ -32,3 +32,13 @@ Runs after U2 merges, in parallel with U3/U4. Read-only on the recommender. U1/U
 - U2b.3 (strong model, 90 min): 3-5 research-backed personas grounded in real papers swipe through the copy and record why they saved or skipped. Must-pass: every judgment cites a real arXiv ID; persona specs are written and hashed before any run.
 - U2b.4: findings only. Any recommender change (save weight, epsilon, half-life) goes into a new plan version and returns to Plan Auditor for a gate.
 Hard rules: testers never edit recommender code. Any mismatch between the copy and the real recommender halts U2b. The existing kill criteria apply.
+
+## v1.3 integrity rules (all units; proposed by Plan Auditor, adopted by orchestrator under Justin's must-pass mandate)
+- Before a unit starts, its must-pass bars, test files, metrics code, seeds, frozen snapshot and persona specs are sha256'd into receipts.log. Any later change voids that unit's PASS.
+- No agent edits tests, thresholds, skip lists or the eval harness inside its own unit. Changing a bar needs a new plan version and a Plan Auditor gate.
+- A sealed hold-out snapshot and seed set is never shown to the builder. Verdict runs it at review. A large gap between hold-out and visible scores fails the unit.
+- Canary: a known-bad recommender is injected, and both the U2b metrics and the persona tester must flag it. If either misses it, the harness counts as broken.
+- The persona tester sees only the cards, never scores or recommender source, and must be a different model or session from the one that built U2.
+- No special-casing: grep the impl for seed IDs, persona names and test-only branches. Any hit fails the unit.
+- A self-reported PASS does not count. Verdict re-runs every must-pass from a clean checkout and records the output hash.
+- Plan hacking stops the agent and returns the unit to Plan Auditor. That covers rewriting your own scope, budget or bar, splitting a failed unit to reset its iteration count, and relabeling a fail as deferred. Deferrals need Plan Auditor sign-off.

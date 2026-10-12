@@ -9,3 +9,4 @@
 2026-10-12 03:02 PM ET PLAN.md v1.2 sha256=2e949ae9350d4e3ed2bc358f7b49d36b34788a5216230843dfe14a9e056c7e5c change=META_CLAIMS fold-in U3, pending re-gate
 2026-10-12 03:02 PM ET gate=PASS gate_hash=2e949ae9 by=Plan Auditor; nits applied, PLAN.md v1.2 final sha256=1fc4ee7151e1d7998b4269b8a4e37020b4af55faf1932d053344604dd6bd1aa7
 2026-10-12 03:05 PM ET PLAN.md v1.3 sha256=dfe529c2681ab992f0bc9f84a8ba74ec3b352e45ad0b417cc7009c773dc0ca1e change=U2b added, Justin approved, pending gate
+2026-10-12 03:05 PM ET PLAN.md v1.3 sha256=879aec443e5aaacddc65d7c9e862aa8e44682aed5b1410cccf2ede73d3a656a6 change=integrity rules, pending gate
