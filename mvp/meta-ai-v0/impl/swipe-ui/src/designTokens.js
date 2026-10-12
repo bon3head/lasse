@@ -1,15 +1,30 @@
-/**
- * Design tokens - Material M3 + Astryx
- * Cards, chips, sheets, toasts
- */
-export const tokens = Object.freeze({
-  card: Object.freeze({ radius: 16, elevation: 2, padding: 16 }),
-  chip: Object.freeze({
-    allow: Object.freeze({ bg: '#e6f4ea', fg: '#137333' }),
-    flag: Object.freeze({ bg: '#fef7e0', fg: '#b06000' }),
-    block: Object.freeze({ bg: '#fce8e6', fg: '#a50e0e' }),
+export const designTokens = Object.freeze({
+  card: Object.freeze({
+    cornerRadiusPx: 16,
+    elevation: 2,
+    paddingPx: 16,
   }),
-  motion: Object.freeze({ durationMs: 200, easing: 'cubic-bezier(0.2,0,0,1)' }),
+  chip: Object.freeze({
+    license: Object.freeze({
+      allow: Object.freeze({ foreground: '#137333', background: '#e6f4ea' }),
+      flag: Object.freeze({ foreground: '#7a4e00', background: '#fef7e0' }),
+      block: Object.freeze({ foreground: '#a50e0e', background: '#fce8e6' }),
+    }),
+  }),
+  sheet: Object.freeze({ maxWidthPx: 640 }),
+  toast: Object.freeze({ displayDurationMs: 4000 }),
 });
+
+export const tokens = designTokens;
+
+export const a11yPairs = [
+  { name: 'body on surface', foreground: '#1a1a1a', background: '#ffffff' },
+  { name: 'primary on surface', foreground: '#0b57d0', background: '#ffffff' },
+  { name: 'on primary', foreground: '#ffffff', background: '#0b57d0' },
+  { name: 'chip allow', foreground: '#137333', background: '#e6f4ea' },
+  { name: 'chip flag', foreground: '#7a4e00', background: '#fef7e0' },
+  { name: 'chip block', foreground: '#a50e0e', background: '#fce8e6' },
+  { name: 'muted on surface', foreground: '#5f6368', background: '#ffffff' },
+];
 
 export const HARD_DOM_CAP_REEXPORT = 30;
