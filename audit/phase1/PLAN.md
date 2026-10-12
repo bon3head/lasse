@@ -1,4 +1,4 @@
-# Lassë Phase 1 build plan (v1.2, executes as Phase 2)
+# Lassë Phase 1 build plan (v1.3, executes as Phase 2)
 Inputs (sha256): FINDINGS.md 550dcfaaa7ae0da3a2e8c63920133508443435b37edd0624960dca425978d5d1 | SCOPE.md c1f2abc3fecab590d782b2424133849b4b1fd2f78a5637bc0b2ef11b9562f5e9 | RECSYS_SPEC.md c130b9187177fa931df862dbb77a33e930af16f2ac4b51f1c92f35e8c7223284 | ROLES.md 2adf90e649e283ab346b681dd36c9f9a43ec4cf8630ac8a53890d504554a3a63
 Supervisor: Lingxi (ROLES #2). Reviewer: Verdict (#6). Gate: Plan Auditor (#5). Merge: Justin only.
 
@@ -24,3 +24,11 @@ Save weight 2.0 vs brief +3 kept at 2.0. epsilon, half-life untuned until offlin
 - Repo links are resolved live and follow redirects (Qwen2.5 to Qwen3, SWE-bench org move). Stored links are never trusted. A paper with no official code is marked NO_CODE, not linked.
 - Rate limiter must-pass: arXiv delay >= 3.0s, tested with max(d, 3.0) semantics; S2 batch <= 500; GitHub search 30/min and code search 10/min, both with auth, with separate counters. Issues semantic/hybrid search, if called, gets its own 10/min counter.
 - The 9 claims listed as banned in META_CLAIMS stay out of code, docs and specs.
+
+## v1.3: U2b algorithm data collection (Justin approved in orchestrator chat, Oct 12, 2026, 3:05 PM ET)
+Runs after U2 merges, in parallel with U3/U4. Read-only on the recommender. U1/U2 and their bars are unchanged.
+- U2b.1 (cheap model, 30 min): headless copy of the scoring loop only, no network, frozen paper snapshot. Must-pass: scores exactly equal the real U2 recommender on that snapshot.
+- U2b.2 (cheap model, 60 min): seeded synthetic users plus adversarial ones (all-skip, all-save, cold start, single topic, timing extremes). Log coverage, diversity, how fast the feed collapses onto a narrow set, and NDCG stability. Must-pass: every run reproduces from its seed; the summary carries a sha256.
+- U2b.3 (strong model, 90 min): 3-5 research-backed personas grounded in real papers swipe through the copy and record why they saved or skipped. Must-pass: every judgment cites a real arXiv ID; persona specs are written and hashed before any run.
+- U2b.4: findings only. Any recommender change (save weight, epsilon, half-life) goes into a new plan version and returns to Plan Auditor for a gate.
+Hard rules: testers never edit recommender code. Any mismatch between the copy and the real recommender halts U2b. The existing kill criteria apply.
