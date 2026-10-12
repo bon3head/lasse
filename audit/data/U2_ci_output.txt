@@ -1,0 +1,178 @@
+code_sha=201791440c85ec0a8c5fd0969ddf1c4a3e1a30fd
+
+$ (cd mvp/meta-ai-v0 && pytest -v -s impl/recommender)
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 26 items
+
+impl/recommender/tests/test_recommender.py::test_signal_weight_values_match_spec PASSED
+impl/recommender/tests/test_recommender.py::test_profile_update_applies_signal_weights PASSED
+impl/recommender/tests/test_recommender.py::test_rank_order_reflects_weighting_save_over_like_over_dwell PASSED
+impl/recommender/tests/test_recommender.py::test_dislike_demotes_similar_papers PASSED
+impl/recommender/tests/test_recommender.py::test_skip_leaves_profile_unchanged PASSED
+impl/recommender/tests/test_recommender.py::test_unknown_signal_raises PASSED
+impl/recommender/tests/test_recommender.py::test_cold_start_with_empty_profile PASSED
+impl/recommender/tests/test_recommender.py::test_cold_start_empty_corpus_returns_empty PASSED
+impl/recommender/tests/test_recommender.py::test_ranker_requires_profile_and_points_to_cold_start PASSED
+impl/recommender/tests/test_recommender.py::test_get_paper_detail_exposes_required_fields PASSED
+impl/recommender/tests/test_recommender.py::test_precision_at_k_basic PASSED
+impl/recommender/tests/test_recommender.py::test_mp_d1_precision_beats_baseline_by_20_percent PASSED
+impl/recommender/tests/test_recommender.py::test_per_tag_svm_inactive_below_threshold PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a1_default_alpha_blend_values_and_order PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a2_coefficient_order_gap_is_two_alpha_minus_one PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a2_alpha_one_is_cosine_order_and_alpha_zero_is_svm_order PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a3_skip_is_exact_noop_and_logged PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a3_skip_only_profile_has_no_vector PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a4_weight_ratios_on_orthogonal_unit_vectors PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a5_exploration_slots_count_positions_and_determinism PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a6_hybrid_beats_popularity_without_saturating 
+A6 NDCG@8 hybrid=0.7698 popularity=0.3834 delta=0.3864 users=20 seed=2026
+PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a7_alpha_out_of_range_raises[-0.01] PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a7_alpha_out_of_range_raises[1.01] PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a7_all_equal_component_minmaxes_to_zero PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a7_zero_weight_profile_routes_to_cold_start[events0] PASSED
+impl/recommender/tests/test_recsys_spec.py::test_a7_zero_weight_profile_routes_to_cold_start[events1] PASSED
+
+---------------- generated xml file: /tmp/tmp2p6_dmrc/junit.xml ----------------
+============================== 26 passed in 2.80s ==============================
+
+exit=0
+
+$ (cd mvp/meta-ai-v0/impl/recommender && pytest -v -s )
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 26 items
+
+tests/test_recommender.py::test_signal_weight_values_match_spec PASSED
+tests/test_recommender.py::test_profile_update_applies_signal_weights PASSED
+tests/test_recommender.py::test_rank_order_reflects_weighting_save_over_like_over_dwell PASSED
+tests/test_recommender.py::test_dislike_demotes_similar_papers PASSED
+tests/test_recommender.py::test_skip_leaves_profile_unchanged PASSED
+tests/test_recommender.py::test_unknown_signal_raises PASSED
+tests/test_recommender.py::test_cold_start_with_empty_profile PASSED
+tests/test_recommender.py::test_cold_start_empty_corpus_returns_empty PASSED
+tests/test_recommender.py::test_ranker_requires_profile_and_points_to_cold_start PASSED
+tests/test_recommender.py::test_get_paper_detail_exposes_required_fields PASSED
+tests/test_recommender.py::test_precision_at_k_basic PASSED
+tests/test_recommender.py::test_mp_d1_precision_beats_baseline_by_20_percent PASSED
+tests/test_recommender.py::test_per_tag_svm_inactive_below_threshold PASSED
+tests/test_recsys_spec.py::test_a1_default_alpha_blend_values_and_order PASSED
+tests/test_recsys_spec.py::test_a2_coefficient_order_gap_is_two_alpha_minus_one PASSED
+tests/test_recsys_spec.py::test_a2_alpha_one_is_cosine_order_and_alpha_zero_is_svm_order PASSED
+tests/test_recsys_spec.py::test_a3_skip_is_exact_noop_and_logged PASSED
+tests/test_recsys_spec.py::test_a3_skip_only_profile_has_no_vector PASSED
+tests/test_recsys_spec.py::test_a4_weight_ratios_on_orthogonal_unit_vectors PASSED
+tests/test_recsys_spec.py::test_a5_exploration_slots_count_positions_and_determinism PASSED
+tests/test_recsys_spec.py::test_a6_hybrid_beats_popularity_without_saturating 
+A6 NDCG@8 hybrid=0.7698 popularity=0.3834 delta=0.3864 users=20 seed=2026
+PASSED
+tests/test_recsys_spec.py::test_a7_alpha_out_of_range_raises[-0.01] PASSED
+tests/test_recsys_spec.py::test_a7_alpha_out_of_range_raises[1.01] PASSED
+tests/test_recsys_spec.py::test_a7_all_equal_component_minmaxes_to_zero PASSED
+tests/test_recsys_spec.py::test_a7_zero_weight_profile_routes_to_cold_start[events0] PASSED
+tests/test_recsys_spec.py::test_a7_zero_weight_profile_routes_to_cold_start[events1] PASSED
+
+---------------- generated xml file: /tmp/tmpf79hjso_/junit.xml ----------------
+============================== 26 passed in 2.87s ==============================
+
+exit=0
+
+$ (cd mvp/meta-ai-v0 && pytest -v -s impl/poller impl/license_gate)
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 52 items
+
+impl/poller/tests/test_enrichment.py::TestBatching::test_batch_size_is_500 PASSED
+impl/poller/tests/test_enrichment.py::TestBatching::test_duplicate_ids_not_refetched PASSED
+impl/poller/tests/test_enrichment.py::TestBatching::test_ids_sent_as_arxiv_prefixed PASSED
+impl/poller/tests/test_enrichment.py::TestBatching::test_large_input_chunked_into_500s PASSED
+impl/poller/tests/test_enrichment.py::TestMapping::test_fields_mapped PASSED
+impl/poller/tests/test_enrichment.py::TestMapping::test_missing_records_absent PASSED
+impl/poller/tests/test_enrichment.py::TestRetry::test_transient_failure_retried PASSED
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_96_percent_passes_mp_b2 PASSED
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_below_target_fails_gate PASSED
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_empty_request_is_vacuously_covered PASSED
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_full_coverage PASSED
+impl/poller/tests/test_poller.py::TestSearchQuery::test_all_five_categories_in_query PASSED
+impl/poller/tests/test_poller.py::TestSearchQuery::test_target_categories_constant PASSED
+impl/poller/tests/test_poller.py::TestAtomParser::test_breadth_all_five_categories_present PASSED
+impl/poller/tests/test_poller.py::TestAtomParser::test_entry_fields PASSED
+impl/poller/tests/test_poller.py::TestAtomParser::test_entry_missing_id_raises PASSED
+impl/poller/tests/test_poller.py::TestAtomParser::test_malformed_feed_raises PASSED
+impl/poller/tests/test_poller.py::TestAtomParser::test_parses_all_entries PASSED
+impl/poller/tests/test_poller.py::TestAtomParser::test_wrong_root_raises PASSED
+impl/poller/tests/test_poller.py::TestCategoryFilter::test_off_target_category_removed PASSED
+impl/poller/tests/test_poller.py::TestDeduplicator::test_distinct_ids_kept PASSED
+impl/poller/tests/test_poller.py::TestDeduplicator::test_version_variants_dedup PASSED
+impl/poller/tests/test_poller.py::TestPoliteDelay::test_first_call_not_delayed PASSED
+impl/poller/tests/test_poller.py::TestPoliteDelay::test_three_second_delay_between_calls PASSED
+impl/poller/tests/test_poller.py::TestRetry::test_malformed_feed_retried_then_succeeds PASSED
+impl/poller/tests/test_poller.py::TestRetry::test_persistent_malformed_raises PASSED
+impl/poller/tests/test_poller.py::TestPoll::test_poll_dedups_across_pages PASSED
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_auth_budget_is_30_per_minute PASSED
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_limiter_paces_auth_search PASSED
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_limiter_paces_unauth_search PASSED
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_rate_limiter_rejects_nonpositive PASSED
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_unauth_budget_is_10_per_minute PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_apache PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants SUBPASSED(spdx='BSD-2-Clause')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants SUBPASSED(spdx='BSD-3-Clause')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants SUBPASSED(spdx='ISC')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants SUBPASSED(spdx='Unlicense')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants SUBPASSED(spdx='CC0-1.0')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_mit PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel SUBPASSED(sentinel='NOASSERTION')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel SUBPASSED(sentinel='none')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel SUBPASSED(sentinel='other')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel SUBPASSED(sentinel='')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel SUBPASSED(sentinel=None)
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_none_payload PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_null_license PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_unknown_spdx_is_conservative PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family SUBPASSED(spdx='GPL-2.0')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family SUBPASSED(spdx='AGPL-3.0')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family SUBPASSED(spdx='LGPL-3.0')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family SUBPASSED(spdx='MPL-2.0')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family SUBPASSED(spdx='EPL-2.0')
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_gpl3 PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_key_fallback PASSED
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_normalization_case_whitespace PASSED
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions SUBPASSED(action='copy_code')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions SUBPASSED(action='borrow_adapt')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions SUBPASSED(action='download_zip')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions SUBPASSED(action='open_raw_file')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions SUBPASSED(action='copy_snippet')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions PASSED
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged SUBPASSED(action='copy_code')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged SUBPASSED(action='borrow_adapt')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged SUBPASSED(action='download_zip')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged SUBPASSED(action='open_raw_file')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged SUBPASSED(action='copy_snippet')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged PASSED
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed SUBPASSED(action='copy_code')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed SUBPASSED(action='borrow_adapt')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed SUBPASSED(action='download_zip')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed SUBPASSED(action='open_raw_file')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed SUBPASSED(action='copy_snippet')
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed PASSED
+impl/license_gate/test_license_gate.py::TestChips::test_block_chip_labels_no_permission PASSED
+impl/license_gate/test_license_gate.py::TestChips::test_chip_tones PASSED
+impl/license_gate/test_license_gate.py::TestChips::test_summarize_for_card_shows_license_first PASSED
+impl/license_gate/test_license_gate.py::TestCleanRoomNotice::test_flag_result_carries_notice PASSED
+impl/license_gate/test_license_gate.py::TestCleanRoomNotice::test_template_constant_documented PASSED
+impl/license_gate/test_license_gate.py::TestCleanRoomNotice::test_template_has_required_sections PASSED
+
+---------------- generated xml file: /tmp/tmpr3d3bai6/junit.xml ----------------
+==================== 52 passed, 30 subtests passed in 0.06s ====================
+
+exit=0

@@ -1,0 +1,276 @@
+{
+  "unit": "U2",
+  "plan_sha256": "ba3faf6fb9c51540367bd92b0ccffa376fb962f07e2b2218fb5b9bd372fee226",
+  "bars_sha256": "c130b9187177fa931df862dbb77a33e930af16f2ac4b51f1c92f35e8c7223284",
+  "start_sha": "e9e0873a3fd3aac50a74a1975e152cec323d7e5b",
+  "agent": "bc-00341ba0-cc0e-550f-bc8f-75e144696de6",
+  "code_sha": "201791440c85ec0a8c5fd0969ddf1c4a3e1a30fd",
+  "ci_output_sha256": "84e5b60526737dce06e025c583ecdcb84a2b9db93c99cec89c7613a915e3db3d",
+  "mutation_receipt_sha256": "cddefd8aafc6a428129073929e0c9378c08ceb359a89c4d7499ce7750dac8e85",
+  "must_pass": {
+    "A1_A7_green_both_cwds": true,
+    "spec_tests": {
+      "mvp/meta-ai-v0": {
+        "A1": {
+          "tests": 1,
+          "passed": 1,
+          "status": "green"
+        },
+        "A2": {
+          "tests": 2,
+          "passed": 2,
+          "status": "green"
+        },
+        "A3": {
+          "tests": 2,
+          "passed": 2,
+          "status": "green"
+        },
+        "A4": {
+          "tests": 1,
+          "passed": 1,
+          "status": "green"
+        },
+        "A5": {
+          "tests": 1,
+          "passed": 1,
+          "status": "green"
+        },
+        "A6": {
+          "tests": 1,
+          "passed": 1,
+          "status": "green"
+        },
+        "A7": {
+          "tests": 5,
+          "passed": 5,
+          "status": "green"
+        }
+      },
+      "mvp/meta-ai-v0/impl/recommender": {
+        "A1": {
+          "tests": 1,
+          "passed": 1,
+          "status": "green"
+        },
+        "A2": {
+          "tests": 2,
+          "passed": 2,
+          "status": "green"
+        },
+        "A3": {
+          "tests": 2,
+          "passed": 2,
+          "status": "green"
+        },
+        "A4": {
+          "tests": 1,
+          "passed": 1,
+          "status": "green"
+        },
+        "A5": {
+          "tests": 1,
+          "passed": 1,
+          "status": "green"
+        },
+        "A6": {
+          "tests": 1,
+          "passed": 1,
+          "status": "green"
+        },
+        "A7": {
+          "tests": 5,
+          "passed": 5,
+          "status": "green"
+        }
+      }
+    },
+    "mutants_RC3_RC5_RC6_killed": true,
+    "required_kills": {
+      "RC3": "KILLED",
+      "RC5": "KILLED",
+      "RC6": "KILLED"
+    },
+    "A6_hybrid_ge_popularity_plus_0.05": true,
+    "A6_hybrid_lt_0.98": true
+  },
+  "metrics": {
+    "A6_ndcg_at_8": {
+      "hybrid": 0.7698,
+      "popularity": 0.3834,
+      "delta": 0.3864
+    },
+    "A6_reproduced_identically_across_cwds": true,
+    "mutation_score": "6/6",
+    "test_counts": {
+      "mvp/meta-ai-v0 impl/recommender": {
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0
+      },
+      "mvp/meta-ai-v0/impl/recommender": {
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0
+      },
+      "mvp/meta-ai-v0 impl/poller impl/license_gate": {
+        "passed": 52,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "timings_seconds": {
+    "runs": {
+      "mvp/meta-ai-v0 impl/recommender": 3.032,
+      "mvp/meta-ai-v0/impl/recommender": 3.105,
+      "mvp/meta-ai-v0 impl/poller impl/license_gate": 0.197
+    },
+    "slowest_cases": [
+      {
+        "id": "impl.recommender.tests.test_recsys_spec::test_a5_exploration_slots_count_positions_and_determinism",
+        "seconds": 1.148
+      },
+      {
+        "id": "impl.recommender.tests.test_recsys_spec::test_a6_hybrid_beats_popularity_without_saturating",
+        "seconds": 0.994
+      },
+      {
+        "id": "impl.recommender.tests.test_recommender::test_mp_d1_precision_beats_baseline_by_20_percent",
+        "seconds": 0.023
+      },
+      {
+        "id": "impl.recommender.tests.test_recommender::test_rank_order_reflects_weighting_save_over_like_over_dwell",
+        "seconds": 0.005
+      },
+      {
+        "id": "impl.recommender.tests.test_recommender::test_dislike_demotes_similar_papers",
+        "seconds": 0.002
+      }
+    ]
+  },
+  "failures": [],
+  "mutants": [
+    {
+      "id": "BASELINE",
+      "description": "unmutated control",
+      "status": "SURVIVED",
+      "passed": 25,
+      "failed": 0,
+      "failed_tests": []
+    },
+    {
+      "id": "RC1",
+      "description": "save weight 2.0 -> 0.05",
+      "status": "KILLED",
+      "passed": 21,
+      "failed": 4,
+      "failed_tests": [
+        "impl.recommender.tests.test_recommender::test_signal_weight_values_match_spec",
+        "impl.recommender.tests.test_recommender::test_profile_update_applies_signal_weights",
+        "impl.recommender.tests.test_recommender::test_rank_order_reflects_weighting_save_over_like_over_dwell",
+        "impl.recommender.tests.test_recsys_spec::test_a4_weight_ratios_on_orthogonal_unit_vectors"
+      ]
+    },
+    {
+      "id": "RC2",
+      "description": "dislike weight -1.0 -> +1.0",
+      "status": "KILLED",
+      "passed": 22,
+      "failed": 3,
+      "failed_tests": [
+        "impl.recommender.tests.test_recommender::test_signal_weight_values_match_spec",
+        "impl.recommender.tests.test_recommender::test_dislike_demotes_similar_papers",
+        "impl.recommender.tests.test_recsys_spec::test_a4_weight_ratios_on_orthogonal_unit_vectors"
+      ]
+    },
+    {
+      "id": "RC3",
+      "description": "HybridRanker alpha default 0.7 -> 0.0",
+      "status": "KILLED",
+      "passed": 23,
+      "failed": 2,
+      "failed_tests": [
+        "impl.recommender.tests.test_recsys_spec::test_a1_default_alpha_blend_values_and_order",
+        "impl.recommender.tests.test_recsys_spec::test_a2_coefficient_order_gap_is_two_alpha_minus_one"
+      ]
+    },
+    {
+      "id": "RC4",
+      "description": "CosineRanker.score negated",
+      "status": "KILLED",
+      "passed": 19,
+      "failed": 6,
+      "failed_tests": [
+        "impl.recommender.tests.test_recommender::test_rank_order_reflects_weighting_save_over_like_over_dwell",
+        "impl.recommender.tests.test_recommender::test_dislike_demotes_similar_papers",
+        "impl.recommender.tests.test_recommender::test_mp_d1_precision_beats_baseline_by_20_percent",
+        "impl.recommender.tests.test_recsys_spec::test_a1_default_alpha_blend_values_and_order",
+        "impl.recommender.tests.test_recsys_spec::test_a2_coefficient_order_gap_is_two_alpha_minus_one",
+        "impl.recommender.tests.test_recsys_spec::test_a2_alpha_one_is_cosine_order_and_alpha_zero_is_svm_order"
+      ]
+    },
+    {
+      "id": "RC5",
+      "description": "skip early return removed (zero-weight event falls through to the update path)",
+      "status": "KILLED",
+      "passed": 23,
+      "failed": 2,
+      "failed_tests": [
+        "impl.recommender.tests.test_recsys_spec::test_a3_skip_is_exact_noop_and_logged",
+        "impl.recommender.tests.test_recsys_spec::test_a3_skip_only_profile_has_no_vector"
+      ]
+    },
+    {
+      "id": "RC5-branch",
+      "description": "whole skip branch deleted (equivalence probe: w(skip)=0 makes the fall-through arithmetic identical)",
+      "status": "SURVIVED",
+      "passed": 25,
+      "failed": 0,
+      "failed_tests": []
+    },
+    {
+      "id": "RC6",
+      "description": "blend coefficients swapped",
+      "status": "KILLED",
+      "passed": 22,
+      "failed": 3,
+      "failed_tests": [
+        "impl.recommender.tests.test_recsys_spec::test_a1_default_alpha_blend_values_and_order",
+        "impl.recommender.tests.test_recsys_spec::test_a2_coefficient_order_gap_is_two_alpha_minus_one",
+        "impl.recommender.tests.test_recsys_spec::test_a2_alpha_one_is_cosine_order_and_alpha_zero_is_svm_order"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "kind": "mutant_survived",
+      "id": "RC5-branch",
+      "description": "whole skip branch deleted (equivalence probe: w(skip)=0 makes the fall-through arithmetic identical)"
+    },
+    {
+      "kind": "builder_note",
+      "note": "A1-A7 tests (test_recsys_spec.py) did not exist at start_sha; the builder wrote them from RECSYS_SPEC section 8 and hash-locked them (phase=test-lock) before any impl change. Verdict should diff them against the spec text."
+    },
+    {
+      "kind": "builder_note",
+      "note": "RECSYS_SPEC A3 says removing the skip early return changes _weighted_sum; with w(skip)=0 it cannot. RC5 (return deleted) is killed via the history-length assert; deleting the whole branch is an equivalent mutant."
+    },
+    {
+      "kind": "builder_note",
+      "note": "A6 prints its NDCG@8 line via print(); pytest captures stdout by default, so run with -s or -rP to see it (the CI output here uses -s)."
+    },
+    {
+      "kind": "builder_note",
+      "note": "ranked_slate assumes candidates already passed the license gate (RECSYS_SPEC 5: filter before scoring); wiring the gate is U3's API layer."
+    },
+    {
+      "kind": "builder_note",
+      "note": "audit/receipts.log on this branch appends after e9e0873; origin/main has since appended 5 lines, so the merge needs a lossless append-only union of receipts.log."
+    },
+    {
+      "kind": "builder_note",
+      "note": "ruff with the ambient extended ruleset reports pre-existing style debt in recommender.py (typing.Dict/List, timezone.utc, unused scipy vstack import); left for U5's touched-files pass."
+    }
+  ]
+}

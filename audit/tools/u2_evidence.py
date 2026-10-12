@@ -45,10 +45,12 @@ MUTANTS = [
     (
         "RC5-branch",
         "whole skip branch deleted (equivalence probe: w(skip)=0 makes the fall-through arithmetic identical)",
-        "        if weight == 0.0:\n"
-        "            # Skip: ambiguous, absence is not dislike (spec 3.2). No update.\n"
-        "            self.history.append((paper_id, signal, weight))\n"
-        "            return\n",
+        (
+            "        if weight == 0.0:\n"
+            "            # Skip: ambiguous, absence is not dislike (spec 3.2). No update.\n"
+            "            self.history.append((paper_id, signal, weight))\n"
+            "            return\n"
+        ),
         "",
     ),
     (
@@ -61,6 +63,20 @@ MUTANTS = [
 REQUIRED_KILLS = ("RC3", "RC5", "RC6")
 A6_LINE = re.compile(r"A6 NDCG@8 hybrid=(?P<hybrid>[\d.]+) popularity=(?P<popularity>[\d.]+) delta=(?P<delta>-?[\d.]+)")
 SPEC_IDS = ("a1", "a2", "a3", "a4", "a5", "a6", "a7")
+BUILDER_NOTES = [
+    "A1-A7 tests (test_recsys_spec.py) did not exist at start_sha; the builder wrote them from RECSYS_SPEC section 8 "
+    "and hash-locked them (phase=test-lock) before any impl change. Verdict should diff them against the spec text.",
+    "RECSYS_SPEC A3 says removing the skip early return changes _weighted_sum; with w(skip)=0 it cannot. RC5 "
+    "(return deleted) is killed via the history-length assert; deleting the whole branch is an equivalent mutant.",
+    "A6 prints its NDCG@8 line via print(); pytest captures stdout by default, so run with -s or -rP to see it "
+    "(the CI output here uses -s).",
+    "ranked_slate assumes candidates already passed the license gate (RECSYS_SPEC 5: filter before scoring); "
+    "wiring the gate is U3's API layer.",
+    "audit/receipts.log on this branch appends after e9e0873; origin/main has since appended 5 lines, so the merge "
+    "needs a lossless append-only union of receipts.log.",
+    "ruff with the ambient extended ruleset reports pre-existing style debt in recommender.py (typing.Dict/List, "
+    "timezone.utc, unused scipy vstack import); left for U5's touched-files pass.",
+]
 
 
 class Evidence:
@@ -82,7 +98,7 @@ class Evidence:
             junit = Path(tmp) / "junit.xml"
             started = time.monotonic()
             proc = subprocess.run(
-                [*PYTEST, "-v", "-s", f"--junitxml={junit}", *args], cwd=cwd, capture_output=True, text=True
+                [*PYTEST, "-v", "-s", f"--junitxml={junit}", *args], cwd=cwd, capture_output=True, text=True, check=False
             )
             elapsed = time.monotonic() - started
             cases = [
@@ -190,7 +206,9 @@ class Evidence:
         survived = [m for m in mutation["mutants"] if m["status"] == "SURVIVED" and m["id"] != "BASELINE"]
         findings = [
             {"kind": "mutant_survived", "id": m["id"], "description": m["description"]} for m in survived
-        ] + [{"kind": "test_failure", **f} for f in failures]
+        ] + [{"kind": "test_failure", **f} for f in failures] + [
+            {"kind": "builder_note", "note": note} for note in BUILDER_NOTES
+        ]
         rec_runs = runs[:2]
         payload = {
             "unit": "U2",
