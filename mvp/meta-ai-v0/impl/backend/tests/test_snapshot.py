@@ -3,12 +3,15 @@ replayed through the real ingest, store and recommender. Any URL the code asks f
 
 import json
 import re
+import threading
 import urllib.error
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
 import pytest
 
+from impl.backend.api import Api
 from impl.backend.pipeline import META_CLAIMS, Feed, Ingest, PaperStore, SeedPapers
 
 SNAPSHOT = json.loads((Path(__file__).parent / "snapshots" / "live_ingest.json").read_text())
@@ -111,3 +114,78 @@ def test_snapshot_feedback_drives_the_hybrid_ranking(store, feed):
 
 def test_snapshot_empty_store_serves_an_empty_feed(tmp_path):
     assert Feed(PaperStore(str(tmp_path / "empty.sqlite3")), now=lambda: RECORDED_AT).slate("anyone", seed=1) == []
+
+
+def serve(feed):
+    server = Api.server(feed, port=0)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server, "http://127.0.0.1:{}".format(server.server_port)
+
+
+@pytest.fixture
+def api(feed):
+    server, base = serve(feed)
+    yield base
+    server.shutdown()
+    server.server_close()
+
+
+def call(url, body=None):
+    data = None if body is None else json.dumps(body).encode()
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return resp.status, json.loads(resp.read() or b"null"), resp.headers
+    except urllib.error.HTTPError as exc:
+        return exc.code, json.loads(exc.read() or b"null"), exc.headers
+
+
+def test_snapshot_http_feed_serves_real_cards_as_json(api):
+    status, body, headers = call(api + "/api/feed?user=new-user&seed=7")
+    assert status == 200 and headers["Content-Type"] == "application/json"
+    assert headers["Access-Control-Allow-Origin"] == "*"
+    assert (body["user"], body["seed"], len(body["cards"])) == ("new-user", 7, 10)
+    card = body["cards"][0]
+    assert ARXIV_ID.match(card["arxiv_id"]) and card["title"] and card["abstract"] and card["authors"]
+    assert card["abs_url"] == "https://arxiv.org/abs/" + card["arxiv_id"]
+    assert card["code_status"] in {"LINKED", "NO_CODE", "UNRESOLVED"} and card["slot"] == "exploit"
+    assert call(api + "/api/feed?user=new-user&seed=7")[1] == body
+
+
+def test_snapshot_http_feedback_is_stored_and_reshapes_the_feed(api, store):
+    cold = [c["arxiv_id"] for c in call(api + "/api/feed?user=u2&seed=3")[1]["cards"]]
+    assert call(api + "/api/feedback", {"user": "u2", "arxiv_id": "2312.00752", "signal": "save"})[:2] == (201, {"ok": True})
+    assert call(api + "/api/feedback", {"user": "u2", "arxiv_id": cold[0], "signal": "skip"})[0] == 201
+    assert store.events("u2") == [("2312.00752", "save"), (cold[0], "skip")]
+    warm = [c["arxiv_id"] for c in call(api + "/api/feed?user=u2&seed=3")[1]["cards"]]
+    assert "2312.00752" not in warm and cold[0] not in warm and warm != cold
+
+
+@pytest.mark.parametrize("body,status", [
+    ({"user": "u", "arxiv_id": "2312.00752", "signal": "love"}, 400),
+    ({"user": "u", "arxiv_id": "2312.00752"}, 400),
+    ({"user": "", "arxiv_id": "2312.00752", "signal": "like"}, 400),
+    ({"user": "u", "arxiv_id": "9999.99999", "signal": "like"}, 404),
+])
+def test_snapshot_http_feedback_rejects_bad_input_without_storing(api, store, body, status):
+    assert call(api + "/api/feedback", body)[0] == status
+    assert store.events("u") == []
+
+
+def test_snapshot_http_paper_detail_and_errors(api):
+    status, card, _ = call(api + "/api/papers/2412.15115")
+    assert status == 200 and (card["title"], card["repo"]) == ("Qwen2.5 Technical Report", "QwenLM/Qwen3")
+    assert card["license"]["state"] in {"allow", "flag", "block"}
+    assert call(api + "/api/papers/9999.99999")[0] == 404
+    assert call(api + "/api/feed?seed=1")[0] == 400
+    assert call(api + "/api/feed?user=u&seed=x")[0] == 400
+    assert call(api + "/nope")[0] == 404
+
+
+def test_snapshot_http_server_on_an_empty_store_serves_no_cards(tmp_path):
+    server, base = serve(Feed(PaperStore(str(tmp_path / "empty.sqlite3"))))
+    try:
+        assert call(base + "/api/feed?user=u&seed=1")[:2] == (200, {"user": "u", "seed": 1, "cards": []})
+    finally:
+        server.shutdown()
+        server.server_close()

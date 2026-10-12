@@ -4,7 +4,10 @@ Usage (from the repo root):
   python3 audit/tools/u3_evidence.py record    # live ingest, saves every response it got (needs network)
   python3 audit/tools/u3_evidence.py tests     # default suites (snapshot, no live) both cwds + bandit; writes CI output
   python3 audit/tools/u3_evidence.py data      # audit/data/U3.json from the CI output
-  python3 audit/tools/u3_evidence.py handoff   # fleet-handoff/1.0 JSON from receipts.log + git
+  python3 audit/tools/u3_evidence.py handoff   # fleet-handoff/1.0 JSON from the U3.json receipts + git
+  python3 audit/tools/u3_evidence.py receipt "<fields>"   # timestamped line into the U3.json receipts array
+
+U3 receipts live in audit/data/U3.json["receipts"]; audit/receipts.log on main only gets appends from merges.
 """
 
 from __future__ import annotations
@@ -20,12 +23,12 @@ import time
 import urllib.error
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MVP = ROOT / "mvp" / "meta-ai-v0"
 DATA = ROOT / "audit" / "data"
-RECEIPTS = ROOT / "audit" / "receipts.log"
 SNAPSHOT = MVP / "impl" / "backend" / "tests" / "snapshots" / "live_ingest.json"
 CI_OUTPUT = DATA / "U3_ci_output.txt"
 UNIT_JSON = DATA / "U3.json"
@@ -49,6 +52,18 @@ class Evidence:
     @staticmethod
     def git(*args: str) -> str:
         return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+
+    @staticmethod
+    def receipts() -> list[str]:
+        return json.loads(UNIT_JSON.read_text())["receipts"] if UNIT_JSON.exists() else []
+
+    @staticmethod
+    def receipt() -> None:
+        stamp = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %I:%M %p ET")
+        unit = json.loads(UNIT_JSON.read_text()) if UNIT_JSON.exists() else {"unit": "U3", "receipts": []}
+        unit["receipts"].append(f"{stamp} | unit=U3 | {sys.argv[2]}")
+        UNIT_JSON.write_text(json.dumps(unit, indent=2) + "\n")
+        print(unit["receipts"][-1])
 
     @staticmethod
     def record() -> None:
@@ -128,7 +143,8 @@ class Evidence:
         recorded = json.loads(RUNS.read_text())
         runs, bandit = recorded["runs"], recorded["bandit"]
         snapshot = json.loads(SNAPSHOT.read_text())
-        lock = next(line for line in RECEIPTS.read_text().splitlines() if "unit=U3 | phase=pre-edit-lock" in line)
+        receipts = Evidence.receipts()
+        lock = next(line for line in receipts if "unit=U3 | phase=pre-edit-lock" in line)
         backend = [c for r in runs[:2] for c in r["cases"]]
         failures = [{"run": r["cwd"], "test": c["id"]} for r in runs for c in r["cases"] if c["outcome"] == "failed"]
         skipped = sorted({c["id"] for r in runs for c in r["cases"] if c["outcome"] == "skipped"})
@@ -164,6 +180,7 @@ class Evidence:
             "failures": failures,
             "skipped": skipped,
             "findings": [{"kind": "builder_note", "note": note} for note in BUILDER_NOTES],
+            "receipts": receipts,
         }
         UNIT_JSON.write_text(json.dumps(payload, indent=2) + "\n")
         RUNS.unlink()
@@ -172,12 +189,11 @@ class Evidence:
 
     @staticmethod
     def handoff() -> None:
-        lines = RECEIPTS.read_text().splitlines()
-        unit_lines = [line for line in lines if "unit=U3 " in line and "fleet-handoff/1.0" not in line]
+        unit_lines = [line for line in Evidence.receipts() if "fleet-handoff/1.0" not in line]
         lock = next(line for line in unit_lines if "phase=pre-edit-lock" in line)
         unit = json.loads(UNIT_JSON.read_text())
         open_findings = [{"source": "audit/data/U3.json", **f} for f in unit["findings"]] + [
-            {"source": "receipts.log", "kind": kind, "line": line}
+            {"source": "audit/data/U3.json#receipts", "kind": kind, "line": line}
             for line in unit_lines
             for kind, marker in (("verdict_pending", "READY_FOR_VERDICT"), ("stall", "status=STALL"), ("block", "status=BLOCK"))
             if marker in line
@@ -197,7 +213,7 @@ class Evidence:
 
 
 if __name__ == "__main__":
-    commands = {"record": Evidence.record, "tests": Evidence.tests, "data": Evidence.data, "handoff": Evidence.handoff}
-    if len(sys.argv) != 2 or sys.argv[1] not in commands:
+    commands = {"receipt": Evidence.receipt, "record": Evidence.record, "tests": Evidence.tests, "data": Evidence.data, "handoff": Evidence.handoff}
+    if len(sys.argv) != (3 if sys.argv[1:2] == ["receipt"] else 2) or sys.argv[1] not in commands:
         raise SystemExit(__doc__)
     commands[sys.argv[1]]()
