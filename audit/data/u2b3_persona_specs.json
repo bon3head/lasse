@@ -1,0 +1,216 @@
+{
+ "unit": "U2b.3",
+ "kind": "persona_spec",
+ "plan_sha256": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
+ "written_at": "Mon Oct 12, 2026 06:59 PM ET",
+ "specced_by": "Research Arbiter, not builder",
+ "personas": [
+  {
+   "id": "P1",
+   "name": "Reasoning-RL researcher",
+   "interest": "LLM reasoning: chain-of-thought, process supervision, RL for reasoning, search over thoughts. Saves papers that improve multi-step reasoning or train it with RL/verifiers. Skips general LM scaling and fine-tuning tricks.",
+   "seeds": [
+    {
+     "arxiv": "2501.12948",
+     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+    },
+    {
+     "arxiv": "2305.20050",
+     "title": "Let's Verify Step by Step"
+    },
+    {
+     "arxiv": "2201.11903",
+     "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"
+    },
+    {
+     "arxiv": "2203.11171",
+     "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models"
+    },
+    {
+     "arxiv": "2402.03300",
+     "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+    },
+    {
+     "arxiv": "2305.10601",
+     "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models"
+    }
+   ],
+   "near_misses": [
+    {
+     "arxiv": "2005.14165",
+     "title": "Language Models are Few-Shot Learners"
+    },
+    {
+     "arxiv": "2106.09685",
+     "title": "LoRA: Low-Rank Adaptation of Large Language Models"
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "Efficient-systems engineer",
+   "interest": "Fast and memory-efficient training/inference: attention kernels, serving, state-space alternatives, decoding speedups. Saves papers with wall-clock or memory gains. Skips architecture/theory papers with no efficiency result.",
+   "seeds": [
+    {
+     "arxiv": "2205.14135",
+     "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+    },
+    {
+     "arxiv": "2307.08691",
+     "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning"
+    },
+    {
+     "arxiv": "2407.08608",
+     "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision"
+    },
+    {
+     "arxiv": "2312.00752",
+     "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
+    },
+    {
+     "arxiv": "2309.06180",
+     "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+    },
+    {
+     "arxiv": "2211.17192",
+     "title": "Fast Inference from Transformers via Speculative Decoding"
+    }
+   ],
+   "near_misses": [
+    {
+     "arxiv": "1706.03762",
+     "title": "Attention Is All You Need"
+    },
+    {
+     "arxiv": "2001.08361",
+     "title": "Scaling Laws for Neural Language Models"
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "IR / recommender builder",
+   "interest": "Retrieval and recommendation: dense/late-interaction retrieval, RAG, sequential recommenders, LLM relevance labeling. Saves papers about ranking items for users or queries. Skips general NLP pretraining.",
+   "seeds": [
+    {
+     "arxiv": "2004.12832",
+     "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT"
+    },
+    {
+     "arxiv": "2004.04906",
+     "title": "Dense Passage Retrieval for Open-Domain Question Answering"
+    },
+    {
+     "arxiv": "2005.11401",
+     "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+    },
+    {
+     "arxiv": "1708.05031",
+     "title": "Neural Collaborative Filtering"
+    },
+    {
+     "arxiv": "1808.09781",
+     "title": "Self-Attentive Sequential Recommendation"
+    },
+    {
+     "arxiv": "2309.10621",
+     "title": "Large language models can accurately predict searcher preferences"
+    }
+   ],
+   "near_misses": [
+    {
+     "arxiv": "1810.04805",
+     "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+    },
+    {
+     "arxiv": "1301.3781",
+     "title": "Efficient Estimation of Word Representations in Vector Space"
+    }
+   ]
+  },
+  {
+   "id": "P4",
+   "name": "Code-agent practitioner",
+   "interest": "LLM agents that act: SWE benchmarks, agent-computer interfaces, tool use, reflection loops, code-eval. Saves papers about agents doing tasks end to end. Skips code models with no agent or eval loop.",
+   "seeds": [
+    {
+     "arxiv": "2310.06770",
+     "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
+    },
+    {
+     "arxiv": "2405.15793",
+     "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering"
+    },
+    {
+     "arxiv": "2107.03374",
+     "title": "Evaluating Large Language Models Trained on Code"
+    },
+    {
+     "arxiv": "2210.03629",
+     "title": "ReAct: Synergizing Reasoning and Acting in Language Models"
+    },
+    {
+     "arxiv": "2302.04761",
+     "title": "Toolformer: Language Models Can Teach Themselves to Use Tools"
+    },
+    {
+     "arxiv": "2303.11366",
+     "title": "Reflexion: Language Agents with Verbal Reinforcement Learning"
+    }
+   ],
+   "near_misses": [
+    {
+     "arxiv": "2308.12950",
+     "title": "Code Llama: Open Foundation Models for Code"
+    },
+    {
+     "arxiv": "2203.13474",
+     "title": "CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis"
+    }
+   ]
+  },
+  {
+   "id": "P5",
+   "name": "Vision representation learner",
+   "interest": "Visual/multimodal representation learning: contrastive and masked self-supervision, ViTs, image-text alignment, representation convergence. Saves papers about learned features. Skips generative image synthesis.",
+   "seeds": [
+    {
+     "arxiv": "2103.00020",
+     "title": "Learning Transferable Visual Models From Natural Language Supervision"
+    },
+    {
+     "arxiv": "2010.11929",
+     "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"
+    },
+    {
+     "arxiv": "2304.07193",
+     "title": "DINOv2: Learning Robust Visual Features without Supervision"
+    },
+    {
+     "arxiv": "2111.06377",
+     "title": "Masked Autoencoders Are Scalable Vision Learners"
+    },
+    {
+     "arxiv": "2002.05709",
+     "title": "A Simple Framework for Contrastive Learning of Visual Representations"
+    },
+    {
+     "arxiv": "2405.07987",
+     "title": "The Platonic Representation Hypothesis"
+    }
+   ],
+   "near_misses": [
+    {
+     "arxiv": "2112.10752",
+     "title": "High-Resolution Image Synthesis with Latent Diffusion Models"
+    },
+    {
+     "arxiv": "2006.11239",
+     "title": "Denoising Diffusion Probabilistic Models"
+    }
+   ]
+  }
+ ],
+ "ids_verified": 40,
+ "ids_dropped": []
+}
