@@ -64,3 +64,8 @@ This applies from U2 onward. U1 (bc-ed82bd7d on 295f3a62) is untouched. No exist
 - Lean UI: U4 and any user-facing work ship only the screens and flows the plan names, with no extra components. The live-feed screenshot is still the proof.
 - Internal handoff packet: at each unit boundary the orchestrator generates a fleet-handoff/1.0 JSON from receipts.log and git. It is never hand-written. Fields: unit, plan_sha, branch, head_sha, ci_output_sha256, receipts (lines), open_findings. One cloud agent per PR stream, and the rule against unnamed agents stays.
 - Into U6 (direction only, no work authorized): the cited brief for applying a paper and repo to Justin's dev process, and dynamic handoff of paper and repo context from the Lassë app to the end user's own agent. Both are product features. U6.2 is redefined as that end-user handoff. Internal packets are covered above.
+
+## v1.8 lock and extension rule (Justin's direct order, 3:40 PM ET)
+- Locked: U1-U5, U2b, the v1.2 META_CLAIMS fold-in, the integrity rules, and v1.7 streamlining. Their scope and bars are frozen. A locked unit can change only if a Verdict or U2b finding proves the bar is wrong, and only through a Plan Auditor gate.
+- Atomic: each unit stands alone, with its own PR, bars, budget, and receipt. A unit can be added, cut, or reordered without editing any other unit.
+- Extension only by earned pivot. A new unit, or a promotion of U6 out of direction-only, needs all three: (a) a cited finding (Verdict report, U2b data, or a META_CLAIMS-grade source) with its sha256 in receipts.log; (b) an append-only section with its own bars, budget, and inputs that changes no locked unit; (c) a Plan Auditor gate. Ideas without a finding go to "Open, not blocking," not into units.
