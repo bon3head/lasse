@@ -1,0 +1,540 @@
+{"stream_id": "891bd964c925", "paper_id": "2401.10016", "decision": "skip", "reason": "This card is synthetic placeholder tokens with nothing to tell me whether it touches the reasoning work I saved like 2305.20050."}
+{"stream_id": "891bd964c925", "paper_id": "2106.09685", "decision": "skip", "reason": "LoRA 2106.09685 is a parameter-efficient adaptation method, not something that improves multi-step reasoning the way 2201.11903 does."}
+{"stream_id": "891bd964c925", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a sequence architecture paper, not about chain-of-thought or RL for reasoning like 2501.12948."}
+{"stream_id": "891bd964c925", "paper_id": "2407.21783", "decision": "skip", "reason": "The Llama 3 report 2407.21783 is a general foundation-model release, not focused reasoning training like 2402.03300."}
+{"stream_id": "891bd964c925", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a software-engineering benchmark rather than a method for improving or training reasoning like 2305.20050."}
+{"stream_id": "891bd964c925", "paper_id": "2412.16720", "decision": "save", "reason": "The o1 System Card 2412.16720 documents a model trained with RL to think in long chains of thought, right next to 2501.12948 in my saves."}
+{"stream_id": "891bd964c925", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a general model family report, not a reasoning-method paper like 2203.11171."}
+{"stream_id": "891bd964c925", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is about representation convergence, not multi-step reasoning like 2305.10601."}
+{"stream_id": "891bd964c925", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is a base-model architecture and training report; the reasoning RL part I care about is already in 2501.12948."}
+{"stream_id": "891bd964c925", "paper_id": "2401.10037", "decision": "skip", "reason": "Synthetic token text gives me no sign of any connection to the verifier work in 2305.20050."}
+{"stream_id": "891bd964c925", "paper_id": "2005.14165", "decision": "skip", "reason": "GPT-3 2005.14165 is a classic but it is about few-shot scaling, and the prompting-for-reasoning idea I want is in 2201.11903."}
+{"stream_id": "891bd964c925", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is an attention kernel speedup, unrelated to reasoning or search over thoughts like 2305.10601."}
+{"stream_id": "47323a199c5c", "paper_id": "2401.10043", "decision": "skip", "reason": "Synthetic filler tokens, nothing about retrieval or ranking like 2004.12832."}
+{"stream_id": "47323a199c5c", "paper_id": "1810.04805", "decision": "skip", "reason": "BERT 1810.04805 is the encoder underneath 2004.04906, but on its own it is a language-understanding model, not a ranking paper."}
+{"stream_id": "47323a199c5c", "paper_id": "2401.10026", "decision": "skip", "reason": "Uninformative synthetic card with no recommender content like 1808.09781."}
+{"stream_id": "47323a199c5c", "paper_id": "2401.10032", "decision": "skip", "reason": "Placeholder tokens, nothing on retrieval-augmented generation like 2005.11401."}
+{"stream_id": "47323a199c5c", "paper_id": "2401.10002", "decision": "skip", "reason": "Synthetic text, no collaborative filtering angle like 1708.05031."}
+{"stream_id": "47323a199c5c", "paper_id": "2401.10027", "decision": "skip", "reason": "No real abstract, nothing about LLM relevance judgments like 2309.10621."}
+{"stream_id": "47323a199c5c", "paper_id": "2401.10000", "decision": "skip", "reason": "Synthetic placeholder with no dense retrieval content like 2004.04906."}
+{"stream_id": "47323a199c5c", "paper_id": "2401.10024", "decision": "skip", "reason": "Filler tokens, nothing on late interaction like 2004.12832."}
+{"stream_id": "47323a199c5c", "paper_id": "2401.10030", "decision": "skip", "reason": "Uninformative synthetic card, no sequential recommendation like 1808.09781."}
+{"stream_id": "47323a199c5c", "paper_id": "2401.10040", "decision": "skip", "reason": "Synthetic tokens only, nothing like RAG in 2005.11401."}
+{"stream_id": "47323a199c5c", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is about representation convergence across models, not ranking for users or queries like 1708.05031."}
+{"stream_id": "47323a199c5c", "paper_id": "1301.3781", "decision": "skip", "reason": "word2vec 1301.3781 is a classic embedding paper but not about ranking items the way 2004.04906 is."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a model release report, not a kernel or serving speedup like 2309.06180."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2401.10032", "decision": "skip", "reason": "Synthetic filler tokens with no throughput or memory numbers to compare with 2205.14135."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a broad model report whose systems details are not the focus, unlike 2307.08691."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2001.08361", "decision": "skip", "reason": "Scaling Laws 2001.08361 is about loss versus compute curves, not making training or inference faster like 2407.08608."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2401.10012", "decision": "skip", "reason": "Uninformative synthetic card, nothing like a decoding speedup from 2211.17192."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2412.16720", "decision": "skip", "reason": "The o1 System Card 2412.16720 is about capabilities and safety, with no efficiency result like 2309.06180."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is about RL for reasoning, not wall-clock gains like 2205.14135."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2412.19437", "decision": "save", "reason": "DeepSeek-V3 2412.19437 has FP8 mixed-precision training, MLA to shrink the KV cache and pipeline overlap tricks, real efficiency engineering in the spirit of 2407.08608."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2305.20050", "decision": "skip", "reason": "Let's Verify Step by Step 2305.20050 is about process reward supervision, nothing on speed or memory like 2309.06180."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is a theory position paper with no efficiency angle like 2312.00752."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "1706.03762", "decision": "skip", "reason": "Attention Is All You Need 1706.03762 is the baseline architecture that work like 2205.14135 speeds up, and I don't need it saved again."}
+{"stream_id": "6e14b98ba7fd", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a coding benchmark, not a serving or kernel paper like 2309.06180."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2401.10046", "decision": "skip", "reason": "This card is synthetic placeholder text with no agent or SWE content, nothing like 2310.06770, so I pass."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2401.10056", "decision": "skip", "reason": "Synthetic, uninformative token abstract; nothing here about agents acting like 2405.15793."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2401.10040", "decision": "skip", "reason": "Just filler tokens with no tool-use or agent story, so it doesn't belong next to 2210.03629."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2401.10050", "decision": "skip", "reason": "Synthetic card with no real content; I can't see any link to code benchmarks like 2107.03374."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2401.10012", "decision": "skip", "reason": "Placeholder abstract with no reflection loop or agent work comparable to 2303.11366."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2203.13474", "decision": "save", "reason": "CodeGen 2203.13474 brings a multi-turn program synthesis benchmark, which is the kind of code eval I track alongside 2107.03374."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2401.10032", "decision": "skip", "reason": "Synthetic token text, uninformative, and nothing about tools like 2302.04761."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2401.10000", "decision": "skip", "reason": "Synthetic card with no substance; no agent-computer interface angle like 2405.15793."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2401.10022", "decision": "skip", "reason": "Filler abstract that tells me nothing, so it can't compete with 2310.06770 for my attention."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2308.12950", "decision": "skip", "reason": "Code Llama 2308.12950 is a base model release rather than agents doing tasks end to end like 2405.15793, so I'll pass."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2401.10036", "decision": "skip", "reason": "Synthetic, content-free card with no ReAct-style acting as in 2210.03629."}
+{"stream_id": "8b4d1e9b7730", "paper_id": "2401.10023", "decision": "skip", "reason": "Uninformative synthetic text; nothing on self-correcting agents like 2303.11366."}
+{"stream_id": "b7d269e7ac42", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a code-repair benchmark, not a retrieval or ranking paper like 2004.12832."}
+{"stream_id": "b7d269e7ac42", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is a general LLM report with nothing on recommenders like 1808.09781."}
+{"stream_id": "b7d269e7ac42", "paper_id": "2401.10019", "decision": "skip", "reason": "Synthetic filler tokens, nothing like dense passage retrieval in 2004.04906."}
+{"stream_id": "b7d269e7ac42", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a foundation model release, not about LLM relevance labeling like 2309.10621."}
+{"stream_id": "b7d269e7ac42", "paper_id": "2401.10007", "decision": "skip", "reason": "Uninformative synthetic card with no RAG content like 2005.11401."}
+{"stream_id": "b7d269e7ac42", "paper_id": "1810.04805", "decision": "skip", "reason": "BERT 1810.04805 is a pretraining paper; what I want is how it gets used for ranking, as in 2004.12832."}
+{"stream_id": "b7d269e7ac42", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is a representation-theory argument, not ranking like 1708.05031."}
+{"stream_id": "b7d269e7ac42", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is about reasoning with RL, not retrieval like 2004.04906."}
+{"stream_id": "b7d269e7ac42", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is a GPU kernel paper, not about recommending items like 1808.09781."}
+{"stream_id": "b7d269e7ac42", "paper_id": "1301.3781", "decision": "skip", "reason": "word2vec 1301.3781 is word embeddings, not a ranking method like 2004.12832."}
+{"stream_id": "b7d269e7ac42", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a sequence architecture with no retrieval or recommendation result like 2005.11401."}
+{"stream_id": "b7d269e7ac42", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a general model report, nothing on relevance labeling like 2309.10621."}
+{"stream_id": "095aac2697f5", "paper_id": "2401.10002", "decision": "skip", "reason": "This is a synthetic token card with nothing about visual features, unlike 2304.07193."}
+{"stream_id": "095aac2697f5", "paper_id": "2006.11239", "decision": "skip", "reason": "DDPM 2006.11239 is a pixel-space generative model, not a study of learned representations like 2111.06377."}
+{"stream_id": "095aac2697f5", "paper_id": "2112.10752", "decision": "save", "reason": "Latent Diffusion 2112.10752 is built on a learned perceptual autoencoder latent space with text conditioning, close enough to the image-text features of 2103.00020 to keep."}
+{"stream_id": "095aac2697f5", "paper_id": "2401.10001", "decision": "skip", "reason": "Uninformative synthetic abstract, no contrastive learning like 2002.05709."}
+{"stream_id": "095aac2697f5", "paper_id": "2401.10007", "decision": "skip", "reason": "Synthetic placeholder text with no ViT content like 2010.11929."}
+{"stream_id": "095aac2697f5", "paper_id": "2401.10003", "decision": "skip", "reason": "Synthetic card; nothing on representation convergence like 2405.07987."}
+{"stream_id": "095aac2697f5", "paper_id": "2401.10006", "decision": "skip", "reason": "Filler tokens only, no self-supervised features like 2304.07193."}
+{"stream_id": "095aac2697f5", "paper_id": "2401.10000", "decision": "skip", "reason": "Synthetic and content-free, nothing like masked image modeling in 2111.06377."}
+{"stream_id": "095aac2697f5", "paper_id": "2401.10058", "decision": "skip", "reason": "Placeholder abstract with no image-text alignment like 2103.00020."}
+{"stream_id": "095aac2697f5", "paper_id": "2401.10039", "decision": "skip", "reason": "Synthetic card that tells me nothing about visual encoders like 2010.11929."}
+{"stream_id": "095aac2697f5", "paper_id": "2401.10005", "decision": "skip", "reason": "Uninformative synthetic text, no contrastive objective like 2002.05709."}
+{"stream_id": "095aac2697f5", "paper_id": "2401.10004", "decision": "skip", "reason": "Synthetic filler with no learned-feature analysis like 2405.07987."}
+{"stream_id": "20de351b3c0b", "paper_id": "2401.10002", "decision": "skip", "reason": "Synthetic filler tokens, nothing about late-interaction retrieval like 2004.12832."}
+{"stream_id": "20de351b3c0b", "paper_id": "2401.10003", "decision": "skip", "reason": "Uninformative synthetic card with no dense retrieval content like 2004.04906."}
+{"stream_id": "20de351b3c0b", "paper_id": "1301.3781", "decision": "skip", "reason": "word2vec 1301.3781 learns word vectors, not rankings for users like 1708.05031."}
+{"stream_id": "20de351b3c0b", "paper_id": "2401.10007", "decision": "skip", "reason": "Placeholder tokens, nothing on RAG like 2005.11401."}
+{"stream_id": "20de351b3c0b", "paper_id": "2401.10031", "decision": "skip", "reason": "Synthetic text, no sequential recommender like 1808.09781."}
+{"stream_id": "20de351b3c0b", "paper_id": "1810.04805", "decision": "skip", "reason": "BERT 1810.04805 is general pretraining rather than a retrieval method like 2004.04906."}
+{"stream_id": "20de351b3c0b", "paper_id": "2401.10001", "decision": "skip", "reason": "No real content, nothing on LLM-based relevance judgments like 2309.10621."}
+{"stream_id": "20de351b3c0b", "paper_id": "2401.10004", "decision": "skip", "reason": "Synthetic placeholder, no passage ranking like 2004.12832."}
+{"stream_id": "20de351b3c0b", "paper_id": "2401.10048", "decision": "skip", "reason": "Filler tokens with nothing about collaborative filtering like 1708.05031."}
+{"stream_id": "20de351b3c0b", "paper_id": "2401.10005", "decision": "skip", "reason": "Uninformative synthetic card, nothing like retrieval-augmented generation in 2005.11401."}
+{"stream_id": "20de351b3c0b", "paper_id": "2401.10006", "decision": "skip", "reason": "Synthetic tokens only, no self-attentive recommendation like 1808.09781."}
+{"stream_id": "20de351b3c0b", "paper_id": "2401.10000", "decision": "skip", "reason": "Placeholder text, nothing like dual-encoder retrieval in 2004.04906."}
+{"stream_id": "70bd66865cbd", "paper_id": "2401.10002", "decision": "skip", "reason": "Synthetic placeholder tokens, nothing suggesting an attention kernel like 2205.14135."}
+{"stream_id": "70bd66865cbd", "paper_id": "2401.10006", "decision": "skip", "reason": "Uninformative synthetic card with no memory savings like 2309.06180."}
+{"stream_id": "70bd66865cbd", "paper_id": "2001.08361", "decision": "skip", "reason": "Scaling Laws 2001.08361 tells you how much compute to spend, not how to make it run faster like 2307.08691."}
+{"stream_id": "70bd66865cbd", "paper_id": "2401.10007", "decision": "skip", "reason": "Filler tokens only, no decoding speedup like 2211.17192."}
+{"stream_id": "70bd66865cbd", "paper_id": "2401.10005", "decision": "skip", "reason": "Synthetic text, nothing on linear-time sequence models like 2312.00752."}
+{"stream_id": "70bd66865cbd", "paper_id": "2401.10029", "decision": "skip", "reason": "No real content to judge, nothing like the asynchrony tricks in 2407.08608."}
+{"stream_id": "70bd66865cbd", "paper_id": "1706.03762", "decision": "skip", "reason": "Attention Is All You Need 1706.03762 is the original architecture rather than an efficiency improvement like 2205.14135."}
+{"stream_id": "70bd66865cbd", "paper_id": "2401.10001", "decision": "skip", "reason": "Synthetic placeholder, no wall-clock result like 2307.08691."}
+{"stream_id": "70bd66865cbd", "paper_id": "2401.10000", "decision": "skip", "reason": "Uninformative card with nothing on KV-cache management like 2309.06180."}
+{"stream_id": "70bd66865cbd", "paper_id": "2401.10035", "decision": "skip", "reason": "Synthetic tokens only, nothing like draft-model decoding in 2211.17192."}
+{"stream_id": "70bd66865cbd", "paper_id": "2401.10004", "decision": "skip", "reason": "Filler text, no state-space efficiency result like 2312.00752."}
+{"stream_id": "70bd66865cbd", "paper_id": "2401.10003", "decision": "skip", "reason": "Synthetic card with no kernel or memory numbers like 2407.08608."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 evaluates coding agents on repos, which is not the reasoning-training focus of my saves like 2402.03300."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is a representation-learning argument with nothing on chain-of-thought like 2201.11903."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is GPU kernel engineering, not reasoning supervision like 2305.20050."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a broad model report, not a paper on RL for reasoning like 2501.12948."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2412.16720", "decision": "save", "reason": "The o1 System Card 2412.16720 covers a reasoning model trained with large-scale RL on chains of thought, the same line as 2501.12948."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2005.14165", "decision": "skip", "reason": "GPT-3 2005.14165 is about in-context learning at scale, while the reasoning prompting I follow starts with 2201.11903."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2401.10038", "decision": "skip", "reason": "This synthetic card has only filler tokens, so nothing suggests it relates to the search over thoughts in 2305.10601."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is the base-model report; for reasoning I already have the RL paper 2501.12948."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is an architecture paper with no reasoning or verifier angle like 2305.20050."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2106.09685", "decision": "skip", "reason": "LoRA 2106.09685 is about cheap fine-tuning, not about improving multi-step reasoning like 2203.11171."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a general model release, not a reasoning-focused one like 2402.03300."}
+{"stream_id": "f60f2aaf19fa", "paper_id": "2401.10027", "decision": "skip", "reason": "Synthetic placeholder text gives no evidence of anything close to the self-consistency work in 2203.11171."}
+{"stream_id": "176b68e21d24", "paper_id": "2401.10038", "decision": "skip", "reason": "Synthetic filler tokens, nothing about passage retrieval like 2004.12832."}
+{"stream_id": "176b68e21d24", "paper_id": "2401.10014", "decision": "skip", "reason": "Uninformative synthetic card, no recommender content like 1808.09781."}
+{"stream_id": "176b68e21d24", "paper_id": "2401.10010", "decision": "skip", "reason": "Placeholder tokens, nothing on RAG like 2005.11401."}
+{"stream_id": "176b68e21d24", "paper_id": "2401.10013", "decision": "skip", "reason": "Synthetic text with no dense retrieval angle like 2004.04906."}
+{"stream_id": "176b68e21d24", "paper_id": "2401.10019", "decision": "skip", "reason": "No real abstract, nothing on collaborative filtering like 1708.05031."}
+{"stream_id": "176b68e21d24", "paper_id": "2401.10057", "decision": "skip", "reason": "Synthetic placeholder, no LLM relevance labeling like 2309.10621."}
+{"stream_id": "176b68e21d24", "paper_id": "2401.10047", "decision": "skip", "reason": "Filler tokens, nothing on late interaction like 2004.12832."}
+{"stream_id": "176b68e21d24", "paper_id": "2401.10008", "decision": "skip", "reason": "Uninformative synthetic card with no sequential recommendation like 1808.09781."}
+{"stream_id": "176b68e21d24", "paper_id": "1301.3781", "decision": "skip", "reason": "word2vec 1301.3781 is an embedding classic, not a ranking paper like 2004.04906."}
+{"stream_id": "176b68e21d24", "paper_id": "2401.10022", "decision": "skip", "reason": "Synthetic tokens only, nothing like knowledge-intensive RAG in 2005.11401."}
+{"stream_id": "176b68e21d24", "paper_id": "2401.10052", "decision": "skip", "reason": "Placeholder text with nothing on searcher preferences like 2309.10621."}
+{"stream_id": "176b68e21d24", "paper_id": "1810.04805", "decision": "skip", "reason": "BERT 1810.04805 is a general encoder pretraining paper, not ranking for queries like 2004.12832."}
+{"stream_id": "a0ecf40d7557", "paper_id": "2401.10026", "decision": "skip", "reason": "Synthetic filler, nothing on retrieval like 2004.04906."}
+{"stream_id": "a0ecf40d7557", "paper_id": "2401.10052", "decision": "skip", "reason": "Uninformative synthetic card, no recommender angle like 1708.05031."}
+{"stream_id": "a0ecf40d7557", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 evaluates code agents, not ranking items like 1808.09781."}
+{"stream_id": "a0ecf40d7557", "paper_id": "2401.10038", "decision": "skip", "reason": "Placeholder tokens, nothing on late interaction like 2004.12832."}
+{"stream_id": "a0ecf40d7557", "paper_id": "2401.10029", "decision": "skip", "reason": "Synthetic text, no RAG content like 2005.11401."}
+{"stream_id": "a0ecf40d7557", "paper_id": "2401.10007", "decision": "skip", "reason": "No real abstract, nothing on LLM relevance judgments like 2309.10621."}
+{"stream_id": "a0ecf40d7557", "paper_id": "1301.3781", "decision": "skip", "reason": "word2vec 1301.3781 is word vectors, not a recommender like 1808.09781."}
+{"stream_id": "a0ecf40d7557", "paper_id": "2401.10037", "decision": "skip", "reason": "Synthetic placeholder, nothing like dense passage retrieval in 2004.04906."}
+{"stream_id": "a0ecf40d7557", "paper_id": "2401.10018", "decision": "skip", "reason": "Filler tokens with no collaborative filtering like 1708.05031."}
+{"stream_id": "a0ecf40d7557", "paper_id": "2401.10036", "decision": "skip", "reason": "Uninformative synthetic card, nothing on passage search like 2004.12832."}
+{"stream_id": "a0ecf40d7557", "paper_id": "1810.04805", "decision": "skip", "reason": "BERT 1810.04805 is pretraining; I already have the retrieval uses of it in 2004.04906."}
+{"stream_id": "a0ecf40d7557", "paper_id": "2401.10058", "decision": "skip", "reason": "Synthetic tokens only, nothing like retrieval-augmented generation in 2005.11401."}
+{"stream_id": "8b858ef074f6", "paper_id": "2401.10029", "decision": "skip", "reason": "Synthetic filler, nothing on contextualized late interaction like 2004.12832."}
+{"stream_id": "8b858ef074f6", "paper_id": "2401.10007", "decision": "skip", "reason": "Uninformative synthetic card with no dense retrieval like 2004.04906."}
+{"stream_id": "8b858ef074f6", "paper_id": "2401.10004", "decision": "skip", "reason": "Placeholder tokens, no RAG content like 2005.11401."}
+{"stream_id": "8b858ef074f6", "paper_id": "2401.10006", "decision": "skip", "reason": "Synthetic text, nothing on neural collaborative filtering like 1708.05031."}
+{"stream_id": "8b858ef074f6", "paper_id": "2401.10017", "decision": "skip", "reason": "No real content, no sequential recommender like 1808.09781."}
+{"stream_id": "8b858ef074f6", "paper_id": "2401.10005", "decision": "skip", "reason": "Synthetic placeholder, nothing on LLM relevance labeling like 2309.10621."}
+{"stream_id": "8b858ef074f6", "paper_id": "2401.10003", "decision": "skip", "reason": "Filler tokens, nothing like passage ranking in 2004.12832."}
+{"stream_id": "8b858ef074f6", "paper_id": "2401.10002", "decision": "skip", "reason": "Uninformative synthetic card, no retriever training like 2004.04906."}
+{"stream_id": "8b858ef074f6", "paper_id": "1301.3781", "decision": "skip", "reason": "word2vec 1301.3781 is about learning word vectors, not ranking items for users like 1708.05031."}
+{"stream_id": "8b858ef074f6", "paper_id": "2401.10001", "decision": "skip", "reason": "Synthetic tokens only, nothing on retrieval-augmented generation like 2005.11401."}
+{"stream_id": "8b858ef074f6", "paper_id": "2401.10000", "decision": "skip", "reason": "Placeholder text, nothing like attention-based next-item prediction in 1808.09781."}
+{"stream_id": "8b858ef074f6", "paper_id": "1810.04805", "decision": "skip", "reason": "BERT 1810.04805 is a general pretraining paper, not a ranking method like 2004.12832."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2401.10004", "decision": "skip", "reason": "Synthetic filler, nothing like IO-aware attention in 2205.14135."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2401.10007", "decision": "skip", "reason": "Uninformative synthetic card with no serving gains like 2309.06180."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2401.10005", "decision": "skip", "reason": "Placeholder tokens, no decoding speedup like 2211.17192."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2001.08361", "decision": "skip", "reason": "Scaling Laws 2001.08361 is about compute-optimal sizing, not faster kernels like 2307.08691."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2401.10001", "decision": "skip", "reason": "Synthetic text only, nothing on selective state spaces like 2312.00752."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2401.10020", "decision": "skip", "reason": "No real content, no low-precision attention result like 2407.08608."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2401.10006", "decision": "skip", "reason": "Synthetic placeholder with nothing comparable to 2205.14135."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2401.10003", "decision": "skip", "reason": "Filler tokens, no paging or memory management like 2309.06180."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2401.10040", "decision": "skip", "reason": "Uninformative synthetic card, nothing like speculative sampling in 2211.17192."}
+{"stream_id": "03cb7d0a391b", "paper_id": "1706.03762", "decision": "skip", "reason": "Attention Is All You Need 1706.03762 is the starting architecture, not a speedup on it like 2307.08691."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2401.10000", "decision": "skip", "reason": "Synthetic tokens only, no linear-time modeling result like 2312.00752."}
+{"stream_id": "03cb7d0a391b", "paper_id": "2401.10002", "decision": "skip", "reason": "Placeholder text, nothing on Hopper-era kernel tuning like 2407.08608."}
+{"stream_id": "0e68df42811d", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a general model release with no headline speed or memory result like 2205.14135."}
+{"stream_id": "0e68df42811d", "paper_id": "2305.20050", "decision": "skip", "reason": "Let's Verify Step by Step 2305.20050 is reasoning supervision, nothing about serving like 2309.06180."}
+{"stream_id": "0e68df42811d", "paper_id": "2412.16720", "decision": "skip", "reason": "The o1 System Card 2412.16720 has no efficiency content comparable to 2211.17192."}
+{"stream_id": "0e68df42811d", "paper_id": "2412.19437", "decision": "save", "reason": "DeepSeek-V3 2412.19437 reports FP8 training, multi-head latent attention for a smaller KV cache and compute-communication overlap, the kind of systems gains I track alongside 2307.08691."}
+{"stream_id": "0e68df42811d", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is an evaluation benchmark, not an efficiency method like 2407.08608."}
+{"stream_id": "0e68df42811d", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is about representations, not speedups like 2312.00752."}
+{"stream_id": "0e68df42811d", "paper_id": "1706.03762", "decision": "skip", "reason": "Attention Is All You Need 1706.03762 is the base architecture, not the IO-aware optimization I want from 2205.14135."}
+{"stream_id": "0e68df42811d", "paper_id": "2401.10021", "decision": "skip", "reason": "Synthetic filler tokens, no memory result like 2309.06180."}
+{"stream_id": "0e68df42811d", "paper_id": "2401.10027", "decision": "skip", "reason": "Uninformative synthetic card with nothing like 2211.17192."}
+{"stream_id": "0e68df42811d", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is about reasoning via RL, not about wall-clock gains like 2307.08691."}
+{"stream_id": "0e68df42811d", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a model report, not a focused efficiency paper like 2407.08608."}
+{"stream_id": "0e68df42811d", "paper_id": "2001.08361", "decision": "skip", "reason": "Scaling Laws 2001.08361 is empirical loss modeling, not a speedup like 2312.00752."}
+{"stream_id": "21f37ca925e3", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is a general foundation model report, not an agent resolving tasks like 2310.06770."}
+{"stream_id": "21f37ca925e3", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a broad model release; I want agent loops like 2210.03629, not another base model."}
+{"stream_id": "21f37ca925e3", "paper_id": "2305.20050", "decision": "skip", "reason": "Let's Verify Step by Step 2305.20050 is about process reward for math reasoning, not agents acting with tools like 2302.04761."}
+{"stream_id": "21f37ca925e3", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a sequence architecture paper, far from SWE agents like 2405.15793."}
+{"stream_id": "21f37ca925e3", "paper_id": "2401.10002", "decision": "skip", "reason": "Synthetic placeholder text with nothing about code agents like 2310.06770."}
+{"stream_id": "21f37ca925e3", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is representation theory, not agents doing tasks like 2303.11366."}
+{"stream_id": "21f37ca925e3", "paper_id": "2308.12950", "decision": "skip", "reason": "Code Llama 2308.12950 is a code model release without an agent loop, so it's not my 2405.15793 kind of paper."}
+{"stream_id": "21f37ca925e3", "paper_id": "2203.13474", "decision": "save", "reason": "CodeGen 2203.13474 includes a multi-turn program synthesis benchmark, a useful code eval next to 2107.03374."}
+{"stream_id": "21f37ca925e3", "paper_id": "2401.10045", "decision": "skip", "reason": "Synthetic and uninformative card, no tool-use content like 2302.04761."}
+{"stream_id": "21f37ca925e3", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is GPU kernel work, unrelated to agent-computer interfaces like 2405.15793."}
+{"stream_id": "21f37ca925e3", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a general model report, not an end-to-end agent paper like 2310.06770."}
+{"stream_id": "21f37ca925e3", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is RL for reasoning rather than an acting agent like 2210.03629, so I'll skip it."}
+{"stream_id": "16e5deece51a", "paper_id": "2305.20050", "decision": "skip", "reason": "Let's Verify Step by Step 2305.20050 is math process supervision, not an agent closing the loop on tasks like 2303.11366."}
+{"stream_id": "16e5deece51a", "paper_id": "2308.12950", "decision": "skip", "reason": "Code Llama 2308.12950 is a model release; I save agents fixing real issues like 2310.06770."}
+{"stream_id": "16e5deece51a", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is an attention kernel paper with no agent angle like 2405.15793."}
+{"stream_id": "16e5deece51a", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is a foundation model report, not tool-using agents like 2302.04761."}
+{"stream_id": "16e5deece51a", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is reasoning RL without the act-observe loop I care about from 2210.03629."}
+{"stream_id": "16e5deece51a", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is another general model release, not an SWE agent paper like 2405.15793."}
+{"stream_id": "16e5deece51a", "paper_id": "2405.07987", "decision": "skip", "reason": "Platonic Representation Hypothesis 2405.07987 is representation theory, far from agents resolving issues like 2310.06770."}
+{"stream_id": "16e5deece51a", "paper_id": "2203.13474", "decision": "save", "reason": "CodeGen 2203.13474 ships a multi-turn program synthesis benchmark, a code eval I want next to 2107.03374."}
+{"stream_id": "16e5deece51a", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is architecture research, not agents with reflection like 2303.11366."}
+{"stream_id": "16e5deece51a", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a base model report, not end-to-end agent work like 2405.15793."}
+{"stream_id": "16e5deece51a", "paper_id": "2401.10011", "decision": "skip", "reason": "Synthetic, uninformative card with no tool-use content like 2302.04761."}
+{"stream_id": "16e5deece51a", "paper_id": "2401.10006", "decision": "skip", "reason": "Placeholder token abstract; nothing resembling SWE benchmarks like 2310.06770."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2401.10021", "decision": "skip", "reason": "Synthetic token card, nothing on visual representations like 2304.07193."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2112.10752", "decision": "save", "reason": "Latent Diffusion 2112.10752 hinges on a learned perceptual latent space plus text conditioning, which connects to the image-text work in 2103.00020."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2401.10054", "decision": "skip", "reason": "Placeholder abstract with no ViT angle like 2010.11929."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2401.10035", "decision": "skip", "reason": "Synthetic and uninformative, no contrastive learning like 2002.05709."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2006.11239", "decision": "skip", "reason": "DDPM 2006.11239 is about sample generation rather than learned features like 2111.06377."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2401.10030", "decision": "skip", "reason": "Synthetic filler with nothing on representation convergence like 2405.07987."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2401.10046", "decision": "skip", "reason": "Content-free synthetic card, no self-supervised vision like 2304.07193."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2401.10050", "decision": "skip", "reason": "Placeholder tokens, nothing like CLIP-style alignment in 2103.00020."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2401.10015", "decision": "skip", "reason": "Synthetic card with no masked modeling content like 2111.06377."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2401.10022", "decision": "skip", "reason": "Uninformative synthetic abstract, no vision transformer work like 2010.11929."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a language sequence architecture, not visual feature learning like 2304.07193."}
+{"stream_id": "b8b4db2c1953", "paper_id": "2401.10006", "decision": "skip", "reason": "Synthetic filler with no contrastive features like 2002.05709."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "2401.10007", "decision": "skip", "reason": "Synthetic filler tokens, nothing about retrieval like 2004.04906."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "2401.10003", "decision": "skip", "reason": "Uninformative synthetic card, no late interaction like 2004.12832."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "2401.10001", "decision": "skip", "reason": "Placeholder tokens, nothing on RAG like 2005.11401."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "2401.10014", "decision": "skip", "reason": "Synthetic text, no recommendation content like 1708.05031."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "2401.10000", "decision": "skip", "reason": "No real abstract, nothing on sequential recommendation like 1808.09781."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "2401.10004", "decision": "skip", "reason": "Synthetic placeholder, no relevance-labeling work like 2309.10621."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "2401.10005", "decision": "skip", "reason": "Filler tokens, nothing on dense retrievers like 2004.04906."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "1810.04805", "decision": "skip", "reason": "BERT 1810.04805 is the pretraining paper, not the ranking work built on it like 2004.12832."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "1301.3781", "decision": "skip", "reason": "word2vec 1301.3781 is embedding learning, not item ranking like 1808.09781."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "2401.10006", "decision": "skip", "reason": "Uninformative synthetic card, nothing like RAG in 2005.11401."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "2401.10002", "decision": "skip", "reason": "Synthetic tokens only, no collaborative filtering like 1708.05031."}
+{"stream_id": "6a8f1f89a5c9", "paper_id": "2401.10029", "decision": "skip", "reason": "Placeholder text, nothing on predicting searcher preferences like 2309.10621."}
+{"stream_id": "6805441ead54", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a state-space architecture, not an agent working through tasks like 2405.15793."}
+{"stream_id": "6805441ead54", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is systems optimization with nothing on tool use like 2302.04761."}
+{"stream_id": "6805441ead54", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a general model report, not an agent resolving GitHub issues like 2310.06770."}
+{"stream_id": "6805441ead54", "paper_id": "2401.10007", "decision": "skip", "reason": "Synthetic, content-free card; no reflection loop like 2303.11366."}
+{"stream_id": "6805441ead54", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is a base model paper rather than reasoning-and-acting work like 2210.03629."}
+{"stream_id": "6805441ead54", "paper_id": "2305.20050", "decision": "skip", "reason": "Let's Verify Step by Step 2305.20050 is math reward modeling, outside the code-agent work I save like 2405.15793."}
+{"stream_id": "6805441ead54", "paper_id": "2401.10010", "decision": "skip", "reason": "Placeholder token text, nothing like the code benchmarks in 2107.03374."}
+{"stream_id": "6805441ead54", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is reasoning RL, not an agent acting in an environment like 2210.03629."}
+{"stream_id": "6805441ead54", "paper_id": "2203.13474", "decision": "save", "reason": "CodeGen 2203.13474 has the multi-turn program synthesis benchmark, a code eval that pairs with 2107.03374."}
+{"stream_id": "6805441ead54", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a broad model release, not SWE agent work like 2310.06770."}
+{"stream_id": "6805441ead54", "paper_id": "2405.07987", "decision": "skip", "reason": "Platonic Representation Hypothesis 2405.07987 is representation theory with no tool use like 2302.04761."}
+{"stream_id": "6805441ead54", "paper_id": "2308.12950", "decision": "skip", "reason": "Code Llama 2308.12950 is a model release, not an agent interface paper like 2405.15793."}
+{"stream_id": "595e9f536920", "paper_id": "2401.10016", "decision": "skip", "reason": "Synthetic placeholder abstract with no agent content like 2310.06770."}
+{"stream_id": "595e9f536920", "paper_id": "2203.13474", "decision": "save", "reason": "CodeGen 2203.13474 contributes a multi-turn program synthesis benchmark, the kind of code eval I keep next to 2107.03374."}
+{"stream_id": "595e9f536920", "paper_id": "2401.10007", "decision": "skip", "reason": "Uninformative synthetic tokens; nothing on agent-computer interfaces like 2405.15793."}
+{"stream_id": "595e9f536920", "paper_id": "2401.10002", "decision": "skip", "reason": "Synthetic card, no tool-use story comparable to 2302.04761."}
+{"stream_id": "595e9f536920", "paper_id": "2401.10006", "decision": "skip", "reason": "Filler text only, no reasoning-and-acting loop like 2210.03629."}
+{"stream_id": "595e9f536920", "paper_id": "2401.10001", "decision": "skip", "reason": "Synthetic and content-free, nothing like the self-reflection in 2303.11366."}
+{"stream_id": "595e9f536920", "paper_id": "2401.10000", "decision": "skip", "reason": "Placeholder abstract with no SWE benchmark angle like 2310.06770."}
+{"stream_id": "595e9f536920", "paper_id": "2401.10003", "decision": "skip", "reason": "Synthetic token card; I can't tell it has anything to do with code eval like 2107.03374."}
+{"stream_id": "595e9f536920", "paper_id": "2401.10004", "decision": "skip", "reason": "Uninformative synthetic text, no agents doing tasks like 2405.15793."}
+{"stream_id": "595e9f536920", "paper_id": "2401.10019", "decision": "skip", "reason": "Synthetic filler, nothing about tool-calling like 2302.04761."}
+{"stream_id": "595e9f536920", "paper_id": "2401.10005", "decision": "skip", "reason": "Placeholder card with no agent loop like 2210.03629."}
+{"stream_id": "595e9f536920", "paper_id": "2308.12950", "decision": "skip", "reason": "Code Llama 2308.12950 is a code model release, not an agent fixing repos like 2310.06770."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2401.10004", "decision": "skip", "reason": "Synthetic token filler, nothing here resembling the process supervision in 2305.20050."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2401.10003", "decision": "skip", "reason": "The card is uninformative synthetic text, so I cannot see any link to chain-of-thought work like 2201.11903."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2401.10006", "decision": "skip", "reason": "Synthetic placeholder with no content suggesting RL for reasoning like 2501.12948."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2005.14165", "decision": "skip", "reason": "GPT-3 2005.14165 is about few-shot scaling, not the step-by-step reasoning I collect like 2201.11903."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2401.10046", "decision": "skip", "reason": "Nothing but synthetic tokens here, no sign of tree search over thoughts like 2305.10601."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2401.10002", "decision": "skip", "reason": "Uninformative synthetic card with no tie to math reasoning like 2402.03300."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2401.10005", "decision": "skip", "reason": "Synthetic filler text, nothing on sampling and voting over reasoning paths like 2203.11171."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2401.10000", "decision": "skip", "reason": "This synthetic card says nothing about verifiers or reward models like 2305.20050."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2401.10001", "decision": "skip", "reason": "Placeholder tokens only, no reasoning-RL content like 2501.12948."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2401.10035", "decision": "skip", "reason": "Synthetic text with no visible connection to chain-of-thought prompting in 2201.11903."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2401.10007", "decision": "skip", "reason": "Another uninformative synthetic card, nothing like the deliberate search in 2305.10601."}
+{"stream_id": "c1a890c5b32d", "paper_id": "2106.09685", "decision": "skip", "reason": "LoRA 2106.09685 is an adaptation technique, not a way to improve multi-step reasoning like 2402.03300."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2401.10006", "decision": "skip", "reason": "Synthetic card with token filler, nothing like SWE agents in 2405.15793."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2401.10002", "decision": "skip", "reason": "Uninformative synthetic abstract; no GitHub-issue tasks like 2310.06770."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2401.10005", "decision": "skip", "reason": "Placeholder text with no tool-use content like 2302.04761."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2401.10007", "decision": "skip", "reason": "Synthetic card, no reflection loop like 2303.11366."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2401.10000", "decision": "skip", "reason": "Content-free synthetic card with no acting agent like 2210.03629."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2401.10001", "decision": "skip", "reason": "Synthetic filler, nothing on code evaluation like 2107.03374."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2401.10003", "decision": "skip", "reason": "Placeholder abstract; no agent-computer interface idea like 2405.15793."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2401.10004", "decision": "skip", "reason": "Synthetic tokens only, no SWE benchmark like 2310.06770."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2308.12950", "decision": "skip", "reason": "Code Llama 2308.12950 is a base code model without the agent work I save like 2303.11366."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2401.10015", "decision": "skip", "reason": "Synthetic, uninformative card; nothing about tools like 2302.04761."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2401.10020", "decision": "skip", "reason": "Placeholder text with no agent loop like 2210.03629."}
+{"stream_id": "4e7bbe927e1f", "paper_id": "2203.13474", "decision": "save", "reason": "CodeGen 2203.13474 has a multi-turn program synthesis benchmark, useful code eval alongside 2107.03374."}
+{"stream_id": "ef8246d3e237", "paper_id": "2401.10057", "decision": "skip", "reason": "Synthetic placeholder tokens, nothing like the attention kernels in 2205.14135."}
+{"stream_id": "ef8246d3e237", "paper_id": "2001.08361", "decision": "skip", "reason": "Scaling Laws 2001.08361 is about compute-loss tradeoffs, not faster execution like 2307.08691."}
+{"stream_id": "ef8246d3e237", "paper_id": "2401.10003", "decision": "skip", "reason": "Uninformative synthetic card with no serving numbers like 2309.06180."}
+{"stream_id": "ef8246d3e237", "paper_id": "2401.10007", "decision": "skip", "reason": "Filler text, nothing like speculative decoding from 2211.17192."}
+{"stream_id": "ef8246d3e237", "paper_id": "2401.10000", "decision": "skip", "reason": "Synthetic tokens only, no state-space efficiency like 2312.00752."}
+{"stream_id": "ef8246d3e237", "paper_id": "2401.10020", "decision": "skip", "reason": "No real content to evaluate against 2407.08608."}
+{"stream_id": "ef8246d3e237", "paper_id": "2401.10002", "decision": "skip", "reason": "Synthetic placeholder with no memory or speed claim like 2205.14135."}
+{"stream_id": "ef8246d3e237", "paper_id": "2401.10001", "decision": "skip", "reason": "Filler tokens, nothing on parallelism or work partitioning like 2307.08691."}
+{"stream_id": "ef8246d3e237", "paper_id": "2401.10006", "decision": "skip", "reason": "Uninformative synthetic card, no KV-cache work like 2309.06180."}
+{"stream_id": "ef8246d3e237", "paper_id": "2401.10033", "decision": "skip", "reason": "Synthetic text only, nothing like draft-and-verify decoding in 2211.17192."}
+{"stream_id": "ef8246d3e237", "paper_id": "1706.03762", "decision": "skip", "reason": "Attention Is All You Need 1706.03762 defines the transformer but is not an efficiency paper like 2312.00752."}
+{"stream_id": "ef8246d3e237", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a software-engineering eval, no speed result like 2407.08608."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2401.10017", "decision": "skip", "reason": "Synthetic filler, nothing on IO-aware kernels like 2205.14135."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2401.10006", "decision": "skip", "reason": "Uninformative synthetic card with no throughput gains like 2309.06180."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2401.10002", "decision": "skip", "reason": "Placeholder tokens, no decoding speedup like 2211.17192."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2401.10001", "decision": "skip", "reason": "Synthetic text, nothing like the selective scan in 2312.00752."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2401.10000", "decision": "skip", "reason": "No real abstract, nothing comparable to 2307.08691."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2001.08361", "decision": "skip", "reason": "Scaling Laws 2001.08361 has no kernel or serving result like 2407.08608."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2401.10003", "decision": "skip", "reason": "Synthetic placeholder, no memory savings like 2205.14135."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2401.10005", "decision": "skip", "reason": "Filler tokens with nothing on paged KV caches like 2309.06180."}
+{"stream_id": "6b8edf5c3533", "paper_id": "1706.03762", "decision": "skip", "reason": "Attention Is All You Need 1706.03762 is the original model, not a speedup of it like 2211.17192."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2401.10004", "decision": "skip", "reason": "Synthetic card, nothing on linear-time alternatives like 2312.00752."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2401.10034", "decision": "skip", "reason": "Uninformative tokens, no wall-clock numbers like 2307.08691."}
+{"stream_id": "6b8edf5c3533", "paper_id": "2401.10007", "decision": "skip", "reason": "Synthetic filler, nothing like low-precision attention in 2407.08608."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is a text LLM report, not visual representation work like 2304.07193."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is about reasoning RL for language, far from image features like 2111.06377."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a software engineering benchmark with no vision content like 2010.11929."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2401.10056", "decision": "skip", "reason": "Synthetic, uninformative card with no contrastive learning like 2002.05709."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a language model report, not image-text alignment like 2103.00020."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2112.10752", "decision": "save", "reason": "Latent Diffusion 2112.10752 relies on a learned perceptual latent space and text-conditioned cross-attention, related enough to 2103.00020 to keep."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is a GPU kernel paper, not about learned features like 2304.07193."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a sequence model architecture, not visual self-supervision like 2111.06377."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a text LLM release, nothing like ViT features in 2010.11929."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2401.10044", "decision": "skip", "reason": "Synthetic placeholder text, no representation convergence like 2405.07987."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2006.11239", "decision": "skip", "reason": "DDPM 2006.11239 is generative modeling in pixel space, not representation learning like 2002.05709."}
+{"stream_id": "de43b0fb7f54", "paper_id": "2412.16720", "decision": "skip", "reason": "The OpenAI o1 System Card 2412.16720 is a safety and capability report for a reasoning model, not visual features like 2304.07193."}
+{"stream_id": "88259ac5e009", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is an attention kernel paper, not about ranking passages like 2004.12832."}
+{"stream_id": "88259ac5e009", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a coding benchmark, unrelated to recommenders like 1808.09781."}
+{"stream_id": "88259ac5e009", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is a representation-theory paper, not a retrieval system like 2004.04906."}
+{"stream_id": "88259ac5e009", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a general sequence architecture with no ranking evaluation like 1708.05031."}
+{"stream_id": "88259ac5e009", "paper_id": "2401.10004", "decision": "skip", "reason": "Synthetic filler tokens, nothing on RAG like 2005.11401."}
+{"stream_id": "88259ac5e009", "paper_id": "1810.04805", "decision": "skip", "reason": "BERT 1810.04805 is general pretraining, not the query-document ranking I collect like 2004.12832."}
+{"stream_id": "88259ac5e009", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is a reasoning RL paper, not LLM relevance labeling like 2309.10621."}
+{"stream_id": "88259ac5e009", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a general LLM release with nothing on retrieval like 2004.04906."}
+{"stream_id": "88259ac5e009", "paper_id": "1301.3781", "decision": "skip", "reason": "word2vec 1301.3781 learns word vectors, not item rankings like 1808.09781."}
+{"stream_id": "88259ac5e009", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a foundation model report, not retrieval-augmented generation like 2005.11401."}
+{"stream_id": "88259ac5e009", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is a general LLM report, nothing on recommendation like 1708.05031."}
+{"stream_id": "88259ac5e009", "paper_id": "2401.10019", "decision": "skip", "reason": "Uninformative synthetic card, nothing on searcher preference prediction like 2309.10621."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2401.10054", "decision": "skip", "reason": "Synthetic placeholder tokens, nothing like the attention kernels in 2205.14135."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2401.10025", "decision": "skip", "reason": "Uninformative synthetic card, no serving result like 2309.06180."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2305.20050", "decision": "skip", "reason": "Let's Verify Step by Step 2305.20050 is reasoning supervision, not speed or memory work like 2211.17192."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2401.10048", "decision": "skip", "reason": "Synthetic filler, nothing like state-space models in 2312.00752."}
+{"stream_id": "6c6c993ab50e", "paper_id": "1706.03762", "decision": "skip", "reason": "Attention Is All You Need 1706.03762 is the base transformer, not the efficiency work I collect like 2307.08691."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2401.10044", "decision": "skip", "reason": "No real content, nothing comparable to 2407.08608."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2401.10040", "decision": "skip", "reason": "Synthetic tokens only, no memory gains like 2205.14135."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2401.10013", "decision": "skip", "reason": "Uninformative placeholder with nothing on KV-cache paging like 2309.06180."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2401.10028", "decision": "skip", "reason": "Synthetic card, no decoding acceleration like 2211.17192."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2001.08361", "decision": "skip", "reason": "Scaling Laws 2001.08361 is about how loss scales, not runtime efficiency like 2312.00752."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2401.10015", "decision": "skip", "reason": "Filler tokens, nothing on GPU work partitioning like 2307.08691."}
+{"stream_id": "6c6c993ab50e", "paper_id": "2401.10034", "decision": "skip", "reason": "Synthetic text, no kernel result like 2407.08608."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is GPU kernel work, not retrieval like 2004.04906."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "2401.10021", "decision": "skip", "reason": "Synthetic filler tokens, nothing on late interaction like 2004.12832."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a sequence model architecture, not a sequential recommender like 1808.09781."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is about RL for reasoning, not relevance labeling like 2309.10621."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a general model report, nothing on RAG like 2005.11401."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "2401.10038", "decision": "skip", "reason": "Uninformative synthetic card, no collaborative filtering like 1708.05031."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is an LLM training report, not about ranking passages like 2004.12832."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "1301.3781", "decision": "skip", "reason": "word2vec 1301.3781 is word embeddings, not a retrieval method like 2004.04906."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is a theory paper, not about ranking items like 1808.09781."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "1810.04805", "decision": "skip", "reason": "BERT 1810.04805 is general pretraining; the retrieval use I care about is already in 2004.12832."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a foundation model release, not LLM relevance judging like 2309.10621."}
+{"stream_id": "8e2ffa980ec0", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a software benchmark, not retrieval-augmented generation like 2005.11401."}
+{"stream_id": "038b96ff5370", "paper_id": "2401.10051", "decision": "skip", "reason": "Synthetic filler tokens, nothing indicating reasoning RL like 2501.12948."}
+{"stream_id": "038b96ff5370", "paper_id": "2401.10042", "decision": "skip", "reason": "Uninformative synthetic card with no hint of step-level verification like 2305.20050."}
+{"stream_id": "038b96ff5370", "paper_id": "2401.10045", "decision": "skip", "reason": "Just placeholder tokens, I see no chain-of-thought content like 2201.11903."}
+{"stream_id": "038b96ff5370", "paper_id": "2401.10000", "decision": "skip", "reason": "Synthetic text only, nothing about sampling diverse reasoning paths like 2203.11171."}
+{"stream_id": "038b96ff5370", "paper_id": "2106.09685", "decision": "skip", "reason": "LoRA 2106.09685 is a fine-tuning efficiency method with no reasoning angle like 2305.10601."}
+{"stream_id": "038b96ff5370", "paper_id": "2401.10027", "decision": "skip", "reason": "This synthetic card gives no evidence of math reasoning work like 2402.03300."}
+{"stream_id": "038b96ff5370", "paper_id": "2401.10003", "decision": "skip", "reason": "Filler tokens with no substance to compare against the verifier paper 2305.20050."}
+{"stream_id": "038b96ff5370", "paper_id": "2005.14165", "decision": "skip", "reason": "GPT-3 2005.14165 is foundational for prompting but not about multi-step reasoning like 2201.11903."}
+{"stream_id": "038b96ff5370", "paper_id": "2401.10008", "decision": "skip", "reason": "Synthetic placeholder, nothing like search over thoughts in 2305.10601."}
+{"stream_id": "038b96ff5370", "paper_id": "2401.10049", "decision": "skip", "reason": "No real content on this synthetic card, so no link to RL-trained reasoning like 2501.12948."}
+{"stream_id": "038b96ff5370", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a coding-agent benchmark, not a reasoning-training method like 2402.03300."}
+{"stream_id": "038b96ff5370", "paper_id": "2401.10056", "decision": "skip", "reason": "Synthetic tokens only, nothing on self-consistency style decoding like 2203.11171."}
+{"stream_id": "b4224fa95755", "paper_id": "2401.10007", "decision": "skip", "reason": "Synthetic filler with nothing resembling process reward models like 2305.20050."}
+{"stream_id": "b4224fa95755", "paper_id": "2401.10024", "decision": "skip", "reason": "Uninformative synthetic card, no reasoning RL signal like 2501.12948."}
+{"stream_id": "b4224fa95755", "paper_id": "2401.10000", "decision": "skip", "reason": "Placeholder tokens only, nothing on chain-of-thought like 2201.11903."}
+{"stream_id": "b4224fa95755", "paper_id": "2106.09685", "decision": "skip", "reason": "LoRA 2106.09685 does not address multi-step reasoning the way 2203.11171 does."}
+{"stream_id": "b4224fa95755", "paper_id": "2401.10003", "decision": "skip", "reason": "Synthetic text gives no reason to think it relates to tree search over thoughts like 2305.10601."}
+{"stream_id": "b4224fa95755", "paper_id": "2401.10004", "decision": "skip", "reason": "Nothing but filler tokens, no math reasoning content like 2402.03300."}
+{"stream_id": "b4224fa95755", "paper_id": "2401.10002", "decision": "skip", "reason": "Synthetic placeholder card, unrelated as far as I can tell to 2305.20050."}
+{"stream_id": "b4224fa95755", "paper_id": "2401.10001", "decision": "skip", "reason": "No informative text here, so nothing connecting it to 2501.12948."}
+{"stream_id": "b4224fa95755", "paper_id": "2005.14165", "decision": "skip", "reason": "GPT-3 2005.14165 is about few-shot learning at scale, not reasoning methods like 2201.11903."}
+{"stream_id": "b4224fa95755", "paper_id": "2401.10006", "decision": "skip", "reason": "Synthetic tokens with no sign of voting over reasoning chains like 2203.11171."}
+{"stream_id": "b4224fa95755", "paper_id": "2401.10005", "decision": "skip", "reason": "Uninformative synthetic card, nothing like deliberate search in 2305.10601."}
+{"stream_id": "b4224fa95755", "paper_id": "2401.10045", "decision": "skip", "reason": "Filler text only, no reasoning-with-RL content like 2402.03300."}
+{"stream_id": "ca9bd9006825", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is a reasoning RL paper with no speed or memory gains like 2205.14135."}
+{"stream_id": "ca9bd9006825", "paper_id": "2305.20050", "decision": "skip", "reason": "Let's Verify Step by Step 2305.20050 is about step-level reward models, not serving efficiency like 2309.06180."}
+{"stream_id": "ca9bd9006825", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a model report rather than an efficiency method like 2211.17192."}
+{"stream_id": "ca9bd9006825", "paper_id": "1706.03762", "decision": "skip", "reason": "Attention Is All You Need 1706.03762 is the architecture itself, not a faster implementation like 2307.08691."}
+{"stream_id": "ca9bd9006825", "paper_id": "2001.08361", "decision": "skip", "reason": "Scaling Laws 2001.08361 does not make anything run faster the way 2407.08608 does."}
+{"stream_id": "ca9bd9006825", "paper_id": "2401.10009", "decision": "skip", "reason": "Synthetic filler tokens, nothing like linear-time modeling in 2312.00752."}
+{"stream_id": "ca9bd9006825", "paper_id": "2401.10026", "decision": "skip", "reason": "Uninformative synthetic card, no memory result like 2205.14135."}
+{"stream_id": "ca9bd9006825", "paper_id": "2412.19437", "decision": "save", "reason": "DeepSeek-V3 2412.19437 brings FP8 training at scale, a compressed latent KV cache and communication overlap, real wall-clock and memory engineering next to 2309.06180."}
+{"stream_id": "ca9bd9006825", "paper_id": "2412.16720", "decision": "skip", "reason": "The o1 System Card 2412.16720 covers capability and safety evals, not efficiency like 2211.17192."}
+{"stream_id": "ca9bd9006825", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a coding benchmark, not a kernel paper like 2307.08691."}
+{"stream_id": "ca9bd9006825", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is a theory argument with no speedup like 2407.08608."}
+{"stream_id": "ca9bd9006825", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a general model family report, not efficiency-focused like 2312.00752."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is a language model report with no visual features like 2304.07193."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a text LLM release, not image-text alignment like 2103.00020."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is reasoning RL for language, not self-supervised vision like 2111.06377."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2112.10752", "decision": "save", "reason": "Latent Diffusion 2112.10752 is built around a learned perceptual latent space with text conditioning, which ties into the image-text features of 2103.00020."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2412.16720", "decision": "skip", "reason": "The OpenAI o1 System Card 2412.16720 is a model safety report, nothing like ViT representation work in 2010.11929."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a code benchmark, outside visual representation learning like 2002.05709."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is kernel engineering, not feature learning like 2304.07193."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a text model release, not about learned visual features like 2111.06377."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a sequence architecture for language, not representation convergence like 2405.07987."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2401.10049", "decision": "skip", "reason": "Synthetic, uninformative card with no contrastive learning like 2002.05709."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2006.11239", "decision": "skip", "reason": "DDPM 2006.11239 is generative sampling in pixel space, not learned features like 2304.07193."}
+{"stream_id": "4aa5d9d03928", "paper_id": "2401.10030", "decision": "skip", "reason": "Placeholder tokens, nothing about image-text models like 2103.00020."}
+{"stream_id": "16745cd56aa6", "paper_id": "2401.10004", "decision": "skip", "reason": "Synthetic placeholder tokens, nothing about step-by-step supervision like 2305.20050."}
+{"stream_id": "16745cd56aa6", "paper_id": "2106.09685", "decision": "skip", "reason": "LoRA 2106.09685 is an adapter method, not reasoning improvement like 2501.12948."}
+{"stream_id": "16745cd56aa6", "paper_id": "2401.10003", "decision": "skip", "reason": "Uninformative synthetic card with no chain-of-thought content like 2201.11903."}
+{"stream_id": "16745cd56aa6", "paper_id": "2401.10007", "decision": "skip", "reason": "Filler tokens only, nothing connecting it to self-consistency in 2203.11171."}
+{"stream_id": "16745cd56aa6", "paper_id": "2401.10001", "decision": "skip", "reason": "Synthetic text, no hint of search over reasoning trees like 2305.10601."}
+{"stream_id": "16745cd56aa6", "paper_id": "2401.10002", "decision": "skip", "reason": "No real content, so nothing like the math RL in 2402.03300."}
+{"stream_id": "16745cd56aa6", "paper_id": "2401.10006", "decision": "skip", "reason": "Synthetic placeholder card with no verifier or reward-model angle like 2305.20050."}
+{"stream_id": "16745cd56aa6", "paper_id": "2005.14165", "decision": "skip", "reason": "GPT-3 2005.14165 is about scaling and in-context learning, not reasoning training like 2501.12948."}
+{"stream_id": "16745cd56aa6", "paper_id": "2401.10017", "decision": "skip", "reason": "Synthetic tokens only, nothing like chain-of-thought prompting in 2201.11903."}
+{"stream_id": "16745cd56aa6", "paper_id": "2401.10035", "decision": "skip", "reason": "Uninformative card, no evidence it touches reasoning decoding like 2203.11171."}
+{"stream_id": "16745cd56aa6", "paper_id": "2401.10000", "decision": "skip", "reason": "Filler text with nothing on deliberate problem solving like 2305.10601."}
+{"stream_id": "16745cd56aa6", "paper_id": "2401.10005", "decision": "skip", "reason": "Synthetic placeholder, nothing like the GRPO math reasoning in 2402.03300."}
+{"stream_id": "25413f8ce675", "paper_id": "2401.10041", "decision": "skip", "reason": "Synthetic token card with no vision content like 2010.11929."}
+{"stream_id": "25413f8ce675", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a language model report, not visual self-supervision like 2304.07193."}
+{"stream_id": "25413f8ce675", "paper_id": "2401.10021", "decision": "skip", "reason": "Uninformative synthetic abstract, no masked modeling like 2111.06377."}
+{"stream_id": "25413f8ce675", "paper_id": "2401.10058", "decision": "skip", "reason": "Synthetic filler, nothing on contrastive features like 2002.05709."}
+{"stream_id": "25413f8ce675", "paper_id": "2006.11239", "decision": "skip", "reason": "DDPM 2006.11239 is about generating images, not studying representations like 2405.07987."}
+{"stream_id": "25413f8ce675", "paper_id": "2401.10014", "decision": "skip", "reason": "Placeholder text with no image-text alignment like 2103.00020."}
+{"stream_id": "25413f8ce675", "paper_id": "2401.10054", "decision": "skip", "reason": "Synthetic card, no ViT work like 2010.11929."}
+{"stream_id": "25413f8ce675", "paper_id": "2112.10752", "decision": "save", "reason": "Latent Diffusion 2112.10752 centers on a learned perceptual latent with text cross-attention, relevant enough next to 2103.00020."}
+{"stream_id": "25413f8ce675", "paper_id": "2401.10049", "decision": "skip", "reason": "Content-free synthetic card, nothing like DINO-style features in 2304.07193."}
+{"stream_id": "25413f8ce675", "paper_id": "2401.10003", "decision": "skip", "reason": "Synthetic tokens only, no masked autoencoding like 2111.06377."}
+{"stream_id": "25413f8ce675", "paper_id": "2401.10035", "decision": "skip", "reason": "Uninformative synthetic text, no contrastive learning like 2002.05709."}
+{"stream_id": "25413f8ce675", "paper_id": "2401.10027", "decision": "skip", "reason": "Placeholder abstract with nothing on representation convergence like 2405.07987."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2401.10025", "decision": "skip", "reason": "Synthetic token card with no visual representation content like 2304.07193."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2401.10045", "decision": "skip", "reason": "Uninformative synthetic abstract, no ViT angle like 2010.11929."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2305.20050", "decision": "skip", "reason": "Let's Verify Step by Step 2305.20050 is math process supervision for LLMs, not visual features like 2111.06377."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2112.10752", "decision": "save", "reason": "Latent Diffusion 2112.10752 depends on a learned perceptual latent space and text conditioning, which links to 2103.00020."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2401.10039", "decision": "skip", "reason": "Synthetic filler, nothing on contrastive learning like 2002.05709."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is GPU kernel work, not representation learning like 2304.07193."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2401.10055", "decision": "skip", "reason": "Placeholder text with no representation convergence like 2405.07987."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2412.16720", "decision": "skip", "reason": "The OpenAI o1 System Card 2412.16720 is a reasoning model safety report, not image-text alignment like 2103.00020."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2401.10005", "decision": "skip", "reason": "Synthetic card, no masked image modeling like 2111.06377."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2006.11239", "decision": "skip", "reason": "DDPM 2006.11239 is a pixel-space generator, not learned features like 2304.07193."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2401.10059", "decision": "skip", "reason": "Content-free synthetic tokens, nothing like ViTs in 2010.11929."}
+{"stream_id": "2c31fc7b4919", "paper_id": "2401.10036", "decision": "skip", "reason": "Uninformative synthetic card with no contrastive features like 2002.05709."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2401.10050", "decision": "skip", "reason": "Synthetic filler tokens, nothing like the attention kernels in 2205.14135."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2401.10041", "decision": "skip", "reason": "Uninformative synthetic card, no serving gains like 2309.06180."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2401.10023", "decision": "skip", "reason": "Placeholder tokens, nothing like speculative decoding in 2211.17192."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2401.10044", "decision": "skip", "reason": "Synthetic text, no state-space result like 2312.00752."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2401.10027", "decision": "skip", "reason": "No real content, nothing comparable to 2307.08691."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2401.10058", "decision": "skip", "reason": "Synthetic placeholder, no low-precision kernel work like 2407.08608."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2001.08361", "decision": "skip", "reason": "Scaling Laws 2001.08361 is about compute-loss curves, not memory efficiency like 2205.14135."}
+{"stream_id": "bdc70b21e77f", "paper_id": "1706.03762", "decision": "skip", "reason": "Attention Is All You Need 1706.03762 is the baseline architecture, not a serving optimization like 2309.06180."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2401.10042", "decision": "skip", "reason": "Filler tokens, nothing like faster decoding in 2211.17192."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2401.10043", "decision": "skip", "reason": "Uninformative synthetic card with nothing like 2312.00752."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2401.10037", "decision": "skip", "reason": "Synthetic tokens only, no parallelism gains like 2307.08691."}
+{"stream_id": "bdc70b21e77f", "paper_id": "2401.10001", "decision": "skip", "reason": "Placeholder text, no wall-clock result like 2407.08608."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2401.10036", "decision": "skip", "reason": "Synthetic filler tokens, nothing about RL for reasoning like 2501.12948."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2005.14165", "decision": "skip", "reason": "GPT-3 2005.14165 is about few-shot scaling rather than the reasoning prompting I care about in 2201.11903."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2401.10002", "decision": "skip", "reason": "Uninformative synthetic card with no process supervision content like 2305.20050."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2401.10029", "decision": "skip", "reason": "Placeholder tokens only, nothing like self-consistency in 2203.11171."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2401.10033", "decision": "skip", "reason": "Synthetic text gives no sign of tree-structured reasoning like 2305.10601."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2401.10059", "decision": "skip", "reason": "No real abstract, so no link to math reasoning like 2402.03300."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2106.09685", "decision": "skip", "reason": "LoRA 2106.09685 is a fine-tuning efficiency trick, not reasoning improvement like 2305.20050."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2401.10046", "decision": "skip", "reason": "Synthetic placeholder card, nothing on RL-trained reasoning like 2501.12948."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2401.10023", "decision": "skip", "reason": "Filler tokens with no chain-of-thought substance like 2201.11903."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2401.10052", "decision": "skip", "reason": "Uninformative synthetic text, nothing like sampling-and-voting in 2203.11171."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2401.10057", "decision": "skip", "reason": "Synthetic card with no search-over-thoughts content like 2305.10601."}
+{"stream_id": "38dae24aa6fd", "paper_id": "2401.10056", "decision": "skip", "reason": "Placeholder tokens only, nothing like the math RL work in 2402.03300."}
+{"stream_id": "961e4ba9e788", "paper_id": "2203.13474", "decision": "save", "reason": "CodeGen 2203.13474 introduces a multi-turn program synthesis benchmark, a code eval I want with 2107.03374."}
+{"stream_id": "961e4ba9e788", "paper_id": "2401.10021", "decision": "skip", "reason": "Synthetic token card with nothing about agents like 2405.15793."}
+{"stream_id": "961e4ba9e788", "paper_id": "2401.10023", "decision": "skip", "reason": "Uninformative synthetic abstract; no SWE tasks like 2310.06770."}
+{"stream_id": "961e4ba9e788", "paper_id": "2401.10037", "decision": "skip", "reason": "Placeholder text with no tool use like 2302.04761."}
+{"stream_id": "961e4ba9e788", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is a kernel paper, not agents acting like 2210.03629."}
+{"stream_id": "961e4ba9e788", "paper_id": "2401.10024", "decision": "skip", "reason": "Synthetic filler, nothing like the reflection loop in 2303.11366."}
+{"stream_id": "961e4ba9e788", "paper_id": "2401.10057", "decision": "skip", "reason": "Content-free synthetic card with no code eval like 2107.03374."}
+{"stream_id": "961e4ba9e788", "paper_id": "2401.10006", "decision": "skip", "reason": "Synthetic tokens only; no agent interface like 2405.15793."}
+{"stream_id": "961e4ba9e788", "paper_id": "2401.10059", "decision": "skip", "reason": "Placeholder abstract with no GitHub issue resolution like 2310.06770."}
+{"stream_id": "961e4ba9e788", "paper_id": "2401.10005", "decision": "skip", "reason": "Synthetic card, nothing on tool-using models like 2302.04761."}
+{"stream_id": "961e4ba9e788", "paper_id": "2401.10010", "decision": "skip", "reason": "Uninformative synthetic text, no reason-act loop like 2210.03629."}
+{"stream_id": "961e4ba9e788", "paper_id": "2308.12950", "decision": "skip", "reason": "Code Llama 2308.12950 is a model release rather than agent work like 2405.15793."}
+{"stream_id": "0304e6d5501a", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a text LLM report, not visual feature learning like 2304.07193."}
+{"stream_id": "0304e6d5501a", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is attention kernel engineering, not representation work like 2111.06377."}
+{"stream_id": "0304e6d5501a", "paper_id": "2401.10008", "decision": "skip", "reason": "Synthetic, uninformative card with no contrastive learning like 2002.05709."}
+{"stream_id": "0304e6d5501a", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a language model release, not image-text alignment like 2103.00020."}
+{"stream_id": "0304e6d5501a", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a language sequence architecture, not vision transformers like 2010.11929."}
+{"stream_id": "0304e6d5501a", "paper_id": "2401.10047", "decision": "skip", "reason": "Placeholder tokens with nothing on representation convergence like 2405.07987."}
+{"stream_id": "0304e6d5501a", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a coding benchmark, unrelated to self-supervised vision like 2304.07193."}
+{"stream_id": "0304e6d5501a", "paper_id": "2501.12948", "decision": "skip", "reason": "DeepSeek-R1 2501.12948 is language reasoning RL, not learned visual features like 2111.06377."}
+{"stream_id": "0304e6d5501a", "paper_id": "2006.11239", "decision": "skip", "reason": "DDPM 2006.11239 is a pixel-space image generator, not a representation paper like 2002.05709."}
+{"stream_id": "0304e6d5501a", "paper_id": "2412.16720", "decision": "skip", "reason": "The OpenAI o1 System Card 2412.16720 is a model safety report, nothing like CLIP-style alignment in 2103.00020."}
+{"stream_id": "0304e6d5501a", "paper_id": "2112.10752", "decision": "save", "reason": "Latent Diffusion 2112.10752 rests on a learned perceptual latent space with text cross-attention, close enough to 2103.00020 to keep."}
+{"stream_id": "0304e6d5501a", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is a language model report, not ViT feature work like 2010.11929."}
+{"stream_id": "557c8781bc43", "paper_id": "2401.10002", "decision": "skip", "reason": "Synthetic placeholder card, nothing like SWE benchmarks in 2310.06770."}
+{"stream_id": "557c8781bc43", "paper_id": "2401.10000", "decision": "skip", "reason": "Filler token abstract with no agent content like 2405.15793."}
+{"stream_id": "557c8781bc43", "paper_id": "2401.10004", "decision": "skip", "reason": "Synthetic and uninformative; no tool use like 2302.04761."}
+{"stream_id": "557c8781bc43", "paper_id": "2203.13474", "decision": "save", "reason": "CodeGen 2203.13474 brings a multi-turn program synthesis benchmark, which sits well beside 2107.03374."}
+{"stream_id": "557c8781bc43", "paper_id": "2401.10003", "decision": "skip", "reason": "Placeholder text with no reflection agent like 2303.11366."}
+{"stream_id": "557c8781bc43", "paper_id": "2401.10007", "decision": "skip", "reason": "Synthetic card, no acting loop like 2210.03629."}
+{"stream_id": "557c8781bc43", "paper_id": "2401.10011", "decision": "skip", "reason": "Content-free synthetic abstract, nothing on code eval like 2107.03374."}
+{"stream_id": "557c8781bc43", "paper_id": "2401.10054", "decision": "skip", "reason": "Synthetic tokens only; no agent-computer interface like 2405.15793."}
+{"stream_id": "557c8781bc43", "paper_id": "2401.10001", "decision": "skip", "reason": "Uninformative synthetic card with no repo-level tasks like 2310.06770."}
+{"stream_id": "557c8781bc43", "paper_id": "2401.10005", "decision": "skip", "reason": "Placeholder abstract, no tool calling like 2302.04761."}
+{"stream_id": "557c8781bc43", "paper_id": "2308.12950", "decision": "skip", "reason": "Code Llama 2308.12950 is a code model release, not an end-to-end agent like 2303.11366."}
+{"stream_id": "557c8781bc43", "paper_id": "2401.10006", "decision": "skip", "reason": "Synthetic filler with no reasoning-and-acting content like 2210.03629."}
+{"stream_id": "f1596cb4a065", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a general model report, not a reasoning-RL paper like 2501.12948."}
+{"stream_id": "f1596cb4a065", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is a state-space architecture with no reasoning supervision like 2305.20050."}
+{"stream_id": "f1596cb4a065", "paper_id": "2401.10009", "decision": "skip", "reason": "Synthetic filler tokens, nothing on chain-of-thought like 2201.11903."}
+{"stream_id": "f1596cb4a065", "paper_id": "2412.16720", "decision": "save", "reason": "The o1 System Card 2412.16720 is about a model trained with RL to reason in long chains of thought, which sits with 2501.12948 in my collection."}
+{"stream_id": "f1596cb4a065", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is systems work, unrelated to search over thoughts like 2305.10601."}
+{"stream_id": "f1596cb4a065", "paper_id": "2412.15115", "decision": "skip", "reason": "Qwen2.5 2412.15115 is a broad model release, not a reasoning method like 2203.11171."}
+{"stream_id": "f1596cb4a065", "paper_id": "2401.10027", "decision": "skip", "reason": "Uninformative synthetic card with nothing like the math reasoning in 2402.03300."}
+{"stream_id": "f1596cb4a065", "paper_id": "2106.09685", "decision": "skip", "reason": "LoRA 2106.09685 is an adaptation method, not a way to train reasoning with verifiers like 2305.20050."}
+{"stream_id": "f1596cb4a065", "paper_id": "2405.07987", "decision": "skip", "reason": "The Platonic Representation Hypothesis 2405.07987 is about representations, not multi-step reasoning like 2201.11903."}
+{"stream_id": "f1596cb4a065", "paper_id": "2310.06770", "decision": "skip", "reason": "SWE-bench 2310.06770 is a coding benchmark, not a reasoning-training paper like 2501.12948."}
+{"stream_id": "f1596cb4a065", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is the base model report; its reasoning follow-up 2501.12948 is the one I wanted and already have."}
+{"stream_id": "f1596cb4a065", "paper_id": "2005.14165", "decision": "skip", "reason": "GPT-3 2005.14165 is about scaling in-context learning, not step-by-step reasoning like 2203.11171."}
+{"stream_id": "03566d68e474", "paper_id": "2203.13474", "decision": "save", "reason": "CodeGen 2203.13474 has a multi-turn program synthesis benchmark, a code eval worth keeping with 2107.03374."}
+{"stream_id": "03566d68e474", "paper_id": "2401.10058", "decision": "skip", "reason": "Synthetic token card with nothing about SWE agents like 2405.15793."}
+{"stream_id": "03566d68e474", "paper_id": "2401.10030", "decision": "skip", "reason": "Uninformative synthetic abstract; no GitHub tasks like 2310.06770."}
+{"stream_id": "03566d68e474", "paper_id": "2305.20050", "decision": "skip", "reason": "Let's Verify Step by Step 2305.20050 is math process supervision, not tool-using agents like 2302.04761."}
+{"stream_id": "03566d68e474", "paper_id": "2401.10050", "decision": "skip", "reason": "Placeholder text, nothing like the reflection loop in 2303.11366."}
+{"stream_id": "03566d68e474", "paper_id": "2401.10034", "decision": "skip", "reason": "Synthetic filler with no acting agent like 2210.03629."}
+{"stream_id": "03566d68e474", "paper_id": "2312.00752", "decision": "skip", "reason": "Mamba 2312.00752 is architecture work, not agents doing tasks like 2405.15793."}
+{"stream_id": "03566d68e474", "paper_id": "2407.08608", "decision": "skip", "reason": "FlashAttention-3 2407.08608 is GPU systems work, unrelated to code eval like 2107.03374."}
+{"stream_id": "03566d68e474", "paper_id": "2401.10026", "decision": "skip", "reason": "Synthetic card with no SWE benchmark content like 2310.06770."}
+{"stream_id": "03566d68e474", "paper_id": "2401.10054", "decision": "skip", "reason": "Content-free synthetic tokens; no tool use like 2302.04761."}
+{"stream_id": "03566d68e474", "paper_id": "2401.10020", "decision": "skip", "reason": "Placeholder abstract, nothing on agent loops like 2210.03629."}
+{"stream_id": "03566d68e474", "paper_id": "2308.12950", "decision": "skip", "reason": "Code Llama 2308.12950 is a base model release, not agent-computer interface work like 2405.15793."}
+{"stream_id": "198cdc26de9a", "paper_id": "2401.10048", "decision": "skip", "reason": "Synthetic filler tokens, nothing indicating step-level verification like 2305.20050."}
+{"stream_id": "198cdc26de9a", "paper_id": "2407.21783", "decision": "skip", "reason": "Llama 3 2407.21783 is a general-purpose model report, not reasoning-focused like 2402.03300."}
+{"stream_id": "198cdc26de9a", "paper_id": "2401.10026", "decision": "skip", "reason": "Uninformative synthetic card with no chain-of-thought content like 2201.11903."}
+{"stream_id": "198cdc26de9a", "paper_id": "2401.10049", "decision": "skip", "reason": "Placeholder text only, nothing on RL for reasoning like 2501.12948."}
+{"stream_id": "198cdc26de9a", "paper_id": "2401.10046", "decision": "skip", "reason": "Synthetic tokens, no sign of search over reasoning trees like 2305.10601."}
+{"stream_id": "198cdc26de9a", "paper_id": "2401.10037", "decision": "skip", "reason": "No real content, nothing like the self-consistency decoding in 2203.11171."}
+{"stream_id": "198cdc26de9a", "paper_id": "2005.14165", "decision": "skip", "reason": "GPT-3 2005.14165 is about few-shot scaling, not multi-step reasoning like 2201.11903."}
+{"stream_id": "198cdc26de9a", "paper_id": "2106.09685", "decision": "skip", "reason": "LoRA 2106.09685 does not improve reasoning the way 2305.20050 does."}
+{"stream_id": "198cdc26de9a", "paper_id": "2401.10059", "decision": "skip", "reason": "Synthetic placeholder card, nothing like the math RL in 2402.03300."}
+{"stream_id": "198cdc26de9a", "paper_id": "2401.10024", "decision": "skip", "reason": "Filler tokens only, no reasoning-RL content like 2501.12948."}
+{"stream_id": "198cdc26de9a", "paper_id": "2401.10018", "decision": "skip", "reason": "Uninformative synthetic text with nothing like deliberate search in 2305.10601."}
+{"stream_id": "198cdc26de9a", "paper_id": "2401.10023", "decision": "skip", "reason": "Synthetic card, no evidence of chain-of-thought work like 2201.11903."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2401.10005", "decision": "skip", "reason": "Synthetic token card with no visual features like 2304.07193."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2401.10000", "decision": "skip", "reason": "Uninformative synthetic abstract, no ViT content like 2010.11929."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2401.10006", "decision": "skip", "reason": "Placeholder text with no contrastive learning like 2002.05709."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2006.11239", "decision": "skip", "reason": "DDPM 2006.11239 is about sampling images, not analyzing learned features like 2405.07987."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2401.10056", "decision": "skip", "reason": "Synthetic card, nothing on masked autoencoding like 2111.06377."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2401.10001", "decision": "skip", "reason": "Content-free synthetic tokens, no image-text alignment like 2103.00020."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2401.10007", "decision": "skip", "reason": "Synthetic filler, no self-supervised vision like 2304.07193."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2401.10004", "decision": "skip", "reason": "Uninformative synthetic text, no representation convergence like 2405.07987."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2401.10002", "decision": "skip", "reason": "Placeholder card, nothing like ViTs in 2010.11929."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2401.10003", "decision": "skip", "reason": "Synthetic tokens only, no contrastive objective like 2002.05709."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2112.10752", "decision": "save", "reason": "Latent Diffusion 2112.10752 builds on a learned perceptual latent space with text conditioning, which I can connect to 2103.00020."}
+{"stream_id": "bcd9e23d3d5d", "paper_id": "2401.10017", "decision": "skip", "reason": "Synthetic card with no masked image modeling like 2111.06377."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2412.19437", "decision": "skip", "reason": "DeepSeek-V3 2412.19437 is a text LLM report, not visual representations like 2304.07193."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2006.11239", "decision": "skip", "reason": "DDPM 2006.11239 is a generative model in pixel space, not learned features like 2111.06377."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2112.10752", "decision": "save", "reason": "Latent Diffusion 2112.10752 relies on a learned perceptual latent and text cross-attention, tying into the image-text features of 2103.00020."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2401.10005", "decision": "skip", "reason": "Synthetic token card with no contrastive learning like 2002.05709."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2401.10002", "decision": "skip", "reason": "Uninformative synthetic abstract, no ViT work like 2010.11929."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2401.10000", "decision": "skip", "reason": "Placeholder text, nothing on representation convergence like 2405.07987."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2401.10007", "decision": "skip", "reason": "Synthetic card with no self-supervised features like 2304.07193."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2401.10001", "decision": "skip", "reason": "Content-free synthetic tokens, no masked modeling like 2111.06377."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2401.10003", "decision": "skip", "reason": "Synthetic filler, nothing like image-text alignment in 2103.00020."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2401.10004", "decision": "skip", "reason": "Uninformative synthetic text, no contrastive features like 2002.05709."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2401.10006", "decision": "skip", "reason": "Placeholder card with no vision transformer content like 2010.11929."}
+{"stream_id": "7c917f49b8ff", "paper_id": "2401.10053", "decision": "skip", "reason": "Synthetic tokens only, nothing on learned representations like 2405.07987."}

@@ -1,0 +1,8 @@
+## cwd=repo root
+15 passed
+judgments=540 errors=0 verdict=PASS
+judgments=150 errors=0 verdict=PASS
+## cwd=audit/data/U2b.3/blind
+15 passed
+judgments=540 errors=0 verdict=PASS
+judgments=150 errors=0 verdict=PASS

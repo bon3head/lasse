@@ -50,7 +50,7 @@
     "validator_live_refresh": "judgments=150 errors=0 verdict=PASS",
     "validator_offline": "judgments=150 errors=0 verdict=PASS",
     "validator_tests": "9 passed (repo root and audit/data/U2b.3)",
-    "persona_spec_lock": "65e0c528 in main receipts.log 07:01 PM ET and in pre_run_lock at 1b6ff08, before slates.jsonl first existed"
+    "persona_spec_lock": "65e0c528 in main receipts.log 07:01 PM ET and in pre_run_lock; pre_run_lock.locked_at_commit=64c5a7c7 (the tree its hashes describe), and the lock block was committed in 1b6ff08, before slates.jsonl first existed"
   },
   "metrics": {
     "judgments": 150,
@@ -69,7 +69,7 @@
     "round1_cards_in_all_5_slates": ["2412.19437", "2407.21783", "2412.15115"]
   },
   "timings_minutes": {"wall_clock_approx": 40},
-  "iteration": 1,
+  "iteration": 2,
   "failures": [
     {
       "what": "2 of 50 round-2 judgments failed the locked validator: P1 on 2401.10005 cited 2412.16720 and on 2401.10015 cited 2412.19437 (P1 round-1 saves, real IDs, but neither a P1 seed nor the judged card)",
@@ -80,12 +80,73 @@
   "findings": [
     "Snapshot IDs 2401.10000-10059 (60 of 70 cards, titled 'Synthetic corpus paper N') are real arXiv IDs of unrelated papers (e.g. 2401.10000 is a hadron bound-state physics paper). An ID-exists check alone would pass a citation of any of them; the validator therefore requires a title match.",
     "The snapshot has 10 real-titled papers. After round 1 the feed is mostly synthetic cards (46/50 in round 2, 50/50 in round 3), and personas saved none of them, so persona signal on this snapshot comes from round 1 plus 4 round-2 cards.",
-    "Round-1 slates barely personalize: 5 personas with disjoint seed topics share DeepSeek-V3, Llama 3 and Qwen2.5 in every slate (mean pairwise Jaccard 0.484). Real cards carry templated abstracts ('We study X with methods spanning optimization representation learning ...'), which 9 of 50 round-1 reasons call out.",
+    "Round-1 slates barely personalize: 5 personas with disjoint seed topics share DeepSeek-V3, Llama 3 and Qwen2.5 in every slate (mean pairwise Jaccard 0.484). Real cards carry templated abstracts ('We study X with methods spanning optimization representation learning ...'), and 18 of the 40 round-1 judgments on real-titled cards call the abstract templated, boilerplate, filler or generic.",
     "In round 3 every persona's 8 exploit slots are in ascending snapshot ID order, consistent with tied scores falling back to stable-sort order. Not verified against scores, because personas never see them.",
     "Save rate 5/150 overall and 5/44 on real-titled cards. P3 (IR/recsys) and P5 (vision) saved nothing: no snapshot card is in their lane."
   ],
   "limitations": [
     "The builder session read scoring_loop.py; persona agents did not (each opened only its prompt file). Persona isolation rests on that instruction, not on a sandbox.",
     "Near-miss canary injection and the known-bad recommender canary are Verdict's at review; this unit did not run them."
-  ]
+  ],
+  "iteration_1_agent_count": "6 (builder + 5 persona subagents); over the fleet cap, cited in Verdict FAIL 07:16 PM ET",
+  "iteration_2": {
+    "trigger": "Verdict FAIL at 1aca20a1d201a404d6da4955cb2ed89142a73c35 (07:16 PM ET)",
+    "start_sha": "1aca20a1d201a404d6da4955cb2ed89142a73c35",
+    "blind_input": {
+      "tarball": "u2b3-blind.tar.gz:052bfdfa7dd8f425147361b8ee97c0668cd16d7c735457e3b268bc721d0ce87c",
+      "manifest_lock": "283a92d7d8a72d1a335a2f6a066fca1baee9359a57143bb0baa4e79a0f977582 (main 033b167)",
+      "check_lock": "82baea403a461177e17abd540bcc9192d56be959c3e9b8adc383a08765198073 (main 033b167)",
+      "streams": 45,
+      "cards_per_stream": 12,
+      "streams_per_persona": 9,
+      "stream_order": "tar member order, recorded in audit/data/U2b.3/blind/stream_order.txt; cards judged in file order, none reordered or filtered"
+    },
+    "pre_run_lock": {
+      "committed_in": "4ab9e1eb21066fdbddd4ccee48b7ffb3dc7a935d",
+      "blind_check": "audit/data/U2b.3/blind/check_blind.py:7f00951d44b30ccd3591fcb9ef7265be4a991c6c0a71446f9e2cd2c94cc85e6e",
+      "blind_check_tests": "audit/data/U2b.3/blind/test_check_blind.py:bced06a2e478cb12f1171473349b3d1c3bd4aac13c7e1e33b4e7c166088894e3",
+      "stream_order": "audit/data/U2b.3/blind/stream_order.txt:98ef88daf0b26402db8af62a648b53f892b1caeb47a00237e7e6f77a28046ae7",
+      "arxiv_registry": "audit/data/U2b.3/blind/arxiv_registry.json:79a34dd9b9efd3ed15f5af8e30d32a99a86c9c31a9bc2d9bb79ff701937bd628"
+    },
+    "agents": {
+      "count_total": 3,
+      "builder": "bc-bcb266db-3b99-5d88-bc23-59cfcb7360d9",
+      "persona_agent_A": {"id": "bc-84e02260-2d55-531d-b96f-f130e648edc8", "personas": ["P1", "P2", "P3"]},
+      "persona_agent_B": {"id": "bc-d61297a3-6736-5519-9c44-484dd5a77807", "personas": ["P4", "P5"]},
+      "model": "claude-opus-5-5-medium (persona agents inherit)",
+      "isolation": "each persona agent was told to open only /tmp/u2b3p/<P>/ (the persona's builder-copy section plus byte-identical copies of its 9 streams) and write only /tmp/u2b3p/out/<P>.jsonl, one persona at a time, finishing each output before opening the next persona; personas were assigned to agents by matching each stream's prior_saves to the builder copy's seed table"
+    },
+    "persona_input": "audit/phase1/U2B3_PERSONAS.builder.md:65e0c52857512fe74390973ec99df3239ecb317035f4a7963bb61851369cfff7 only",
+    "outputs": {
+      "judgments": "audit/data/U2b.3/blind/judgments.jsonl:b9518a24311b00b370d61e6278d4a19827ae644e9778a149d4dcbb3666e550fd",
+      "ci_output": "audit/data/U2b.3/blind/ci_output.txt:a87cda7e4fbf1fb0afe5fef9e734ce3b72ab11107eb85cd0ba61087261988fbd"
+    },
+    "test_cmd": "python3 -m pytest -q audit/data/U2b.3/blind/test_check_blind.py audit/data/U2b.3/test_validate_citations.py && python3 audit/data/U2b.3/blind/check_blind.py --streams <extracted u2b3-blind dir> --refresh",
+    "must_pass_evidence": {
+      "blind_check_offline": "judgments=540 errors=0 verdict=PASS",
+      "blind_check_live_refresh": "judgments=540 errors=0 verdict=PASS; registry unchanged by refresh",
+      "tests": "15 passed (6 blind check + 9 locked validator) from repo root and audit/data/U2b.3/blind",
+      "locked_validator_on_iteration_1": "judgments=150 errors=0 verdict=PASS"
+    },
+    "metrics": {
+      "judgments": 540,
+      "saves": 24,
+      "saves_by_persona": {"P1": 3, "P2": 3, "P3": 0, "P4": 9, "P5": 9},
+      "saved_ids": {"2203.13474": 9, "2112.10752": 9, "2412.16720": 3, "2412.19437": 3}
+    },
+    "failures": [
+      {
+        "what": "Persona agent A ran a format check after P3 that re-read P1.jsonl and P2.jsonl, breaking its rule against re-opening a finished persona's output",
+        "effect": "self-reported; the check only verified keys and that each reason cites an ID, and changed no line; P1 and P2 were already written before P3 began"
+      }
+    ],
+    "findings": [
+      "Every stream's persona_text adds one 'Skips ...' sentence that the builder copy 65e0c528 lacks (P1 'Skips general LM scaling and fine-tuning tricks.', P2 'Skips architecture/theory papers with no efficiency result.', P3 'Skips general NLP pretraining.', P4 'Skips code models with no agent or eval loop.', P5 'Skips generative image synthesis.'), and P4's says 'code-eval' where 65e0c528 says 'code benchmarks'. Because persona input is the builder copy only, persona agents were told not to adopt the extra text, and both report they did not.",
+      "P5 saved 2112.10752 (Latent Diffusion) in all 9 streams on the builder-copy persona; the stream-only sentence 'Skips generative image synthesis.' would have excluded it. P4 saved 2203.13474 (CodeGen) in all 9 streams."
+    ],
+    "limitations": [
+      "One agent played 2 or 3 personas in sequence. Per-persona context was separated by instruction and file order, not by a context reset, which the 3-agent cap does not allow with this tooling.",
+      "The builder read main receipts.log lines 127-144 (pre-launch hash lookup), which describe the canary design. No persona agent saw them; the builder did not label, reorder or analyze streams by type."
+    ]
+  }
 }
