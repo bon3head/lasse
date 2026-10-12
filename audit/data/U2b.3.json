@@ -1,0 +1,25 @@
+{
+  "unit": "U2b.3",
+  "plan_sha256": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
+  "start_sha": "9338bb2ee858e627cc12b6d07f7d8478043ee528",
+  "agent": "bc-bcb266db-3b99-5d88-bc23-59cfcb7360d9",
+  "model": "claude-opus-5-5-medium",
+  "pre_run_lock": {
+    "locked_at_commit": "64c5a7c7cac3efbfe40428f2655728a71beb6713",
+    "persona_specs": "audit/phase1/U2B3_PERSONAS.builder.md:65e0c52857512fe74390973ec99df3239ecb317035f4a7963bb61851369cfff7",
+    "citation_validator": "audit/data/U2b.3/validate_citations.py:16279696f9acb287d9a632f447a19ed6596680c3c5ec46ae3bcbbd9dc5188311",
+    "citation_validator_tests": "audit/data/U2b.3/test_validate_citations.py:22840a2c6adbf4da522a413f4d4dde44bdf6b4a02786e76ab2c00913d3feef31",
+    "frozen_snapshot": "mvp/meta-ai-v0/impl/u2b_headless/fixtures/frozen_snapshot.json:2bd576a76eaf6a828e54913dd56e21d1f5e70dc410dffc9cf4bd701e895062a4",
+    "scoring_copy": "mvp/meta-ai-v0/impl/u2b_headless/scoring_loop.py:6e9fc9a8379155136cf6d7a370996493a2940d090cc232a5cd105838c21a5b80",
+    "parity_test": "mvp/meta-ai-v0/impl/u2b_headless/tests/test_score_parity.py:f71ac34b6264b1c4fad36466868fea55086ed0c364f4a910e0a3c5bfb0746302",
+    "snapshot_test": "mvp/meta-ai-v0/impl/backend/tests/test_snapshot.py:74e74dbe267ea6465f73948b97aee749050104839969a082e047de6295f1f479",
+    "run_config": {
+      "personas": ["P1", "P2", "P3", "P4", "P5"],
+      "rounds": 3,
+      "slate_seed": "100 * persona_number + round",
+      "prior_saves": "the persona's 6 seeds, recorded as save before round 1",
+      "decisions": "save -> signal save, skip -> signal skip",
+      "card_fields_shown_to_persona": ["paper_id", "title", "abstract", "tags", "code_url", "license"]
+    }
+  }
+}
