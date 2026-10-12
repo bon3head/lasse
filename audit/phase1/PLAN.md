@@ -95,3 +95,17 @@ Placement: this is a separate unit, U2b.5, after U2b.1 and parallel to U2b.2/U2b
 - Load balancing: use cheap or fast models for mechanical units (U1, U2b.1, U2b.2, U2b.5, U5) and strong models for U2, U3, U4, and U2b.3. Units with no dependency between them run as parallel cloud agents, one agent per PR stream, with no unnamed agents. Grok Bot can switch a unit's model if it stalls, logging the switch in receipts.
 - Velocity: ship-first. A small change gets no research loop. A big change (a new unit, an algorithm change, an architecture change, or a bar change) gets at most one research loop of 20 minutes or less, then a gate decision. There's no second round. Plan Auditor gates are one pass.
 - Creative specialist freedom: a creative or efficiency specialist can propose add-ons, QOL improvements, efficient upgrades, or anything else. Small QOL or efficiency changes inside a unit's existing scope ship directly in that unit's PR, with no gate, and Verdict reviews them in the diff. Anything that adds scope, a new unit, or a new user-facing feature takes the earned add-on route (flagged, 60 minutes or less, kill switch, off by default).
+
+## v1.14 DVD: Data, Verify, Determinism (Justin's direct order, 3:48 PM ET). This is the governing principle.
+Every unit, add-on and pivot answers to three questions:
+- Data: is the claim or change backed by a hashed data file (audit/data/*.json, U2b and U2b.5 outputs) or by research with a citation? If not, it waits in "Open, not blocking".
+- Verify: did someone independent of the builder (Verdict, sealed hold-out, canaries) re-run the result from a clean checkout?
+- Determinism: is it reproducible, with seeded runs, a frozen snapshot, pinned inputs, and a hashed output that matches on re-run? A result that can't be reproduced doesn't count.
+Dynamism, specialization and load balancing all run inside DVD. Specialists and models are assigned dynamically to fit the unit, but only DVD-passing output moves the plan.
+
+## Parallelism map (dependency edges; anything not on the same path runs in parallel)
+U1 -> U2 (after Verdict confirms U1).
+U2 -> U3 and U2 -> U2b.1. These two run in parallel.
+U2b.1 -> U2b.2, U2b.3 and U2b.5. These three run in parallel; U2b.5 also needs U2B5_RESEARCH.md.
+U3 -> U4.
+U5 runs after U4 and all of U2b. U6 is direction only.
