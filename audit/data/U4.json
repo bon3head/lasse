@@ -4,11 +4,8 @@
   "model": "claude-opus-5-5-medium",
   "plan_sha256": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
   "start_sha": "2a264c0fce95703273e5ba83ff5bb5e4fba252fc",
-  "code_sha": "dcbca43de123d89bcee221f01594a776e9036808",
   "branch": "cursor/u4-swipe-ui-774d",
-  "iteration": 1,
-  "started_at": "2026-10-12T22:57Z",
-  "code_done_at": "2026-10-12T23:06Z",
+  "iteration": 2,
   "locked_files_unchanged": {
     "mvp/meta-ai-v0/impl/swipe-ui/tests/run-tests.cjs": "9b805d1bcad2d32e105c46778b20f210bc27ef2f0f459db07bfc6f4b52cba2d2",
     "mvp/meta-ai-v0/impl/swipe-ui/tests/swipe-ui.test.cjs": "9fcbe6ec71a9ab52bf78d482b269c2fb65b021b0b7e3157edbdf1f6199b6fdc2",
@@ -16,78 +13,184 @@
     "mvp/meta-ai-v0/impl/backend/tests/test_snapshot.py": "74e74dbe267ea6465f73948b97aee749050104839969a082e047de6295f1f479"
   },
   "backend_diff_vs_start": "empty (impl/backend unmodified)",
-  "must_pass": {
-    "tokens_single_file": {
-      "command": "rg -n '#[0-9a-fA-F]{3,8}\\b' index.html src --glob '!designTokens.js'",
-      "matches": 0,
-      "tokens_file": "mvp/meta-ai-v0/impl/swipe-ui/src/designTokens.js"
-    },
-    "text_contrast_on_screenshot": {
-      "min_ratio": 6.39,
-      "text_elements_checked": 11,
-      "below_4_5": 0,
-      "method": "computed color vs nearest opaque ancestor background for every visible text node in the captured viewport (qa/live-audit.mjs)"
-    },
-    "reduced_swipe_suite": {
-      "run_tests_cjs": "36 passed, 0 failed",
-      "node_test": "tests 36, pass 36, fail 0, skipped 0",
-      "deferred_tests": [],
-      "run_tests_output_sha256": "509e64da549ae21a12a06ffe4999b41af7280917bf5042e22674a4c7ae1fa532",
-      "node_test_output_sha256": "6bfc36aefee1c06a43483baac03186b097afa25e25ba7f271166dfe2472d7f77"
-    },
-    "live_feed_screenshot": {
-      "file": "u4-live-feed.png (attached to PR)",
-      "sha256": "ba6365b2740e1f2d83a7ef8f1ace8b9f247ac5bf2d5edb9eb61234ba9b25df28",
-      "arxiv_ids_rendered": [
-        "2610.08966",
-        "2610.13855",
-        "2610.11069",
-        "2610.12102",
-        "2610.13889",
-        "2610.11215",
-        "2610.12582"
-      ],
-      "top_card": "Paper 1 of 7: Humanity's Sixth Sense: Benchmarking Intuitive Visual Reasoning in Multimodal Models"
-    }
-  },
-  "license_contract": {
-    "ruling": "audit/receipts.log:103 (RECSYS_SPEC L54)",
-    "fail_definition": "code_status LINKED and license.state block or license missing; flag (copyleft) passes with its chip",
-    "no_code_definition": "code_status NO_CODE or UNRESOLVED; card shows 'No code linked'",
-    "live_api_cards": 10,
-    "live_api_fail_ids": [
-      "2610.12453",
-      "2610.12307",
-      "2610.10512"
-    ],
-    "rendered_fail_ids": [],
-    "no_code_cards_missing_flag": [],
-    "passing_api_cards_not_rendered": []
-  },
-  "interaction_probe": {
-    "user": "u4-probe-1",
-    "steps": [
-      "Enter expands top card",
-      "ArrowRight likes, aria-live 'Like this paper: ...'",
-      "200px mouse drag left dismisses",
-      "Save button saves",
-      "second page appended at low watermark (7 -> 15 cards)"
-    ],
-    "backend_after": "GET /api/feed excludes the 3 swiped arXiv IDs (2610.08966, 2610.13855, 2610.11069)"
-  },
   "backend_suite": "impl/backend/tests: 33 passed, 1 skipped (live, opt-in)",
-  "live_audit_output_sha256": "ac9dd17587b96d96f0687597b1080e235602a5d006876a6a59f4913b709bd24b",
-  "live_ingest": {
-    "command": "python3 -m impl.backend --db /tmp/lasse-u4.sqlite3 --arxiv 40 --hf 20",
-    "fetched_at": "2026-10-12T23:00Z"
-  },
   "reproduce": [
     "cd mvp/meta-ai-v0 && python3 -m impl.backend --db /tmp/u4.sqlite3 --arxiv 40 --hf 20",
     "cd mvp/meta-ai-v0/impl/swipe-ui && python3 -m http.server 5173 --bind 127.0.0.1",
     "cd mvp/meta-ai-v0/impl/swipe-ui && node qa/live-audit.mjs http://127.0.0.1:5173/index.html http://127.0.0.1:8000 <fresh-user> shot.png"
   ],
-  "failures": [
-    "iteration 1 screenshot: abstract cut mid-line (flex:1 overrode line clamp); fixed in dcbca43 before the final audit"
-  ],
-  "status": "READY_FOR_VERDICT"
+  "status": "READY_FOR_VERDICT",
+  "iteration_2": {
+    "iteration": 2,
+    "ruling": "audit/receipts.log:125 (Plan Auditor 7:07 PM ET): fail = BLOCK incl. unlicensed, filtered; FLAG passes with 'Copyleft — use with care' chip + clean-room notice + no copy actions; ALLOW passes; no code passes with no-code flag",
+    "started_at": "2026-10-12T23:12Z",
+    "code_done_at": "2026-10-12T23:20Z",
+    "code_sha": "946db46",
+    "commits": {
+      "5797414": "clean-room notice from license.clean_room_notice_required; copy actions gated on license.code_actions_enabled; new tests/license-card.test.mjs",
+      "15ac551": "src/types.ts removed from HANDOFF.md and HANDOFF.ingest.md file lists",
+      "946db46": "live audit checks copy actions and notices against the API"
+    },
+    "fixes": {
+      "clean_room_notice": "Feed.codeView returns a notice only when license.clean_room_notice_required; app.js renders it as p.notice",
+      "copy_actions": "the only copy action (Copy clone command) is returned only when license.code_actions_enabled",
+      "new_test": {
+        "file": "mvp/meta-ai-v0/impl/swipe-ui/tests/license-card.test.mjs",
+        "sha256": "71fd1989144f517643aa9b42d0760ca27cbe3b745a0c4507690f12e5e8615001",
+        "tests": 5,
+        "fixtures": "license payloads are license_gate summarize_for_card output for GPL-3.0, MIT and no license",
+        "mutants": {
+          "copy actions ungated": "2 of 5 fail",
+          "notice gate removed": "1 of 5 fails"
+        }
+      },
+      "handoff_packet": "audit/data/U4_handoff.json (generated from git and this file)",
+      "handoff_md": "HANDOFF.md and HANDOFF.ingest.md: one line each removed (src/types.ts)"
+    },
+    "locked_files_unchanged": {
+      "mvp/meta-ai-v0/impl/swipe-ui/tests/run-tests.cjs": "9b805d1bcad2d32e105c46778b20f210bc27ef2f0f459db07bfc6f4b52cba2d2",
+      "mvp/meta-ai-v0/impl/swipe-ui/tests/swipe-ui.test.cjs": "9fcbe6ec71a9ab52bf78d482b269c2fb65b021b0b7e3157edbdf1f6199b6fdc2",
+      "mvp/meta-ai-v0/impl/swipe-ui/package.json": "1d35f12a83bc2b779443fb7e41b099fdb5cb58cd82397cef59c5bbc7b6165dfd",
+      "mvp/meta-ai-v0/impl/backend/tests/test_snapshot.py": "74e74dbe267ea6465f73948b97aee749050104839969a082e047de6295f1f479"
+    },
+    "backend_and_receipts_diff_vs_start": "empty",
+    "must_pass": {
+      "tokens_single_file": {
+        "command": "rg -n '#[0-9a-fA-F]{3,8}\\b' index.html src --glob '!designTokens.js'",
+        "matches": 0
+      },
+      "text_contrast_on_screenshot": {
+        "min_ratio": 6.39,
+        "text_elements_checked": 11,
+        "below_4_5": 0
+      },
+      "reduced_swipe_suite": {
+        "run_tests_cjs": "36 passed, 0 failed",
+        "node_test": "tests 41, pass 41, fail 0, skipped 0 (36 locked + 5 license-card)",
+        "deferred_tests": [],
+        "run_tests_output_sha256": "b873407bb10bfa19483c87406a944e82e811951ec16d2c541262d3ed22e07931",
+        "node_test_output_sha256": "9aabb44ab5643882fcf84ab390f9229096242baa94084b0d898b5faba3bab565"
+      },
+      "live_feed_screenshot": {
+        "file": "u4-live-feed-i2.png (PR body)",
+        "sha256": "ba6365b2740e1f2d83a7ef8f1ace8b9f247ac5bf2d5edb9eb61234ba9b25df28",
+        "note": "identical to iteration 1 screenshot hash; same top card",
+        "arxiv_ids_rendered": [
+          "2610.08966",
+          "2610.13855",
+          "2610.11069",
+          "2610.12102",
+          "2610.13889",
+          "2610.11215",
+          "2610.12582"
+        ]
+      }
+    },
+    "license_contract_live": {
+      "api_cards": 10,
+      "api_fail_ids": [
+        "2610.12453",
+        "2610.12307",
+        "2610.10512"
+      ],
+      "rendered_fail_ids": [],
+      "rendered_by_license": {
+        "no-code": 6,
+        "allow": 1
+      },
+      "copy_action_violations": [],
+      "notice_violations": [],
+      "no_code_cards_missing_flag": [],
+      "passing_api_cards_not_rendered": []
+    },
+    "live_flag_cards": "0 in the live store (13 allow, 9 block, 8 no-code, 40 unresolved), so FLAG is proven by the unit test, and the live audit proves the notice and copy gates on the cards that rendered",
+    "allow_card_probe": {
+      "user": "u4-probe-i2",
+      "card": "2610.11069",
+      "chip": "Permissive license",
+      "copy_actions": [
+        "Copy clone command"
+      ],
+      "notice": false,
+      "screenshot": "u4-allow-card-i2.png"
+    },
+    "backend_suite": "impl/backend/tests: 33 passed, 1 skipped (live, opt-in)",
+    "live_audit_output_sha256": "8e687505a8ff1ffbec3657249a7cbf619f58c2bf871c6ca40645e28fa694370c",
+    "failures": []
+  },
+  "iteration_1": {
+    "code_sha": "dcbca43de123d89bcee221f01594a776e9036808",
+    "started_at": "2026-10-12T22:57Z",
+    "code_done_at": "2026-10-12T23:06Z",
+    "must_pass": {
+      "tokens_single_file": {
+        "command": "rg -n '#[0-9a-fA-F]{3,8}\\b' index.html src --glob '!designTokens.js'",
+        "matches": 0,
+        "tokens_file": "mvp/meta-ai-v0/impl/swipe-ui/src/designTokens.js"
+      },
+      "text_contrast_on_screenshot": {
+        "min_ratio": 6.39,
+        "text_elements_checked": 11,
+        "below_4_5": 0,
+        "method": "computed color vs nearest opaque ancestor background for every visible text node in the captured viewport (qa/live-audit.mjs)"
+      },
+      "reduced_swipe_suite": {
+        "run_tests_cjs": "36 passed, 0 failed",
+        "node_test": "tests 36, pass 36, fail 0, skipped 0",
+        "deferred_tests": [],
+        "run_tests_output_sha256": "509e64da549ae21a12a06ffe4999b41af7280917bf5042e22674a4c7ae1fa532",
+        "node_test_output_sha256": "6bfc36aefee1c06a43483baac03186b097afa25e25ba7f271166dfe2472d7f77"
+      },
+      "live_feed_screenshot": {
+        "file": "u4-live-feed.png (attached to PR)",
+        "sha256": "ba6365b2740e1f2d83a7ef8f1ace8b9f247ac5bf2d5edb9eb61234ba9b25df28",
+        "arxiv_ids_rendered": [
+          "2610.08966",
+          "2610.13855",
+          "2610.11069",
+          "2610.12102",
+          "2610.13889",
+          "2610.11215",
+          "2610.12582"
+        ],
+        "top_card": "Paper 1 of 7: Humanity's Sixth Sense: Benchmarking Intuitive Visual Reasoning in Multimodal Models"
+      }
+    },
+    "license_contract": {
+      "ruling": "audit/receipts.log:103 (RECSYS_SPEC L54)",
+      "fail_definition": "code_status LINKED and license.state block or license missing; flag (copyleft) passes with its chip",
+      "no_code_definition": "code_status NO_CODE or UNRESOLVED; card shows 'No code linked'",
+      "live_api_cards": 10,
+      "live_api_fail_ids": [
+        "2610.12453",
+        "2610.12307",
+        "2610.10512"
+      ],
+      "rendered_fail_ids": [],
+      "no_code_cards_missing_flag": [],
+      "passing_api_cards_not_rendered": []
+    },
+    "interaction_probe": {
+      "user": "u4-probe-1",
+      "steps": [
+        "Enter expands top card",
+        "ArrowRight likes, aria-live 'Like this paper: ...'",
+        "200px mouse drag left dismisses",
+        "Save button saves",
+        "second page appended at low watermark (7 -> 15 cards)"
+      ],
+      "backend_after": "GET /api/feed excludes the 3 swiped arXiv IDs (2610.08966, 2610.13855, 2610.11069)"
+    },
+    "live_audit_output_sha256": "ac9dd17587b96d96f0687597b1080e235602a5d006876a6a59f4913b709bd24b",
+    "live_ingest": {
+      "command": "python3 -m impl.backend --db /tmp/lasse-u4.sqlite3 --arxiv 40 --hf 20",
+      "fetched_at": "2026-10-12T23:00Z"
+    },
+    "failures": [
+      "iteration 1 screenshot: abstract cut mid-line (flex:1 overrode line clamp); fixed in dcbca43 before the final audit"
+    ],
+    "iteration": 1,
+    "head_sha": "1e61098857e94d9e9b266e6c75e6fb8f62f3e48e",
+    "verdict": "FAIL 2026-10-12 7:11 PM ET at 1e61098 (FLAG cards lacked the clean-room notice; copy actions not gated on code_actions_enabled; no FLAG test; no fleet-handoff packet; HANDOFF.md:36 and HANDOFF.ingest.md:36 still listed src/types.ts)"
+  }
 }
