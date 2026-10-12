@@ -476,10 +476,6 @@ async function loadApi() {
 }
 
 async function runHarness() {
-  globalThis.requestAnimationFrame = (cb) => {
-    cb();
-    return 0;
-  };
   await loadApi();
   let passed = 0;
   let failed = 0;
