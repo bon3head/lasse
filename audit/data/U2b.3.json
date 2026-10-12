@@ -109,6 +109,8 @@
       "arxiv_registry": "audit/data/U2b.3/blind/arxiv_registry.json:79a34dd9b9efd3ed15f5af8e30d32a99a86c9c31a9bc2d9bb79ff701937bd628"
     },
     "R2": "Justin approved max 5 agents, 7:22 PM ET Oct 12 2026 | agents_used=3 (builder + 2 persona agents) | cap_at_run_time=3",
+    "R2_relayed": "Relayed instruction set max 3 agents (builder + 2 isolated persona agents), 7:28 PM ET Oct 12 2026",
+    "final_agent_count": "iteration 2: 3 (builder bc-bcb266db + persona agents bc-84e02260, bc-d61297a3); no agent started after the persona run; within both the 5 cap and the 3 cap. Session total including iteration 1: 8 agents started (iteration 1: builder + 5 persona subagents; iteration 2: 2 persona agents).",
     "agents": {
       "count_total": 3,
       "builder": "bc-bcb266db-3b99-5d88-bc23-59cfcb7360d9",
