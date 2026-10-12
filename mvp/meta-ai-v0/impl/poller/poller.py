@@ -17,9 +17,12 @@ import re
 import time
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosec B405 - Element types only; parsing goes through defusedxml
 from dataclasses import dataclass, field
-from typing import Callable, Dict, List, Optional, Set
+from typing import Callable, Dict, List, Mapping, Optional, Sequence, Set
+
+import defusedxml.ElementTree as SafeET
+from defusedxml import DefusedXmlException
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -108,9 +111,9 @@ def parse_atom_feed(feed_bytes: bytes) -> List[Paper]:
     caller can retry (MP-Q3 chaos test: malformed feed -> retry, not crash).
     """
     try:
-        root = ET.fromstring(feed_bytes)
-    except ET.ParseError as exc:
-        raise AtomParseError("feed is not well-formed XML: {}".format(exc))
+        root = SafeET.fromstring(feed_bytes)
+    except (ET.ParseError, DefusedXmlException) as exc:
+        raise AtomParseError("feed is not well-formed or unsafe XML: {}".format(exc))
 
     if root.tag != ATOM_NS + "feed":
         raise AtomParseError(
@@ -192,11 +195,25 @@ class Deduplicator:
         return len(self._seen)
 
 
-# Default HTTP fetcher: simple GET returning raw bytes (stdlib only).
+class Https:
+    """The one urlopen call site for every live source (arXiv, Semantic Scholar, HF Papers, GitHub)."""
+
+    @staticmethod
+    def open(url: str, data: Optional[bytes] = None,
+             headers: Optional[Mapping[str, str]] = None, timeout: float = 30.0) -> bytes:
+        """GET (POST when ``data`` is given) and return the body. Non-https URLs are refused."""
+        if urllib.parse.urlsplit(url).scheme != "https":
+            raise ValueError("refusing non-https URL: {!r}".format(url))
+        req = urllib.request.Request(
+            url, data=data, headers={"User-Agent": "paper-swipe-poller/0.1", **(headers or {})},
+            method="POST" if data is not None else "GET",
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310 - https asserted above
+            return resp.read()
+
+
 def _default_fetcher(url: str, timeout: float = 30.0) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "paper-swipe-poller/0.1"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    return Https.open(url, timeout=timeout)
 
 
 class ArxivPoller:
@@ -254,8 +271,18 @@ class ArxivPoller:
                    max_results: Optional[int] = None) -> List[Paper]:
         """Fetch one page with delay + retry; returns filtered, deduped papers."""
         max_results = max_results or self.page_size
-        url = self._request_url(start, max_results)
+        papers = self._fetch(self._request_url(start, max_results))
+        return self.dedup.filter_new(filter_categories(papers))
 
+    def fetch_ids(self, arxiv_ids: Sequence[str]) -> List[Paper]:
+        """Fetch specific papers by ``id_list`` (no category filter), deduped, same delay + retry."""
+        if not arxiv_ids:
+            return []
+        url = ARXIV_API_URL + "?" + urllib.parse.urlencode(
+            {"id_list": ",".join(arxiv_ids), "max_results": len(arxiv_ids)})
+        return self.dedup.filter_new(self._fetch(url))
+
+    def _fetch(self, url: str) -> List[Paper]:
         last_exc: Optional[Exception] = None
         for attempt in range(1, MAX_RETRIES + 1):
             self._polite_wait()
@@ -268,8 +295,7 @@ class ArxivPoller:
             except Exception as exc:  # network errors etc. also retry
                 last_exc = exc
             else:
-                kept = self.dedup.filter_new(filter_categories(papers))
-                return kept
+                return papers
             if attempt < MAX_RETRIES:
                 self.sleeper(RETRY_BACKOFF_SECONDS * attempt)
         raise AtomParseError(

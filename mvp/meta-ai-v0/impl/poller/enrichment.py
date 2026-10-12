@@ -16,9 +16,13 @@ Clean-room implementation: written from the public API documentation above.
 
 import json
 import time
-import urllib.request
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Tuple
+
+try:
+    from .poller import Https
+except ImportError:  # the poller tests import this file as a top-level module
+    from poller import Https
 
 # Batch paper endpoint. Docs: https://api.semanticscholar.org/api-docs/
 S2_BATCH_URL = "https://api.semanticscholar.org/graph/v1/paper/batch"
@@ -55,14 +59,7 @@ class Enrichment:
 
 
 def _default_post(url: str, payload: bytes, timeout: float = 30.0) -> bytes:
-    req = urllib.request.Request(
-        url, data=payload,
-        headers={"Content-Type": "application/json",
-                 "User-Agent": "paper-swipe-poller/0.1"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    return Https.open(url, data=payload, headers={"Content-Type": "application/json"}, timeout=timeout)
 
 
 def _chunk(ids: List[str], size: int = BATCH_SIZE) -> List[List[str]]:

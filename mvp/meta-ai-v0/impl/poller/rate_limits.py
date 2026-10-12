@@ -21,6 +21,7 @@ Clean-room implementation; limits transcribed from the official docs above.
 """
 
 import time
+from collections import deque
 from typing import Callable, Optional
 
 # --- arXiv (spec section 2.1) ---------------------------------------------
@@ -35,6 +36,10 @@ GITHUB_UNAUTH_SEARCH_PER_MINUTE = 10
 GITHUB_CODE_SEARCH_PER_MINUTE = 10
 # GitHub caps search at 1,000 results per query (4,000 repos scanned).
 GITHUB_MAX_RESULTS_PER_QUERY = 1000
+# REST core quota (GET /repos/{owner}/{repo}): 5,000/hour authenticated, 60/hour unauthenticated.
+# https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+GITHUB_AUTH_CORE_PER_HOUR = 5000
+GITHUB_UNAUTH_CORE_PER_HOUR = 60
 
 # --- Semantic Scholar (spec section 2.3) ----------------------------------
 S2_BATCH_SIZE = 500
@@ -84,3 +89,58 @@ def github_search_limiter(authenticated: bool = True,
     per_min = (min(GITHUB_AUTH_SEARCH_PER_MINUTE, 30) if authenticated
                else min(GITHUB_UNAUTH_SEARCH_PER_MINUTE, 10))
     return RateLimiter(per_min, clock=clock, sleeper=sleeper)
+
+
+class WindowLimiter:
+    """At most ``max_calls`` per sliding ``window_seconds``; bursts are allowed inside the window."""
+
+    def __init__(self, max_calls: int, window_seconds: float,
+                 clock: Callable[[], float] = time.monotonic,
+                 sleeper: Callable[[float], None] = time.sleep) -> None:
+        if max_calls <= 0 or window_seconds <= 0:
+            raise ValueError("max_calls and window_seconds must be positive")
+        self.max_calls = max_calls
+        self.window_seconds = window_seconds
+        self.clock = clock
+        self.sleeper = sleeper
+        self._calls: deque = deque()
+
+    def wait(self) -> None:
+        now = self.clock()
+        while self._calls and now - self._calls[0] >= self.window_seconds:
+            self._calls.popleft()
+        if len(self._calls) >= self.max_calls:
+            self.sleeper(self._calls[0] + self.window_seconds - now)
+            now = self.clock()
+            self._calls.popleft()
+        self._calls.append(now)
+
+
+class GithubRateLimits:
+    """One counter per GitHub quota bucket, so search traffic never spends the code-search budget.
+
+    - ``/search/code``: 10/min and authentication required.
+    - other ``/search/*``: 30/min authenticated, 10/min unauthenticated.
+    - everything else (REST core, e.g. ``/repos/{owner}/{repo}``): 5,000/h authenticated, 60/h unauthenticated.
+    https://docs.github.com/en/rest/search/search?apiVersion=2026-03-10
+    """
+
+    def __init__(self, authenticated: bool,
+                 clock: Callable[[], float] = time.monotonic,
+                 sleeper: Callable[[float], None] = time.sleep) -> None:
+        self.authenticated = authenticated
+        self.search = github_search_limiter(authenticated, clock=clock, sleeper=sleeper)
+        self.code_search = RateLimiter(GITHUB_CODE_SEARCH_PER_MINUTE, clock=clock, sleeper=sleeper)
+        self.core = WindowLimiter(
+            GITHUB_AUTH_CORE_PER_HOUR if authenticated else GITHUB_UNAUTH_CORE_PER_HOUR,
+            3600.0, clock=clock, sleeper=sleeper)
+
+    def for_path(self, path: str):
+        """The limiter for an API path such as ``/search/code`` or ``/repos/owner/name``."""
+        if path.startswith("/search/code"):
+            if not self.authenticated:
+                raise PermissionError("GitHub code search requires authentication")
+            return self.code_search
+        if path.startswith("/search/"):
+            return self.search
+        return self.core
