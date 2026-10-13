@@ -151,12 +151,17 @@ def http_json(url: str, body: dict | None = None) -> dict:
         return json.loads(resp.read())
 
 
-def cmd_deal(rnd: int, recommender: str) -> None:
+def cmd_deal(rnd: int, recommender: str, personas: list[str]) -> None:
     seeds = persona_seed_ids()
-    if any(r["round"] == rnd for r in read_jsonl(SERVED)):
-        raise SystemExit(f"round {rnd} already dealt")
+    served = read_jsonl(SERVED)
+    acted = {(r["round"], r["persona"]) for r in read_jsonl(ACTIONS)}
+    for p in personas:
+        if any(r["round"] == rnd and r["persona"] == p for r in served):
+            raise SystemExit(f"{p} round {rnd} already dealt")
+        if rnd > 1 and (rnd - 1, p) not in acted:
+            raise SystemExit(f"{p} round {rnd - 1} has no swipes yet")
     rows = []
-    for p in PERSONAS:
+    for p in personas:
         deck = {}
         for s in RUN_SEEDS:
             feed = http_json(f"{API}/api/feed?user={unit_user(p, s)}&seed={slate_seed(p, s, rnd)}")
@@ -168,9 +173,10 @@ def cmd_deal(rnd: int, recommender: str) -> None:
                          "cards": [{"rank": i + 1, "arxiv_id": c["arxiv_id"], "slot": c["slot"], "score": c["score"]}
                                    for i, c in enumerate(cards)]})
             deck[f"s{s}"] = [{"arxiv_id": c["arxiv_id"], "title": c["title"], "abstract": c["abstract"]} for c in cards]
-        (WORK / f"deck_{p}_r{rnd}.json").write_text(json.dumps(deck, indent=1))
+        (WORK / f"persona_{p}_r{rnd}.txt").write_text(
+            (PROMPTS / f"{p}.txt").read_text() + f"\nRound {rnd} decks:\n" + json.dumps(deck, indent=1) + "\n")
     append_jsonl(SERVED, rows)
-    print(f"round={rnd} served_units={len(rows)}")
+    print(f"round={rnd} personas={','.join(personas)} served_units={len(rows)}")
 
 
 def cmd_swipe(rnd: int, persona: str, actions_file: Path) -> None:
@@ -318,7 +324,8 @@ def cmd_metrics() -> None:
     result = {"right_rate_pooled_by_round": {str(k): round(v, 4) for k, v in pooled.items()},
               "right_rate_by_persona_round": {p: {str(rr): round(sum(h) / (SERVED_K * len(h)), 4) for rr, h in v.items() if h}
                                               for p, v in per.items()},
-              "all_hit_every_round": [p for p in PERSONAS if all(h and min(h) == SERVED_K for h in per[p].values())]}
+              "all_hit_every_round": [p for p in PERSONAS if any(per[p].values())
+                                      and all(h and min(h) == SERVED_K for h in per[p].values())]}
     if len(rounds) >= 2:
         first, last = rounds[0], rounds[-1]
         rr = {key(r)[1:]: r for r in rows if r["round"] == first}
@@ -338,13 +345,14 @@ def main() -> int:
     deal = sub.add_parser("deal")
     deal.add_argument("--round", type=int, required=True)
     deal.add_argument("--recommender", default="v2")
+    deal.add_argument("--persona", action="append", choices=PERSONAS)
     swipe = sub.add_parser("swipe")
     swipe.add_argument("--round", type=int, required=True)
     swipe.add_argument("--persona", required=True)
     swipe.add_argument("--actions", type=Path, required=True)
     args = ap.parse_args()
     if args.cmd == "deal":
-        cmd_deal(args.round, args.recommender)
+        cmd_deal(args.round, args.recommender, args.persona or PERSONAS)
     elif args.cmd == "swipe":
         cmd_swipe(args.round, args.persona, args.actions)
     elif args.cmd == "replay":
