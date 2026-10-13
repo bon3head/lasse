@@ -271,3 +271,37 @@ Toy case
 - 3 units, with round 1 at 2/8 hits and the last round at 6/8: d = +0.5 each, the lower bound is above 0, so KEEP.
 - If the last round is also 2/8: d = 0, so REJECT.
 - If the persona prompt hash changes in round 2, the run is VOID.
+
+## v1.22b (2026-10-13 11:07 AM ET): U2b.2 degeneracy redesign (Justin 11:07 AM, via Grok Bot)
+This follows Verdict's 11:05 AM FAIL on PR #10 head 0d3594b: 57% of units were degenerate against a 50% cap. U2b.2 restarts as a NEW run with one fresh agent, concurrent with U7, within the 5-agent cap. U7 takes priority.
+
+Definition (amends U2B2_DQ_SPEC dfa8cc65)
+- A unit (persona, seed) is degenerate if EITHER side has no positives: the visible set has 0 positives, OR the hold-out set has 0 positives.
+- The code must implement EITHER, and a locked test must cover d_q and degeneracy on fixed fixtures.
+
+Bar
+- Degenerate share must be 40% or less: PASS if ≤40%, FAIL if above 40%.
+- The >50% invalid rule still stands. The 40% target is Justin's margin.
+- Report n_units, n_degenerate and the share.
+
+Fix route
+- Fixtures are not builder-editable (R3, v1.4).
+- U2b.2-only persona variants (for example, enough on-topic hold-out papers for adv_single_topic, and a de-saturated pool for syn_cs_cl) go to Research Arbiter as a new hashed file, U2B2_PERSONAS_v2.
+- Any new snapshot is a new hashed U2b.2-only snapshot.
+- The U2B3_PERSONAS c3c2c667 used by U7, and the U2b.1 snapshot 2bd576a7, stay untouched.
+- Seeds may increase (at least 3 per persona).
+
+Anti-gaming
+- Persona variants and snapshot are hash-locked BEFORE any NDCG is computed.
+- The degeneracy count is run first, as a dry run, and only the counts are logged.
+- Units are never dropped after the fact to meet the bar. Every (persona, seed) unit in the locked design counts.
+
+Toy case
+- 10 units, with 4 having hold-out positives = 0: 40%, so PASS.
+- 5 units, with 3 visible-empty and 2 hold-out-empty: 50%, so FAIL.
+- 6 degenerate: 60%, so INVALID.
+- A unit with visible = 2 and hold-out = 0 counts as degenerate. This proves the EITHER rule, since the old both-empty rule would miss it.
+- Verdict self-tests the toy before the run.
+
+Budget and kill
+- Per v1.18, U2b.2 has 30 minutes and 3 iterations. This is a new run, so its counters start fresh. The killed run's counters are not reused.
