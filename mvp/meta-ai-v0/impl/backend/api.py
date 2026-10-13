@@ -12,11 +12,12 @@ import json
 import os
 import sys
 from dataclasses import asdict
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 from impl.backend.pipeline import Feed, Ingest, PaperStore
-from impl.recommender.recommender import SIGNAL_WEIGHTS
+from impl.recommender.recommender import DEFAULT_RECOMMENDER, RECOMMENDERS, SIGNAL_WEIGHTS
 
 
 class Api:
@@ -87,6 +88,9 @@ class Api:
         parser.add_argument("--arxiv", type=int, default=100, help="newest arXiv papers to poll")
         parser.add_argument("--hf", type=int, default=50, help="HF daily papers to pull")
         parser.add_argument("--skip-ingest", action="store_true", help="serve the existing store as is")
+        parser.add_argument("--recommender", choices=sorted(RECOMMENDERS), default=DEFAULT_RECOMMENDER)
+        parser.add_argument("--now", type=datetime.fromisoformat, default=None,
+                            help="pin the feed clock (ISO 8601 with offset) so slates replay exactly")
         args = parser.parse_args(argv)
         store = PaperStore(args.db)
         if not args.skip_ingest:
@@ -94,6 +98,8 @@ class Api:
                 print(json.dumps(Ingest(store, token=os.environ.get("GITHUB_TOKEN")).run(args.arxiv, args.hf)))
             except Exception as exc:  # serve whatever live data an earlier run stored
                 print("ingest failed, serving the existing store: {!r}".format(exc), file=sys.stderr)
-        server = Api.server(Feed(store), args.host, args.port)
+        feed = Feed(store, recommender=args.recommender) if args.now is None else \
+            Feed(store, now=lambda: args.now, recommender=args.recommender)
+        server = Api.server(feed, args.host, args.port)
         print("serving on http://{}:{}".format(args.host, server.server_port))
         server.serve_forever()

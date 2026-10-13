@@ -480,6 +480,76 @@ def ranked_slate(
 
 
 # ---------------------------------------------------------------------------
+# Recommender v2 (PLAN v1.21 U7), behind a flag; v1 stays the default
+# ---------------------------------------------------------------------------
+class ContrastiveRanker:
+    """score = cos(x, c_pos) - beta * cos(x, c_neg), with like/save and dislike centroids kept apart.
+
+    v1 sums both into one centroid, so its ranking is x.P - x.N over raw sums: six dislikes outweigh
+    two likes, and papers sharing vocabulary with a liked paper sink if the dislikes share it too.
+    Separate unit centroids weigh the two sides by beta instead of by count.
+    """
+
+    BETA = 0.5
+
+    def __init__(self, beta: float = BETA) -> None:
+        if beta < 0.0:
+            raise ValueError("beta must be >= 0.")
+        self.beta = beta
+
+    @staticmethod
+    def _centroid(vectors: csr_matrix | None, weights: np.ndarray) -> np.ndarray | None:
+        if vectors is None or not len(weights):
+            return None
+        return np.asarray(vectors.multiply(weights.reshape(-1, 1)).sum(axis=0)).ravel() / weights.sum()
+
+    def score(self, profile: UserProfile, candidate_matrix: csr_matrix) -> np.ndarray:
+        if profile.vectorizer is None:
+            raise RuntimeError("ContrastiveRanker needs a profile built with a fitted vectorizer.")
+        scores = np.zeros(candidate_matrix.shape[0])
+        for sign, factor in ((1.0, 1.0), (-1.0, self.beta)):
+            side = [(p, abs(w)) for p, w in profile.rated.values() if w * sign > 0]
+            if not side:
+                continue
+            centroid = self._centroid(profile.vectorizer.transform([p for p, _ in side]),
+                                      np.array([w for _, w in side]))
+            scores += sign * factor * CosineRanker.score(centroid, candidate_matrix)
+        return scores
+
+
+def ranked_slate_v2(
+    profile: UserProfile,
+    candidates: Sequence[Paper],
+    seed: int,
+    now: datetime | None = None,
+) -> List[Tuple[Paper, float, str]]:
+    """ranked_slate with ContrastiveRanker in place of the profile-vector cosine. Cold start, SVM blend,
+    freshness and the explore slots are v1's."""
+    now = now or datetime.now(timezone.utc)
+    if profile.vector is None:
+        return ranked_slate(profile, candidates, seed, now=now)
+    if profile.vectorizer is None:
+        raise RuntimeError("ranked_slate_v2 needs a profile built with a fitted vectorizer.")
+    rated = [p for p, _ in profile.rated.values()]
+    svm = PerTagSvmRanker().fit(
+        profile.vectorizer.transform(rated),
+        rated,
+        {pid: w for pid, (_, w) in profile.rated.items()},
+    )
+    matrix = profile.vectorizer.transform(candidates)
+    hybrid = HybridRanker(svm_ranker=svm)
+    blended = (hybrid.alpha * HybridRanker._minmax(ContrastiveRanker().score(profile, matrix))
+               + (1 - hybrid.alpha) * HybridRanker._minmax(svm.score(matrix)))
+    scored = [(p, float(b) * SlateBuilder.freshness(p, now)) for p, b in zip(candidates, blended)]
+    scored.sort(key=lambda t: -t[1])
+    return SlateBuilder.assemble(scored, seed)
+
+
+RECOMMENDERS = MappingProxyType({"v1": ranked_slate, "v2": ranked_slate_v2})
+DEFAULT_RECOMMENDER = "v1"
+
+
+# ---------------------------------------------------------------------------
 # Per-paper detail (MP-D4)
 # ---------------------------------------------------------------------------
 def get_paper_detail(p: Paper) -> Dict[str, str | float]:

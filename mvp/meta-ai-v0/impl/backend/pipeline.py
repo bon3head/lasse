@@ -22,7 +22,8 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 from impl.license_gate import resolve_license, summarize_for_card
 from impl.poller.poller import ArxivPoller, Https, Paper as ArxivPaper
 from impl.poller.rate_limits import GithubRateLimits
-from impl.recommender.recommender import Paper, TfidfPaperVectorizer, UserProfile, ranked_slate
+from impl.recommender.recommender import (DEFAULT_RECOMMENDER, RECOMMENDERS, Paper, TfidfPaperVectorizer,
+                                          UserProfile)
 
 META_CLAIMS = Path(__file__).resolve().parents[4] / "audit" / "phase1" / "META_CLAIMS.md"
 META_CLAIMS_SHA256 = "a923c0e834ab1204a597481d71de6c12c29f435f4242428326094b7e6bfda1c9"
@@ -230,9 +231,13 @@ class Ingest:
 class Feed:
     """Store -> U2 recommender. Replays the user's stored events, then slates the papers they haven't rated."""
 
-    def __init__(self, store: PaperStore, now: Callable[[], datetime] = lambda: datetime.now(timezone.utc)) -> None:
+    def __init__(self, store: PaperStore, now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+                 recommender: str = DEFAULT_RECOMMENDER) -> None:
+        if recommender not in RECOMMENDERS:
+            raise ValueError("recommender must be one of " + ", ".join(RECOMMENDERS))
         self.store = store
         self.now = now
+        self.recommender = recommender
 
     @staticmethod
     def to_paper(card: Card) -> Paper:
@@ -260,5 +265,5 @@ class Feed:
         candidates = [p for arxiv_id, p in papers.items() if arxiv_id not in rated]
         return [
             {**asdict(cards[p.paper_id]), "score": round(score, 6), "slot": slot}
-            for p, score, slot in ranked_slate(profile, candidates, seed=seed, now=self.now())
+            for p, score, slot in RECOMMENDERS[self.recommender](profile, candidates, seed=seed, now=self.now())
         ]
