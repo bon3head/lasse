@@ -1,0 +1,15 @@
+{"agent_id": "bc-80a242d1-4df7-5ae2-a1bc-089c2f7e8da1", "role": "persona", "persona": "P1", "launched_utc": "2026-10-13T15:13Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-46a31d39-56d8-5341-83d4-ea77452a25cc", "role": "persona", "persona": "P2", "launched_utc": "2026-10-13T15:13Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-9834638c-0a39-54cc-bb83-207df40520ad", "role": "persona", "persona": "P3", "launched_utc": "2026-10-13T15:18Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-d2388414-3e53-5c16-a7ba-ea642483f086", "role": "persona", "persona": "P4", "launched_utc": "2026-10-13T15:18Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-31f66818-f708-55c2-b8a3-1bb06c7084c5", "role": "persona", "persona": "P5", "launched_utc": "2026-10-13T15:19Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-80a242d1-4df7-5ae2-a1bc-089c2f7e8da1", "role": "persona", "persona": "P1", "resumed_for_round": 2, "launched_utc": "2026-10-13T15:19Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-46a31d39-56d8-5341-83d4-ea77452a25cc", "role": "persona", "persona": "P2", "resumed_for_round": 2, "launched_utc": "2026-10-13T15:20Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-9834638c-0a39-54cc-bb83-207df40520ad", "role": "persona", "persona": "P3", "resumed_for_round": 2, "launched_utc": "2026-10-13T15:20Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-d2388414-3e53-5c16-a7ba-ea642483f086", "role": "persona", "persona": "P4", "resumed_for_round": 2, "launched_utc": "2026-10-13T15:20Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-31f66818-f708-55c2-b8a3-1bb06c7084c5", "role": "persona", "persona": "P5", "resumed_for_round": 2, "launched_utc": "2026-10-13T15:21Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-80a242d1-4df7-5ae2-a1bc-089c2f7e8da1", "role": "persona", "persona": "P1", "resumed_for_round": 3, "launched_utc": "2026-10-13T15:22Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-46a31d39-56d8-5341-83d4-ea77452a25cc", "role": "persona", "persona": "P2", "resumed_for_round": 3, "launched_utc": "2026-10-13T15:22Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-9834638c-0a39-54cc-bb83-207df40520ad", "role": "persona", "persona": "P3", "resumed_for_round": 3, "launched_utc": "2026-10-13T15:23Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-d2388414-3e53-5c16-a7ba-ea642483f086", "role": "persona", "persona": "P4", "resumed_for_round": 3, "launched_utc": "2026-10-13T15:23Z", "concurrent_at_launch": 3}
+{"agent_id": "bc-31f66818-f708-55c2-b8a3-1bb06c7084c5", "role": "persona", "persona": "P5", "resumed_for_round": 3, "launched_utc": "2026-10-13T15:24Z", "concurrent_at_launch": 2}

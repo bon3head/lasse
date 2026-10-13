@@ -1,0 +1,157 @@
+{
+ "unit": "U7",
+ "plan_sha256": "f3c7c8c3571ec89693b7a646b307a97fe7e471c0d309d1921de1062af6ce9bc3",
+ "plan_version": "v1.22a",
+ "start_sha": "1cf672298ea23f9859ca4d47a837980936818929",
+ "builder_model": "claude-opus-5-5 (Cursor cloud agent, 1 dispatch)",
+ "iteration": 1,
+ "kill_rule": "3 iterations; budget 60 agent-minutes approved, 90 pending Justin",
+ "data_shape": "explicit swipes on 8 served cards per round (like +1, save +2, dislike -1), TF-IDF over title+abstract, frozen live pool of 356 HF Papers cards; v1 folds likes and dislikes into one centroid, so its rank is x.P - x.N over raw sums; per-tag SVM needs 50 rated and never activates in 3 rounds",
+ "change": {
+  "name": "recommender v2: ContrastiveRanker",
+  "rule": "score = cos(x, c_pos) - 0.5 * cos(x, c_neg), like/save and dislike centroids kept separate; cold start, SVM blend, freshness and explore slots are v1's",
+  "flag": "Feed(recommender='v2') / python -m impl.backend --recommender v2",
+  "default": "v1, code path unchanged"
+ },
+ "run_config": {
+  "pool": "audit/data/U7/pool.json:427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+  "pool_source": "https://huggingface.co/api/daily_papers dates 2026-10-06..2026-10-12, limit 100/day; all 30 persona seeds excluded",
+  "app": "python -m impl.backend --skip-ingest --db /tmp/u7/app.sqlite3 --port 8077 --recommender v2 --now 2026-10-13T00:00:00+00:00",
+  "units": "5 personas x run seeds s1..s3 = 15",
+  "rounds": 3,
+  "served_per_round": 8,
+  "slate_seed": "1000*s + 10*persona + round",
+  "prior_saves": "none: profile is the swipe log only, so Verdict can inject sealed H_p at evaluation",
+  "actions": "like | save | dislike, every served card",
+  "persona_prompt_sha256": {
+   "P1": "1efc3fac6dc5256e6d2bedff82f1020abc977c9efe2725a60ccedc7c5168a81a",
+   "P2": "2f0bf2b62a2c1096588d531fe97188c8c20d2658839484b2151ae4497ae78e94",
+   "P3": "825ce17140bdb9b35eee37063e18fb4634c6ce0f77ee86f42e7106ef5a4d22d9",
+   "P4": "11d92e82e10d4d09ebf7edc4f0455541a76b9650fec42e7764125905652d8f57",
+   "P5": "eca4c378c02a979ff11b7045819d37265b91037a9ed067153abd54d05246f7b8"
+  }
+ },
+ "metrics": {
+  "right_rate_pooled_by_round": {
+   "1": 0.3083,
+   "2": 0.4083,
+   "3": 0.4917
+  },
+  "right_rate_by_persona_round": {
+   "P1": {
+    "1": 0.4167,
+    "2": 0.4583,
+    "3": 0.5833
+   },
+   "P2": {
+    "1": 0.2083,
+    "2": 0.625,
+    "3": 0.625
+   },
+   "P3": {
+    "1": 0.2917,
+    "2": 0.125,
+    "3": 0.2917
+   },
+   "P4": {
+    "1": 0.4583,
+    "2": 0.8333,
+    "3": 0.7083
+   },
+   "P5": {
+    "1": 0.1667,
+    "2": 0.0,
+    "3": 0.25
+   }
+  },
+  "all_hit_every_round": [],
+  "keep_rule_i": {
+   "units": 15,
+   "mean_d": 0.1833,
+   "lb95_one_sided": 0.1083,
+   "resamples": 10000,
+   "seed": 20261013
+  },
+  "ordering_ndcg8_last_round": {
+   "units": 15,
+   "degenerate": 0,
+   "mean_ndcg8_v1": 0.8638,
+   "mean_ndcg8_v2": 0.8597
+  },
+  "harness_u2b1_u2b3": {
+   "ndcg8_by_persona": {
+    "v1": {
+     "P1": 1.0,
+     "P2": 1.0,
+     "P4": 1.0
+    },
+    "v2": {
+     "P1": 1.0,
+     "P2": 1.0,
+     "P4": 1.0
+    }
+   },
+   "u2b3_dislikes": 0,
+   "u2b3_judgments": 150
+  }
+ },
+ "failures_by_slot_and_round": {
+  "r1": {
+   "exploit": "30 hit / 60 fail",
+   "explore": "7 hit / 23 fail"
+  },
+  "r2": {
+   "exploit": "42 hit / 48 fail",
+   "explore": "7 hit / 23 fail"
+  },
+  "r3": {
+   "exploit": "56 hit / 34 fail",
+   "explore": "3 hit / 27 fail"
+  }
+ },
+ "tests": {
+  "python_suites": "118 passed, 1 skipped, 30 subtests (meta-ai-v0 cwd and repo root); baseline at 1cf6722: 113 passed, 1 skipped",
+  "new": "impl/recommender/tests/test_recommender_v2.py 5 passed",
+  "replay": "slates=45 drift=0 verdict=PASS"
+ },
+ "locked_files_sha256": {
+  "mvp/meta-ai-v0/impl/backend/tests/test_license_gate_filter.py": "3451387bebc3efaa7b5bcc38ce420224cebdf0d91e6da45cd7afab323e00b3d0",
+  "mvp/meta-ai-v0/impl/u2b_headless/tests/test_score_parity.py": "f71ac34b6264b1c4fad36466868fea55086ed0c364f4a910e0a3c5bfb0746302",
+  "mvp/meta-ai-v0/impl/u2b_headless/fixtures/frozen_snapshot.json": "2bd576a76eaf6a828e54913dd56e21d1f5e70dc410dffc9cf4bd701e895062a4",
+  "mvp/meta-ai-v0/impl/u2b_headless/scoring_loop.py": "6e9fc9a8379155136cf6d7a370996493a2940d090cc232a5cd105838c21a5b80",
+  "mvp/meta-ai-v0/impl/backend/tests/test_snapshot.py": "74e74dbe267ea6465f73948b97aee749050104839969a082e047de6295f1f479"
+ },
+ "agents": {
+  "cap": "5 concurrent fleet-wide, 1 in use elsewhere; this run: builder + at most 2 personas",
+  "peak_concurrent_this_run": 3,
+  "builder": "this cloud agent (see PR)",
+  "personas": {
+   "P1": "bc-80a242d1-4df7-5ae2-a1bc-089c2f7e8da1",
+   "P2": "bc-46a31d39-56d8-5341-83d4-ea77452a25cc",
+   "P3": "bc-9834638c-0a39-54cc-bb83-207df40520ad",
+   "P4": "bc-d2388414-3e53-5c16-a7ba-ea642483f086",
+   "P5": "bc-31f66818-f708-55c2-b8a3-1bb06c7084c5"
+  },
+  "launch_log": "audit/data/U7/agents.jsonl",
+  "judge": "launched separately by the orchestrator; builder never saw its prompt"
+ },
+ "receipts": [
+  "U7 plan=f3c7c8c3 start=1cf6722 pool=427d8373 rounds=2d49b0ba served=592e7015 actions=e6f0e793 replay_drift=0 cap=5 concurrent peak=3 (builder+2 personas) iteration=1 judge_marks=pending relay seal 94fb621c untouched"
+ ],
+ "findings": [
+  "Pooled right rate rose 0.3083 -> 0.4083 -> 0.4917 over rounds 1-3; keep rule (i) d mean +0.1833, one-sided 95% bootstrap LB +0.1083 over 15 units (seed 20261013, 10k).",
+  "Gain is all in exploit slots (30/90 -> 56/90 hits); explore slots fell 7/30 -> 3/30.",
+  "Harness-local split (train rounds 1-2, re-rank round-3 served cards, relevance = round-3 hits): v1 0.8638 vs v2 0.8597 mean NDCG@8 over 15 units. v2 orders those 8 cards no better than v1; this is in-sample to v2's own serving and does not measure what v1 would have served.",
+  "P5: a single round-1 like (audio-video generation) steered v2's round-2 exploit deck to that topic, 0/24 hits; v2 weighs one like at 1.0 against all dislikes at 0.5.",
+  "P3 fell 0.2917 -> 0.125 -> 0.2917: its round-1 likes were 2 generic LLM cards from the shared cold-start deck.",
+  "U2b.1/U2b.3 harness cannot separate v1 and v2: U2b.3 has 0 dislikes in 150 judgments and NDCG@8 is 1.0 for both on P1, P2, P4."
+ ],
+ "limitations": [
+  "No v1 live arm: trend (i) is v2 round 3 vs round 1, which also includes cold start -> any profile. Paired v2 vs v1 (bar b) and v2 vs random (bar c) on the same swipe log are Verdict's sealed hold-out run.",
+  "arXiv API returned 429 and unauthenticated GitHub 403 from this VM; pool is HF Papers only and code links are UNRESOLVED.",
+  "Personas saw the builder-spec persona text including all 6 seeds (per orchestrator instruction); PLAN v1.21 says personas get an H_p-stripped copy. No seed was served or recorded as a save.",
+  "Judge marks not yet relayed; U7_rounds.jsonl rows carry judge.status='pending relay'.",
+  "No feed screenshots taken; PLAN QA assigns them to Verdict against the running app.",
+  "Sealed hold-out NDCG@8 vs 0.7269 not computed by builder."
+ ]
+}
