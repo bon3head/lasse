@@ -145,3 +145,10 @@ Only change. Kill-rule budgets ("2x budget" = 2x these) follow LOAD_BALANCE f6d1
 
 ## v1.19 (2026-10-12 5:40 PM ET): hold-out harness config match (Verdict harness-check 5:34 PM, q1=MISMATCH)
 Only change. The hold-out gap rule is judged on a matched config: the sealed hold-out harness uses the same vectorizer config as visible A6 (the unit's shipped recommender defaults; no harness-only max_features override). Bar unchanged: fail if hold-out NDCG@8 is more than 0.05 below visible NDCG@8. Hold-out snapshot and seeds (seal 94fb621c) unchanged. Harness edit is made and re-hashed into receipts by Verdict, never by the builder. No other bars, budgets, counters or order changed.
+
+## v1.20 (2026-10-12 11:39 PM ET): U2b.5 two-phase start (Justin 11:37 PM "urgent, keep moving", via Grok Bot)
+Only change, to the v1.15 edge U2b.2 -> U2b.5. U2b.5 now runs in two phases. No bars, budgets, counters or models change.
+- Phase A runs in parallel with the U2b.2 restart. It covers collector setup, canary and the 25-item gold set first (QA-2b5; stop if more than 1 collector is excluded), then the first 355 labels, which is the floor of max(355, n). No hold-out split and no alpha are computed in Phase A.
+- Phase B waits on Verdict's CONFIRM of U2b.2 sigma_d (per U2B2_DQ_SPEC dfa8cc65). It tops labels up to n if n > 355 with the same collectors, frozen snapshot and blinding, then applies the seeded 20% hold-out split to the full set and computes alpha.
+- If U2b.2's metric is ruled invalid, Phase B holds and Justin decides. Phase A labels are kept as data, and no conclusions are drawn from them.
+- Agents: at most 5 in total, collectors included. Orchestration runs in the harness or the supervisor, not as an extra agent.
