@@ -1,0 +1,22 @@
+{
+  "unit": "U3 license-gate fix-up",
+  "phase": 2,
+  "base_commit": "9338bb2ee858e627cc12b6d07f7d8478043ee528",
+  "main_at_phase2_start": "bf8dc78",
+  "plan_sha256_checked": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
+  "model": "claude-sonnet-5-5 (Claude Sonnet 5.5; id as recorded in main receipts, the agent cannot read the exact resolved id string)",
+  "contract": "RECSYS_SPEC L54 with the Plan Auditor ruling of 7:07 PM ET: only BLOCK is filtered; FLAG and ALLOW pass; no-code passes with code_status NO_CODE",
+  "test_file": "mvp/meta-ai-v0/impl/backend/tests/test_license_gate_filter.py",
+  "test_sha256": "3451387bebc3efaa7b5bcc38ce420224cebdf0d91e6da45cd7afab323e00b3d0",
+  "test_commit": "e6bc73f043848c1f190b68b4bd0d47308e777198",
+  "test_verdict_on_main": "ADEQUATE (7:13 PM ET, per receipts.log; recorded by Verdict, not by this agent)",
+  "implementation_commit": "4e3fff1b911516d0009cd2d5d8d9d59e08e5fd7c",
+  "implementation_file": "mvp/meta-ai-v0/impl/backend/pipeline.py",
+  "implementation_sha256": "ed7a64dd31bc6526aeaf95e795869bd6ef18cb6615cc43566926e898d5c48b9f",
+  "change": "Feed.passes_license_gate drops cards whose license.state is block; Feed.slate applies it before vectorizing and scoring and ignores stored events for dropped papers. /api/papers/<id> unchanged.",
+  "backend_suite": "34 passed, 1 skipped (live, offline)",
+  "full_impl_suite": "113 passed, 1 skipped, 30 subtests passed",
+  "existing_tests_or_fixtures_touched": [],
+  "receipts_log_touched": false,
+  "verdict": "pending; not claimed by the agent"
+}

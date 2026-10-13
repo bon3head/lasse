@@ -240,9 +240,14 @@ class Feed:
         return Paper(paper_id=card.arxiv_id, title=card.title, abstract=card.abstract,
                      tags=list(card.categories), published_at=published)
 
+    @staticmethod
+    def passes_license_gate(card: Card) -> bool:
+        """RECSYS_SPEC L54: only a BLOCK license fails; FLAG, ALLOW and cards without code pass."""
+        return not card.license or card.license["state"] != "block"
+
     def slate(self, user_id: str, seed: int, categories: Sequence[str] = ()) -> List[dict]:
-        cards = {c.arxiv_id: c for c in self.store.cards()}
-        events = self.store.events(user_id)
+        cards = {c.arxiv_id: c for c in self.store.cards() if Feed.passes_license_gate(c)}
+        events = [(arxiv_id, signal) for arxiv_id, signal in self.store.events(user_id) if arxiv_id in cards]
         rated = {arxiv_id for arxiv_id, _ in events}
         if not cards.keys() - rated:
             return []

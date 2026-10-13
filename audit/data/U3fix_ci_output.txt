@@ -1,0 +1,65 @@
+# U3fix CI output, generated on Grok Bot box from bon3head/lasse PR #8 head 5c1268d46f9176ad4a7d81ede875f91002d1549f (files fetched via GitHub MCP, git blob shas verified against head tree)
+# started: 2026-10-12T23:33:31Z  python: Python 3.13.5  pytest/sklearn/numpy/scipy/defusedxml: defusedxml==0.7.1 numpy==2.5.4 pytest==9.1.1 scikit-learn==1.9.1 scipy==1.18.1  env: LASSE_LIVE unset
+# test sha256: 3451387bebc3efaa7b5bcc38ce420224cebdf0d91e6da45cd7afab323e00b3d0  impl/backend/tests/test_license_gate_filter.py
+# impl sha256: ed7a64dd31bc6526aeaf95e795869bd6ef18cb6615cc43566926e898d5c48b9f  impl/backend/pipeline.py
+
+$ cd mvp/meta-ai-v0 && python -m pytest -v -rs -p no:cacheprovider impl/backend/tests/test_license_gate_filter.py
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.1.1, pluggy-1.6.0 -- /workspace/u3fix-src/venv/bin/python
+rootdir: /workspace/u3fix-src/repo/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+impl/backend/tests/test_license_gate_filter.py::test_feed_filters_only_block_keeps_flag_allow_and_no_code PASSED [100%]
+
+============================== 1 passed in 1.37s ===============================
+exit=0
+
+$ cd mvp/meta-ai-v0 && python -m pytest -v -rs -p no:cacheprovider impl/backend/tests
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.1.1, pluggy-1.6.0 -- /workspace/u3fix-src/venv/bin/python
+rootdir: /workspace/u3fix-src/repo/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 35 items
+
+impl/backend/tests/test_license_gate_filter.py::test_feed_filters_only_block_keeps_flag_allow_and_no_code PASSED [  2%]
+impl/backend/tests/test_live.py::test_live_endpoint_serves_papers_fetched_in_this_run SKIPPED [  5%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[0.0] PASSED [  8%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[1.0] PASSED [ 11%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[2.999] PASSED [ 14%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[3.0] PASSED [ 17%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[4.5] PASSED [ 20%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[10.0] PASSED [ 22%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_calls_are_spaced_by_the_effective_delay[0.0-3.0] PASSED [ 25%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_calls_are_spaced_by_the_effective_delay[4.5-4.5] PASSED [ 28%]
+impl/backend/tests/test_rate_limits_v12.py::test_semantic_scholar_batches_never_exceed_500_ids PASSED [ 31%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_search_is_30_per_minute_authenticated PASSED [ 34%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_code_search_is_10_per_minute_and_requires_auth PASSED [ 37%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_search_and_code_search_have_separate_counters PASSED [ 40%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_core_unauthenticated_allows_60_per_hour_then_waits_out_the_window PASSED [ 42%]
+impl/backend/tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[http://export.arxiv.org/api/query] PASSED [ 45%]
+impl/backend/tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[file:///etc/passwd] PASSED [ 48%]
+impl/backend/tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[ftp://example.org/x] PASSED [ 51%]
+impl/backend/tests/test_rate_limits_v12.py::test_atom_parser_rejects_entity_expansion PASSED [ 54%]
+impl/backend/tests/test_snapshot.py::test_snapshot_seeds_are_the_meta_claims_arxiv_ids_with_arxiv_metadata PASSED [ 57%]
+impl/backend/tests/test_snapshot.py::test_snapshot_repo_links_are_resolved_live_and_follow_redirects PASSED [ 60%]
+impl/backend/tests/test_snapshot.py::test_snapshot_paper_without_official_code_is_no_code_and_unlinked PASSED [ 62%]
+impl/backend/tests/test_snapshot.py::test_snapshot_linked_cards_carry_the_license_gate_decision PASSED [ 65%]
+impl/backend/tests/test_snapshot.py::test_snapshot_store_holds_only_recorded_live_papers PASSED [ 68%]
+impl/backend/tests/test_snapshot.py::test_snapshot_cold_start_slate_is_fresh_papers_with_two_explore_slots PASSED [ 71%]
+impl/backend/tests/test_snapshot.py::test_snapshot_feedback_drives_the_hybrid_ranking PASSED [ 74%]
+impl/backend/tests/test_snapshot.py::test_snapshot_empty_store_serves_an_empty_feed PASSED [ 77%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feed_serves_real_cards_as_json PASSED [ 80%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_is_stored_and_reshapes_the_feed PASSED [ 82%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body0-400] PASSED [ 85%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body1-400] PASSED [ 88%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body2-400] PASSED [ 91%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body3-404] PASSED [ 94%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_paper_detail_and_errors PASSED [ 97%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_server_on_an_empty_store_serves_no_cards PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] impl/backend/tests/test_live.py:18: live: set LASSE_LIVE=1 to hit arXiv, HF Papers and GitHub
+======================== 34 passed, 1 skipped in 5.33s =========================
+exit=0
+# finished: 2026-10-12T23:33:39Z
