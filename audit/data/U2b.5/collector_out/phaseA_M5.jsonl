@@ -1,0 +1,71 @@
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2412.15115","grade":1,"reason":"2412.15115 Qwen2.5 is a neighboring general-LM paper that this reasoning user would not save."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10053","grade":0,"reason":"2401.10053 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10027","grade":0,"reason":"2401.10027 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10043","grade":0,"reason":"2401.10043 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10051","grade":0,"reason":"2401.10051 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10041","grade":0,"reason":"2401.10041 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10016","grade":0,"reason":"2401.10016 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10012","grade":0,"reason":"2401.10012 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2412.16720","grade":1,"reason":"2412.16720 is a system card whose abstract gives no applicable reasoning idea, so it is only a neighbor."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10059","grade":0,"reason":"2401.10059 is placeholder text with no content to apply to LLM reasoning."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10017","grade":0,"reason":"2401.10017 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10004","grade":0,"reason":"2401.10004 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10028","grade":0,"reason":"2401.10028 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2412.19437","grade":1,"reason":"2412.19437 DeepSeek-V3 is a neighboring large-model paper with no stated efficiency result, one this user would not save."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10022","grade":0,"reason":"2401.10022 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10052","grade":0,"reason":"2401.10052 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10037","grade":0,"reason":"2401.10037 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2310.06770","grade":1,"reason":"2310.06770 SWE-bench is a neighboring benchmark paper this efficiency user would not save."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10057","grade":0,"reason":"2401.10057 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10018","grade":0,"reason":"2401.10018 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10030","grade":0,"reason":"2401.10030 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10014","grade":0,"reason":"2401.10014 is placeholder text with no content to apply to efficient training or inference."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10009","grade":0,"reason":"2401.10009 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10020","grade":0,"reason":"2401.10020 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10028","grade":0,"reason":"2401.10028 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10023","grade":0,"reason":"2401.10023 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2405.07987","grade":2,"reason":"2405.07987 on representation convergence is outside the ranking lane but could inform embedding choices for retrieval, a possible useful surprise."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10022","grade":0,"reason":"2401.10022 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10025","grade":0,"reason":"2401.10025 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10043","grade":0,"reason":"2401.10043 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10006","grade":0,"reason":"2401.10006 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10002","grade":0,"reason":"2401.10002 is placeholder text with no content to apply to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10036","grade":0,"reason":"2401.10036 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10013","grade":0,"reason":"2401.10013 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2407.08608","grade":1,"reason":"2407.08608 FlashAttention-3 is a neighboring kernel paper with no agent use stated, one this user would not save."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10023","grade":0,"reason":"2401.10023 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10045","grade":0,"reason":"2401.10045 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10001","grade":0,"reason":"2401.10001 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10050","grade":0,"reason":"2401.10050 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2412.19437","grade":1,"reason":"2412.19437 DeepSeek-V3 is a neighboring general-model paper with no agent use stated, one this user would not save."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10056","grade":0,"reason":"2401.10056 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is placeholder text with no content to apply to LLM agents."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10017","grade":0,"reason":"2401.10017 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10018","grade":0,"reason":"2401.10018 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10039","grade":0,"reason":"2401.10039 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10059","grade":0,"reason":"2401.10059 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10030","grade":0,"reason":"2401.10030 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10008","grade":0,"reason":"2401.10008 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10041","grade":0,"reason":"2401.10041 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10016","grade":0,"reason":"2401.10016 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is placeholder text with no content to apply to visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10042","grade":0,"reason":"2401.10042 is placeholder text with no content to apply to visual representation learning."}

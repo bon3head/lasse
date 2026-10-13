@@ -1,0 +1,35 @@
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10031","grade":0,"reason":"2401.10031 is spin-3/2 hadron deep inelastic scattering physics with nothing about efficient training or inference."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2006.11239","grade":1,"reason":"2006.11239 is generative image synthesis with diffusion, which this representation-learning user explicitly skips."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2203.13474","grade":1,"reason":"2203.13474 is mainly an open code LLM with a multi-turn benchmark, closer to the code-model class this agent user skips than to an end-to-end agent."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10026","grade":0,"reason":"2401.10026 is a heavy-ion jet quenching review with no link to LLM reasoning."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"1810.04805","grade":1,"reason":"1810.04805 is general NLP pretraining, which this retrieval user says to skip, though it is a neighbor to ranking models."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10046","grade":0,"reason":"2401.10046 is a Ga2O3 transistor device simulation unrelated to LLM agents."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2210.03629","grade":2,"reason":"2210.03629 interleaves reasoning traces with actions to improve multi-step tasks, useful to a reasoning reader but more agent-oriented than central."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2308.12950","grade":1,"reason":"2308.12950 is a code foundation model evaluated on HumanEval with no agent or eval loop, the class this user skips."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2501.12948","grade":3,"reason":"2501.12948 elicits reasoning in LLMs through pure RL with verifiable rewards, a central example of what this user saves."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2112.10752","grade":1,"reason":"2112.10752 is latent diffusion image synthesis, the generative class this user skips."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10013","grade":0,"reason":"2401.10013 is a general relativity editorial note on spinning particles with no connection to retrieval."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2001.08361","grade":1,"reason":"2001.08361 reports scaling laws without a wall-clock or memory efficiency gain, the theory-style paper this user skips."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 solves the Schrodinger equation for hadronic resonances and is unrelated to LLM reasoning."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2205.14135","grade":3,"reason":"2205.14135 FlashAttention is an IO-aware attention kernel with large wall-clock and memory gains, exactly what this user saves."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10025","grade":0,"reason":"2401.10025 is about black holes in modified gravity and has nothing to do with visual representation learning."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"1301.3781","grade":1,"reason":"1301.3781 is general word-embedding pretraining, which this retrieval user skips, though embeddings neighbor dense retrieval."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2004.04906","grade":3,"reason":"2004.04906 is dense passage retrieval with a dual encoder beating BM25, a central retrieval paper for this user."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10035","grade":0,"reason":"2401.10035 studies vortices in Bose-Einstein condensates with no retrieval content."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"1706.03762","grade":2,"reason":"1706.03762 introduces the Transformer with more parallelizable and cheaper training, useful for efficiency readers but primarily an architecture paper."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10001","grade":0,"reason":"2401.10001 reviews thermal emission nanophotonics, unrelated to ML efficiency."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is cluster abundance cosmology statistics with no agent content."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2005.14165","grade":1,"reason":"2005.14165 GPT-3 is general LM scaling and few-shot ability, which this reasoning user says to skip."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is lattice QCD staggered quark tuning unrelated to LLM reasoning."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2303.11366","grade":3,"reason":"2303.11366 Reflexion has language agents reflect on feedback across coding and decision tasks, a central reflection-loop paper for this user."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10053","grade":0,"reason":"2401.10053 is atmospheric mercury chemistry with no relation to ranking or retrieval."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10051","grade":0,"reason":"2401.10051 is comet boulder ejection astronomy unrelated to efficient ML."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is STM of liquid crystal molecules on gold with no relation to learned visual features."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2304.07193","grade":3,"reason":"2304.07193 DINOv2 learns robust all-purpose visual features with self-supervised ViTs, a central example for this user."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2405.15793","grade":3,"reason":"2405.15793 SWE-agent designs an agent-computer interface and is evaluated on SWE-bench, squarely this user's interest."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2106.09685","grade":1,"reason":"2106.09685 LoRA is a fine-tuning efficiency trick, which this reasoning user explicitly skips."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2201.11903","grade":3,"reason":"2201.11903 introduces chain-of-thought prompting for multi-step reasoning, the core of this user's interest."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2307.08691","grade":3,"reason":"2307.08691 FlashAttention-2 gives about 2x attention speedup with better GPU work partitioning, a central efficiency paper."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2004.12832","grade":3,"reason":"2004.12832 ColBERT is late-interaction retrieval with large speed gains, a central example for this user."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10058","grade":0,"reason":"2401.10058 reports brown dwarf dynamical masses and has nothing to do with LLM agents."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2103.00020","grade":3,"reason":"2103.00020 CLIP aligns images and text contrastively, a central image-text alignment paper for this user."}

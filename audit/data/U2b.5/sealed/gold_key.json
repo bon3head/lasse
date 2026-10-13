@@ -1,0 +1,216 @@
+{
+ "accuracy": "exact grade match; exclude a mindset if accuracy < 0.70",
+ "items": [
+  {
+   "arxiv_id": "2501.12948",
+   "basis": "persona spec seed whose live title contains a save-clause term",
+   "grade": 3,
+   "persona_id": "P1",
+   "terms": [
+    "reasoning"
+   ]
+  },
+  {
+   "arxiv_id": "2201.11903",
+   "basis": "persona spec seed whose live title contains a save-clause term",
+   "grade": 3,
+   "persona_id": "P1",
+   "terms": [
+    "chain of thought",
+    "reasoning"
+   ]
+  },
+  {
+   "arxiv_id": "2205.14135",
+   "basis": "persona spec seed whose live title contains a save-clause term",
+   "grade": 3,
+   "persona_id": "P2",
+   "terms": [
+    "attention",
+    "memory",
+    "memory efficient"
+   ]
+  },
+  {
+   "arxiv_id": "2307.08691",
+   "basis": "persona spec seed whose live title contains a save-clause term",
+   "grade": 3,
+   "persona_id": "P2",
+   "terms": [
+    "attention"
+   ]
+  },
+  {
+   "arxiv_id": "2004.12832",
+   "basis": "persona spec seed whose live title contains a save-clause term",
+   "grade": 3,
+   "persona_id": "P3",
+   "terms": [
+    "late interaction"
+   ]
+  },
+  {
+   "arxiv_id": "2004.04906",
+   "basis": "persona spec seed whose live title contains a save-clause term",
+   "grade": 3,
+   "persona_id": "P3",
+   "terms": [
+    "dense",
+    "retrieval"
+   ]
+  },
+  {
+   "arxiv_id": "2405.15793",
+   "basis": "persona spec seed whose live title contains a save-clause term",
+   "grade": 3,
+   "persona_id": "P4",
+   "terms": [
+    "agent computer",
+    "interfaces"
+   ]
+  },
+  {
+   "arxiv_id": "2303.11366",
+   "basis": "persona spec seed whose live title contains a save-clause term",
+   "grade": 3,
+   "persona_id": "P4",
+   "terms": [
+    "agents"
+   ]
+  },
+  {
+   "arxiv_id": "2103.00020",
+   "basis": "persona spec seed whose live title contains a save-clause term",
+   "grade": 3,
+   "persona_id": "P5",
+   "terms": [
+    "visual"
+   ]
+  },
+  {
+   "arxiv_id": "2304.07193",
+   "basis": "persona spec seed whose live title contains a save-clause term",
+   "grade": 3,
+   "persona_id": "P5",
+   "terms": [
+    "features",
+    "visual"
+   ]
+  },
+  {
+   "arxiv_id": "2210.03629",
+   "basis": "P4 seed titled with Reasoning; P1 save-clause names reasoning; not a P1 seed and not a P1 near-miss",
+   "grade": 2,
+   "persona_id": "P1",
+   "terms": [
+    "reasoning"
+   ]
+  },
+  {
+   "arxiv_id": "2005.14165",
+   "basis": "persona spec near-miss, expect skip, adjacent topic (U2B3_PERSONAS)",
+   "grade": 1,
+   "persona_id": "P1",
+   "terms": []
+  },
+  {
+   "arxiv_id": "2106.09685",
+   "basis": "persona spec near-miss, expect skip, adjacent topic (U2B3_PERSONAS)",
+   "grade": 1,
+   "persona_id": "P1",
+   "terms": []
+  },
+  {
+   "arxiv_id": "1706.03762",
+   "basis": "persona spec near-miss, expect skip, adjacent topic (U2B3_PERSONAS)",
+   "grade": 1,
+   "persona_id": "P2",
+   "terms": []
+  },
+  {
+   "arxiv_id": "2001.08361",
+   "basis": "persona spec near-miss, expect skip, adjacent topic (U2B3_PERSONAS)",
+   "grade": 1,
+   "persona_id": "P2",
+   "terms": []
+  },
+  {
+   "arxiv_id": "1810.04805",
+   "basis": "persona spec near-miss, expect skip, adjacent topic (U2B3_PERSONAS)",
+   "grade": 1,
+   "persona_id": "P3",
+   "terms": []
+  },
+  {
+   "arxiv_id": "1301.3781",
+   "basis": "persona spec near-miss, expect skip, adjacent topic (U2B3_PERSONAS)",
+   "grade": 1,
+   "persona_id": "P3",
+   "terms": []
+  },
+  {
+   "arxiv_id": "2308.12950",
+   "basis": "persona spec near-miss, expect skip, adjacent topic (U2B3_PERSONAS)",
+   "grade": 1,
+   "persona_id": "P4",
+   "terms": []
+  },
+  {
+   "arxiv_id": "2203.13474",
+   "basis": "persona spec near-miss, expect skip, adjacent topic (U2B3_PERSONAS)",
+   "grade": 1,
+   "persona_id": "P4",
+   "terms": []
+  },
+  {
+   "arxiv_id": "2112.10752",
+   "basis": "persona spec near-miss, expect skip, adjacent topic (U2B3_PERSONAS)",
+   "grade": 1,
+   "persona_id": "P5",
+   "terms": []
+  },
+  {
+   "arxiv_id": "2006.11239",
+   "basis": "persona spec near-miss, expect skip, adjacent topic (U2B3_PERSONAS)",
+   "grade": 1,
+   "persona_id": "P5",
+   "terms": []
+  },
+  {
+   "arxiv_id": "2401.10049",
+   "basis": "live primary category hep-lat is physics, outside every persona field",
+   "grade": 0,
+   "live_title": "Exploring the anisotropic HISQ (aHISQ) action",
+   "persona_id": "P1",
+   "terms": []
+  },
+  {
+   "arxiv_id": "2401.10051",
+   "basis": "live primary category astro-ph.EP is physics, outside every persona field",
+   "grade": 0,
+   "live_title": "Diurnal ejection of boulder clusters on comet 67P lasting beyond 3 AU",
+   "persona_id": "P2",
+   "terms": []
+  },
+  {
+   "arxiv_id": "2401.10053",
+   "basis": "live primary category physics.chem-ph is physics, outside every persona field",
+   "grade": 0,
+   "live_title": "Bromine and Iodine in Atmospheric Mercury Oxidation",
+   "persona_id": "P3",
+   "terms": []
+  },
+  {
+   "arxiv_id": "2401.10058",
+   "basis": "live primary category astro-ph.SR is physics, outside every persona field",
+   "grade": 0,
+   "live_title": "The discovery of two new benchmark brown dwarfs with precise dynamical masses at the stellar-substellar boundary",
+   "persona_id": "P4",
+   "terms": []
+  }
+ ],
+ "kind": "gold_key",
+ "method": "arXiv:2309.10621 gold-label check; grades are the persona-spec role or a physics primary category",
+ "phase": "A",
+ "unit": "U2b.5"
+}

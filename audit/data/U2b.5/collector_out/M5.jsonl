@@ -1,0 +1,35 @@
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10031","grade":0,"reason":"2401.10031 is hadron-physics formalism from an unrelated field with no use for efficient training or inference."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2006.11239","grade":1,"reason":"2006.11239 is a neighboring generative paper this representation-learning user would not save."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2203.13474","grade":1,"reason":"2203.13474 is a neighboring code-model paper this agent user would not save."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10026","grade":0,"reason":"2401.10026 is a heavy-ion physics review with no application to LLM reasoning."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"1810.04805","grade":1,"reason":"1810.04805 is a neighboring pretraining paper that the retrieval user would not save."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10046","grade":0,"reason":"2401.10046 is semiconductor device physics with no use for agent work."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2210.03629","grade":2,"reason":"2210.03629 ReAct brings tool-using action into reasoning, a useful applicable idea from just outside the strict reasoning lane."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2308.12950","grade":1,"reason":"2308.12950 is a neighboring code-model release this user would not save."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2501.12948","grade":3,"reason":"2501.12948 is squarely in lane as RL for reasoning, so it is what this user saves even without surprise."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2112.10752","grade":1,"reason":"2112.10752 is a neighboring synthesis paper this user would not save."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10013","grade":0,"reason":"2401.10013 is general relativity commentary with no use for retrieval."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2001.08361","grade":2,"reason":"2001.08361 is outside the efficiency lane but its compute-optimal allocation guidance is a useful applicable surprise for training budgets."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 is hadron resonance physics with no use for LLM reasoning."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2205.14135","grade":3,"reason":"2205.14135 is a central in-lane efficiency kernel paper that this user saves."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10025","grade":0,"reason":"2401.10025 is black hole physics with no use for visual representation learning."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"1301.3781","grade":1,"reason":"1301.3781 is a neighboring embedding paper the retrieval user would not save."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2004.04906","grade":3,"reason":"2004.04906 is a central dense retrieval paper in this user's lane."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10035","grade":0,"reason":"2401.10035 is condensed matter simulation with no use for ranking."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"1706.03762","grade":2,"reason":"1706.03762 is the architecture that efficiency work builds on, a useful foundation just outside the strict lane."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10001","grade":0,"reason":"2401.10001 is a photonics review from an unrelated field with no use for ML efficiency."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is cosmology statistics with no use for LLM agents."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2005.14165","grade":1,"reason":"2005.14165 is a neighboring scaling paper this reasoning user would not save."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is lattice QCD with no use for LLM reasoning."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2303.11366","grade":3,"reason":"2303.11366 is a central reflection-loop agent paper in this user's lane."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10053","grade":0,"reason":"2401.10053 is atmospheric chemistry with no use for retrieval."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10051","grade":0,"reason":"2401.10051 is comet astronomy with no use for efficient ML."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is liquid crystal surface science with no use for visual representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2304.07193","grade":3,"reason":"2304.07193 is a central self-supervised ViT features paper in this user's lane."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2405.15793","grade":3,"reason":"2405.15793 is a central agent-computer interface paper in this user's lane."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2106.09685","grade":1,"reason":"2106.09685 is a neighboring fine-tuning trick this user would not save."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2201.11903","grade":3,"reason":"2201.11903 is a central chain-of-thought paper in this user's lane."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2307.08691","grade":3,"reason":"2307.08691 is a central attention-kernel speedup paper in this user's lane."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2004.12832","grade":3,"reason":"2004.12832 is a central late-interaction retrieval paper in this user's lane."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10058","grade":0,"reason":"2401.10058 is exoplanet astronomy with no use for LLM agents."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2103.00020","grade":3,"reason":"2103.00020 is a central image-text alignment paper in this user's lane."}

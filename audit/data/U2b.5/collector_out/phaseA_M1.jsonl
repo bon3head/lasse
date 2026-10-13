@@ -1,0 +1,71 @@
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2412.15115","grade":1,"reason":"2412.15115 Qwen2.5 is a general LM release with a vague abstract, the general-scaling class this reasoning user skips."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10053","grade":0,"reason":"2401.10053 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10027","grade":0,"reason":"2401.10027 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10043","grade":0,"reason":"2401.10043 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10051","grade":0,"reason":"2401.10051 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10041","grade":0,"reason":"2401.10041 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10016","grade":0,"reason":"2401.10016 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10012","grade":0,"reason":"2401.10012 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2412.16720","grade":2,"reason":"2412.16720 is titled as the o1 system card, which suggests a reasoning model, but the abstract is generic so it is only a useful non-central match."}
+{"mindset":"M1","persona_id":"P1","arxiv_id":"2401.10059","grade":0,"reason":"2401.10059 is placeholder token text with nothing matching LLM reasoning."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10017","grade":0,"reason":"2401.10017 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10004","grade":0,"reason":"2401.10004 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10028","grade":0,"reason":"2401.10028 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2412.19437","grade":1,"reason":"2412.19437 DeepSeek-V3 mentions large-scale training but states no efficiency result on the card, so it is only a neighbor."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10022","grade":0,"reason":"2401.10022 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10052","grade":0,"reason":"2401.10052 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10037","grade":0,"reason":"2401.10037 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2310.06770","grade":1,"reason":"2310.06770 SWE-bench is a software-engineering benchmark with no efficiency result, a mere neighbor for this user."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10057","grade":0,"reason":"2401.10057 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10018","grade":0,"reason":"2401.10018 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10030","grade":0,"reason":"2401.10030 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P2","arxiv_id":"2401.10014","grade":0,"reason":"2401.10014 is placeholder token text with nothing matching efficient training or inference."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10009","grade":0,"reason":"2401.10009 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10020","grade":0,"reason":"2401.10020 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10028","grade":0,"reason":"2401.10028 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10023","grade":0,"reason":"2401.10023 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2405.07987","grade":1,"reason":"2405.07987 Platonic Representation Hypothesis is about representation convergence, a neighbor of embedding-based retrieval but not about ranking."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10022","grade":0,"reason":"2401.10022 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10025","grade":0,"reason":"2401.10025 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10043","grade":0,"reason":"2401.10043 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10006","grade":0,"reason":"2401.10006 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P3","arxiv_id":"2401.10002","grade":0,"reason":"2401.10002 is placeholder token text with nothing matching retrieval or recommendation."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10036","grade":0,"reason":"2401.10036 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10013","grade":0,"reason":"2401.10013 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2407.08608","grade":1,"reason":"2407.08608 FlashAttention-3 is an attention-kernel efficiency paper with no agent or eval loop, a mere neighbor for this agent user."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10023","grade":0,"reason":"2401.10023 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10045","grade":0,"reason":"2401.10045 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10001","grade":0,"reason":"2401.10001 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10050","grade":0,"reason":"2401.10050 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2412.19437","grade":1,"reason":"2412.19437 DeepSeek-V3 is a general model release with no agent or eval loop on the card, a mere neighbor."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10056","grade":0,"reason":"2401.10056 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P4","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is placeholder token text with nothing matching LLM agents."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10017","grade":0,"reason":"2401.10017 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10018","grade":0,"reason":"2401.10018 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10039","grade":0,"reason":"2401.10039 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10059","grade":0,"reason":"2401.10059 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10030","grade":0,"reason":"2401.10030 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10008","grade":0,"reason":"2401.10008 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10041","grade":0,"reason":"2401.10041 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10016","grade":0,"reason":"2401.10016 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is placeholder token text with nothing matching visual representation learning."}
+{"mindset":"M1","persona_id":"P5","arxiv_id":"2401.10042","grade":0,"reason":"2401.10042 is placeholder token text with nothing matching visual representation learning."}

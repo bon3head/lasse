@@ -1,0 +1,35 @@
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10031","grade":0,"reason":"2401.10031 makes substantive physics claims, but none bear on this user's efficiency interest and the card says nothing about code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2006.11239","grade":1,"reason":"2006.11239 backs its claims with FID numbers and a code link, but it is generative synthesis this user skips."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2203.13474","grade":2,"reason":"2203.13474 shows code and checkpoints plus a 115-problem multi-turn benchmark, so the claim is reproducible and has a partial eval loop, though it is mainly a code model."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10026","grade":0,"reason":"2401.10026 is a review whose claims are in nuclear physics, with nothing supporting LLM reasoning."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"1810.04805","grade":1,"reason":"1810.04805 has strong benchmark numbers, but they are for general NLP tasks rather than ranking, and the card says nothing about code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10046","grade":0,"reason":"2401.10046 is a simulation-only claim in device physics with no agent content."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2210.03629","grade":3,"reason":"2210.03629 backs ReAct with concrete 34% and 10% success-rate gains on ALFWorld and WebShop and a project site with code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2308.12950","grade":1,"reason":"2308.12950 reports solid HumanEval and MBPP numbers but no agent or eval loop, and the card says nothing about code release beyond a license note."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2501.12948","grade":2,"reason":"2501.12948 claims superior performance from pure RL without concrete numbers or code on the card, so it is a central match with partly unsupported claims."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2112.10752","grade":1,"reason":"2112.10752 is well supported with a code link, but it is generative synthesis outside this user's interest."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10013","grade":0,"reason":"2401.10013 is an editorial commentary with no empirical claim relevant to retrieval."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2001.08361","grade":1,"reason":"2001.08361 supports its power-law claims empirically but gives no efficiency result and the card says nothing about code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 makes only unrelated physics claims."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2205.14135","grade":3,"reason":"2205.14135 supports FlashAttention with IO-complexity analysis and measured speedups, such as 15% on BERT-large and 3x on GPT-2."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10025","grade":0,"reason":"2401.10025 has numerical gravity claims unrelated to visual representation learning."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"1301.3781","grade":1,"reason":"1301.3781 backs its claims with word-similarity results, but it is general embedding pretraining and the card says nothing about code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2004.04906","grade":3,"reason":"2004.04906 reports 9-19 point top-20 retrieval gains over BM25 across several QA datasets, a well-supported claim."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10035","grade":0,"reason":"2401.10035 is simulation physics with no claim relevant to retrieval."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"1706.03762","grade":2,"reason":"1706.03762 has concrete BLEU and 3.5-day training figures, but the efficiency claim is secondary and the card says nothing about code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10001","grade":0,"reason":"2401.10001 is a review with no claim bearing on ML efficiency."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 makes a quantified cosmology claim irrelevant to agents."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2005.14165","grade":1,"reason":"2005.14165 is substantive but about general scaling and few-shot ability, and the card says nothing about code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 has lattice tuning claims irrelevant to LLM reasoning."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2303.11366","grade":3,"reason":"2303.11366 Reflexion backs its claim with 91% pass@1 on HumanEval versus 80% for GPT-4 plus ablations."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10053","grade":0,"reason":"2401.10053 reports chemistry rate coefficients unrelated to retrieval."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10051","grade":0,"reason":"2401.10051 makes astronomy claims unrelated to efficient ML."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 makes surface-science claims unrelated to visual representation learning."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2304.07193","grade":3,"reason":"2304.07193 DINOv2 claims features surpassing OpenCLIP across image and pixel benchmarks, backed by a curated-data pipeline, and the card says nothing about code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2405.15793","grade":3,"reason":"2405.15793 SWE-agent reports 12.5% on SWE-bench and 87.7% on HumanEvalFix with ablations on interface design, and the card says nothing about code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2106.09685","grade":1,"reason":"2106.09685 is well supported with a code link and measured memory savings, but it is a fine-tuning trick this user skips."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2201.11903","grade":3,"reason":"2201.11903 supports chain-of-thought with state-of-the-art GSM8K from a 540B model across three LLMs, a substantive claim."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2307.08691","grade":3,"reason":"2307.08691 gives specific numbers of about 2x speedup, 50-73% of peak FLOPs, and 225 TFLOPs/s per A100 in end-to-end training."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2004.12832","grade":3,"reason":"2004.12832 ColBERT claims two orders of magnitude faster queries and four orders fewer FLOPs at competitive quality, evaluated on two datasets."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10058","grade":0,"reason":"2401.10058 gives astronomical mass estimates unrelated to agents."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2103.00020","grade":3,"reason":"2103.00020 CLIP backs zero-shot transfer with 30-dataset benchmarking and releases code and weights on GitHub."}

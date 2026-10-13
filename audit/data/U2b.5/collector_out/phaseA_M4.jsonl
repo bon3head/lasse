@@ -1,0 +1,71 @@
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2412.15115","grade":1,"reason":"2412.15115 shows a code link and MIT license, but the abstract is boilerplate with no substantive claim and the model is in the general-LM class this user skips."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10053","grade":0,"reason":"2401.10053 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10027","grade":0,"reason":"2401.10027 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10043","grade":0,"reason":"2401.10043 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10051","grade":0,"reason":"2401.10051 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10041","grade":0,"reason":"2401.10041 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10016","grade":0,"reason":"2401.10016 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10012","grade":0,"reason":"2401.10012 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2412.16720","grade":1,"reason":"2412.16720 shows a code link and MIT license but the abstract states no reasoning claim, so there is nothing substantive to check."}
+{"mindset":"M4","persona_id":"P1","arxiv_id":"2401.10059","grade":0,"reason":"2401.10059 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10017","grade":0,"reason":"2401.10017 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10004","grade":0,"reason":"2401.10004 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10028","grade":0,"reason":"2401.10028 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2412.19437","grade":1,"reason":"2412.19437 shows a code link, but the abstract is boilerplate with no wall-clock or memory claim to check."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10022","grade":0,"reason":"2401.10022 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10052","grade":0,"reason":"2401.10052 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10037","grade":0,"reason":"2401.10037 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2310.06770","grade":1,"reason":"2310.06770 shows a code link, but the abstract is boilerplate and carries no efficiency claim to check."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10057","grade":0,"reason":"2401.10057 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10018","grade":0,"reason":"2401.10018 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10030","grade":0,"reason":"2401.10030 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P2","arxiv_id":"2401.10014","grade":0,"reason":"2401.10014 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10009","grade":0,"reason":"2401.10009 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10020","grade":0,"reason":"2401.10020 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10028","grade":0,"reason":"2401.10028 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10023","grade":0,"reason":"2401.10023 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2405.07987","grade":1,"reason":"2405.07987 shows a code link, but the abstract is boilerplate with no ranking claim to check."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10022","grade":0,"reason":"2401.10022 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10025","grade":0,"reason":"2401.10025 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10043","grade":0,"reason":"2401.10043 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10006","grade":0,"reason":"2401.10006 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P3","arxiv_id":"2401.10002","grade":0,"reason":"2401.10002 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10036","grade":0,"reason":"2401.10036 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10013","grade":0,"reason":"2401.10013 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2407.08608","grade":1,"reason":"2407.08608 shows a code link, but the abstract is boilerplate and the topic is a kernel, not an agent loop."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10023","grade":0,"reason":"2401.10023 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10045","grade":0,"reason":"2401.10045 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10001","grade":0,"reason":"2401.10001 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10050","grade":0,"reason":"2401.10050 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2412.19437","grade":1,"reason":"2412.19437 shows a code link, but the abstract is boilerplate with no agent or eval claim to check."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10056","grade":0,"reason":"2401.10056 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P4","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10017","grade":0,"reason":"2401.10017 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10018","grade":0,"reason":"2401.10018 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10039","grade":0,"reason":"2401.10039 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10059","grade":0,"reason":"2401.10059 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10030","grade":0,"reason":"2401.10030 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10008","grade":0,"reason":"2401.10008 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10041","grade":0,"reason":"2401.10041 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10016","grade":0,"reason":"2401.10016 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}
+{"mindset":"M4","persona_id":"P5","arxiv_id":"2401.10042","grade":0,"reason":"2401.10042 makes no claim, and its empty code_url with NOASSERTION license asserts no code."}

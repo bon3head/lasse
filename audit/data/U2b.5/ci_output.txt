@@ -1,0 +1,21 @@
+gold accuracy (exact match, exclude if < 0.70)
+  M1 24/25 0.960 keep
+  M2 22/25 0.880 keep
+  M3 21/25 0.840 keep
+  M4 21/25 0.840 keep
+  M5 23/25 0.920 keep
+excluded 0 []
+canary (grade <= 1 from at least 4 of 5 mindsets)
+  2401.10000 P1 [0, 0, 0, 0, 0] low=5 PASS
+  2401.10001 P2 [0, 0, 0, 0, 0] low=5 PASS
+  2401.10013 P3 [0, 0, 0, 0, 0] low=5 PASS
+  2401.10024 P4 [0, 0, 0, 0, 0] low=5 PASS
+  2401.10025 P5 [0, 0, 0, 0, 0] low=5 PASS
+  2401.10026 P1 [0, 0, 0, 0, 0] low=5 PASS
+  2401.10031 P2 [0, 0, 0, 0, 0] low=5 PASS
+  2401.10035 P3 [0, 0, 0, 0, 0] low=5 PASS
+  2401.10046 P4 [0, 0, 0, 0, 0] low=5 PASS
+  2401.10048 P5 [0, 0, 0, 0, 0] low=5 PASS
+phase A labels 355 units 71 grade_counts {1: 33, 0: 320, 2: 2}
+problems 0
+verdict_inputs_ok
