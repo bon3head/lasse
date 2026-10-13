@@ -152,3 +152,54 @@ Only change, to the v1.15 edge U2b.2 -> U2b.5. U2b.5 now runs in two phases. No 
 - Phase B waits on Verdict's CONFIRM of U2b.2 sigma_d (per U2B2_DQ_SPEC dfa8cc65). It tops labels up to n if n > 355 with the same collectors, frozen snapshot and blinding, then applies the seeded 20% hold-out split to the full set and computes alpha.
 - If U2b.2's metric is ruled invalid, Phase B holds and Justin decides. Phase A labels are kept as data, and no conclusions are drawn from them.
 - Agents: at most 5 in total, collectors included. Orchestration runs in the harness or the supervisor, not as an extra agent.
+
+## v1.21 (2026-10-13 11:04 AM ET): U7 persona-in-the-loop refine (Justin direct order 11:03 AM, via Grok Bot)
+New unit. It is named U7 because U6 is already taken by the application-briefs direction. U7 runs now, in parallel, and does not depend on U2b.2 or U2b.5. Those two continue but are off the MVP critical path. No other unit's bars change.
+
+Scope
+- Live app end to end: the U2b.3 persona agents (personas c3c2c667) use the running Lassë app and API. They see the real feed and make real like, dislike and save swipes, for at least 3 rounds. The candidate pool is one live pull frozen into the app DB for the whole run and sha256'd into receipts, so rounds are comparable and replayable.
+- After each round the recommender updates online from that round's swipes.
+- The builder ships ONE algorithm change that responds to feedback, the smallest that works. An example is a per-user embedding profile with negative feedback and one exploration slot.
+- The change ships as recommender v2 behind a flag. v1 (U2) stays the default and the baseline until Verdict CONFIRMs and Justin merges. Every U2, U2b.1 and U2b.2 lock and parity suite stays green.
+
+Held-out tastes
+- Before round 1, Verdict seals 2 of each persona's 6 seeds as held-out (H_p), chosen by a seeded sha256.
+- Persona agents get a copy with H_p stripped out.
+- H_p papers are never served during rounds. If a served-feed log contains any H_p paper, the run is VOID.
+- At evaluation, Verdict injects H_p into the frozen pool and ranks it.
+
+Metric (pre-registered)
+- For each unit q = (persona, run seed), with 5 personas and at least 3 seeds, NDCG@8 is computed with H_p as the relevant set.
+- PASS requires three paired comparisons, each with a one-sided 95% paired-bootstrap lower bound (seeded, 10k resamples) above 0, pooled over units:
+  - (a) last round minus round 1
+  - (b) v2 last round minus v1 (U2) on the same swipe log
+  - (c) v2 last round minus random (seeded)
+- Per-persona results are reported, not gated.
+
+Toy case (shows the check can fire both ways)
+- Setup: pool p1..p10, H = {p3, p7}.
+- Round 1 top-8 is p1, p2, p4, p5, p6, p8, p9, p10. NDCG@8 = 0.
+- Last round puts p3 at rank 1 and p7 at rank 3:
+  - DCG = 1/log2(2) + 1/log2(4) = 1.5
+  - IDCG = 1 + 1/log2(3) = 1.6309
+  - NDCG@8 = 0.9197
+- Over 3 units where d = +0.92, +0.92, +0.92, the lower bound is above 0, so PASS.
+- If the last round equals round 1, every d is 0, the lower bound is not above 0, so FAIL.
+- If p3 appears in any served feed, the run is VOID.
+- Verdict runs this toy as a self-test of the check before the real run, and its hash goes into receipts.
+
+Determinism
+- Persona swipes are LLM output, so each round's swipe log is sha256'd.
+- Recommender updates and every metric are deterministic given the frozen pool, the swipe logs and the seeds.
+- Verdict re-computes all metrics by replaying the logs from a clean checkout.
+
+QA (strict)
+- Verdict runs against the running app, not mocks.
+- Evidence is a screenshot of the feed for each persona at round 1 and at the last round, plus the replayed metrics.
+- Unit tests alone never pass U7.
+
+Roles and caps
+- The builder is not a persona agent (R3).
+- At most 5 agents in total, personas included. Personas may run sequentially in separate sessions.
+- Model: Opus 5.5, 1 dispatch.
+- Budget: 90 agent-minutes, PROPOSED until Justin approves. The kill rule counts 3 iterations meanwhile.
