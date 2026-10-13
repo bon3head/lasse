@@ -1,0 +1,84 @@
+{
+ "schema": "u2b2/persona-catalog/1",
+ "rounds_per_persona": 15,
+ "collapse_share_threshold": 0.6,
+ "query_seed_offsets": [
+  0,
+  1,
+  2
+ ],
+ "personas": [
+  {
+   "persona_id": "syn_cs_lg",
+   "kind": "synthetic",
+   "categories": [
+    "cs.LG"
+   ],
+   "preference_seed": 11
+  },
+  {
+   "persona_id": "syn_cs_cl",
+   "kind": "synthetic",
+   "categories": [
+    "cs.CL"
+   ],
+   "preference_seed": 22
+  },
+  {
+   "persona_id": "adv_all_skip",
+   "kind": "all_skip",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ]
+  },
+  {
+   "persona_id": "adv_all_save",
+   "kind": "all_save",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ]
+  },
+  {
+   "persona_id": "adv_cold_start",
+   "kind": "cold_start",
+   "categories": [
+    "cs.LG"
+   ]
+  },
+  {
+   "persona_id": "adv_single_topic",
+   "kind": "single_topic",
+   "categories": [
+    "cs.SE"
+   ],
+   "topic_tag": "cs.SE"
+  },
+  {
+   "persona_id": "adv_timing_extreme",
+   "kind": "timing_extreme",
+   "categories": [
+    "cs.LG"
+   ],
+   "target_age_days": 6.75
+  }
+ ],
+ "variant": "U2B2_PERSONAS_v2 (U2b.2-only, PLAN v1.22b)",
+ "snapshot": {
+  "path": "audit/phase1/U2B2_SNAPSHOT_v2.u2b2-only.json",
+  "sha256": "2d1e802ae71a47b45b010e7ef20454eea80330f46c290b0132859889d92aefcb",
+  "now": "2026-10-15T18:00:00+00:00",
+  "n_papers": 217
+ },
+ "notes": {
+  "specced_by": "Research Arbiter, not builder",
+  "plan": "PLAN.md v1.22b sha256 8796ef4f0b48e04e77a2dfdcafc252449f7d40915531cb01f8fff19856aa9fa7 (main 8dfe5d9)",
+  "base": "persona_catalog.json from origin/cursor/u2b2-simulation-9c1a (7 personas, 3 query seed offsets, 15 rounds), persona rules unchanged",
+  "adv_single_topic": "topic_tag cs.SE unchanged; the snapshot now has 50 cs.SE-tagged papers (old: 1), so the hold-out side gets positives",
+  "syn_cs_cl": "categories cs.CL unchanged; the snapshot now has 72 cs.CL-tagged papers in a 217-paper pool (old: 4 in 70), so the visible positives (12-17) exceed k=8 and the old 3/1 split is gone",
+  "adv_timing_extreme": "target_age_days 6.75 unchanged; snapshot now=2026-10-15T18:00Z puts 58 papers (7 cs.LG) in the 6.25-7.25 day window (old: 0 positives)",
+  "by_design_degenerate": "adv_all_skip and adv_cold_start only ever skip, so they have 0 positives on both sides; they are kept because units are never dropped (v1.22b anti-gaming)",
+  "units": "7 personas x 3 query offsets per run seed = 21 per run seed; >=3 seeds per persona"
+ }
+}
