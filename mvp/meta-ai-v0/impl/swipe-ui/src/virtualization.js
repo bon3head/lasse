@@ -1,34 +1,49 @@
-/**
- * Virtualized deck - MISSION-CRITICAL: HARD_DOM_CAP not hackable upward.
- * Throughput: only visible + overscan rendered. Infinite scroll without DOM leak.
- * Research: react-window / TanStack Virtual pattern - windowing for 60fps.
- */
-
-// Hard ceiling - any config lower is allowed, higher is clamped. Frozen.
 export const HARD_DOM_CAP = 30;
-Object.freeze(HARD_DOM_CAP);
+export const MAX_DOM_CARDS = HARD_DOM_CAP;
 
+// Holds the whole feed; only the first `cap` cards are ever mounted.
 export class VirtualizedDeck {
-  constructor({ domCap = 20, overscan = 5 } = {}) {
-    // Not hackable: clamp to HARD_DOM_CAP, never exceed
-    this.domCap = Math.min(Math.max(1, domCap), HARD_DOM_CAP);
-    this.overscan = overscan;
-    this._frozenConfig = Object.freeze({ domCap: this.domCap, overscan: this.overscan });
+  constructor(cards = [], { maxDomCards = MAX_DOM_CARDS, lowWatermark = 5, onNeedMore } = {}) {
+    this.cards = [...cards];
+    this.cap = Math.max(1, Math.min(maxDomCards, HARD_DOM_CAP));
+    this.lowWatermark = lowWatermark;
+    this.onNeedMore = onNeedMore;
+    this.recycled = [];
+    this.lastNotified = null;
   }
 
-  getConfig() { return this._frozenConfig; }
-
-  getWindow(total, anchorIndex) {
-    const half = Math.floor(this.domCap / 2);
-    let start = Math.max(0, anchorIndex - half);
-    let end = Math.min(total, start + this.domCap);
-    // adjust start if near end
-    start = Math.max(0, end - this.domCap);
-    return { start, end, count: end - start };
+  get size() {
+    return this.cards.length;
   }
 
-  shouldPrefetch(anchorIndex, total) {
-    // Prefetch when within 3 cards of end - throughput optimization
-    return total - anchorIndex <= 3;
+  get domNodeCount() {
+    return Math.min(this.cards.length, this.cap);
+  }
+
+  getWindow() {
+    return this.cards.slice(0, this.cap);
+  }
+
+  peek() {
+    return this.cards[0];
+  }
+
+  shift() {
+    const card = this.cards.shift();
+    if (card) this.recycled.push(card.id);
+    if (this.size <= this.lowWatermark && this.size !== this.lastNotified) {
+      this.lastNotified = this.size;
+      if (this.onNeedMore) this.onNeedMore(this.size);
+    }
+    return card;
+  }
+
+  append(cards) {
+    this.cards.push(...cards);
+    this.lastNotified = null;
+  }
+
+  drainRecycledIds() {
+    return this.recycled.splice(0);
   }
 }

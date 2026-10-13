@@ -28,13 +28,19 @@ impl/license-gate/
   license_gate.py                # ALLOW/FLAG/BLOCK, immutable, deny-by-default
   test_license_gate.py
 impl/swipe-ui/
+  index.html                     # the page; CSS reads only token variables
+  src/app.js                     # DOM wiring: U3 feed, card rendering (codeRow), pointer + keyboard
+  src/feed.js                    # U3 API client, license filter, card code view
   src/SwipeDeck.js
   src/virtualization.js          # HARD_DOM_CAP=30, clamped
   src/gestures.js                # frozen map
   src/accessibility.js
-  src/designTokens.js
-  src/types.ts
-  tests/run-tests.js
+  src/designTokens.js            # only file with color/spacing literals
+  qa/live-audit.mjs              # live screenshot, contrast, license-contract audit
+  qa/render-mutants.mjs          # render-layer mutants that license-card tests must kill
+  tests/run-tests.cjs
+  tests/swipe-ui.test.cjs
+  tests/license-card.test.mjs    # license filter, code view, codeRow render (DOM stub)
 ```
 
 No `__pycache__` in zip. No build artifacts.
@@ -82,8 +88,8 @@ print('PASS MP-B4')
 # 4. Swipe cap
 node -e "
 import('./impl/swipe-ui/src/virtualization.js').then(m=>{
-  const d=new m.VirtualizedDeck({domCap:1000});
-  console.log(d.domCap===30?'PASS MP-Q1':'FAIL')
+  const d=new m.VirtualizedDeck(Array.from({length:500},(_,i)=>({id:String(i)})),{maxDomCards:1000});
+  console.log(d.domNodeCount===30?'PASS MP-Q1':'FAIL')
 })"
 ```
 
@@ -91,7 +97,8 @@ Full test suites:
 - `python3 -m pytest impl/poller/tests/ -q`
 - `python3 -m pytest impl/recommender/tests/ -q`
 - `python3 -m pytest impl/license-gate/test_license_gate.py -q`
-- `node impl/swipe-ui/tests/run-tests.js`
+- `node impl/swipe-ui/tests/run-tests.cjs`
+- `node --test impl/swipe-ui/tests/license-card.test.mjs`
 
 ## 5. Stack — no lock-in
 
