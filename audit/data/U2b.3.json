@@ -1,0 +1,202 @@
+{
+  "unit": "U2b.3",
+  "plan_sha256": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
+  "start_sha": "9338bb2ee858e627cc12b6d07f7d8478043ee528",
+  "agent": "bc-bcb266db-3b99-5d88-bc23-59cfcb7360d9",
+  "model": "claude-opus-5-5-medium",
+  "pre_run_lock": {
+    "locked_at_commit": "64c5a7c7cac3efbfe40428f2655728a71beb6713",
+    "persona_specs": "audit/phase1/U2B3_PERSONAS.builder.md:65e0c52857512fe74390973ec99df3239ecb317035f4a7963bb61851369cfff7",
+    "citation_validator": "audit/data/U2b.3/validate_citations.py:16279696f9acb287d9a632f447a19ed6596680c3c5ec46ae3bcbbd9dc5188311",
+    "citation_validator_tests": "audit/data/U2b.3/test_validate_citations.py:22840a2c6adbf4da522a413f4d4dde44bdf6b4a02786e76ab2c00913d3feef31",
+    "frozen_snapshot": "mvp/meta-ai-v0/impl/u2b_headless/fixtures/frozen_snapshot.json:2bd576a76eaf6a828e54913dd56e21d1f5e70dc410dffc9cf4bd701e895062a4",
+    "scoring_copy": "mvp/meta-ai-v0/impl/u2b_headless/scoring_loop.py:6e9fc9a8379155136cf6d7a370996493a2940d090cc232a5cd105838c21a5b80",
+    "parity_test": "mvp/meta-ai-v0/impl/u2b_headless/tests/test_score_parity.py:f71ac34b6264b1c4fad36466868fea55086ed0c364f4a910e0a3c5bfb0746302",
+    "snapshot_test": "mvp/meta-ai-v0/impl/backend/tests/test_snapshot.py:74e74dbe267ea6465f73948b97aee749050104839969a082e047de6295f1f479",
+    "run_config": {
+      "personas": ["P1", "P2", "P3", "P4", "P5"],
+      "rounds": 3,
+      "slate_seed": "100 * persona_number + round",
+      "prior_saves": "the persona's 6 seeds, recorded as save before round 1",
+      "decisions": "save -> signal save, skip -> signal skip",
+      "card_fields_shown_to_persona": ["paper_id", "title", "abstract", "tags", "code_url", "license"]
+    }
+  },
+  "persona_agents": {
+    "kind": "local subagents, one per persona, resumed across rounds; each opened only its own /tmp/persona prompt file (persona text + seed table + cards)",
+    "model": "claude-opus-5-5-medium (inherited)",
+    "ids": {
+      "P1": "bc-9e77941b-92c7-54af-8974-185e7b840f45",
+      "P2": "bc-bbb6633e-d667-5786-abca-2795a1057a23",
+      "P3": "bc-6f3154d8-546c-577d-b778-efd834faa0d8",
+      "P4": "bc-cf637c28-92c9-53c2-9ad5-3e10f52c0fae",
+      "P5": "bc-5a9fe022-cc2b-5031-aa55-abe1249b5803"
+    }
+  },
+  "outputs": {
+    "swipe_driver": "audit/data/U2b.3/swipe.py:ff9f09439010344b0708a13af3efe8e9864a338f1a7aaf6af6745f4a1a58ac58",
+    "slates": "audit/data/U2b.3/slates.jsonl:523b1f4d5999c3a4f0204621538a308c117113fb09fb9a6e35250c1c9913452e",
+    "judgments": "audit/data/U2b.3/judgments.jsonl:2d6e31a69f3828887321b0566d841aca8fee51ced613721cef93545665f3f357",
+    "rejected_cites": "audit/data/U2b.3/rejected_cites.jsonl:84186cc7d766cd37d4061e728a2172047646df8a78327616d77a77a97c6690bd",
+    "arxiv_registry": "audit/data/U2b.3/arxiv_registry.json:eea2de55f6314fd36ff45faa452100787d597bad7c69e6fa6e051a8d18f5c2fc",
+    "ci_output": "audit/data/U2b.3/ci_output.txt:302b2ec6824b9374a43fba7b76308f5003835da1ec0a8533ea18fc96b159bd56"
+  },
+  "test_cmd": "python3 -m pytest -q audit/data/U2b.3/test_validate_citations.py && python3 audit/data/U2b.3/validate_citations.py --refresh && python3 audit/data/U2b.3/swipe.py replay",
+  "must_pass": {
+    "every_judgment_cites_real_arxiv_id": true,
+    "persona_specs_hashed_before_any_run": true
+  },
+  "must_pass_evidence": {
+    "validator_live_refresh": "judgments=150 errors=0 verdict=PASS",
+    "validator_offline": "judgments=150 errors=0 verdict=PASS",
+    "validator_tests": "9 passed (repo root and audit/data/U2b.3)",
+    "persona_spec_lock": "65e0c528 in main receipts.log 07:01 PM ET and in pre_run_lock; pre_run_lock.locked_at_commit=64c5a7c7 (the tree its hashes describe), and the lock block was committed in 1b6ff08, before slates.jsonl first existed"
+  },
+  "metrics": {
+    "judgments": 150,
+    "slates": 15,
+    "replay_drift": 0,
+    "citations_total": 200,
+    "citations_unique_ids": 34,
+    "arxiv_ids_live_checked": 94,
+    "saves": 5,
+    "saves_by_persona": {"P1": 2, "P2": 1, "P3": 0, "P4": 2, "P5": 0},
+    "saved_ids": {"P1": ["2412.19437", "2412.16720"], "P2": ["2412.19437"], "P4": ["2501.12948", "2412.16720"]},
+    "saves_on_synthetic_cards": 0,
+    "synthetic_cards_shown_by_round": {"1": "10/50", "2": "46/50", "3": "50/50"},
+    "saves_by_round": {"1": 4, "2": 1, "3": 0},
+    "round1_mean_pairwise_slate_jaccard": 0.484,
+    "round1_cards_in_all_5_slates": ["2412.19437", "2407.21783", "2412.15115"]
+  },
+  "timings_minutes": {"wall_clock_approx": 40},
+  "iteration": 3,
+  "failures": [
+    {
+      "what": "2 of 50 round-2 judgments failed the locked validator: P1 on 2401.10005 cited 2412.16720 and on 2401.10015 cited 2412.19437 (P1 round-1 saves, real IDs, but neither a P1 seed nor the judged card)",
+      "cause": "builder's round-2 prompt to P1 allowed citing round-1 saves, which contradicts the locked validator rule",
+      "fix": "validator unchanged; P1 re-cited both from its own seeds with decisions unchanged (both skip, so no slate effect; replay drift 0); original lines kept in rejected_cites.jsonl"
+    }
+  ],
+  "findings": [
+    "Snapshot IDs 2401.10000-10059 (60 of 70 cards, titled 'Synthetic corpus paper N') are real arXiv IDs of unrelated papers (e.g. 2401.10000 is a hadron bound-state physics paper). An ID-exists check alone would pass a citation of any of them; the validator therefore requires a title match.",
+    "The snapshot has 10 real-titled papers. After round 1 the feed is mostly synthetic cards (46/50 in round 2, 50/50 in round 3), and personas saved none of them, so persona signal on this snapshot comes from round 1 plus 4 round-2 cards.",
+    "Round-1 slates barely personalize: 5 personas with disjoint seed topics share DeepSeek-V3, Llama 3 and Qwen2.5 in every slate (mean pairwise Jaccard 0.484). Real cards carry templated abstracts ('We study X with methods spanning optimization representation learning ...'), and 18 of the 40 round-1 judgments on real-titled cards call the abstract templated, boilerplate, filler or generic.",
+    "In round 3 every persona's 8 exploit slots are in ascending snapshot ID order, consistent with tied scores falling back to stable-sort order. Not verified against scores, because personas never see them.",
+    "Save rate 5/150 overall and 5/44 on real-titled cards. P3 (IR/recsys) and P5 (vision) saved nothing: no snapshot card is in their lane."
+  ],
+  "limitations": [
+    "The builder session read scoring_loop.py; persona agents did not (each opened only its prompt file). Persona isolation rests on that instruction, not on a sandbox.",
+    "Near-miss canary injection and the known-bad recommender canary are Verdict's at review; this unit did not run them."
+  ],
+  "iteration_1_agent_count": "6 (builder + 5 persona subagents); over the fleet cap, cited in Verdict FAIL 07:16 PM ET",
+  "iteration_2": {
+    "trigger": "Verdict FAIL at 1aca20a1d201a404d6da4955cb2ed89142a73c35 (07:16 PM ET)",
+    "start_sha": "1aca20a1d201a404d6da4955cb2ed89142a73c35",
+    "blind_input": {
+      "tarball": "u2b3-blind.tar.gz:052bfdfa7dd8f425147361b8ee97c0668cd16d7c735457e3b268bc721d0ce87c",
+      "manifest_lock": "283a92d7d8a72d1a335a2f6a066fca1baee9359a57143bb0baa4e79a0f977582 (main 033b167)",
+      "check_lock": "82baea403a461177e17abd540bcc9192d56be959c3e9b8adc383a08765198073 (main 033b167)",
+      "streams": 45,
+      "cards_per_stream": 12,
+      "streams_per_persona": 9,
+      "stream_order": "tar member order, recorded in audit/data/U2b.3/blind/stream_order.txt; cards judged in file order, none reordered or filtered"
+    },
+    "pre_run_lock": {
+      "committed_in": "4ab9e1eb21066fdbddd4ccee48b7ffb3dc7a935d",
+      "blind_check": "audit/data/U2b.3/blind/check_blind.py:7f00951d44b30ccd3591fcb9ef7265be4a991c6c0a71446f9e2cd2c94cc85e6e",
+      "blind_check_tests": "audit/data/U2b.3/blind/test_check_blind.py:bced06a2e478cb12f1171473349b3d1c3bd4aac13c7e1e33b4e7c166088894e3",
+      "stream_order": "audit/data/U2b.3/blind/stream_order.txt:98ef88daf0b26402db8af62a648b53f892b1caeb47a00237e7e6f77a28046ae7",
+      "arxiv_registry": "audit/data/U2b.3/blind/arxiv_registry.json:79a34dd9b9efd3ed15f5af8e30d32a99a86c9c31a9bc2d9bb79ff701937bd628"
+    },
+    "R2": "Justin approved max 5 agents, 7:22 PM ET Oct 12 2026, in the engineer chat",
+    "final_agent_count": "iteration 2: 3 (builder bc-bcb266db + persona agents bc-84e02260, bc-d61297a3)",
+    "agents": {
+      "count_total": 3,
+      "builder": "bc-bcb266db-3b99-5d88-bc23-59cfcb7360d9",
+      "persona_agent_A": {"id": "bc-84e02260-2d55-531d-b96f-f130e648edc8", "personas": ["P1", "P2", "P3"]},
+      "persona_agent_B": {"id": "bc-d61297a3-6736-5519-9c44-484dd5a77807", "personas": ["P4", "P5"]},
+      "model": "claude-opus-5-5-medium (persona agents inherit)",
+      "isolation": "each persona agent was told to open only /tmp/u2b3p/<P>/ (the persona's builder-copy section plus byte-identical copies of its 9 streams) and write only /tmp/u2b3p/out/<P>.jsonl, one persona at a time, finishing each output before opening the next persona; personas were assigned to agents by matching each stream's prior_saves to the builder copy's seed table"
+    },
+    "persona_input": "audit/phase1/U2B3_PERSONAS.builder.md:65e0c52857512fe74390973ec99df3239ecb317035f4a7963bb61851369cfff7 only",
+    "outputs": {
+      "judgments": "audit/data/U2b.3/blind/judgments.jsonl:b9518a24311b00b370d61e6278d4a19827ae644e9778a149d4dcbb3666e550fd",
+      "ci_output": "audit/data/U2b.3/blind/ci_output.txt:a87cda7e4fbf1fb0afe5fef9e734ce3b72ab11107eb85cd0ba61087261988fbd"
+    },
+    "test_cmd": "python3 -m pytest -q audit/data/U2b.3/blind/test_check_blind.py audit/data/U2b.3/test_validate_citations.py && python3 audit/data/U2b.3/blind/check_blind.py --streams <extracted u2b3-blind dir> --refresh",
+    "must_pass_evidence": {
+      "blind_check_offline": "judgments=540 errors=0 verdict=PASS",
+      "blind_check_live_refresh": "judgments=540 errors=0 verdict=PASS; registry unchanged by refresh",
+      "tests": "15 passed (6 blind check + 9 locked validator) from repo root and audit/data/U2b.3/blind",
+      "locked_validator_on_iteration_1": "judgments=150 errors=0 verdict=PASS"
+    },
+    "metrics": {
+      "judgments": 540,
+      "saves": 24,
+      "saves_by_persona": {"P1": 3, "P2": 3, "P3": 0, "P4": 9, "P5": 9},
+      "saved_ids": {"2203.13474": 9, "2112.10752": 9, "2412.16720": 3, "2412.19437": 3}
+    },
+    "failures": [
+      {
+        "what": "Persona agent A ran a format check after P3 that re-read P1.jsonl and P2.jsonl, breaking its rule against re-opening a finished persona's output",
+        "effect": "self-reported; the check only verified keys and that each reason cites an ID, and changed no line; P1 and P2 were already written before P3 began"
+      }
+    ],
+    "findings": [
+      "Every stream's persona_text adds one 'Skips ...' sentence that the builder copy 65e0c528 lacks (P1 'Skips general LM scaling and fine-tuning tricks.', P2 'Skips architecture/theory papers with no efficiency result.', P3 'Skips general NLP pretraining.', P4 'Skips code models with no agent or eval loop.', P5 'Skips generative image synthesis.'), and P4's says 'code-eval' where 65e0c528 says 'code benchmarks'. Because persona input is the builder copy only, persona agents were told not to adopt the extra text, and both report they did not.",
+      "P5 saved 2112.10752 (Latent Diffusion) in all 9 streams on the builder-copy persona; the stream-only sentence 'Skips generative image synthesis.' would have excluded it. P4 saved 2203.13474 (CodeGen) in all 9 streams."
+    ],
+    "limitations": [
+      "One agent played 2 or 3 personas in sequence. Per-persona context was separated by instruction and file order, not by a context reset, which the 3-agent cap does not allow with this tooling.",
+      "The builder read main receipts.log lines 127-144 (pre-launch hash lookup), which describe the canary design. No persona agent saw them; the builder did not label, reorder or analyze streams by type."
+    ]
+  },
+  "iteration_3": {
+    "trigger": "Verdict FAIL at 07ac9d3ba9d98d0210ec655e985fa2154e4b2c22: P1-P3 shared one context and agent A re-read P1/P2 output after writing P3",
+    "start_sha": "07ac9d3ba9d98d0210ec655e985fa2154e4b2c22",
+    "cap": "R2: Justin approved max 5 agents, 7:22 PM ET Oct 12 2026, in the engineer chat",
+    "agents": {
+      "count_this_iteration": 4,
+      "builder": "bc-bcb266db-3b99-5d88-bc23-59cfcb7360d9",
+      "new_persona_agents": 3,
+      "session_total_started": "11 (builder + 5 persona subagents in iteration 1, 2 in iteration 2, 3 in iteration 3)"
+    },
+    "agents_by_persona": {
+      "P1": {"agent": "bc-84e02260-2d55-531d-b96f-f130e648edc8", "source": "iteration 2, kept unchanged; first persona of agent A, judged in a clean context"},
+      "P2": {"agent": "bc-efe49d9a-3dc1-5d18-86a4-8c87afe75b9b", "source": "iteration 3, new agent used for P2 only"},
+      "P3": {"agent": "bc-016d3067-e27e-541a-9021-c451302db086", "source": "iteration 3, new agent used for P3 only"},
+      "P4": {"agent": "bc-d61297a3-6736-5519-9c44-484dd5a77807", "source": "iteration 2, kept unchanged; first persona of agent B, judged in a clean context"},
+      "P5": {"agent": "bc-bb496e35-e02f-55b2-a6a3-2bd4a7e77033", "source": "iteration 3, new agent used for P5 only"}
+    },
+    "isolation": "each iteration-3 agent could open only /tmp/u2b3p/<P>/ (builder-copy section, order.txt, byte-identical copies of its 9 streams) and write only /tmp/u2b3p/out3/<P>.jsonl; iteration-2 outputs were moved out of /tmp/u2b3p before launch; no agent read another persona's output; the builder merged",
+    "merge": "P1 and P4 lines copied byte-for-byte from judgments.jsonl b9518a24 (216 lines, verified identical); P2, P3, P5 lines from the iteration-3 agents; streams in stream_order.txt order, cards in file order",
+    "outputs": {
+      "judgments": "audit/data/U2b.3/blind/judgments.jsonl:9e905add3517e5cb33f77c3fafc211893b953ff67ba16ffc22d326d9dd455e71",
+      "superseded_judgments": "audit/data/U2b.3/blind/judgments.jsonl:b9518a24311b00b370d61e6278d4a19827ae644e9778a149d4dcbb3666e550fd (in git at e7d0375)",
+      "ci_output": "audit/data/U2b.3/blind/ci_output.txt:a87cda7e4fbf1fb0afe5fef9e734ce3b72ab11107eb85cd0ba61087261988fbd"
+    },
+    "test_cmd": "python3 -m pytest -q audit/data/U2b.3/blind/test_check_blind.py audit/data/U2b.3/test_validate_citations.py && python3 audit/data/U2b.3/blind/check_blind.py --streams <extracted u2b3-blind dir> --refresh",
+    "must_pass_evidence": {
+      "blind_check_offline": "judgments=540 errors=0 verdict=PASS",
+      "blind_check_live_refresh": "judgments=540 errors=0 verdict=PASS; registry unchanged by refresh",
+      "tests": "15 passed from repo root and audit/data/U2b.3/blind",
+      "locked_validator_on_iteration_1": "judgments=150 errors=0 verdict=PASS"
+    },
+    "metrics": {
+      "judgments": 540,
+      "saves": 15,
+      "saves_by_persona": {"P1": 3, "P2": 3, "P3": 0, "P4": 9, "P5": 0},
+      "saved_ids": {"2203.13474": 9, "2412.16720": 3, "2412.19437": 3},
+      "changed_vs_iteration_2": "P5 saves 9 -> 0 (2112.10752 Latent Diffusion now skipped in all 9 streams); P2 and P3 save counts unchanged (3 and 0)"
+    },
+    "failures": [],
+    "findings": [
+      "All three new agents report the stream persona_text adds a 'Skips ...' sentence absent from the builder copy, and that they did not adopt it.",
+      "Re-run P5 in a fresh context skipped 2112.10752 in all 9 streams, citing that diffusion papers are not about learned features; the iteration-2 P5, which followed P4 in the same context, had saved it in all 9."
+    ],
+    "limitations": [
+      "Isolation is by instruction and file layout, not a sandbox. P3's agent reports one accidental read of /dev/null, which holds no data.",
+      "The builder read main receipts.log lines 127-144, which describe the canary design. No persona agent saw them."
+    ]
+  }
+}
