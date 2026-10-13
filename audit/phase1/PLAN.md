@@ -203,3 +203,71 @@ Roles and caps
 - At most 5 agents in total, personas included. Personas may run sequentially in separate sessions.
 - Model: Opus 5.5, 1 dispatch.
 - Budget: 90 agent-minutes, PROPOSED until Justin approves. The kill rule counts 3 iterations meanwhile.
+
+## v1.22 (2026-10-13 11:05 AM ET): U7 judged steering rounds (Justin 11:04 AM, via Grok Bot)
+This amends U7 only. The U7 scope, held-out NDCG bar, toy case and determinism rules from v1.21 all stand.
+
+Steering
+- In each round, every persona steers actively. Its likes, saves and dislikes follow its stated (visible) taste.
+
+Judge
+- The judge is a separate agent. It is not the builder and not a persona, and it gets no builder context.
+- Before round 1, Verdict seals a taste rubric for each persona (sha256 into receipts).
+- The judge marks every served card RIGHT or WRONG against the sealed rubric, with a one-line reason and a failure-type tag.
+- The judge log is sha256'd for each round.
+
+Report
+- Per round and per persona: the right rate, WRONG cases grouped by failure type, and the trend from round 1 to the last round.
+
+Keep rule
+- A new ranking rule is kept only if both of these hold:
+  - (i) the judged right rate, last round minus round 1, pooled over (persona, seed) units, has a one-sided 95% paired-bootstrap lower bound (seeded, 10k resamples) above 0
+  - (ii) the v1.21 held-out NDCG bars pass
+
+Builder inputs
+- Builders get only the WRONG failure-type categories, with counts, from visible rounds.
+- They never get the sealed seeds, the rubric text or the judge reasons.
+- If a builder input contains rubric or seed text, the run is VOID.
+
+Judge toy case
+- 3 units, with round 1 at 2/8 right and the last round at 6/8 right: d = +0.5, +0.5, +0.5, the lower bound is above 0, so KEEP.
+- If the last round is also 2/8, d = 0, the lower bound is not above 0, so REJECT.
+- If a builder prompt quotes a rubric line, the run is VOID.
+- Verdict self-tests this toy before the real run.
+
+Caps
+- At most 5 concurrent agents: 1 builder, 1 judge, and personas run sequentially, up to 3 at once.
+- Budget: 90 agent-minutes, still PROPOSED. Only Justin's words approve a budget, and his urgency doesn't count as approval. The kill rule counts 3 iterations meanwhile, and this does not block the start.
+
+## v1.22a (2026-10-13 11:05 AM ET): U7 judge clarification (Justin 11:05 AM, via Grok Bot)
+This replaces the v1.22 "Steering", "Judge" and "Builder inputs" sections. The rest of v1.22 stands.
+
+Swiping
+- Personas swipe naturally, on whatever they want.
+- Each persona's prompt is sha256-locked before round 1 and is not changed between rounds.
+
+Hits and failures
+- These come from the swipes and are deterministic, with no rubric:
+  - like or save = HIT
+  - dislike, skip or not saved = FAILURE
+- Right rate = hits / 8 for each round.
+
+Judge
+- The judge is an independent agent (not the builder, not a persona).
+- It writes one reason per FAILURE and groups failures by pattern.
+- The judge log is sha256'd for each round.
+
+Keep rule
+- (i) the right-rate lower bound is above 0 (as in v1.22), and (ii) the sealed hold-out NDCG bars pass.
+
+Builder inputs
+- Builders may see visible swipes and the judge's failure patterns. They never see sealed seeds or hold-out items.
+
+Anti-gaming check
+- If any persona's prompt hash changes between rounds, the run is VOID.
+- If a persona marks every card a HIT in every round, it is flagged and Verdict reviews it.
+
+Toy case
+- 3 units, with round 1 at 2/8 hits and the last round at 6/8: d = +0.5 each, the lower bound is above 0, so KEEP.
+- If the last round is also 2/8: d = 0, so REJECT.
+- If the persona prompt hash changes in round 2, the run is VOID.
