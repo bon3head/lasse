@@ -3,12 +3,13 @@
 audit/receipts.log plus git facts (tree + commits fetched read-only via the GitHub connector). Follows
 v2-b2/tools/gen_b2_handoff.py: receipts are verbatim lines selected by number; every file fact is checked against
 main's git blob sha. audit/tools/gen_handoff.py is outbound-only, so it is not used. Output is canonical JSON:
-json.dumps(sort_keys=True, separators=(",",":"), ensure_ascii=False).encode(). Usage: gen_wave3_handoff.py <GEN_AT>"""
+json.dumps(sort_keys=True, separators=(",",":"), ensure_ascii=False).encode(). Usage: gen_wave3_handoff.py <GEN_AT> [UNIT,...]"""
 import hashlib, json, os, re, sys
 S = os.environ.get('WAVE3_INPUTS', '/workspace/v2-wave3-src'); OUT = '/workspace/v2-wave3'
 BLIND_FILE = os.environ.get('WAVE3_BLIND', '/workspace/v2-b2-src2/blind_patterns.txt')  # pattern list kept outside the output folder
-if len(sys.argv) != 2 or not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', sys.argv[1]): sys.exit('usage: gen_wave3_handoff.py YYYY-MM-DDTHH:MM:SSZ')
+if len(sys.argv) not in (2, 3) or not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', sys.argv[1]): sys.exit('usage: gen_wave3_handoff.py YYYY-MM-DDTHH:MM:SSZ')
 GEN_AT = sys.argv[1]
+ONLY = sys.argv[2].split(',') if len(sys.argv) == 3 else None  # write only these units (others keep their earlier generated_at)
 rd = lambda f: open(os.path.join(S, f), 'rb').read()
 sha = lambda b: hashlib.sha256(b).hexdigest()
 blob = lambda b: hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
@@ -36,7 +37,7 @@ LOCAL = {'spec/SPEC_V2.md': 'SPEC_V2.md', 'audit/phase1/U0_GATE_RULINGS.md': 'U0
          IMPL + 'backend/store/store.py': 'store.py', IMPL + 'backend/store/flags.py': 'flags.py', IMPL + 'backend/api_v2.py': 'api_v2.py',
          IMPL + 'license_gate/license_gate.py': 'license_gate.py', IMPL + 'poller/links.py': 'links.py',
          'spec/schemas/handoff_package.schema.json': 'handoff_package.schema.json', 'spec/schemas/paper.schema.json': 'paper.schema.json',
-         'spec/schemas/repo.schema.json': 'repo.schema.json'}
+         'spec/schemas/repo.schema.json': 'repo.schema.json', 'spec/briefs/C1.md': 'C1.md'}
 def files(paths):
     d = {}
     for p in paths:
@@ -80,15 +81,20 @@ UNITS = {
                     'spec/schemas/repo.schema.json', 'audit/data/V0/sources.json', 'audit/data/U7r3/pool.json',
                     'audit/phase1/PLAN_V2_AMENDMENT_1.md', 'audit/phase1/PLAN_V2_AMENDMENT_2.md', 'audit/phase1/PLAN_V2_AMENDMENT_3.md'],
             rulings_quoted={'audit/phase1/U0_GATE_RULINGS.md': [2, 4], 'audit/phase1/U0_GATE_RULINGS_2.md': [2, 3], 'audit/phase1/U0_GATE_RULINGS_3.md': [1, 2, 3]}),
- 'C4': dict(slot='3 of 5 (B2 PR #30 holds 1; D1 holds 2)', branch='cursor/v2-c4-paper-detail', deps=['A2b', 'A1'],
+ 'C4': dict(slot='3 of 5 (B2 PR #30 holds 1; D1 holds 2)', branch='cursor/v2-c4-paper-detail', deps=['A2b'],
+            gate={'verdict': 'GATE-REVISE on C4 prompt 7aac6a17 (Plan Auditor, 2026-10-25 17:04 ET)',
+                  'granted': {'b': 'ui_v2 is the C4 flag', 'c': 'C4 depends on A2b only; an untargeted #/handoff link is fine'},
+                  'write_list_additions': ['impl/swipe-ui/src/detail/harness.html', 'audit/data/C4/capture.mjs'],
+                  'router_contract': {'path': 'spec/briefs/C1.md', 'lines': [5, 12]}},
             extra=[235, 239, 243, 248, 285], other='D1',
             inputs=[IMPL + 'backend/store/store.py', IMPL + 'backend/store/flags.py', IMPL + 'backend/api_v2.py',
                     IMPL + 'license_gate/license_gate.py', 'spec/schemas/repo.schema.json', 'spec/schemas/paper.schema.json',
-                    'audit/phase1/PLAN_V2_AMENDMENT_2.md', 'audit/phase1/PLAN_V2_AMENDMENT_3.md'],
+                    'audit/phase1/PLAN_V2_AMENDMENT_2.md', 'audit/phase1/PLAN_V2_AMENDMENT_3.md', 'spec/briefs/C1.md'],
             rulings_quoted={'audit/phase1/U0_GATE_RULINGS.md': [5], 'audit/phase1/U0_GATE_RULINGS_2.md': [2], 'audit/phase1/U0_GATE_RULINGS_3.md': [1, 2, 3]}),
 }
 pend = L(299).split('open (not FAILs): ', 1)[1].split(' | ')[0]
 for U, u in UNITS.items():
+    if ONLY and U not in ONLY: continue
     bp = 'spec/briefs/%s.md' % U; b = rd(U + '.md'); need(blob(b) == tm[bp], 'brief blob ' + U)
     nums = sorted(set(COMMON + A2B + B2L + u['extra'])); recs = [L(n) for n in nums]
     for n, r in zip(nums, recs): need(not BLIND.search(r), 'blind pattern in receipt line %d' % n)
@@ -115,6 +121,7 @@ for U, u in UNITS.items():
         'a1_files_on_main': {p: tm[p] for p in A1}, 'inputs_on_main': files(sorted(u['inputs'])),
         'off_limits_parallel': {'B2 (PR #30, slot 1)': B2_FILES, u['other']: FILES[u['other']]},
         'open_findings': of, 'generator': 'tools/gen_wave3_handoff.py',
+        **({'gate_revise': u['gate']} if 'gate' in u else {}),
     }
     out = json.dumps(pkt, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
     need(not BLIND.search(out.decode()), 'blind pattern in packet ' + U)

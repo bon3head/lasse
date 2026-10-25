@@ -102,15 +102,28 @@ D1_EXTRA = """## Interfaces on main at 375c27fd
 Your brief's bar 5 runs on 3 papers that Research Arbiter picks and sends you at LAUNCH in a VERIFIED message. This prompt names none of them on purpose. Don't pick papers yourself and don't read any file to find candidates. Build and self-test on the fixtures you write under `impl/handoff/tests/fixtures/d1/`. If you reach the acceptance step and have no VERIFIED pick, post STALL and stop.
 """.format(hb=SCH['handoff_package'][0][:8], hs=SCH['handoff_package'][1], ps=SCH['paper'][1], rs=SCH['repo'][1], flags=FLAGS, render=RENDER_SIG)
 
+C1B = rd('C1.md'); assert blob(C1B) == tm['spec/briefs/C1.md'] == '6c421148e14eeda9fb1bf9480b8a7f2061445738'
+C1L = C1B.decode().split('\n'); assert C1L[4].startswith('- **Router contract') and 'mount(rootEl, ctx)' in C1L[4]
+assert C1L[11] == '  | `#/detail/<id>` | `./detail/index.js` | C4 |'
 C4_EXTRA = """## Interfaces on main at 375c27fd
 
 - Routes: `impl/backend/api_v2.py` already lists `"api_detail"` in `MODULES`. `_load_routes` imports `impl.backend.api_detail` and reads `ROUTES`, a sequence of `(method, path_regex, handler)` tuples; each handler gets one `req` dict (`method`, `path`, `match`, `query`, `body`, `store`, `loaded_modules`) and returns `(status, payload)`. Because an ImportError is skipped silently, test `import impl.backend.api_detail` directly as well as through the registry. Don't edit api_v2.py.
 - Error and empty screens: with `LASSE_QA=1`, api_v2 serves `?_fault=500` (500) and `?_fault=empty` (an empty in-memory Store). Use them for the error and empty shots.
-- Flag: your brief says new behavior sits behind a default-off flag but names none. `FLAG_NAMES` in `impl/backend/store/flags.py` is {flags}, and `enabled()` raises ValueError on any other name, so you can't add one. Use `ui_v2`, and name it in RESULT.
+- Flag: your brief says new behavior sits behind a default-off flag but names none. `FLAG_NAMES` in `impl/backend/store/flags.py` is {flags}, and `enabled()` raises ValueError on any other name, so you can't add one. Plan Auditor granted (b) at GATE-REVISE: use `ui_v2`, and name it in RESULT.
 - License gate: `resolve_state`, `get_license_chip`, `render_clean_room_notice`, `summarize_for_card` from `impl/license_gate`. Repo schema `spec/schemas/repo.schema.json` sha256 {rs}; Paper schema sha256 {ps}.
-- Router: C1's router is not on main. Don't edit `impl/swipe-ui/src/app.js`, `impl/swipe-ui/src/index.js` or any other existing `impl/swipe-ui/src/` file. Put the screen in `impl/swipe-ui/src/detail/index.js` (C1 will import it for `#/detail/<id>`) and test it directly. Render "Generate handoff" as a link to `#/handoff/<paper_id>`; nothing serves that route yet.
+- Router: C1's router is not on main. Don't edit `impl/swipe-ui/src/app.js`, `impl/swipe-ui/src/index.js` or any other existing `impl/swipe-ui/src/` file. Put the screen in `impl/swipe-ui/src/detail/index.js` (C1 will import it for `#/detail/<id>`) and test it directly. Render "Generate handoff" as a link to `#/handoff/<paper_id>`; nothing serves that route yet. Plan Auditor granted (c) at GATE-REVISE: C4 depends on A2b only, and an untargeted `#/handoff` link is fine.
+- Router contract: `spec/briefs/C1.md` (git blob {c1b}, sha256 {c1s}) line 5 and its `#/detail/<id>` row (line 12), verbatim:
+
+  ```text
+{c1l5}
+{c1l12}
+  ```
+
+  detail/index.js must export mount(rootEl, ctx) with ctx = {{api2, userId, navigate(hash), flags}}; a test imports it and calls mount on a stub root.
+- Capture with a standalone page and script inside your write list: swipe-ui/src/detail/harness.html (mounts detail/index.js with api2 pointing at api_v2 under LASSE_QA=1) and audit/data/C4/capture.mjs (headless Chrome over CDP, the same pattern as qa/u5-baseline-capture.mjs, read-only). Write manifest entries in C1's documented shape {{screen: "detail", state, viewport, file, sha256}}. Don't write anything under qa/.
+- Write list: Plan Auditor's GATE-REVISE adds `impl/swipe-ui/src/detail/harness.html` and `audit/data/C4/capture.mjs` to your write list. They sit inside `impl/swipe-ui/src/detail/*` and `audit/data/C4/`, which D1 already treats as off-limits.
 - Screens: RULINGS item 5 (quoted above) lets Verdict use the frozen U5 baseline shots as Phase C "before" references. Don't edit anything under `audit/data/U5/`.
-""".format(flags=FLAGS, rs=SCH['repo'][1], ps=SCH['paper'][1])
+""".format(flags=FLAGS, rs=SCH['repo'][1], ps=SCH['paper'][1], c1b=blob(C1B), c1s=sha(C1B), c1l5=C1L[4], c1l12=C1L[11])
 
 UNITS = [
  dict(unit='D1', slot=2, branch='cursor/v2-d1-handoff-package', files=D1_FILES, deps='A1, A2b, V0',
@@ -129,6 +142,7 @@ UNITS = [
       extra=C4_EXTRA),
 ]
 BY = {u['unit']: u for u in UNITS}
+assert 'impl/swipe-ui/src/detail/*' in C4_FILES and 'audit/data/C4/' in C4_FILES
 assert len(UNITS) <= 4 and [u['slot'] for u in UNITS] == list(range(2, 2 + len(UNITS)))
 allf = [f for u in UNITS for f in u['files']] + B2_FILES
 assert len(allf) == len(set(allf))

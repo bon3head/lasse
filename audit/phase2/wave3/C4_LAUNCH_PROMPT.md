@@ -61,9 +61,19 @@ Don't edit A1's files (`impl/backend/store/__init__.py`, `impl/backend/store/sto
 
 - Routes: `impl/backend/api_v2.py` already lists `"api_detail"` in `MODULES`. `_load_routes` imports `impl.backend.api_detail` and reads `ROUTES`, a sequence of `(method, path_regex, handler)` tuples; each handler gets one `req` dict (`method`, `path`, `match`, `query`, `body`, `store`, `loaded_modules`) and returns `(status, payload)`. Because an ImportError is skipped silently, test `import impl.backend.api_detail` directly as well as through the registry. Don't edit api_v2.py.
 - Error and empty screens: with `LASSE_QA=1`, api_v2 serves `?_fault=500` (500) and `?_fault=empty` (an empty in-memory Store). Use them for the error and empty shots.
-- Flag: your brief says new behavior sits behind a default-off flag but names none. `FLAG_NAMES` in `impl/backend/store/flags.py` is ("ingest_v2", "rec_v3", "rec_v3_outcome", "ui_v2", "handoff"), and `enabled()` raises ValueError on any other name, so you can't add one. Use `ui_v2`, and name it in RESULT.
+- Flag: your brief says new behavior sits behind a default-off flag but names none. `FLAG_NAMES` in `impl/backend/store/flags.py` is ("ingest_v2", "rec_v3", "rec_v3_outcome", "ui_v2", "handoff"), and `enabled()` raises ValueError on any other name, so you can't add one. Plan Auditor granted (b) at GATE-REVISE: use `ui_v2`, and name it in RESULT.
 - License gate: `resolve_state`, `get_license_chip`, `render_clean_room_notice`, `summarize_for_card` from `impl/license_gate`. Repo schema `spec/schemas/repo.schema.json` sha256 676ab3184d6bb870fcbbadd1525d0f0480ce0722bbbd3f52591d9f2769469186; Paper schema sha256 6f71b04809937b2f7ae7df9d0a29257898da8369c2a22be9f7ee0971e7ad02e0.
-- Router: C1's router is not on main. Don't edit `impl/swipe-ui/src/app.js`, `impl/swipe-ui/src/index.js` or any other existing `impl/swipe-ui/src/` file. Put the screen in `impl/swipe-ui/src/detail/index.js` (C1 will import it for `#/detail/<id>`) and test it directly. Render "Generate handoff" as a link to `#/handoff/<paper_id>`; nothing serves that route yet.
+- Router: C1's router is not on main. Don't edit `impl/swipe-ui/src/app.js`, `impl/swipe-ui/src/index.js` or any other existing `impl/swipe-ui/src/` file. Put the screen in `impl/swipe-ui/src/detail/index.js` (C1 will import it for `#/detail/<id>`) and test it directly. Render "Generate handoff" as a link to `#/handoff/<paper_id>`; nothing serves that route yet. Plan Auditor granted (c) at GATE-REVISE: C4 depends on A2b only, and an untargeted `#/handoff` link is fine.
+- Router contract: `spec/briefs/C1.md` (git blob 6c421148e14eeda9fb1bf9480b8a7f2061445738, sha256 ea70ceaeda687a74f6d297cf509629398dce156120d9ea0443666e390013a7a9) line 5 and its `#/detail/<id>` row (line 12), verbatim:
+
+  ```text
+- **Router contract (other units rely on it):** `app.js` fetches `GET /api/v2/flags` from `?api2=` (default `http://127.0.0.1:8001`). If `ui_v2` is false the v1 app runs unchanged. If true, hash routes lazy-import a module that exports `mount(rootEl, ctx)`, where `ctx = {api2, userId, navigate(hash), flags}`:
+  | `#/detail/<id>` | `./detail/index.js` | C4 |
+  ```
+
+  detail/index.js must export mount(rootEl, ctx) with ctx = {api2, userId, navigate(hash), flags}; a test imports it and calls mount on a stub root.
+- Capture with a standalone page and script inside your write list: swipe-ui/src/detail/harness.html (mounts detail/index.js with api2 pointing at api_v2 under LASSE_QA=1) and audit/data/C4/capture.mjs (headless Chrome over CDP, the same pattern as qa/u5-baseline-capture.mjs, read-only). Write manifest entries in C1's documented shape {screen: "detail", state, viewport, file, sha256}. Don't write anything under qa/.
+- Write list: Plan Auditor's GATE-REVISE adds `impl/swipe-ui/src/detail/harness.html` and `audit/data/C4/capture.mjs` to your write list. They sit inside `impl/swipe-ui/src/detail/*` and `audit/data/C4/`, which D1 already treats as off-limits.
 - Screens: RULINGS item 5 (quoted above) lets Verdict use the frozen U5 baseline shots as Phase C "before" references. Don't edit anything under `audit/data/U5/`.
 
 ## Open carry-forwards that are not yours
