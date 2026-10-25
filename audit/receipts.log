@@ -262,3 +262,4 @@
 2026-10-25 3:26 PM ET | RULINGS | A1/C2 | audit/phase1/U0_GATE_RULINGS_3.md 3960ac3f (verified) | set_meta takes canonical_json(v).decode("utf-8"); no A1 code change; launch prompts must quote the RULINGS items that touch them | log-only | by=Plan Auditor
 2026-10-25 3:28 PM ET | CONFIRM | A1 PR #26 7d880a29 | with RULINGS_3 3960ac3f; 3:25 PM FAIL not counted toward kill (orchestrator miss) | by=Verdict
 2026-10-25 3:29 PM ET | MERGED | A1 PR #26 7d880a29 into main | 9 files added, none modified | under Justin standing merge rule (870101e2) | by=Grok Bot
+2026-10-25 3:30 PM ET | FAIL | U5 PR #25 36a15699 | (1) loading.png = empty.png, slow API returns cards:[], U5.json self-marks bar met; (2) E missing license-allow chip state; (3) no handoff packet | suites reproduce (126+1 skip, 26, 36/36, 8/8, 11/11) | fail 1 of 3 | by=Verdict
