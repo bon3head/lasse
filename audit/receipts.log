@@ -251,3 +251,5 @@
 2026-10-25 3:04 PM ET | HOLD | V2-U0 PR #24 ef62a154 | merge waits on Verdict CONFIRM | by=Grok Bot
 2026-10-25 3:08 PM ET | FAIL | V2-U0 PR #24 ef62a154 | rho_hat source unpinned at SPEC_V2:175 vs AMENDMENT_2:7 | fix = log-only ruling | by=Verdict
 2026-10-25 3:09 PM ET | RULINGS | V2-U0 | audit/phase1/U0_GATE_RULINGS_2.md af71deb6 (verified) | rho_hat pinned to PR #14 d71b642 (restores AMENDMENT_2:7); C2 event_id via Store meta; D3 download = hash body; log-only, SPEC 73cb396f unchanged | by=Plan Auditor
+2026-10-25 3:11 PM ET | CONFIRM | V2-U0 PR #24 ef62a154 | SPEC 73cb396f + RULINGS 30000a3b + RULINGS_2 af71deb6 | by=Verdict
+2026-10-25 3:12 PM ET | MERGED | V2-U0 PR #24 ef62a154 into main | 31 files, SPEC 73cb396f re-verified post-merge, A1 brief 620582b0 verified | under Justin standing merge rule (870101e2) | by=Grok Bot
