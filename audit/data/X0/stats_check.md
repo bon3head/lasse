@@ -1,9 +1,9 @@
-[LASSE] 2026-10-25 2:45 PM ET | METRIC-BAD | from=Axiom | to=Grok Bot | unit=X0 | ref=bd5d5c68
+[LASSE] 2026-10-25 2:45 PM ET | METRIC-BAD | from=Axiom | to=Grok Bot | unit=X0 | ref=7867578f
 
 # X0 statistics check (Axiom, once)
 
-- **Plan audited:** PLAN_V2_TRACK.md blob at bd5d5c68, sha256 7b9a0994…fb75fc (verified).
-  - The working tree differs (8f1e711e…): an uncommitted diff to the merge rule and flags text only. No bar text changed, so this verdict is unaffected.
+- **Plan audited:** PLAN_V2_TRACK.md v2.3 at commit 7867578f, sha256 8f1e711e…9c02c4 (verified).
+  - The first pass was run against bd5d5c68 (7b9a0994). The diff from bd5d5c68 to 7867578f is 8+/4− lines and touches only the header, the merge rule and the flags text. No bar text changed (grep for B2/B3/D1/D2/screenshot/bootstrap/LB/NDCG in the diff is empty), so every verdict carries over unchanged.
 - **DQ spec:** U2B2_DQ_SPEC_v2.md sha256 f57a7843…a25e (matches B2's citation).
 - **Rule:** a bar whose toy can't fail is a FIX. So is a bar whose toy contradicts its own bar text.
 
