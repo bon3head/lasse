@@ -1,0 +1,515 @@
+{
+  "meta": {
+    "requested_by": "Plan Auditor",
+    "gate": "PLAN_V2_TRACK.md e7daaeb3 + v2.1 2513867b",
+    "rule": "v1.13b one pass <=20 min",
+    "produced_by": "Research Arbiter",
+    "checked_at_et": "2:31 PM ET Oct 25, 2026"
+  },
+  "items": [
+    {
+      "id": 1,
+      "name": "SPECTER2 (allenai)",
+      "claims": [
+        {
+          "claim": "License",
+          "verdict": "VERIFIED",
+          "value": "Apache-2.0 (HF card metadata of specter2_base; card text of specter2 adapter; GitHub repo LICENSE.md)",
+          "quote": "license: apache-2.0",
+          "url": "https://huggingface.co/allenai/specter2_base",
+          "spdx": "Apache-2.0",
+          "spdx_source": "https://github.com/allenai/SPECTER2/blob/main/LICENSE.md"
+        },
+        {
+          "claim": "allenai/specter2 (adapter) card states license",
+          "verdict": "VERIFIED",
+          "value": "Apache 2.0 in card body (no license key in YAML metadata of the adapter card)",
+          "quote": "- **License:** Apache 2.0",
+          "url": "https://huggingface.co/allenai/specter2",
+          "spdx": "Apache-2.0",
+          "spdx_source": null
+        },
+        {
+          "claim": "CPU inference speed for ~400 abstracts stated by a primary source",
+          "verdict": "UNVERIFIED",
+          "value": "No card/repo statement of CPU speed found. Repo README only mentions an install option '# or uv sync --extra cpu'.",
+          "quote": null,
+          "url": "https://github.com/allenai/SPECTER2",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Size basis",
+          "verdict": "VERIFIED",
+          "value": "BERT-base config: 12 layers, hidden 768, 12 heads, vocab 31090; finetuned from SciBERT. Parameter count 110.8M MEASURED_ON_BOX (not a source claim).",
+          "quote": "- **Model type:** bert-base-uncased + adapters ... - **Finetuned from model:** [allenai/scibert]",
+          "url": "https://huggingface.co/allenai/specter2_base/raw/main/config.json",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "CPU timing (MEASURED_ON_BOX, not a source claim)",
+          "verdict": "VERIFIED",
+          "value": "400 docs in 24.0 s (MEASURED_ON_BOX: 8 vCPU 'Intel(R) Xeon(R) Processor', 15 GB RAM, torch CPU wheel, batch 16, 400 synthetic title+abstract docs (~233 tokens each), max_length=512). Caveat: adapters lib printed 'There are adapters available but none are activated for the forward pass', so this timing is effectively the specter2_base encoder; adapter overhead is small but not measured.",
+          "quote": null,
+          "url": null,
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Input format",
+          "verdict": "VERIFIED",
+          "value": "title + tokenizer.sep_token + abstract; padding=True, truncation=True, return_token_type_ids=False, max_length=512; load base allenai/specter2_base via adapters.AutoAdapterModel then load_adapter('allenai/specter2' [proximity], source='hf'); other adapters: allenai/specter2_adhoc_query, specter2_classification, specter2_regression; take [CLS] (last_hidden_state[:,0,:])",
+          "quote": "text_batch = [d['title'] + tokenizer.sep_token + (d.get('abstract') or '') for d in papers]",
+          "url": "https://huggingface.co/allenai/specter2",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Adapters required for best performance",
+          "verdict": "VERIFIED",
+          "value": "Card: load associated adapter with base model",
+          "quote": "To get the best performance on a downstream task type please load the associated adapter () with the base model as in the example below.",
+          "url": "https://huggingface.co/allenai/specter2",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Naming premise: allenai/specter2 is the base model",
+          "verdict": "FALSE",
+          "value": "Since Aug 2023 allenai/specter2 is the proximity adapter; base is allenai/specter2_base",
+          "quote": "|allenai/specter2_proximity|[allenai/specter2](https://huggingface.co/allenai/specter2)|",
+          "url": "https://huggingface.co/allenai/specter2",
+          "spdx": null,
+          "spdx_source": null
+        }
+      ],
+      "notes": "Requires `adapters` library (pip install -U adapters). Adhoc_query adapter is for short queries; candidates encoded with proximity adapter."
+    },
+    {
+      "id": 2,
+      "name": "SciNCL (malteos/scincl)",
+      "claims": [
+        {
+          "claim": "License",
+          "verdict": "VERIFIED",
+          "value": "MIT in HF card metadata and card/README License section; GitHub repo LICENSE detected as MIT",
+          "quote": "license: mit",
+          "url": "https://huggingface.co/malteos/scincl",
+          "spdx": "MIT",
+          "spdx_source": "https://github.com/malteos/scincl/blob/main/LICENSE"
+        },
+        {
+          "claim": "CPU inference speed stated by primary source",
+          "verdict": "UNVERIFIED",
+          "value": "No CPU speed statement found in HF card or repo README.",
+          "quote": null,
+          "url": "https://huggingface.co/malteos/scincl",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Size basis",
+          "verdict": "VERIFIED",
+          "value": "Initialized from scibert-scivocab-uncased; BERT-base config. 109.9M params MEASURED_ON_BOX.",
+          "quote": "Prior to the contrastive training, the model is initialized with weights from [scibert-scivocab-uncased]",
+          "url": "https://huggingface.co/malteos/scincl",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "CPU timing (MEASURED_ON_BOX, not a source claim)",
+          "verdict": "VERIFIED",
+          "value": "400 docs in 19.0 s (MEASURED_ON_BOX: 8 vCPU 'Intel(R) Xeon(R) Processor', 15 GB RAM, torch CPU wheel, batch 16, 400 synthetic title+abstract docs (~233 tokens each), max_length=512)",
+          "quote": null,
+          "url": null,
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Input format",
+          "verdict": "VERIFIED",
+          "value": "title + tokenizer.sep_token + abstract, truncation, max_length=512, [CLS] embedding; no adapters; also usable via SentenceTransformer('malteos/scincl') with 'title [SEP] abstract' strings",
+          "quote": "title_abs = [d['title'] + tokenizer.sep_token + (d.get('abstract') or '') for d in papers]",
+          "url": "https://huggingface.co/malteos/scincl",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Paper: Ostendorff et al. EMNLP 2022",
+          "verdict": "VERIFIED",
+          "value": "arXiv 2202.06671 per card (author list not checked on arXiv this pass)",
+          "quote": "Neighborhood Contrastive Learning for Scientific Document Representations with Citation Embeddings (EMNLP 2022 paper)",
+          "url": "https://arxiv.org/abs/2202.06671",
+          "spdx": null,
+          "spdx_source": null
+        }
+      ],
+      "notes": "Repo default branch reported by GitHub API as main (README fetched from master path via redirect)."
+    },
+    {
+      "id": 3,
+      "name": "NeurIPS/ICML ML Reproducibility Checklist",
+      "claims": [
+        {
+          "claim": "Premise: a single current 'NeurIPS/ICML ML Reproducibility Checklist'",
+          "verdict": "FALSE",
+          "value": "No such single current document. NeurIPS uses the 'NeurIPS Paper Checklist'; Pineau's ML Reproducibility Checklist is a separate older document (v2.0, Apr 7 2020); ICML 2026 author instructions/CFP show no checklist (encourage code instead).",
+          "quote": "The NeurIPS Paper Checklist is designed to encourage best practices for responsible machine learning research",
+          "url": "https://neurips.cc/public/guides/PaperChecklist",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "NeurIPS Paper Checklist headings (current page, year selector 2026)",
+          "verdict": "VERIFIED",
+          "value": "1 Claims; 2 Limitations; 3 Theory, Assumptions and Proofs; 4 Experimental Result Reproducibility; 5 Open Access to Data and Code; 6 Experimental Setting/ Details; 7 Experiment Statistical Significance; 8 Experiments Compute Resource; 9 Code Of Ethics; 10 Broader Impacts; 11 Safeguards; 12 Licenses; 13 Assets; 14 Crowdsourcing and Research with Human Subjects; 15 IRB Approvals; 16 Declaration of LLM usage",
+          "quote": "papers not including the checklist will be desk rejected",
+          "url": "https://neurips.cc/public/guides/PaperChecklist",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "NeurIPS checklist version/year",
+          "verdict": "UNVERIFIED",
+          "value": "Page shows no explicit version number; it references 'the blog post from 2021 introducing the checklist'. Numbering of items 1-2 inferred from order (Claims:, Limitations: precede 3.).",
+          "quote": null,
+          "url": "https://neurips.cc/public/guides/PaperChecklist",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Pineau ML Reproducibility Checklist",
+          "verdict": "VERIFIED",
+          "value": "v2.0, Apr. 7 2020. Sections: models and algorithms; theoretical claims; datasets; shared code (dependencies, training code, evaluation code, (pre-)trained models, README with results+commands); experimental results",
+          "quote": "The Machine Learning Reproducibility Checklist (v2.0, Apr.7 2020)",
+          "url": "https://www.cs.mcgill.ca/~jpineau/ReproducibilityChecklist.pdf",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "ICML has its own checklist",
+          "verdict": "UNVERIFIED",
+          "value": "Not found on ICML 2026 Author Instructions or CFP; ICML encourages code. Absence not proven.",
+          "quote": "Authors are encouraged to submit code to foster reproducibility.",
+          "url": "https://icml.cc/Conferences/2026/AuthorInstructions",
+          "spdx": null,
+          "spdx_source": null
+        }
+      ],
+      "notes": "Pineau PDF fetched via WebFetch (curl got no response). ICML 'no checklist' is an absence observation, not a source statement."
+    },
+    {
+      "id": 4,
+      "name": "Papers with Code ML Code Completeness Checklist",
+      "claims": [
+        {
+          "claim": "Five items",
+          "verdict": "VERIFIED",
+          "value": "1 Specification of dependencies; 2 Training code; 3 Evaluation code; 4 Pre-trained models; 5 README file including table of results accompanied by precise commands to run/produce those results",
+          "quote": "The ML Code Completeness Checklist consists of five items:",
+          "url": "https://github.com/paperswithcode/releasing-research-code",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Repo license",
+          "verdict": "VERIFIED",
+          "value": "MIT, Copyright (c) 2020 Papers with code",
+          "quote": "MIT License",
+          "url": "https://github.com/paperswithcode/releasing-research-code/blob/master/LICENSE",
+          "spdx": "MIT",
+          "spdx_source": "https://github.com/paperswithcode/releasing-research-code/blob/master/LICENSE"
+        },
+        {
+          "claim": "paperswithcode.com status",
+          "verdict": "VERIFIED",
+          "value": "Fetched 2:27 PM ET Oct 25, 2026: HTTP 302 -> https://huggingface.co/papers/trending (final 200, HF Trending Papers). Original PwC site is not served.",
+          "quote": "location: https://huggingface.co/papers/trending",
+          "url": "https://paperswithcode.com",
+          "spdx": null,
+          "spdx_source": null
+        }
+      ],
+      "notes": "README says it was recommended for NeurIPS 2021 code submissions."
+    },
+    {
+      "id": 5,
+      "name": "ACM Artifact Review and Badging (current)",
+      "claims": [
+        {
+          "claim": "Version and date",
+          "verdict": "VERIFIED",
+          "value": "Version 1.1, August 24, 2020",
+          "quote": "Artifact Review and Badging Version 1.1 - August 24, 2020",
+          "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Artifacts Evaluated – Functional v1.1",
+          "verdict": "VERIFIED",
+          "value": "definition",
+          "quote": "The artifacts associated with the research are found to be documented, consistent, complete, exercisable, and include appropriate evidence of verification and validation.",
+          "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Artifacts Evaluated – Reusable v1.1",
+          "verdict": "VERIFIED",
+          "value": "definition",
+          "quote": "The artifacts associated with the paper are of a quality that significantly exceeds minimal functionality.",
+          "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Artifacts Available v1.1",
+          "verdict": "VERIFIED",
+          "value": "definition",
+          "quote": "Author-created artifacts relevant to this paper have been placed on a publically accessible archival repository.",
+          "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Results Reproduced v1.1",
+          "verdict": "VERIFIED",
+          "value": "definition",
+          "quote": "The main results of the paper have been obtained in a subsequent study by a person or team other than the authors, using, in part, artifacts provided by the author.",
+          "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Results Replicated v1.1",
+          "verdict": "VERIFIED",
+          "value": "definition",
+          "quote": "The main results of the paper have been independently obtained in a subsequent study by a person or team other than the authors, without the use of author-supplied artifacts.",
+          "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+          "spdx": null,
+          "spdx_source": null
+        }
+      ],
+      "notes": "Three badge families: Artifacts Evaluated, Artifacts Available, Results Validated. Page 403s to curl; fetched via WebFetch."
+    },
+    {
+      "id": 6,
+      "name": "PaperBench (OpenAI, arXiv 2504.01848)",
+      "claims": [
+        {
+          "claim": "Hierarchical rubric tree",
+          "verdict": "VERIFIED",
+          "value": "tree of requirements; leaves pass/fail",
+          "quote": "A rubric is organized as a tree of requirements, with each leaf node specifying a single clear criterion to pass or fail",
+          "url": "https://arxiv.org/html/2504.01848",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Weighting/scoring",
+          "verdict": "VERIFIED",
+          "value": "manual sibling-relative weights; binary leaf scores; parent = weighted average; root = Replication Score",
+          "quote": "each node has been manually weighted for its importance relative to its siblings",
+          "url": "https://arxiv.org/html/2504.01848",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Leaf types",
+          "verdict": "VERIFIED",
+          "value": "Result Match, Execution, Code Development",
+          "quote": "Each leaf node has one of three possible requirement types",
+          "url": "https://arxiv.org/html/2504.01848",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Papers / nodes",
+          "verdict": "VERIFIED",
+          "value": "20 ICML 2024 Spotlight and Oral papers; 8,316 individually gradable tasks",
+          "quote": "In total, PaperBench contains 8,316 individually gradable tasks.",
+          "url": "https://arxiv.org/abs/2504.01848",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Judge",
+          "verdict": "VERIFIED",
+          "value": "LLM-based judge (SimpleJudge); best uses o3-mini-high, F1 0.83 on JudgeEval",
+          "quote": "Our best LLM-based judge, which uses o3-mini-high with custom scaffolding, achieves an F1 score of 0.83",
+          "url": "https://arxiv.org/html/2504.01848",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Repo location premise github.com/openai/preparedness",
+          "verdict": "FALSE",
+          "value": "openai/preparedness now redirects (GitHub API 'Moved Permanently') to openai/frontier-evals; paperbench folder at project/paperbench",
+          "quote": "Moved Permanently",
+          "url": "https://github.com/openai/frontier-evals",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Repo license",
+          "verdict": "VERIFIED",
+          "value": "MIT (GitHub license API on openai/frontier-evals, LICENSE.md)",
+          "quote": null,
+          "url": "https://github.com/openai/frontier-evals/blob/main/LICENSE.md",
+          "spdx": "MIT",
+          "spdx_source": "https://github.com/openai/frontier-evals/blob/main/LICENSE.md"
+        }
+      ],
+      "notes": "Paper (arXiv HTML) license line: 'License: CC BY 4.0'. Code-Dev variant grades only Code Development nodes."
+    },
+    {
+      "id": 7,
+      "name": "API terms and rate limits",
+      "claims": [
+        {
+          "claim": "arXiv API",
+          "verdict": "VERIFIED",
+          "value": "1 request / 3 s, single connection (legacy APIs incl. arXiv API)",
+          "quote": "make no more than one request every three seconds, and limit requests to a single connection at a time",
+          "url": "https://info.arxiv.org/help/api/tou.html",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Hugging Face Hub rate limits",
+          "verdict": "VERIFIED",
+          "value": "Per 5-minute fixed window (Sept '25 table): API/Resolvers/Pages = Anonymous (per IP) 500/3,000/100; Free 1,000/5,000/200; PRO 2,500/12,000/400",
+          "quote": "Anonymous user (per IP address) 500 * 3,000 * 100 * Free user 1,000 * 5,000 * 200 *",
+          "url": "https://huggingface.co/docs/hub/rate-limits",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Hugging Face Papers API specific limits",
+          "verdict": "UNVERIFIED",
+          "value": "No papers-specific limit found in this pass; papers endpoints presumably fall under 'Hub APIs' bucket but not confirmed.",
+          "quote": null,
+          "url": "https://huggingface.co/docs/hub/api",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Papers with Code API",
+          "verdict": "FALSE",
+          "value": "Service sunset; API endpoint redirects to HF Trending page (see item 8)",
+          "quote": null,
+          "url": "https://paperswithcode.com/api/v1/papers/",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "GitHub REST primary limits",
+          "verdict": "VERIFIED",
+          "value": "unauthenticated 60/h; authenticated 5,000/h; GHEC-owned apps 15,000/h",
+          "quote": "The primary rate limit for unauthenticated requests is 60 requests per hour.",
+          "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "GitHub search limits",
+          "verdict": "VERIFIED",
+          "value": "authenticated 30/min (code search 10/min, auth required); unauthenticated 10/min",
+          "quote": "For authenticated requests, you can make up to 30 requests per minute for all search endpoints except for the Search code endpoint.",
+          "url": "https://docs.github.com/en/rest/search/search",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "OpenAlex",
+          "verdict": "VERIFIED",
+          "value": "Keyless use allowed; free API key raises daily budget 10x and is required for cursor paging past first page; free account $1 a day budget; req/s: no key 10, free key or prepaid 30, annual plan 50; semantic search 1 req/s",
+          "quote": "Requests per second No API key 10 Free API key, or prepaid usage 30 Annual plan 50",
+          "url": "https://help.openalex.org/api/authentication/",
+          "spdx": null,
+          "spdx_source": null
+        }
+      ],
+      "notes": "docs.openalex.org rate-limit URL redirected to help.openalex.org/api/authentication/. Exact keyless dollar budget not captured (see 'Example costs' page) -> UNVERIFIED."
+    },
+    {
+      "id": 8,
+      "name": "Papers with Code live service/API",
+      "claims": [
+        {
+          "claim": "Premise: PwC is live with an API (Oct 25, 2026)",
+          "verdict": "FALSE",
+          "value": "https://paperswithcode.com -> 302 to https://huggingface.co/papers/trending; https://paperswithcode.com/api/v1/papers/ -> 302 to https://huggingface.co/papers/trending (final 200 HTML, not API)",
+          "quote": "location: https://huggingface.co/papers/trending",
+          "url": "https://paperswithcode.com/api/v1/papers/",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Official sunset announcement",
+          "verdict": "UNVERIFIED",
+          "value": "Only secondary: LinkedIn posts by HF staff (J. Chaumond, C. Fahlgren) and co-founder R. Taylor ~Jul 25 2025; GitHub issue paperswithcode/paperswithcode-data#116 with julien-c comments. No official HF/Meta blog fetched.",
+          "quote": "Papers with Code had a beautiful run over the years and was sunsetted yesterday.",
+          "url": "https://www.linkedin.com/posts/calebfahlgren_papers-with-code-had-a-beautiful-run-over-activity-7354486123395444736-p2OS",
+          "spdx": null,
+          "spdx_source": null
+        }
+      ],
+      "notes": "Redirect observed at 2:27 PM ET and 2:30 PM ET Oct 25, 2026."
+    },
+    {
+      "id": 9,
+      "name": "Prompt handoff deeplinks/CLI",
+      "claims": [
+        {
+          "claim": "Cursor deeplink",
+          "verdict": "VERIFIED",
+          "value": "cursor://anysphere.cursor-deeplink/prompt?text=... and web form https://cursor.com/link/prompt?text=...",
+          "quote": "cursor://anysphere.cursor-deeplink/prompt?text=Hello%20world https://cursor.com/link/prompt?text=Hello%20world",
+          "url": "https://cursor.com/docs/reference/deeplinks",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Cursor CLI",
+          "verdict": "VERIFIED",
+          "value": "binary documented as `agent`: interactive `agent \"prompt\"`; non-interactive `agent -p \"prompt\"`. `cursor-agent` name not checked this pass.",
+          "quote": "agent -p \"find and fix performance issues\" --model \"gpt-5\"",
+          "url": "https://cursor.com/docs/cli/overview",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "Claude Code CLI",
+          "verdict": "VERIFIED",
+          "value": "claude \"query\" (interactive with initial prompt); claude -p \"query\" (print/non-interactive)",
+          "quote": "claude -p \"query\" Query via SDK, then exit",
+          "url": "https://code.claude.com/docs/en/cli-reference",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "OpenAI Codex CLI exec",
+          "verdict": "VERIFIED",
+          "value": "codex exec \"prompt\"",
+          "quote": "codex exec \"summarize the repository structure and list the top 5 risky areas\"",
+          "url": "https://developers.openai.com/codex/noninteractive",
+          "spdx": null,
+          "spdx_source": null
+        },
+        {
+          "claim": "OpenAI Codex CLI interactive prompt",
+          "verdict": "VERIFIED",
+          "value": "codex [PROMPT]: optional positional PROMPT",
+          "quote": "Optional text instruction to start the session.",
+          "url": "https://developers.openai.com/codex/cli/reference",
+          "spdx": null,
+          "spdx_source": null
+        }
+      ],
+      "notes": "github.com/openai/codex docs/exec.md now only points to developers.openai.com/codex/noninteractive."
+    }
+  ]
+}
