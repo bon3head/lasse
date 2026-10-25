@@ -305,3 +305,8 @@ Toy case
 
 Budget and kill
 - Per v1.18, U2b.2 has 30 minutes and 3 iterations. This is a new run, so its counters start fresh. The killed run's counters are not reused.
+
+## v1.22c (2026-10-25 11:54 AM ET): U2b.5 sizing input corrected (Verdict validity flag, PR #14 head d71b642)
+- Lines 115 and 152: "U2b.2 sigma_d" is replaced by "U2b.2 sigma_h per U2B2_DQ_SPEC_v2 (cf865861)". Phase B waits on Verdict's CONFIRM of sigma_h and the INFORMATIVE/AT_CHANCE verdict.
+- If the result is AT_CHANCE, Phase B still proceeds on its size (the 355 floor will dominate). The finding goes to Justin and to U7 as evidence that main's recommender does not generalize to held-out taste.
+- No other bars change.
