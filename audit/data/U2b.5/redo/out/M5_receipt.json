@@ -1,7 +1,7 @@
 {
-  "agent_id": "bc-0c6a (cursor cloud agent, branch suffix 0c6a)",
+  "agent_id": "bc-190adf83-343e-5d4c-8720-a36329590c6a",
   "mindset": "M5",
-  "model": "Claude Sonnet 5.5",
+  "model": "claude-sonnet-5-5",
   "packet_sha256": "dbcbcd03f521296a715a976423704e4a7cea32bf4aac8936ae4b41405963348b",
   "output_sha256": "dcd6a9d33551bbbcbc439a1f553d8eeea31055c8ac21eb5012b00875a7d6bfbf",
   "line_count": 81,
