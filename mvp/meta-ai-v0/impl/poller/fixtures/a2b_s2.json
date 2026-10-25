@@ -1,0 +1,21 @@
+{
+  "_note": "Synthetic offline fixture for A2b tests; shapes follow the live GitHub, OpenAlex, HF and S2 responses. Not live data.",
+  "papers": {
+    "2501.00001": {
+      "citationCount": 21,
+      "externalIds": {},
+      "influentialCitationCount": 2,
+      "paperId": "s2-1",
+      "title": "t",
+      "url": "https://www.semanticscholar.org/paper/s2-1"
+    },
+    "2501.00002": {
+      "citationCount": 0,
+      "externalIds": {},
+      "influentialCitationCount": 0,
+      "paperId": "s2-2",
+      "title": "t",
+      "url": "https://www.semanticscholar.org/paper/s2-2"
+    }
+  }
+}

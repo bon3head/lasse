@@ -1,0 +1,14 @@
+{
+  "_note": "Synthetic offline fixture for A2b tests; shapes follow the live GitHub, OpenAlex, HF and S2 responses. Not live data.",
+  "papers": {
+    "2501.00002": {
+      "githubRepo": "https://github.com/acme/gpl-lib",
+      "id": "2501.00002",
+      "title": "Paper whose repo comes from HF"
+    },
+    "2501.00004": {
+      "id": "2501.00004",
+      "title": "Paper linking a renamed repo"
+    }
+  }
+}

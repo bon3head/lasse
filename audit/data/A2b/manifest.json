@@ -1,0 +1,54 @@
+{
+  "base_sha": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+  "brief": {
+    "path": "spec/briefs/A2b.md",
+    "sha256": "42b6ab6dea7ef5c10efac52c151285d1faaaafde222d1bc291bda23a3e9f2426"
+  },
+  "code_commit": "18bf5c3",
+  "files": {
+    "live_run.py": {
+      "bytes": 3365,
+      "hash_over": "raw file bytes",
+      "sha256": "eb0521c091edc63855ef65e29afb61ce34b602c244c3be55ad76414c1359309a"
+    },
+    "live_summary.json": {
+      "bytes": 285,
+      "hash_over": "raw file bytes",
+      "sha256": "cdf69984388e75185f3f12b7fd536ea57a2570bdd44e64ec2be3932a9ac8a7db"
+    },
+    "run_log_sample.jsonl": {
+      "bytes": 2797,
+      "hash_over": "raw file bytes",
+      "sha256": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772"
+    },
+    "store_after.json": {
+      "bytes": 5400,
+      "hash_over": "raw file bytes",
+      "sha256": "fc686cccbcd8decfb6025707ba04b5ed531dbc9540c0ba530c5646e43c5119fc"
+    }
+  },
+  "gaps": [
+    "Semantic Scholar keyless POST /graph/v1/paper/batch answered 429 from this box (a separate probe after the run also got 429). The live s2 log line shows requests=2 (one try plus one retry, both counted against the cap), stopped_by_budget=true, papers_new=0; the artifact has no S2 citation data. Not a fabricated or retried-until-green log.",
+    "The live run touched no renamed repo, so the 301 rename path is covered only by the offline test test_rename_redirect_stores_the_new_owner_name_and_remembers_it.",
+    "The one live Repo (openai/following-instructions-human-feedback) has license null, so it is block with no code actions; MIT/GPL/NOASSERTION cases are covered offline from a2b_github_repos.json fixtures only.",
+    "HF per-paper lookup GET https://huggingface.co/api/papers/{id} (field githubRepo) was observed live; it is not a V0-verified source. HF Papers limits are UNVERIFIED and run on the ASSUMPTION cap of 1 request per 3 s and 100 per run.",
+    "OpenAlex keyless daily budget is UNVERIFIED; run on the ASSUMPTION cap of 1 request per 1 s and 500 per run. Keyless S2 limits are UNVERIFIED; ASSUMPTION cap 1 request per 1 s and 100 per run.",
+    "arXiv comment text is not a Paper field (schema paper 6f71b048 has additionalProperties false), so run_a2b takes it through the optional comments mapping; the live run passes none, so only the abstract was scanned.",
+    "A GitHub rename's 301 hop is followed inside Https.open (the repo's one urlopen site) and is charged to GithubRateLimits.core but not counted against the per-run cap; the cap is clamped to half the hourly quota for that reason.",
+    "Candidates that return 404 are not remembered, so a dead link costs one GitHub request on every run. HF is re-asked every run for papers with no sources.hf.",
+    "A2a is not on main at 17a25fc6; the run log follows the A2a shape quoted in spec/briefs/A2a.md and appends to $LASSE_HOME/ingest_runs.jsonl, but it was not exercised together with A2a code.",
+    "Paper.ingest_sha256 is recomputed (canonical JSON without ingest_sha256 and embedding_ref) whenever A2b changes a Paper, so the A2a integrity rule still holds after A2b edits."
+  ],
+  "live_run": {
+    "command": "cd mvp/meta-ai-v0 && PYTHONPATH=. python3 ../../audit/data/A2b/live_run.py OUT_DIR",
+    "github_authenticated": false,
+    "kind": "live, flag ingest_v2 on, caps of 2 per source (hf, github, openalex, s2)",
+    "log_is_raw_bytes_of": "$LASSE_HOME/ingest_runs.jsonl written by run_a2b (4 lines, one per source)",
+    "python": "3.12.3",
+    "run_finished_at": "2026-10-25T19:44:46Z",
+    "run_id": "51dbfb0132014376ac3ca5931ce83e1c",
+    "run_started_at": "2026-10-25T19:44:35Z",
+    "seed": "one arXiv API request through ArxivPoller.fetch_ids for 2203.02155 and 1706.03762 builds two Paper records in a fresh temp store; the seed request is not an A2b source and is not in the run log"
+  },
+  "unit": "A2b"
+}

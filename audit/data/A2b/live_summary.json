@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "github": 0,
+    "hf": 0,
+    "openalex": 0,
+    "s2": 0
+  },
+  "invalid": [],
+  "log_path": "/tmp/a2b_live_qsrcpjij/home/ingest_runs.jsonl",
+  "notes": [],
+  "papers": 2,
+  "papers_updated": 2,
+  "repos_stored": 1,
+  "run_id": "51dbfb0132014376ac3ca5931ce83e1c"
+}
