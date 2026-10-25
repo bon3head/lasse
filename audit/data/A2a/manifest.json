@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "run_log_sample.jsonl": {
+      "bytes_note": "raw file bytes; two JSON lines, one per source",
+      "sha256": "fa0d72a05c6f80db818a36449c879872b15c54d501594478e1331a04e31e7e71"
+    }
+  },
+  "base_sha": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+  "brief_sha256": "73a54a9ba1b84ed51921dccd4800586df85b84e5d39c3b43b977060412890133",
+  "gaps": [],
+  "live_run": {
+    "command": "cd mvp/meta-ai-v0 && LASSE_HOME=<tmp> LASSE_FLAGS=ingest_v2 python3 -m impl.poller.ingest_v2 --db <tmp>/store.db --arxiv-max-requests 2 --hf-max-requests 2",
+    "exit_code": 0,
+    "network": "live arXiv API and HF daily_papers (real fetchers, no injection)",
+    "ran_at_utc": "2026-10-25T19:41:10Z",
+    "store_check": "289 papers stored; every doc re-validated against paper schema 6f71b048 and ingest_sha256 recomputed with 0 mismatches (11 merged arXiv+HF, 89 HF-only provisional, 200 from arXiv)"
+  },
+  "unit": "A2a"
+}
