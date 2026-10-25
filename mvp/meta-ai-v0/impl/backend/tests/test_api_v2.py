@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
+import sys
 import threading
 import urllib.request
 import pytest
@@ -20,8 +22,11 @@ def _request(port: int, path: str) -> tuple[int, dict]:
 
 def test_behavior_6_api_v2_health_modules_and_fault_gating(monkeypatch):
     store = Store(":memory:")
+    expected = [
+        m for m in MODULES if importlib.util.find_spec("impl.backend." + m) is not None
+    ]
     loaded, _routes = _load_routes()
-    assert loaded == []
+    assert loaded == expected
     server = ApiV2.server(store, "127.0.0.1", 0)
     port = server.server_port
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -30,7 +35,7 @@ def test_behavior_6_api_v2_health_modules_and_fault_gating(monkeypatch):
         status, body = _request(port, "/api/v2/health")
         assert status == 200
         assert body["ok"] is True
-        assert body["modules"] == []
+        assert body["modules"] == expected
 
         status, flags_body = _request(port, "/api/v2/flags")
         assert status == 200
@@ -49,6 +54,19 @@ def test_behavior_6_api_v2_health_modules_and_fault_gating(monkeypatch):
         assert payload == {"error": "injected"}
     finally:
         server.shutdown()
+
+
+def test_behavior_6b_skip_and_list(monkeypatch):
+    fake_modules = ("api_lasse_fake_present", "api_lasse_fake_missing")
+    monkeypatch.setattr(
+        "impl.backend.api_v2.MODULES",
+        fake_modules,
+    )
+    stub = type(sys)("impl.backend.api_lasse_fake_present")
+    stub.ROUTES = []
+    monkeypatch.setitem(sys.modules, "impl.backend.api_lasse_fake_present", stub)
+    loaded, _routes = _load_routes()
+    assert loaded == ["api_lasse_fake_present"]
 
 
 def test_modules_tuple_matches_spec():
