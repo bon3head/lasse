@@ -1,0 +1,8 @@
+{
+  "ci": "github_actions",
+  "deps": ["proptest", "rand", "serde"],
+  "gaps": [],
+  "language": "rust",
+  "package_manager": "cargo",
+  "test_runner": "cargo test"
+}

@@ -1,0 +1,8 @@
+{
+  "ci": "github_actions",
+  "deps": ["@tanstack/query-core", "typescript", "vitest", "zod"],
+  "gaps": [],
+  "language": "typescript",
+  "package_manager": "pnpm",
+  "test_runner": "vitest"
+}
