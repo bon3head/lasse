@@ -1,0 +1,15 @@
+{
+  "unit": "U2b.5",
+  "phase": "A-redo",
+  "rater": "M3",
+  "agent_id": "bc-810c13ac-e176-5006-a800-adc557e6a2cd",
+  "model": "claude-haiku-5-5",
+  "packet_path": "uploads/M3.json",
+  "packet_sha256": "69ac5b54a9cada5763ee4af1701fd0a2b4cf8813cf61779f7d7992d821ecb01c",
+  "output_path": "audit/data/U2b.5/redo/out/M3.jsonl",
+  "output_sha256": "51e0643d67428145e5b468a42abc7568ccf310ab608626a1b238d8bcb5cd47f3",
+  "line_count": 81,
+  "start_utc": "2026-10-25T15:48:43Z",
+  "end_utc": "2026-10-25T15:50:57Z",
+  "lock_commit": "2bfa2f127b1c3fe815b13dda16888f47e10f55e0"
+}
