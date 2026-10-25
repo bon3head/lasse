@@ -1,0 +1,81 @@
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2501.12948", "grade": 3, "reason": "2501.12948 uses pure RL to elicit verifiable multi-step reasoning, which is exactly the RL-for-reasoning thread this user saves."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2201.11903", "grade": 3, "reason": "2201.11903 is the canonical chain-of-thought prompting paper that directly targets the user's core interest in stepwise LLM reasoning."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2005.14165", "grade": 1, "reason": "2005.14165 is mainly about scaling few-shot LMs rather than training or supervising explicit reasoning chains, which this user tends to skip."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2106.09685", "grade": 1, "reason": "2106.09685 is a parameter-efficient fine-tuning trick without a reasoning or verifier focus, matching the interest's skip list."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2205.14135", "grade": 3, "reason": "2205.14135 reports large wall-clock and memory wins from an IO-aware attention kernel, a central efficiency result for this user."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2307.08691", "grade": 3, "reason": "2307.08691 pushes FlashAttention further with measured training throughput gains, squarely in the attention-kernel efficiency niche."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "1706.03762", "grade": 1, "reason": "1706.03762 introduces the Transformer architecture but offers no serving or kernel-level speedup evidence this efficiency-focused user requires."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2001.08361", "grade": 1, "reason": "2001.08361 studies scaling laws for LMs without wall-clock or memory engineering results, so it is marginal for this persona."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2004.12832", "grade": 3, "reason": "2004.12832 is a late-interaction dense retriever with orders-of-magnitude ranking speedups, a flagship IR efficiency paper."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2004.04906", "grade": 3, "reason": "2004.04906 is foundational dense passage retrieval for ranking candidates to queries, core to this retrieval persona."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "1810.04805", "grade": 1, "reason": "1810.04805 is general bidirectional LM pretraining rather than query-document ranking or RAG, which the interest says to skip."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "1301.3781", "grade": 1, "reason": "1301.3781 trains static word vectors and is classic pretraining, not modern dense retrieval or recommendation ranking."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2405.15793", "grade": 3, "reason": "2405.15793 couples an agent-computer interface with SWE-bench evaluation for end-to-end coding agents, a direct hit for this user."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2303.11366", "grade": 3, "reason": "2303.11366 adds verbal reflection loops for tool-using language agents, matching the agent reflection interest."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2308.12950", "grade": 1, "reason": "2308.12950 releases a code LM without an agent loop or benchmarked acting setup, which this persona explicitly skips."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2203.13474", "grade": 1, "reason": "2203.13474 focuses on code LM synthesis rather than autonomous agents evaluated on SWE-style tasks."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2103.00020", "grade": 3, "reason": "2103.00020 learns transferable visual features via image-text contrastive alignment, central to multimodal representation learning."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2304.07193", "grade": 3, "reason": "2304.07193 scales self-supervised ViT features for general visual representations without generative synthesis."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2112.10752", "grade": 1, "reason": "2112.10752 is latent diffusion image synthesis, which the interest says to skip despite using an autoencoder."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2006.11239", "grade": 1, "reason": "2006.11239 is generative diffusion modeling for image synthesis rather than representation learning features."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2210.03629", "grade": 3, "reason": "2210.03629 interleaves reasoning traces with tool actions for decision making, highly relevant to reasoning-plus-acting for P1."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2401.10000", "grade": 0, "reason": "2401.10000 is hadron physics with no connection to LLM reasoning or ML ranking."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2401.10001", "grade": 0, "reason": "2401.10001 is a thermal emission engineering review unrelated to this user's ML interests."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2401.10013", "grade": 0, "reason": "2401.10013 is a GR editorial on spinning particles with no training or inference efficiency content."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2401.10024", "grade": 0, "reason": "2401.10024 is cosmological cluster statistics, not GPU kernels or model serving."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2401.10025", "grade": 0, "reason": "2401.10025 studies black-hole quasinormal modes rather than retrieval or recommendation."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2401.10026", "grade": 0, "reason": "2401.10026 is a jet-quenching review in nuclear physics, outside IR/ML scope."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2401.10031", "grade": 0, "reason": "2401.10031 is QCD spin physics with no software-agent or coding benchmark angle."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2401.10035", "grade": 0, "reason": "2401.10035 simulates BEC turbulence and is unrelated to LLM agents."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2401.10046", "grade": 0, "reason": "2401.10046 is Ga2O3 transistor TCAD, not visual representation learning."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2401.10048", "grade": 0, "reason": "2401.10048 is STM of liquid crystals, not multimodal feature learning."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2305.20050", "grade": 3, "reason": "2305.20050 compares process supervision to outcome supervision for math reasoning, a core verifier-training paper."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2203.11171", "grade": 3, "reason": "2203.11171 improves CoT by sampling diverse reasoning paths, directly advancing multi-step reasoning decoding."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2402.03300", "grade": 3, "reason": "2402.03300 targets mathematical reasoning in open LMs with RL-style training aligned to verifiable math tasks."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2305.10601", "grade": 3, "reason": "2305.10601 implements explicit search over thought branches, matching the search-over-thoughts interest."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2210.03493", "grade": 3, "reason": "2210.03493 automates chain-of-thought demonstrations to scale reasoning prompts without manual chains."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2302.00923", "grade": 2, "reason": "2302.00923 extends chain-of-thought to multimodal QA, useful but not the central text-only reasoning focus."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2210.03057", "grade": 2, "reason": "2210.03057 benchmarks multilingual CoT math reasoning, relevant yet secondary to core RL/verifier training."}
+{"mindset": "M1", "persona_id": "P1", "arxiv_id": "2305.15021", "grade": 2, "reason": "2305.15021 uses embodied chain-of-thought pretraining, adjacent robotics rather than pure LLM reasoning methods."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2407.08608", "grade": 3, "reason": "2407.08608 delivers Hopper-era FlashAttention speedups with concrete GPU utilization numbers."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2312.00752", "grade": 3, "reason": "2312.00752 proposes Mamba as a selective state-space alternative to attention for long-context efficiency."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2309.06180", "grade": 3, "reason": "2309.06180 introduces PagedAttention for high-throughput LLM serving with major memory savings."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2211.17192", "grade": 3, "reason": "2211.17192 speeds transformer decoding via speculative sampling without changing outputs."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2412.03317", "grade": 1, "reason": "2412.03317 is a diagrammatic exposition of IO-aware attention ideas without new kernel speed benchmarks."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2312.11918", "grade": 3, "reason": "2312.11918 documents fused CUDA implementation of FlashAttention-2 with measured kernel engineering."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2610.29489", "grade": 3, "reason": "2610.29489 retiles FlashAttention for long-vector processors, continuing the attention-kernel line."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2610.21483", "grade": 2, "reason": "2610.21483 mainly targets hallucination detection but reuses FlashAttention-style statistics without broad serving wins."}
+{"mindset": "M1", "persona_id": "P2", "arxiv_id": "2609.39361", "grade": 3, "reason": "2609.39361 co-designs mixed-precision FlashAttention for accelerators with hardware efficiency focus."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2005.11401", "grade": 3, "reason": "2005.11401 is the seminal retrieval-augmented generation paper tying dense retrieval to downstream QA ranking."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "1708.05031", "grade": 3, "reason": "1708.05031 is classic neural collaborative filtering for ranking items to users."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "1808.09781", "grade": 3, "reason": "1808.09781 models sequential recommendation with self-attention over user action histories."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2309.10621", "grade": 3, "reason": "2309.10621 uses LLMs to predict searcher relevance labels, directly matching LLM relevance labeling."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2010.08191", "grade": 3, "reason": "2010.08191 optimizes dense passage retrieval training for open-domain QA ranking."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2107.11976", "grade": 3, "reason": "2107.11976 builds cross-lingual dense passage retrieval for multilingual QA ranking."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2205.09153", "grade": 3, "reason": "2205.09153 distills cross-encoders into dual-encoders for efficient dense passage ranking."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2207.02578", "grade": 3, "reason": "2207.02578 pretrains SimLM specifically for dense passage retrieval representations."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2208.11503", "grade": 3, "reason": "2208.11503 applies deep prompt tuning to deploy many dense retrievers atop one backbone."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2110.01599", "grade": 2, "reason": "2110.01599 studies encoder adaptation for DPR generalization, useful but narrower than core retrieval modeling."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2210.15133", "grade": 3, "reason": "2210.15133 designs retrieval-oriented masking pretraining tailored to dense passage ranking."}
+{"mindset": "M1", "persona_id": "P3", "arxiv_id": "2205.00970", "grade": 2, "reason": "2205.00970 accelerates large-scale dense vector retrieval with a learned index, adjacent systems work for IR."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2310.06770", "grade": 3, "reason": "2310.06770 defines SWE-bench for real GitHub issue resolution, a flagship agent evaluation benchmark."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2107.03374", "grade": 2, "reason": "2107.03374 introduces Codex/HumanEval code evaluation without an autonomous agent acting loop."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2210.03629", "grade": 3, "reason": "2210.03629 under P4 is the same ReAct agent paper framed for tool-using acting agents this persona saves."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2302.04761", "grade": 3, "reason": "2302.04761 trains LMs to call tools via APIs, core to agentic acting with external environments."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2410.06992", "grade": 3, "reason": "2410.06992 extends SWE-bench data quality for coding agent evaluation."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2509.16941", "grade": 3, "reason": "2509.16941 scales SWE-style benchmarks to long-horizon enterprise software tasks for agents."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2408.14354", "grade": 3, "reason": "2408.14354 ports SWE-bench to Java for broader agent issue-resolution evaluation."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2410.03859", "grade": 3, "reason": "2410.03859 adds multimodal SWE-bench tasks testing agents on visual software issues."}
+{"mindset": "M1", "persona_id": "P4", "arxiv_id": "2506.17208", "grade": 3, "reason": "2506.17208 analyzes SWE-bench leaderboard systems, directly supporting agent benchmark literacy."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2010.11929", "grade": 3, "reason": "2010.11929 establishes ViT patch-sequence representations that anchor modern visual feature learning."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2111.06377", "grade": 3, "reason": "2111.06377 is masked autoencoder self-supervision for scalable visual representations."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2002.05709", "grade": 3, "reason": "2002.05709 is a standard contrastive visual representation learning framework (SimCLR)."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2405.07987", "grade": 3, "reason": "2405.07987 argues cross-modal representation convergence, matching the representation-convergence interest."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2110.02178", "grade": 2, "reason": "2110.02178 designs lightweight ViTs for mobile vision features, useful but more architecture than representation analysis."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2104.13840", "grade": 2, "reason": "2104.13840 refines spatial attention in ViTs for better visual features without a new self-supervision paradigm."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2108.08810", "grade": 2, "reason": "2108.08810 compares ViT and CNN internal representations, informative but not a feature-learning method paper."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2102.10882", "grade": 2, "reason": "2102.10882 proposes conditional positional encodings for ViTs, an architectural tweak to visual encoders."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2106.02034", "grade": 2, "reason": "2106.02034 sparsifies ViT tokens for efficiency while keeping representation learning goals."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2105.10497", "grade": 2, "reason": "2105.10497 analyzes robustness properties of ViT representations rather than introducing a new pretraining objective."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2103.11886", "grade": 2, "reason": "2103.11886 studies training deeper ViTs, adjacent to ViT representation quality but not core contrastive/alignment work."}
+{"mindset": "M1", "persona_id": "P5", "arxiv_id": "2202.06709", "grade": 2, "reason": "2202.06709 explains MSA behavior in ViTs theoretically, useful context but not a representation-learning recipe."}
