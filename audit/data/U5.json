@@ -1,0 +1,134 @@
+{
+  "unit": "U5",
+  "suites": {
+    "mvp_impl_pytest": {
+      "passed": 126,
+      "skipped": 1,
+      "subtests_passed": 30,
+      "failed": 0
+    },
+    "recommender_own_cwd": {
+      "passed": 26,
+      "failed": 0
+    },
+    "swipe_ui_run_tests_cjs": {
+      "passed": 36,
+      "failed": 0
+    },
+    "swipe_ui_license_card": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "ruff": {
+    "touched_files": [
+      "mvp/meta-ai-v0/impl/swipe-ui/qa/u5-fixture-api.py"
+    ],
+    "status": "clean"
+  },
+  "mypy": {
+    "touched_files": [
+      "mvp/meta-ai-v0/impl/swipe-ui/qa/u5-fixture-api.py"
+    ],
+    "status": "clean",
+    "command": "python3 -m mypy --follow-imports=skip"
+  },
+  "mutation": {
+    "sample_size": 11,
+    "killed": 11,
+    "fraction": 1.0,
+    "passes_90pct": true,
+    "mutants": [
+      {
+        "id": "RC1",
+        "module": "recommender",
+        "description": "save weight 2.0 -> 0.05",
+        "status": "KILLED"
+      },
+      {
+        "id": "RC2",
+        "module": "recommender",
+        "description": "dislike weight -1.0 -> +1.0",
+        "status": "KILLED"
+      },
+      {
+        "id": "RC3",
+        "module": "recommender",
+        "description": "HybridRanker alpha default 0.7 -> 0.0",
+        "status": "KILLED"
+      },
+      {
+        "id": "RC4",
+        "module": "recommender",
+        "description": "CosineRanker.score negated",
+        "status": "KILLED"
+      },
+      {
+        "id": "RC5",
+        "module": "recommender",
+        "description": "skip early return removed",
+        "status": "KILLED"
+      },
+      {
+        "id": "RC6",
+        "module": "recommender",
+        "description": "blend coefficients swapped",
+        "status": "KILLED"
+      },
+      {
+        "id": "LG1",
+        "module": "license_gate",
+        "description": "Disable ALLOW branch",
+        "status": "KILLED"
+      },
+      {
+        "id": "LG2",
+        "module": "license_gate",
+        "description": "Disable FLAG branch",
+        "status": "KILLED"
+      },
+      {
+        "id": "LG3",
+        "module": "license_gate",
+        "description": "Default BLOCK -> ALLOW",
+        "status": "KILLED"
+      },
+      {
+        "id": "LG4",
+        "module": "license_gate",
+        "description": "FLAG grants all code actions",
+        "status": "KILLED"
+      },
+      {
+        "id": "LG5",
+        "module": "license_gate",
+        "description": "BLOCK grants all code actions",
+        "status": "KILLED"
+      }
+    ]
+  },
+  "unit_json_presence": {
+    "present": [
+      "U2.json",
+      "U2b.1.json",
+      "U2b.2.json",
+      "U2b.3.json",
+      "U3.json",
+      "U3fix.json",
+      "U4.json"
+    ],
+    "gaps": [
+      {
+        "unit": "U1",
+        "expected": "audit/data/U1.json",
+        "note": "U1 ran (receipts READY_FOR_VERDICT); no unit JSON committed"
+      },
+      {
+        "unit": "U2b.5",
+        "expected": "audit/data/U2b.5.json",
+        "note": "parked e4c266a per U5 brief; non-blocking"
+      }
+    ]
+  },
+  "manifest_sha256": "f77993385735f0553cecd87b79f139606b3d3b81cc7f29ee6c0bf460c9cdf3ad"
+}

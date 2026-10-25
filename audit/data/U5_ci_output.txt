@@ -1,0 +1,296 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 127 items
+
+impl/backend/tests/test_license_gate_filter.py::test_feed_filters_only_block_keeps_flag_allow_and_no_code PASSED [  0%]
+impl/backend/tests/test_live.py::test_live_endpoint_serves_papers_fetched_in_this_run SKIPPED [  1%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[0.0] PASSED [  2%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[1.0] PASSED [  3%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[2.999] PASSED [  3%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[3.0] PASSED [  4%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[4.5] PASSED [  5%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_delay_is_max_of_requested_and_three_seconds[10.0] PASSED [  6%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_calls_are_spaced_by_the_effective_delay[0.0-3.0] PASSED [  7%]
+impl/backend/tests/test_rate_limits_v12.py::test_arxiv_calls_are_spaced_by_the_effective_delay[4.5-4.5] PASSED [  7%]
+impl/backend/tests/test_rate_limits_v12.py::test_semantic_scholar_batches_never_exceed_500_ids PASSED [  8%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_search_is_30_per_minute_authenticated PASSED [  9%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_code_search_is_10_per_minute_and_requires_auth PASSED [ 10%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_search_and_code_search_have_separate_counters PASSED [ 11%]
+impl/backend/tests/test_rate_limits_v12.py::test_github_core_unauthenticated_allows_60_per_hour_then_waits_out_the_window PASSED [ 11%]
+impl/backend/tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[http://export.arxiv.org/api/query] PASSED [ 12%]
+impl/backend/tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[file:///etc/passwd] PASSED [ 13%]
+impl/backend/tests/test_rate_limits_v12.py::test_urlopen_refuses_non_https_schemes[ftp://example.org/x] PASSED [ 14%]
+impl/backend/tests/test_rate_limits_v12.py::test_atom_parser_rejects_entity_expansion PASSED [ 14%]
+impl/backend/tests/test_snapshot.py::test_snapshot_seeds_are_the_meta_claims_arxiv_ids_with_arxiv_metadata PASSED [ 15%]
+impl/backend/tests/test_snapshot.py::test_snapshot_repo_links_are_resolved_live_and_follow_redirects PASSED [ 16%]
+impl/backend/tests/test_snapshot.py::test_snapshot_paper_without_official_code_is_no_code_and_unlinked PASSED [ 17%]
+impl/backend/tests/test_snapshot.py::test_snapshot_linked_cards_carry_the_license_gate_decision PASSED [ 18%]
+impl/backend/tests/test_snapshot.py::test_snapshot_store_holds_only_recorded_live_papers PASSED [ 18%]
+impl/backend/tests/test_snapshot.py::test_snapshot_cold_start_slate_is_fresh_papers_with_two_explore_slots PASSED [ 19%]
+impl/backend/tests/test_snapshot.py::test_snapshot_feedback_drives_the_hybrid_ranking PASSED [ 20%]
+impl/backend/tests/test_snapshot.py::test_snapshot_empty_store_serves_an_empty_feed PASSED [ 21%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feed_serves_real_cards_as_json PASSED [ 22%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_is_stored_and_reshapes_the_feed PASSED [ 22%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body0-400] PASSED [ 23%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body1-400] PASSED [ 24%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body2-400] PASSED [ 25%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_feedback_rejects_bad_input_without_storing[body3-404] PASSED [ 25%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_paper_detail_and_errors PASSED [ 26%]
+impl/backend/tests/test_snapshot.py::test_snapshot_http_server_on_an_empty_store_serves_no_cards PASSED [ 27%]
+impl/recommender/tests/test_recommender.py::test_signal_weight_values_match_spec PASSED [ 28%]
+impl/recommender/tests/test_recommender.py::test_profile_update_applies_signal_weights PASSED [ 29%]
+impl/recommender/tests/test_recommender.py::test_rank_order_reflects_weighting_save_over_like_over_dwell PASSED [ 29%]
+impl/recommender/tests/test_recommender.py::test_dislike_demotes_similar_papers PASSED [ 30%]
+impl/recommender/tests/test_recommender.py::test_skip_leaves_profile_unchanged PASSED [ 31%]
+impl/recommender/tests/test_recommender.py::test_unknown_signal_raises PASSED [ 32%]
+impl/recommender/tests/test_recommender.py::test_cold_start_with_empty_profile PASSED [ 33%]
+impl/recommender/tests/test_recommender.py::test_cold_start_empty_corpus_returns_empty PASSED [ 33%]
+impl/recommender/tests/test_recommender.py::test_ranker_requires_profile_and_points_to_cold_start PASSED [ 34%]
+impl/recommender/tests/test_recommender.py::test_get_paper_detail_exposes_required_fields PASSED [ 35%]
+impl/recommender/tests/test_recommender.py::test_precision_at_k_basic PASSED [ 36%]
+impl/recommender/tests/test_recommender.py::test_mp_d1_precision_beats_baseline_by_20_percent PASSED [ 37%]
+impl/recommender/tests/test_recommender.py::test_per_tag_svm_inactive_below_threshold PASSED [ 37%]
+impl/recommender/tests/test_recsys_spec.py::test_a1_default_alpha_blend_values_and_order PASSED [ 38%]
+impl/recommender/tests/test_recsys_spec.py::test_a2_coefficient_order_gap_is_two_alpha_minus_one PASSED [ 39%]
+impl/recommender/tests/test_recsys_spec.py::test_a2_alpha_one_is_cosine_order_and_alpha_zero_is_svm_order PASSED [ 40%]
+impl/recommender/tests/test_recsys_spec.py::test_a3_skip_is_exact_noop_and_logged PASSED [ 40%]
+impl/recommender/tests/test_recsys_spec.py::test_a3_skip_only_profile_has_no_vector PASSED [ 41%]
+impl/recommender/tests/test_recsys_spec.py::test_a4_weight_ratios_on_orthogonal_unit_vectors PASSED [ 42%]
+impl/recommender/tests/test_recsys_spec.py::test_a5_exploration_slots_count_positions_and_determinism PASSED [ 43%]
+impl/recommender/tests/test_recsys_spec.py::test_a6_hybrid_beats_popularity_without_saturating PASSED [ 44%]
+impl/recommender/tests/test_recsys_spec.py::test_a7_alpha_out_of_range_raises[-0.01] PASSED [ 44%]
+impl/recommender/tests/test_recsys_spec.py::test_a7_alpha_out_of_range_raises[1.01] PASSED [ 45%]
+impl/recommender/tests/test_recsys_spec.py::test_a7_all_equal_component_minmaxes_to_zero PASSED [ 46%]
+impl/recommender/tests/test_recsys_spec.py::test_a7_zero_weight_profile_routes_to_cold_start[events0] PASSED [ 47%]
+impl/recommender/tests/test_recsys_spec.py::test_a7_zero_weight_profile_routes_to_cold_start[events1] PASSED [ 48%]
+impl/poller/tests/test_enrichment.py::TestBatching::test_batch_size_is_500 PASSED [ 48%]
+impl/poller/tests/test_enrichment.py::TestBatching::test_duplicate_ids_not_refetched PASSED [ 49%]
+impl/poller/tests/test_enrichment.py::TestBatching::test_ids_sent_as_arxiv_prefixed PASSED [ 50%]
+impl/poller/tests/test_enrichment.py::TestBatching::test_large_input_chunked_into_500s PASSED [ 51%]
+impl/poller/tests/test_enrichment.py::TestMapping::test_fields_mapped PASSED [ 51%]
+impl/poller/tests/test_enrichment.py::TestMapping::test_missing_records_absent PASSED [ 52%]
+impl/poller/tests/test_enrichment.py::TestRetry::test_transient_failure_retried PASSED [ 53%]
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_96_percent_passes_mp_b2 PASSED [ 54%]
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_below_target_fails_gate PASSED [ 55%]
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_empty_request_is_vacuously_covered PASSED [ 55%]
+impl/poller/tests/test_enrichment.py::TestCoverageGate::test_full_coverage PASSED [ 56%]
+impl/poller/tests/test_poller.py::TestSearchQuery::test_all_five_categories_in_query PASSED [ 57%]
+impl/poller/tests/test_poller.py::TestSearchQuery::test_target_categories_constant PASSED [ 58%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_breadth_all_five_categories_present PASSED [ 59%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_entry_fields PASSED [ 59%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_entry_missing_id_raises PASSED [ 60%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_malformed_feed_raises PASSED [ 61%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_parses_all_entries PASSED [ 62%]
+impl/poller/tests/test_poller.py::TestAtomParser::test_wrong_root_raises PASSED [ 62%]
+impl/poller/tests/test_poller.py::TestCategoryFilter::test_off_target_category_removed PASSED [ 63%]
+impl/poller/tests/test_poller.py::TestDeduplicator::test_distinct_ids_kept PASSED [ 64%]
+impl/poller/tests/test_poller.py::TestDeduplicator::test_version_variants_dedup PASSED [ 65%]
+impl/poller/tests/test_poller.py::TestPoliteDelay::test_first_call_not_delayed PASSED [ 66%]
+impl/poller/tests/test_poller.py::TestPoliteDelay::test_three_second_delay_between_calls PASSED [ 66%]
+impl/poller/tests/test_poller.py::TestRetry::test_malformed_feed_retried_then_succeeds PASSED [ 67%]
+impl/poller/tests/test_poller.py::TestRetry::test_persistent_malformed_raises PASSED [ 68%]
+impl/poller/tests/test_poller.py::TestPoll::test_poll_dedups_across_pages PASSED [ 69%]
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_auth_budget_is_30_per_minute PASSED [ 70%]
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_limiter_paces_auth_search PASSED [ 70%]
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_limiter_paces_unauth_search PASSED [ 71%]
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_rate_limiter_rejects_nonpositive PASSED [ 72%]
+impl/poller/tests/test_rate_limits.py::TestGitHubBudgets::test_unauth_budget_is_10_per_minute PASSED [ 73%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_apache PASSED [ 74%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants 
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_bsd_variants PASSED [ 74%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_allow_mit PASSED [ 75%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel 
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_noassertion_sentinel PASSED [ 76%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_none_payload PASSED [ 77%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_null_license PASSED [ 77%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_block_unknown_spdx_is_conservative PASSED [ 78%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family 
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_copyleft_family PASSED [ 79%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_flag_gpl3 PASSED [ 80%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_key_fallback PASSED [ 81%]
+impl/license_gate/test_license_gate.py::TestLicenseMatrix::test_normalization_case_whitespace PASSED [ 81%]
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions 
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_allow_permits_actions PASSED [ 82%]
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged 
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_flagged PASSED [ 83%]
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed 
+impl/license_gate/test_license_gate.py::TestZeroCodeActionsOnUnlicensed::test_every_code_action_blocked_when_unlicensed PASSED [ 84%]
+impl/license_gate/test_license_gate.py::TestChips::test_block_chip_labels_no_permission PASSED [ 85%]
+impl/license_gate/test_license_gate.py::TestChips::test_chip_tones PASSED [ 85%]
+impl/license_gate/test_license_gate.py::TestChips::test_summarize_for_card_shows_license_first PASSED [ 86%]
+impl/license_gate/test_license_gate.py::TestCleanRoomNotice::test_flag_result_carries_notice PASSED [ 87%]
+impl/license_gate/test_license_gate.py::TestCleanRoomNotice::test_template_constant_documented PASSED [ 88%]
+impl/license_gate/test_license_gate.py::TestCleanRoomNotice::test_template_has_required_sections PASSED [ 88%]
+impl/u2b2/tests/test_u2b2_bars.py::test_qa_2b2_seed_replay_matches_twice[42] PASSED [ 89%]
+impl/u2b2/tests/test_u2b2_bars.py::test_qa_2b2_seed_replay_matches_twice[7] PASSED [ 90%]
+impl/u2b2/tests/test_u2b2_bars.py::test_qa_2b2_seed_replay_matches_twice[123] PASSED [ 91%]
+impl/u2b2/tests/test_u2b2_bars.py::test_full_sweep_all_personas_reproducible PASSED [ 92%]
+impl/u2b2/tests/test_u2b2_bars.py::test_summary_metrics_are_numeric PASSED [ 92%]
+impl/u2b2/tests/test_u2b2_dq.py::test_locked_fixtures_unchanged PASSED   [ 93%]
+impl/u2b2/tests/test_u2b2_dq.py::test_either_side_toy PASSED             [ 94%]
+impl/u2b2/tests/test_u2b2_dq.py::test_share_gate_toy PASSED              [ 95%]
+impl/u2b2/tests/test_u2b2_dq.py::test_dry_run_counts_either_rule_and_does_not_score PASSED [ 96%]
+impl/u2b2/tests/test_u2b2_dq.py::test_stop_emits_no_sigma_d PASSED       [ 96%]
+impl/u2b2/tests/test_u2b2_dq.py::test_dq_is_visible_minus_holdout_on_kept_units PASSED [ 97%]
+impl/u2b2/tests/test_u2b2_mutants.py::test_t8_dq_is_not_fixed_at_zero PASSED [ 98%]
+impl/u2b2/tests/test_u2b2_mutants.py::test_t9_training_uses_visible_events_only PASSED [ 99%]
+impl/u2b_headless/tests/test_score_parity.py::test_score_parity_all_frozen_scenarios PASSED [100%]
+
+======== 126 passed, 1 skipped, 30 subtests passed in 165.74s (0:02:45) ========
+---
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 26 items
+
+tests/test_recommender.py::test_signal_weight_values_match_spec PASSED   [  3%]
+tests/test_recommender.py::test_profile_update_applies_signal_weights PASSED [  7%]
+tests/test_recommender.py::test_rank_order_reflects_weighting_save_over_like_over_dwell PASSED [ 11%]
+tests/test_recommender.py::test_dislike_demotes_similar_papers PASSED    [ 15%]
+tests/test_recommender.py::test_skip_leaves_profile_unchanged PASSED     [ 19%]
+tests/test_recommender.py::test_unknown_signal_raises PASSED             [ 23%]
+tests/test_recommender.py::test_cold_start_with_empty_profile PASSED     [ 26%]
+tests/test_recommender.py::test_cold_start_empty_corpus_returns_empty PASSED [ 30%]
+tests/test_recommender.py::test_ranker_requires_profile_and_points_to_cold_start PASSED [ 34%]
+tests/test_recommender.py::test_get_paper_detail_exposes_required_fields PASSED [ 38%]
+tests/test_recommender.py::test_precision_at_k_basic PASSED              [ 42%]
+tests/test_recommender.py::test_mp_d1_precision_beats_baseline_by_20_percent PASSED [ 46%]
+tests/test_recommender.py::test_per_tag_svm_inactive_below_threshold PASSED [ 50%]
+tests/test_recsys_spec.py::test_a1_default_alpha_blend_values_and_order PASSED [ 53%]
+tests/test_recsys_spec.py::test_a2_coefficient_order_gap_is_two_alpha_minus_one PASSED [ 57%]
+tests/test_recsys_spec.py::test_a2_alpha_one_is_cosine_order_and_alpha_zero_is_svm_order PASSED [ 61%]
+tests/test_recsys_spec.py::test_a3_skip_is_exact_noop_and_logged PASSED  [ 65%]
+tests/test_recsys_spec.py::test_a3_skip_only_profile_has_no_vector PASSED [ 69%]
+tests/test_recsys_spec.py::test_a4_weight_ratios_on_orthogonal_unit_vectors PASSED [ 73%]
+tests/test_recsys_spec.py::test_a5_exploration_slots_count_positions_and_determinism PASSED [ 76%]
+tests/test_recsys_spec.py::test_a6_hybrid_beats_popularity_without_saturating PASSED [ 80%]
+tests/test_recsys_spec.py::test_a7_alpha_out_of_range_raises[-0.01] PASSED [ 84%]
+tests/test_recsys_spec.py::test_a7_alpha_out_of_range_raises[1.01] PASSED [ 88%]
+tests/test_recsys_spec.py::test_a7_all_equal_component_minmaxes_to_zero PASSED [ 92%]
+tests/test_recsys_spec.py::test_a7_zero_weight_profile_routes_to_cold_start[events0] PASSED [ 96%]
+tests/test_recsys_spec.py::test_a7_zero_weight_profile_routes_to_cold_start[events1] PASSED [100%]
+
+============================== 26 passed in 2.96s ==============================
+---
+
+[gestures] MP-Q6: documented gesture semantics
+
+[virtualization] MP-Q1: max 30 cards in DOM, infinite scroll
+
+[deck] MP-Q2 single action per card; MP-Q6 callback ordering
+
+[accessibility] MP-Q4: WCAG 2.1 AA
+
+[tokens] MP-B5: cards/chips/sheets/toasts; contrast AA
+ok   - GESTURE_ACTION_MAP: right=like, left=dismiss, up=save, down=null
+ok   - getActionForDirection mirrors the documented map
+ok   - classifyGesture: right/left/up/down by dominant axis
+ok   - classifyGesture: small quick press is a tap (expand)
+ok   - classifyGesture: short slow drag is not a swipe (spring back)
+ok   - classifyGesture: fast flick commits below the distance threshold
+ok   - dragRotation is clamped for 60fps-safe transforms
+ok   - gestureSemanticsTable documents all five outcomes
+ok   - 500-card feed mounts at most 30 nodes
+ok   - small feed mounts exactly its size
+ok   - shift() removes the head and tracks recycled ids for node reuse
+ok   - append() grows the feed without growing the DOM window
+ok   - onNeedMore fires once per level at the low watermark (infinite scroll)
+ok   - swipe right commits like: onSwipe -> onCardLeftScreen, in order
+ok   - swipe left commits dismiss; swipe up commits save
+ok   - swipe down springs back: no callbacks, card stays on top
+ok   - tap expands: onExpand fires, no swipe callbacks
+ok   - one swipe action per card: settled card cannot swipe again
+ok   - pointerDown on a non-top card is rejected (one gesture at a time)
+ok   - keyboard: arrows swipe, Enter/Space expand (WCAG operability)
+ok   - swipeProgrammatically uses the same commit path as gestures
+ok   - MP-Q2: exactly one swipe affordance per card; nested swipeables rejected
+ok   - announcer records the committed action for screen readers
+ok   - infinite scroll: deck forwards onNeedMore when the feed runs low
+ok   - ANTI-GAMING: deck config cannot raise the DOM cap above 30
+ok   - ANTI-GAMING: frozen gesture map resists mutation
+ok   - commitSwipe rejects undocumented directions with zero callbacks
+       300 swipes over 500-card feed in 1ms (0.00ms/swipe controller overhead)
+ok   - STRESS: 300 rapid swipes keep every invariant (throughput evidence)
+ok   - ACTION_LABELS names all four actions
+ok   - KEYBOARD_DIRECTION_MAP covers the full gesture map
+ok   - describeCardPosition is screen-reader friendly
+ok   - prefersReducedMotion is safe without a DOM (defaults to false)
+ok   - createLiveAnnouncer records messages without a DOM
+ok   - designTokens covers cards, chips, sheets, toasts
+ok   - chip license states cover allow / flag / block
+       text on surface: 17.13:1
+       muted text on surface: 9.30:1
+       text on page: 15.19:1
+       muted text on page: 8.24:1
+       accent link on surface: 6.39:1
+       button label on accent: 6.39:1
+       license allow chip: 6.34:1
+       license flag chip: 6.35:1
+       license block chip: 6.68:1
+       no-code flag: 8.68:1
+       toast: 11.72:1
+ok   - all a11yPairs meet WCAG 2.1 AA contrast (>= 4.5:1)
+
+36 passed, 0 failed
+---
+TAP version 13
+# Subtest: FLAG card: copyleft chip, clean-room notice, no copy actions
+ok 1 - FLAG card: copyleft chip, clean-room notice, no copy actions
+  ---
+  duration_ms: 1.403134
+  type: 'test'
+  ...
+# Subtest: ALLOW card: permissive chip, copy action, no notice
+ok 2 - ALLOW card: permissive chip, copy action, no notice
+  ---
+  duration_ms: 0.206689
+  type: 'test'
+  ...
+# Subtest: copy actions follow code_actions_enabled, not the license state
+ok 3 - copy actions follow code_actions_enabled, not the license state
+  ---
+  duration_ms: 0.865102
+  type: 'test'
+  ...
+# Subtest: BLOCK and license-less LINKED cards are filtered; FLAG, ALLOW and no-code cards pass
+ok 4 - BLOCK and license-less LINKED cards are filtered; FLAG, ALLOW and no-code cards pass
+  ---
+  duration_ms: 0.534094
+  type: 'test'
+  ...
+# Subtest: rendered FLAG row: copyleft chip, clean-room notice text, no copy button
+ok 5 - rendered FLAG row: copyleft chip, clean-room notice text, no copy button
+  ---
+  duration_ms: 0.661277
+  type: 'test'
+  ...
+# Subtest: rendered ALLOW row: one copy button that copies the clone command, no notice
+ok 6 - rendered ALLOW row: one copy button that copies the clone command, no notice
+  ---
+  duration_ms: 0.292448
+  type: 'test'
+  ...
+# Subtest: rendered no-code row: only the no-code flag
+ok 7 - rendered no-code row: only the no-code flag
+  ---
+  duration_ms: 0.136964
+  type: 'test'
+  ...
+# Subtest: cards without a code artifact carry the no-code flag and nothing else
+ok 8 - cards without a code artifact carry the no-code flag and nothing else
+  ---
+  duration_ms: 0.160074
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.224178
