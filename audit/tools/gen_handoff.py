@@ -1,44 +1,66 @@
 #!/usr/bin/env python3
-"""Outbound fleet-handoff/1.0 packets (audit/phase1/PLAN.md line 65) for units U5, B1, A2a and A2b.
+"""Outbound fleet-handoff/1.0 packets (audit/phase1/PLAN.md line 65) for any unit named in the units file.
 
-Usage:  python3 audit/tools/gen_handoff.py UNIT GENERATED_AT [OUT_DIR]
-  UNIT          U5 | B1 | A2a | A2b
+Usage:  python3 audit/tools/gen_handoff.py UNIT GENERATED_AT [OUT_DIR] [--allow-stale-main SHA]
+  UNIT          a key of the units file (U5, B1, A2a, A2b, B2, ...)
   GENERATED_AT  the real moment of generation, UTC Z form, from `date -u +%Y-%m-%dT%H:%M:%SZ`.
                 It is only copied into the packet; the script never reads a clock, so a rerun
                 with the same argument and the same inputs reproduces the same bytes.
   OUT_DIR       default /workspace/<unit lower>-handoff/ ; writes <UNIT>_handoff.json there.
+  --allow-stale-main SHA   regenerate a pinned packet against an older main: SHA (8-40 hex) must name the
+                main input commit. The override is recorded in the packet (main_tip_check, generator_args).
+
+Main-tip guard: main/tip.json is the main-branch snapshot (GET branches/main) taken when the inputs were
+fetched. The script exits 2 when it is missing or names a commit other than main/maintree.json, unless
+--allow-stale-main names the main input commit.
 
 Inputs (read-only; nothing else is read). INPUTS = $HANDOFF_INPUTS or /workspace/handoff-gen/inputs:
+  main/tip.json                     GET branches/main at input-fetch time (main-tip guard)
   main/receipts.log                 audit/receipts.log at main head (git-blob checked against main/maintree.json)
   main/maintree.json                GET git/trees/<main head>?recursive=1
   main/headcommit.json              GET commits/<main head>
-  main/files/<repo path>            plan + brief bytes at main head (each git-blob checked)
-  base_tree_17a25fc6.json           GET git/trees/17a25fc6?recursive=1 (v2 base)
+  main/files/<repo path>            plan, brief and manifest bytes at main head (each git-blob checked)
+  base_tree_<base8>.json            GET git/trees/<unit base>?recursive=1 (v2 units)
   <UNIT>/pr.json, prcommits.json, headtree.json     GET pulls/N, pulls/N/commits, git/trees/<head>
-  <UNIT>/prfiles.json, compare.json (v2 units)      GET pulls/N/files, compare/17a25fc6...<head>
-  <UNIT>/head/<repo path>, <UNIT>/base/<repo path>  file bytes at PR head / at 17a25fc6 (each git-blob checked)
+  <UNIT>/prfiles.json, compare.json (v2 units)      GET pulls/N/files, compare/<base>...<head>
+  <UNIT>/head/<repo path>, <UNIT>/base/<repo path>  file bytes at PR head / at the unit base (each git-blob checked)
 All git/PR inputs were fetched through the GitHub API (contents with the raw media type) and are
 accepted only when sha1("blob <len>\\0"+bytes) equals the tree entry.
 
-Per-unit settings (head, branch, agent, brief, prompt, file and line counts, minutes, sibling, receipt pick
-pattern, expected values, redo) live in a data file, not in this script, so a redo changes only that file:
+Per-unit settings live in a data file, not in this script, so a new unit or a redo changes only that file:
 UNITS = $HANDOFF_UNITS or handoff_units.json next to this script (audit/tools/handoff_units.json). It must be
 canonical JSON (sorted keys, no whitespace, UTF-8, no trailing newline); the script exits 2 when it is missing,
 unparsable, not canonical, lacks the unit, or lacks a required key. Its path and sha256 go into every packet next
-to generator_sha256. A unit with a "redo" entry also reads <UNIT>/redo/compare.json (compare/<from_head>...<head>),
+to generator_sha256. Keys of a v2 entry:
+  required  track pr head branch base agent brief brief8 prompt8 n_files adds_dels minutes pick
+            model               prefix the launch receipt's model= value must start with
+            brief_attested_by   "launch" (launch line carries brief=<brief8>) or "gate" (gate line says "brief <brief8>")
+  optional  prompt     {sha256, git_blob, manifest}: needed when the launch line gives the prompt as a prefix
+                       (8-63 hex). Checked by sha only: manifest entry + a main tree blob; bytes are fetched only
+                       when the blob's path does not match the leak guard (the path is never emitted otherwise).
+            allowance  [{path, constraint?}] extra paths allowed besides the brief file list; allowance_granted_by
+                       lists the gate-line phrases that grant them. constraint "markers_only": versus the base the
+                       file only gains lines matching ^markers = [ and loses none.
+            verified   {name: {fields, checks[]}} and findings [{text, label?, kind?, source?, extra?, backed_by[]}]:
+                       generic checks declared as data (see dcheck: body/brief/head/base text, head json values,
+                       json keys added, base keys unchanged, blobs unchanged, PR files off a list, added-line
+                       terms absent, receipt text, main file sha). Unit-specific logic stays in code.
+            expect, sibling, redo (as before). Agent ids on receipts may be short (8-64 hex): the entry holds
+            the full id and the receipt token must be its prefix.
+A unit with a "redo" entry also reads <UNIT>/redo/compare.json (compare/<from_head>...<head>),
 <UNIT>/redo/fromtree.json (git/trees/<from_head>) and <UNIT>/redo/from/<repo path> (each git-blob checked).
 
 REQUIRED leak guard, not a content source: $HANDOFF_BLIND_PATTERNS or /workspace/handoff-gen/blind_patterns.txt
 (one case-insensitive substring per whitespace-separated token). The script exits 2 before reading any input
 when that file is missing, unreadable or has no tokens, and exits 2 without writing when the packet matches.
 
-Evidence rule: every claim (each open_findings[] entry, each discrepancies[] entry, each verified.* entry and
-cross_check) carries backed_by[], a list of evidence references. Each reference names one check: its id, the
-input path, the git-blob sha1 and sha256 of that input's bytes, the field or line it looked at, the check
-kind, and the expected and actual values. The same entries are listed once in evidence[]. The script exits 3
-without writing when any claim has no backing entry, cites an unknown id, or cites a check that did not pass,
-or when any recorded check failed."""
-import ast, fnmatch, hashlib, json, os, re, sys
+Evidence rule: every claim (each open_findings[] entry, each discrepancies[] entry, each verified.* entry,
+cross_check and main_tip_check when it is backed) carries backed_by[], a list of evidence references. Each
+reference names one check: its id, the input path, the git-blob sha1 and sha256 of that input's bytes, the field
+or line it looked at, the check kind, and the expected and actual values. The same entries are listed once in
+evidence[]. The script exits 3 without writing when any claim has no backing entry, cites an unknown id, or cites
+a check that did not pass, or when any recorded check failed."""
+import ast, difflib, fnmatch, hashlib, json, os, re, sys
 
 
 def die(code, msg):
@@ -48,13 +70,19 @@ def die(code, msg):
 
 if not __debug__:
     die(2, 'do not run with python -O: the input integrity checks are assert statements')
-if len(sys.argv) not in (3, 4):
-    die(2, 'usage: python3 audit/tools/gen_handoff.py UNIT GENERATED_AT [OUT_DIR]')
-UNIT, GEN_AT = sys.argv[1], sys.argv[2]
+ARGS, STALE_OK = sys.argv[1:], None
+if '--allow-stale-main' in ARGS:
+    k = ARGS.index('--allow-stale-main')
+    if k + 1 >= len(ARGS) or not re.fullmatch(r'[0-9a-f]{8,40}', ARGS[k + 1]):
+        die(2, '--allow-stale-main needs the main input commit sha (8-40 hex)')
+    STALE_OK = ARGS[k + 1]; del ARGS[k:k + 2]
+if len(ARGS) not in (2, 3):
+    die(2, 'usage: python3 audit/tools/gen_handoff.py UNIT GENERATED_AT [OUT_DIR] [--allow-stale-main SHA]')
+UNIT, GEN_AT = ARGS[0], ARGS[1]
 if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', GEN_AT):
     die(2, 'GENERATED_AT must be UTC Z form, e.g. 2026-10-25T19:50:00Z')
 IN = os.environ.get('HANDOFF_INPUTS', '/workspace/handoff-gen/inputs')
-OUT = sys.argv[3] if len(sys.argv) > 3 else '/workspace/%s-handoff' % UNIT.lower()
+OUT = ARGS[2] if len(ARGS) > 2 else '/workspace/%s-handoff' % UNIT.lower()
 GUARD = os.environ.get('HANDOFF_BLIND_PATTERNS', '/workspace/handoff-gen/blind_patterns.txt')
 ROOT = 'mvp/meta-ai-v0/'
 GEN_PATH = 'audit/tools/gen_handoff.py'
@@ -80,7 +108,8 @@ BLIND = load_guard(GUARD)
 UNITS_PATH = os.environ.get('HANDOFF_UNITS') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'handoff_units.json')
 UNITS_REF = UNITS_PATH if os.environ.get('HANDOFF_UNITS') else 'audit/tools/handoff_units.json'
 REQ = {'v1': ('track', 'pr', 'head', 'branch', 'base', 'agent', 'brief', 'brief8', 'pick'),
-       'v2': ('track', 'pr', 'head', 'branch', 'base', 'agent', 'brief', 'brief8', 'prompt8', 'n_files', 'adds_dels', 'minutes', 'pick')}
+       'v2': ('track', 'pr', 'head', 'branch', 'base', 'agent', 'brief', 'brief8', 'prompt8', 'n_files', 'adds_dels', 'minutes', 'pick',
+              'model', 'brief_attested_by')}
 canon = lambda o: json.dumps(o, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
 
 
@@ -136,6 +165,7 @@ OPS = {
     'none_on_list': lambda e, a: bool(a) and not any(on_list(p, e) for p in a),
 }
 KIND = {'main/receipts.log': 'git blob, checked against main/maintree.json'}
+CONSTRAINTS = {'markers_only': r'^markers\s*=\s*\['}  # allowance constraints by name
 
 
 def meta(src):
@@ -175,12 +205,29 @@ UNIT_ = UNIT  # used in ids
 mt, mc = J('main', 'maintree.json'), J('main', 'headcommit.json')
 MAIN = mt['sha']; assert mc['sha'] == MAIN and not mt.get('truncated')
 M = tree(mt)
+TIP = J('main', 'tip.json')['commit']['sha'] if os.path.isfile(os.path.join(IN, 'main', 'tip.json')) else None
+if STALE_OK:
+    if not MAIN.startswith(STALE_OK):
+        die(2, '--allow-stale-main %s does not name the main input commit %s' % (STALE_OK, MAIN))
+    TIPCHECK = {'main_input_sha': MAIN, 'snapshot_path': 'main/tip.json' if TIP else None, 'snapshot_sha': TIP,
+                'is_main_tip_at_fetch': (TIP == MAIN) if TIP else None, 'override': '--allow-stale-main ' + STALE_OK,
+                'note': 'regenerated against a pinned older main on an explicit per-run override; not a fresh packet'}
+elif TIP is None:
+    die(2, 'main tip snapshot missing: %s/main/tip.json (GET branches/main at input-fetch time). '
+           'Refusing to build against a main that may be stale; pass --allow-stale-main <sha> only to regenerate a pinned packet.' % IN)
+elif TIP != MAIN:
+    die(2, 'main input commit %s is not the main tip %s recorded at input-fetch time; refetch the inputs' % (MAIN, TIP))
+else:
+    TIPCHECK = None  # filled once ev() exists
 def main_file(p):
     b = rd('main', 'files', p); assert blob(b) == M[p][0], p; return b
 rec = rd('main', 'receipts.log'); assert blob(rec) == M['audit/receipts.log'][0]
 lines = rec.decode().split('\n'); L = lambda n: lines[n - 1]
 pick = [n for n, s in enumerate(lines, 1) if re.search(C['pick'], s)]
 REC = 'main/receipts.log'
+if TIPCHECK is None:
+    TIPCHECK = {'main_input_sha': MAIN, 'snapshot_path': 'main/tip.json', 'snapshot_sha': TIP, 'is_main_tip_at_fetch': True, 'override': None,
+                'backed_by': [ev('main.tip_snapshot', 'main/tip.json', 'equals', MAIN, TIP, field='commit.sha (branches/main at input-fetch time); expected = main/maintree.json sha')]}
 
 # ---------------- PR facts
 pr, prc, ht = J(UNIT, 'pr.json'), J(UNIT, 'prcommits.json'), J(UNIT, 'headtree.json')
@@ -203,7 +250,7 @@ def sr(text, backed_by, **kw):
 pkt = {'schema': 'fleet-handoff/1.0', 'direction': 'outbound', 'generated_at': GEN_AT, 'unit': UNIT,
        'generated_by': GEN_PATH, 'generator_sha256': sha(open(os.path.abspath(__file__), 'rb').read()),
        'units_file': UNITS_REF, 'units_sha256': sha(UNITS_BYTES),
-       'generator_args': [UNIT, GEN_AT], 'plan_format_ref': 'audit/phase1/PLAN.md line 65',
+       'generator_args': [UNIT, GEN_AT] + (['--allow-stale-main', STALE_OK] if STALE_OK else []), 'main_tip_check': TIPCHECK, 'plan_format_ref': 'audit/phase1/PLAN.md line 65',
        'branch': C['branch'], 'base_sha': C['base'], 'head_sha': HEAD, 'agent_id': C['agent']}
 
 # ---------------- plan
@@ -288,11 +335,18 @@ if C['track'] == 'v1':
 else:
     # ================= v2 units: launch facts, file list vs brief, per-file hashes
     prf, cmp = J(UNIT, 'prfiles.json'), J(UNIT, 'compare.json')
-    gate = [n for n in pick if re.search(r'\| GATE-PASS \| %s \| %s ' % (UNIT, C['prompt8']), L(n))][-1]
+    gate = [n for n in pick if re.search(r'\| GATE-PASS \| %s \| %s ' % (UNIT, C['prompt8']), L(n))][-1]; GL = L(gate)
     launch = [n for n in pick if 'phase=launch' in L(n)][-1]; LL = L(launch)
-    assert C['agent'] in LL and 'base=%s' % BASE[:8] in LL and 'branch=' + C['branch'] in LL and 'brief=' + C['brief8'] in LL
-    prompt_sha = re.search(r'\| prompt=([0-9a-f]{64}) ', LL).group(1); assert prompt_sha.startswith(C['prompt8'])
-    model = re.search(r'\| model=([^|]+?) \|', LL).group(1); assert model.startswith('claude-sonnet-5-5')
+    assert 'base=%s' % BASE[:8] in LL and 'branch=' + C['branch'] in LL
+    agent_tok = re.search(r'\| agent=(bc-[0-9a-f-]+) ', LL).group(1)  # full id, or a prefix of 8-64 hex
+    assert 8 <= len(re.sub('[^0-9a-f]', '', agent_tok[3:])) <= 64 and C['agent'].startswith(agent_tok), agent_tok
+    prompt_sha = re.search(r'\| prompt=([0-9a-f]{8,64}) ', LL).group(1); assert prompt_sha.startswith(C['prompt8'])
+    assert len(prompt_sha) == 64 or 'prompt' in C, 'launch line gives a prompt prefix; the units entry needs prompt{sha256,git_blob,manifest}'
+    model = re.search(r'\| model=([^|]+?) \|', LL).group(1); assert model.startswith(C['model']), model
+    if C['brief_attested_by'] == 'launch':
+        assert 'brief=' + C['brief8'] in LL
+    else:
+        assert C['brief_attested_by'] == 'gate' and 'brief %s' % C['brief8'] in GL
     budget = int(re.search(r'\| budget=(\d+)', LL).group(1))
     mins = re.search(r'about (\d+) of (?:the )?(\d+)', body); assert (int(mins.group(1)), budget) == C['minutes']
     assert cmp['merge_base_commit']['sha'] == BASE and cmp['behind_by'] == 0 and cmp['ahead_by'] == len(prc)
@@ -303,17 +357,19 @@ else:
     flist = re.search(r'\*\*Files \(write only these\):\*\* (.*)', brief.decode()).group(1)
     allowed = [(ROOT + p if p.startswith('impl/') else p) for p in re.findall(r'`([^`]+)`', flist)]
     on_brief = lambda p: on_list(p, allowed)
+    AL = {a['path']: a for a in C.get('allowance', [])}
     files = []
     for f in sorted(prf, key=lambda f: f['filename']):
         p = f['filename']; gb, size = H[p]; assert gb == f['sha']
         e = {'path': p, 'status': f['status'], 'additions': f['additions'], 'deletions': f['deletions'], 'git_blob': gb, 'size': size, 'on_brief_file_list': on_brief(p)}
+        if AL: e['on_allowance'] = p in AL
         if p.endswith('.f32'):
             e.update(sha256=None, sha256_note='binary: the API contents read returns lossy text, so bytes are not hashed here; see verified.vectors_f32')
         else:
             e['sha256'] = sha(head_file(p))
         files.append(e)
     F = {e['path']: e for e in files}
-    off = [e['path'] for e in files if not e['on_brief_file_list']]
+    off = [e['path'] for e in files if not e['on_brief_file_list'] and e['path'] not in AL]
     unused = [a for a in allowed if not any(e['path'] == a or e['path'].startswith(a) or fnmatch.fnmatchcase(e['path'], a) for e in files)]
     if off:
         discrepancies.append({'what': 'changed files not on the brief file list', 'paths': off, 'source': 'git + brief',
@@ -329,6 +385,47 @@ else:
                changed_files=files,
                file_list_check={'count': len(files), 'expected': C['n_files'], 'pr_files_equal_compare_from_base': True,
                                 'off_brief_list': off, 'brief_entries_untouched': unused})
+    if AL:
+        pkt['file_list_check'].update(allowance_list=sorted(AL), on_allowance=sorted(p for p in F if p in AL))
+    # launch receipt written in a shorter form than the full one (short agent id, no brief=, prompt prefix)
+    short, nobrief = agent_tok != C['agent'], 'brief=' not in LL
+    if short or nobrief or len(prompt_sha) < 64:
+        parts, refs = [], []
+        if short:
+            parts.append('a short agent id (%s; full id %s)' % (agent_tok, C['agent']))
+            refs.append(ev('%s.launch.L%d.agent' % (UNIT, launch), REC, 'regex', r'\| agent=%s \|' % re.escape(agent_tok), text=LL, field='line %d' % launch))
+            if C['agent'] in body: refs.append(body_ev('%s.body.full_agent_id' % UNIT, C['agent']))
+        if nobrief:
+            parts.append('no brief= field')
+            refs += [ev('%s.launch.L%d.no_brief_field' % (UNIT, launch), REC, 'regex_absent', r'\| brief=', text=LL, field='line %d' % launch),
+                     ev('%s.gate.L%d.brief' % (UNIT, gate), REC, 'contains', 'brief %s' % C['brief8'], text=GL, field='line %d' % gate)]
+        if len(prompt_sha) < 64:
+            parts.append('the prompt as a %d-hex prefix (%s)' % (len(prompt_sha), prompt_sha))
+            refs.append(ev('%s.launch.L%d.prompt_prefix' % (UNIT, launch), REC, 'regex', r'\| prompt=%s \|' % prompt_sha, text=LL, field='line %d' % launch))
+        findings.append({'kind': 'receipt_format', 'label': 'checked', 'line': launch, 'source': 'receipts.log', 'backed_by': refs,
+                         'text': 'launch receipt line %d has %s%s' % (launch, ', '.join(parts),
+                                 '; the brief sha %s is attested by gate line %d instead' % (C['brief8'], gate) if nobrief else '')})
+    if 'prompt' in C:  # verified by sha only; bytes read only when the blob's path is not blind-matched
+        P = C['prompt']; assert P['sha256'].startswith(prompt_sha)
+        mtext = main_file(P['manifest']).decode()
+        found = [h for h in re.findall(r'^([0-9a-f]{64}) ', mtext, re.M) if h.startswith(prompt_sha)]
+        ppaths = sorted(p for p, (b, _) in M.items() if b == P['git_blob'])
+        prefs = [ev('%s.launch.L%d.prompt' % (UNIT, launch), REC, 'contains', 'prompt=%s ' % prompt_sha, text=LL, field='line %d' % launch),
+                 ev('%s.gate.L%d.prompt' % (UNIT, gate), REC, 'contains', '| GATE-PASS | %s | %s ' % (UNIT, C['prompt8']), text=GL, field='line %d' % gate),
+                 ev('%s.prompt.manifest_sha256' % UNIT, 'main/files/' + P['manifest'], 'equals', [P['sha256']], found,
+                    field='64-hex entries starting with %s (the file name on that entry is not emitted)' % prompt_sha),
+                 ev('%s.prompt.main_tree_blob' % UNIT, 'main/maintree.json', 'equals', True, bool(ppaths),
+                    field='some tree entry has blob %s (path not emitted)' % P['git_blob'])]
+        pe = {'sha256': P['sha256'], 'git_blob': P['git_blob'], 'launch_receipt_prefix': prompt_sha, 'manifest': P['manifest'],
+              'gate_receipt_line': gate, 'launch_receipt_line': launch, 'main_tree_entries_with_blob': len(ppaths),
+              'git_blob_source': 'units entry (sha1 of the prompt bytes, recorded when the launch package was reviewed)'}
+        if ppaths and all(BLIND.search(p) for p in ppaths):
+            pe.update(path_blind_matched=True, bytes_fetched=False,
+                      method='sha only: the prompt path matches the leak guard, so its bytes are not an input and its path is withheld')
+        else:
+            pp = ppaths[0]; pe.update(path=pp, path_blind_matched=False, bytes_fetched=True)
+            prefs.append(ev('%s.prompt.bytes_sha256' % UNIT, 'main/files/' + pp, 'equals', P['sha256'], sha(main_file(pp)), field='sha256 of file bytes'))
+        verified['prompt_by_sha'] = dict(pe, backed_by=prefs)
 
     def pub(src):
         d = {}
@@ -348,6 +445,28 @@ else:
     RL = ROOT + 'impl/poller/rate_limits.py'; PL = ROOT + 'impl/poller/poller.py'
     def base_file(u, p):
         b = rd(u, 'base', p); assert blob(b) == BT[p][0], p; return b
+    if AL:  # extra paths besides the brief list, each granted on the gate line, constraints checked against the base
+        arefs = [ev('%s.gate.L%d.allowance[%d]' % (UNIT, gate, i), REC, 'contains', g, text=GL, field='line %d' % gate)
+                 for i, g in enumerate(C['allowance_granted_by'])]
+        aents = []
+        for p, a in sorted(AL.items()):
+            ent = {'path': p, 'constraint': a.get('constraint'), 'in_pr_files': p in F, 'on_brief_file_list': on_brief(p)}
+            if a.get('constraint'):
+                pat = CONSTRAINTS[a['constraint']]
+                old, new = base_file(UNIT, p).decode().split('\n'), head_file(p).decode().split('\n')
+                rem, add = [], []
+                for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+                    if op in ('replace', 'delete'): rem += old[i1:i2]
+                    if op in ('replace', 'insert'): add += new[j1:j2]
+                fid = '%s.allowance.%s' % (UNIT, p.split('/')[-1])
+                arefs += [ev(fid + '.removed_lines', HP(p), 'equals', [], rem, field='lines removed versus %s/base/%s (%s)' % (UNIT, p, BASE[:8])),
+                          ev(fid + '.added_lines_off_constraint', HP(p), 'equals', [], [x for x in add if not re.match(pat, x)],
+                             field='added lines versus %s/base/%s not matching %s' % (UNIT, p, pat)),
+                          ev(fid + '.added_lines_present', HP(p), 'equals', True, bool(add), field='at least one added line versus the base')]
+                ent.update(constraint_pattern=pat, added_lines=add, removed_lines=rem)
+            aents.append(ent)
+        verified['allowance'] = {'paths': aents, 'granted_by': C['allowance_granted_by'], 'gate_receipt_line': gate,
+                                 'source': 'gate receipt + both trees + file bytes at base and head', 'backed_by': arefs}
     sib = C.get('sibling')
     if sib:
         other = sorted(f['filename'] for f in J(sib, 'prfiles.json'))
@@ -377,19 +496,6 @@ if UNIT == 'B1':
                       ev('B1.body.vectors_sha256', 'B1/pr.json', 'contains', VEC, text=body, field='body'),
                       ev('B1.vectors_f32.size', 'B1/headtree.json', 'equals', len(idx['ids']) * idx['dim'] * 4, H[vp][1], field='tree entry %s size; expected = len(index.ids) * index.dim * 4' % vp),
                       ev('B1.embeddings.load_checks_file_sha256', HP(EMB), 'contains', 'vectors.f32 sha256 does not match index.file_sha256', text=emb, field='file text')]}
-    sr('ensure rewrites the cache to keep ascending id order, though the brief says append', brief_says='embeds misses only, appends them, rewrites the index',
-       backed_by=[ev('B1.brief.ensure_appends', BR, 'contains', 'embeds misses only, appends them, rewrites the index', text=brief.decode(), field='file text'),
-                  body_ev('B1.body.ascending_order_kept', 'I kept the ascending-order invariant')])
-    sr('ensure/ensure_store are gated on rec_v3, but load/vector are not',
-       backed_by=[ev('B1.embeddings.flag_rec_v3', HP(EMB), 'contains', 'FLAG = "rec_v3"', text=emb, field='file text'),
-                  ev('B1.embeddings.require_flag_call', HP(EMB), 'contains', '_require_flag()', text=emb, field='file text'),
-                  body_ev('B1.body.load_vector_not_gated', '`load` and `vector` are read-only and not gated')])
-    sr("the 'slow' pytest marker is not registered", evidence='PR body test output shows 1 PytestUnknownMarkWarning',
-       backed_by=[ev('B1.test.slow_mark', HP(TST), 'contains', '@pytest.mark.slow', text=test, field='file text'),
-                  body_ev('B1.body.unknown_mark_warning', 'PytestUnknownMarkWarning: Unknown pytest.mark.slow')])
-    sr('the active_adapters assert is skipped only on the SciNCL fallback (malteos/scincl)',
-       backed_by=[ev('B1.embeddings.scincl_fallback', HP(EMB), 'contains', 'malteos/scincl', text=emb, field='file text'),
-                  body_ev('B1.body.scincl_skip', 'The `active_adapters` assertion at load is skipped only when `index.model` is `malteos/scincl`')])
 
 if UNIT == 'A2a':
     MP, RP = 'audit/data/A2a/manifest.json', 'audit/data/A2a/run_log_sample.jsonl'
@@ -529,6 +635,55 @@ if UNIT == 'A2b':
     sr('3 backend test files were not collected because scipy is missing',
        backed_by=[body_ev('A2b.body.scipy_missing', 'fail collection here (`scipy` not installed)')])
 
+# ---------------- generic checks declared in the units entry (verified{} and findings[])
+_ADDED = []
+def added_lines():
+    if not _ADDED:
+        _ADDED.append([x[1:] for f in prf for x in f.get('patch', '').split('\n') if x.startswith('+')])
+    return _ADDED[0]
+TXT = {'head_contains': 'contains', 'head_regex': 'regex', 'head_regex_absent': 'regex_absent',
+       'base_contains': 'contains', 'base_regex_absent': 'regex_absent'}
+def jget(v, key):
+    for part in key.split('.'):
+        v = v.get(part) if isinstance(v, dict) else None
+    return v
+def dcheck(c):
+    k, i = c['kind'], c['id']
+    if k == 'use': return dict(EVID[c['ref']])
+    if k == 'body_contains': return body_ev(i, c['text'])
+    if k == 'brief_contains': return ev(i, BR, 'contains', c['text'], text=brief.decode(), field='file text')
+    if k.startswith('head_') and k in TXT: return ev(i, HP(c['path']), TXT[k], c['text'], text=head_file(c['path']).decode(), field='file text')
+    if k.startswith('base_') and k in TXT:
+        return ev(i, '%s/base/%s' % (UNIT, c['path']), TXT[k], c['text'], text=base_file(UNIT, c['path']).decode(), field='file text at base %s' % BASE[:8])
+    if k == 'head_json_equals': return ev(i, HP(c['path']), 'equals', c['value'], jget(json.loads(head_file(c['path'])), c['key']), field=c['key'])
+    if k in ('json_keys_added', 'json_base_keys_unchanged'):
+        b, h = json.loads(base_file(UNIT, c['path'])), json.loads(head_file(c['path']))
+        if k == 'json_keys_added':
+            return ev(i, HP(c['path']), 'equals', sorted(c['keys']), sorted(set(h) - set(b)), field='top-level keys at head not in %s/base/%s (%s)' % (UNIT, c['path'], BASE[:8]))
+        return ev(i, HP(c['path']), 'equals', [], sorted(x for x in b if x not in h or h[x] != b[x]), field='top-level keys of %s/base/%s removed or changed at head' % (UNIT, c['path']))
+    if k == 'blob_unchanged':
+        sel = sorted(p for p in set(BT) | set(H) if on_list(p, c['paths'])); assert sel, c['paths']
+        return ev(i, '%s/headtree.json' % UNIT, 'equals', {p: BT.get(p, (None,))[0] for p in sel}, {p: H.get(p, (None,))[0] for p in sel},
+                  field='tree entry shas at head %s; expected = %s' % (HEAD[:8], BTF))
+    if k == 'pr_files_none_on_list': return ev(i, '%s/prfiles.json' % UNIT, 'none_on_list', c['paths'], names, field='[].filename')
+    if k == 'added_lines_regex_absent':
+        return ev(i, '%s/prfiles.json' % UNIT, 'regex_absent', c['text'], text='\n'.join(added_lines()), field='added (+) lines of [].patch')
+    if k == 'added_lines_complete':
+        return ev(i, '%s/prfiles.json' % UNIT, 'equals', adds, len(added_lines()), field='count of added (+) lines in [].patch; expected = PR additions')
+    if k == 'receipt_contains':
+        n = {'gate': gate, 'launch': launch}[c['line']]; return ev(i, REC, 'contains', c['text'], text=L(n), field='line %d' % n)
+    if k == 'main_file_sha256': return ev(i, 'main/files/' + c['path'], 'startswith', c['prefix'], sha(main_file(c['path'])), field='sha256 of file bytes')
+    die(2, 'units entry for %s: unknown check kind %r' % (UNIT, k))
+for name, d in sorted(C.get('verified', {}).items()):
+    verified[name] = dict(d.get('fields', {}), backed_by=[dcheck(c) for c in d['checks']])
+for d in C.get('findings', []):
+    refs = [dcheck(c) for c in d['backed_by']]
+    if d.get('label', 'self-reported') == 'self-reported' and 'source' not in d:
+        sr(d['text'], refs, **d.get('extra', {}))
+    else:
+        findings.append({'kind': d.get('kind', 'deviation'), 'label': d.get('label', 'self-reported'), 'text': d['text'],
+                         'source': d['source'], 'backed_by': refs, **d.get('extra', {})})
+
 # ---------------- redo: commits pushed after a FAIL verdict (only when the unit settings name one)
 R = C.get('redo')
 if R:
@@ -611,6 +766,7 @@ def claims(p):
     for i, d in enumerate(p['discrepancies']): yield 'discrepancies[%d]' % i, d
     for k in sorted(p['verified']): yield 'verified.%s' % k, p['verified'][k]
     if 'cross_check' in p: yield 'cross_check', p['cross_check']
+    if (p.get('main_tip_check') or {}).get('backed_by'): yield 'main_tip_check', p['main_tip_check']
     for i, c in enumerate(p.get('carry_forward', [])): yield 'carry_forward[%d]' % i, c
 
 
