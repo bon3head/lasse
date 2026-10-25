@@ -27,6 +27,7 @@ import numpy as np
 from scipy.sparse import csr_matrix, vstack
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.preprocessing import normalize
 from sklearn.svm import LinearSVC
 
 
@@ -477,6 +478,134 @@ def ranked_slate(
     scored = [(p, b * SlateBuilder.freshness(p, now)) for p, b in blended]
     scored.sort(key=lambda t: -t[1])
     return SlateBuilder.assemble(scored, seed)
+
+
+# ---------------------------------------------------------------------------
+# Recommender v2 (PLAN v1.21 U7), behind a flag; v1 stays the default
+# ---------------------------------------------------------------------------
+class ContrastiveRanker:
+    """score = cos(x, c_pos) - beta * max_j cos(x, d_j) over specificity-weighted TF-IDF.
+
+    v1 sums likes and dislikes into one centroid, so six dislikes outweigh two likes. v2 keeps the sides
+    apart and adds two fixes taken from the U7 judge's failure patterns:
+    - P3, drift to generic-LLM papers: a term found in most candidates says little about taste, so each
+      term is weighted by 1 - document frequency over the candidates before any cosine is taken.
+    - P5, a topic that keeps coming back after dislikes: the penalty is the nearest single dislike, not
+      the dislike centroid, so three dislikes of one cluster are not diluted by every other dislike.
+    """
+
+    BETA = 0.5
+
+    def __init__(self, beta: float = BETA) -> None:
+        if beta < 0.0:
+            raise ValueError("beta must be >= 0.")
+        self.beta = beta
+
+    @staticmethod
+    def specificity(candidate_matrix: csr_matrix) -> np.ndarray:
+        """1 - document frequency: a term in every candidate weighs 0, a term in one weighs ~1."""
+        if candidate_matrix.shape[0] < 2:
+            return np.ones(candidate_matrix.shape[1])
+        return 1.0 - np.asarray((candidate_matrix > 0).mean(axis=0)).ravel()
+
+    @staticmethod
+    def _weighted(matrix: csr_matrix, weights: np.ndarray) -> csr_matrix:
+        return csr_matrix(matrix.multiply(weights.reshape(1, -1)))
+
+    def embed(self, candidate_matrix: csr_matrix) -> csr_matrix:
+        """Candidate rows after specificity weighting; the same space score() and diversity work in."""
+        return self._weighted(candidate_matrix, self.specificity(candidate_matrix))
+
+    def score(self, profile: UserProfile, candidate_matrix: csr_matrix) -> np.ndarray:
+        if profile.vectorizer is None:
+            raise RuntimeError("ContrastiveRanker needs a profile built with a fitted vectorizer.")
+        weights = self.specificity(candidate_matrix)
+        candidates = self._weighted(candidate_matrix, weights)
+        scores = np.zeros(candidate_matrix.shape[0])
+        liked = [(p, w) for p, w in profile.rated.values() if w > 0]
+        disliked = [p for p, w in profile.rated.values() if w < 0]
+        if liked:
+            vectors = self._weighted(profile.vectorizer.transform([p for p, _ in liked]), weights)
+            mass = np.array([w for _, w in liked])
+            centroid = np.asarray(vectors.multiply(mass.reshape(-1, 1)).sum(axis=0)).ravel() / mass.sum()
+            scores += CosineRanker.score(centroid, candidates)
+        if disliked:
+            vectors = self._weighted(profile.vectorizer.transform(disliked), weights)
+            scores -= self.beta * cosine_similarity(vectors, candidates).max(axis=0)
+        return scores
+
+
+class DiverseSlate:
+    """v2 slate: exploit slots chosen by maximal marginal relevance, explore slots drawn from near the top.
+
+    A single like used to fill the whole deck with that paper's neighbours (P5, 0/24 hits). MMR lets each
+    exploit slot trade relevance (weight LAMBDA) against its mean similarity to the slots already chosen. Explore
+    slots drawn uniformly from the whole pool hit about as often as chance and fell 7/30 -> 3/30 across
+    rounds, so they are drawn from the next EXPLORE_DEPTH papers by rank instead.
+    """
+
+    LAMBDA = 0.7
+    MMR_DEPTH = 60
+    EXPLORE_DEPTH = 40
+
+    @staticmethod
+    def assemble(scored: Sequence[Tuple[Paper, float]], rows: csr_matrix, seed: int) -> List[Tuple[Paper, float, str]]:
+        """`scored` is sorted by score, descending; `rows[i]` is the embedding of scored[i]."""
+        n_exploit = SlateBuilder.K - int(SlateBuilder.EPSILON * SlateBuilder.K)
+        rows = csr_matrix(normalize(rows))
+        top = scored[0][1]
+        chosen: List[int] = []
+        for _ in range(min(n_exploit, len(scored))):
+            best, best_value = -1, -np.inf
+            for i in range(min(DiverseSlate.MMR_DEPTH, len(scored))):
+                if i in chosen:
+                    continue
+                overlap = float(np.mean([rows[i].multiply(rows[j]).sum() for j in chosen])) if chosen else 0.0
+                value = DiverseSlate.LAMBDA * scored[i][1] / (top or 1.0) - (1 - DiverseSlate.LAMBDA) * overlap
+                if value > best_value:
+                    best, best_value = i, value
+            chosen.append(best)
+        slate = [(*scored[i], "exploit") for i in chosen]
+        rest = [t for i, t in enumerate(scored) if i not in chosen][:DiverseSlate.EXPLORE_DEPTH]
+        n_explore = min(len(SlateBuilder.EXPLORE_POSITIONS), len(rest))
+        picks = np.random.default_rng(seed).choice(len(rest), size=n_explore, replace=False)
+        for pos, i in zip(SlateBuilder.EXPLORE_POSITIONS, picks):
+            slate.insert(min(pos, len(slate)), (*rest[i], "explore"))
+        return slate
+
+
+def ranked_slate_v2(
+    profile: UserProfile,
+    candidates: Sequence[Paper],
+    seed: int,
+    now: datetime | None = None,
+) -> List[Tuple[Paper, float, str]]:
+    """ranked_slate with ContrastiveRanker in place of the profile-vector cosine and DiverseSlate in place of
+    SlateBuilder.assemble. Cold start, the SVM blend and freshness are v1's."""
+    now = now or datetime.now(timezone.utc)
+    if profile.vector is None:
+        return ranked_slate(profile, candidates, seed, now=now)
+    if profile.vectorizer is None:
+        raise RuntimeError("ranked_slate_v2 needs a profile built with a fitted vectorizer.")
+    rated = [p for p, _ in profile.rated.values()]
+    svm = PerTagSvmRanker().fit(
+        profile.vectorizer.transform(rated),
+        rated,
+        {pid: w for pid, (_, w) in profile.rated.items()},
+    )
+    matrix = profile.vectorizer.transform(candidates)
+    ranker = ContrastiveRanker()
+    hybrid = HybridRanker(svm_ranker=svm)
+    blended = (hybrid.alpha * HybridRanker._minmax(ranker.score(profile, matrix))
+               + (1 - hybrid.alpha) * HybridRanker._minmax(svm.score(matrix)))
+    fresh = [SlateBuilder.freshness(p, now) for p in candidates]
+    order = sorted(range(len(candidates)), key=lambda i: -float(blended[i]) * fresh[i])
+    scored = [(candidates[i], float(blended[i]) * fresh[i]) for i in order]
+    return DiverseSlate.assemble(scored, ranker.embed(matrix)[order], seed)
+
+
+RECOMMENDERS = MappingProxyType({"v1": ranked_slate, "v2": ranked_slate_v2})
+DEFAULT_RECOMMENDER = "v1"
 
 
 # ---------------------------------------------------------------------------
