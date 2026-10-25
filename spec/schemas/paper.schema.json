@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lasse-v2/paper.schema.json",
+  "title": "Paper",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "title", "authors", "abstract", "categories", "listed_at", "sources", "repo_ids", "embedding_ref", "ingest_sha256"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^([0-9]{4}\\.[0-9]{4,5}|[a-z-]+(\\.[A-Z]{2})?/[0-9]{7})$", "description": "Canonical arXiv id without version suffix."},
+    "version": {"type": "integer", "minimum": 1},
+    "title": {"type": "string", "minLength": 1},
+    "authors": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "abstract": {"type": "string"},
+    "categories": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "listed_at": {"type": "string", "format": "date-time"},
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arxiv", "hf", "openalex", "s2"],
+      "properties": {
+        "arxiv": {"$ref": "#/$defs/source"},
+        "hf": {"$ref": "#/$defs/source"},
+        "openalex": {"$ref": "#/$defs/source"},
+        "s2": {"$ref": "#/$defs/source"}
+      }
+    },
+    "repo_ids": {"type": "array", "items": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"}, "uniqueItems": true},
+    "embedding_ref": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "sha256 of the cached float32 vector bytes (B1), or null before embedding."},
+    "ingest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 of canonical JSON of this record with ingest_sha256 and embedding_ref removed."}
+  },
+  "$defs": {
+    "source": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "fetched_at"],
+          "properties": {
+            "url": {"type": "string", "format": "uri"},
+            "fetched_at": {"type": "string", "format": "date-time"}
+          }
+        }
+      ]
+    }
+  }
+}

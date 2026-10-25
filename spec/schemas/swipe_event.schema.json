@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lasse-v2/swipe_event.schema.json",
+  "title": "SwipeEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["user_id", "paper_id", "action", "ts", "feed_id", "rank", "rec_version"],
+  "properties": {
+    "user_id": {"type": "string", "minLength": 1},
+    "paper_id": {"type": "string", "pattern": "^([0-9]{4}\\.[0-9]{4,5}|[a-z-]+(\\.[A-Z]{2})?/[0-9]{7})$", "description": "Must reference a stored Paper (enforced by the store, not the schema)."},
+    "action": {"enum": ["like", "dislike", "save", "skip", "unsave"]},
+    "ts": {"type": "string", "format": "date-time"},
+    "feed_id": {"type": "string", "minLength": 1},
+    "rank": {"type": "integer", "minimum": 1, "description": "1-based position in the feed."},
+    "rec_version": {"enum": ["v1", "rec-v3"]}
+  }
+}

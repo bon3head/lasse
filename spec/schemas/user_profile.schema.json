@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lasse-v2/user_profile.schema.json",
+  "title": "UserProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["user_id", "onboarding", "settings"],
+  "properties": {
+    "user_id": {"type": "string", "minLength": 1, "description": "Local single user."},
+    "onboarding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topics", "seed_paper_ids"],
+      "properties": {
+        "topics": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "seed_paper_ids": {"type": "array", "items": {"type": "string", "pattern": "^([0-9]{4}\\.[0-9]{4,5}|[a-z-]+(\\.[A-Z]{2})?/[0-9]{7})$"}, "minItems": 3, "maxItems": 5, "uniqueItems": true}
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default_agent", "exploration_on", "feed_size", "sources_on"],
+      "properties": {
+        "default_agent": {"enum": ["cursor", "claude_code", "codex", "generic"]},
+        "exploration_on": {"type": "boolean"},
+        "feed_size": {"type": "integer", "minimum": 1, "maximum": 50},
+        "sources_on": {"type": "array", "items": {"enum": ["arxiv", "hf", "openalex", "s2", "github"]}, "uniqueItems": true}
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lasse-v2/repo.schema.json",
+  "title": "Repo",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "url", "spdx", "license_state", "stars", "default_branch", "languages", "fetched_at"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", "description": "owner/name"},
+    "url": {"type": "string", "format": "uri"},
+    "spdx": {"type": ["string", "null"], "description": "GitHub license.spdx_id as returned, or null."},
+    "license_state": {"enum": ["allow", "flag", "block"], "description": "impl.license_gate.LicenseState value. 'block' is the plan's UNKNOWN (null, NOASSERTION, unrecognized)."},
+    "stars": {"type": "integer", "minimum": 0},
+    "default_branch": {"type": "string", "minLength": 1},
+    "languages": {"type": "array", "items": {"type": "string"}},
+    "fetched_at": {"type": "string", "format": "date-time"}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lasse-v2/handoff_outcome.schema.json",
+  "title": "HandoffOutcome",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["package_sha256", "user_id", "target_agent", "status", "eval_match", "ts"],
+  "properties": {
+    "package_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "user_id": {"type": "string", "minLength": 1},
+    "target_agent": {"enum": ["cursor", "claude_code", "codex", "generic"]},
+    "status": {"enum": ["not_run", "ran_ok", "ran_failed", "abandoned"]},
+    "eval_match": {"enum": ["met", "not_met", "unknown"]},
+    "ts": {"type": "string", "format": "date-time"}
+  }
+}
