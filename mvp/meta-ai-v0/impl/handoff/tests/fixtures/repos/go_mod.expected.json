@@ -1,0 +1,8 @@
+{
+  "ci": "gitlab",
+  "deps": ["github.com/spf13/cobra", "github.com/stretchr/testify"],
+  "gaps": [],
+  "language": "go",
+  "package_manager": "go",
+  "test_runner": "go test"
+}

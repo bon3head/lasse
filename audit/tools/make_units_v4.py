@@ -1,0 +1,205 @@
+"""make_units_v4: build audit/tools/handoff_units.json for generator v4.
+
+= main's audit/tools/handoff_units.json at b848cab0 (sha256 36201ca2; units U5 B1 A2a A2b B2 D1, unchanged)
++ a C4 entry (PR #32, head 8d29f866), now with binary_manifests for its six PNG screens
++ a D2 entry (PR #33, head 1acfde87) and an A1fix entry (PR #34, head 7200dd66), added for the official wave-3 packets
++ the top-level code_root_prefixes setting that drives brief file-list path resolution.
+
+Screen hashes are read from the manifest file, never typed. HO and RUL6 are the values main records
+(audit/phase2/wave3/C4_handoff.json, audit/phase1/U0_GATE_RULINGS_6.md) and the generator re-checks them
+against main. Paths are relative to this file.
+Usage: python3 audit/tools/make_units_v4.py [OUT]   (default: audit/tools/handoff_units.json next to this file)"""
+import json, hashlib, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIX = os.path.join(HERE, '..', '..', 'tests', 'fixtures', 'inputs-c4-b848cab0')
+SRC = os.path.join(FIX, 'main', 'files', 'audit', 'tools', 'handoff_units.json')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'handoff_units.json')
+canon = lambda o: json.dumps(o, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+def need(c, msg):
+    if not c: sys.exit('make_units_v4: ERROR: ' + msg)
+b = open(SRC, 'rb').read(); need(hashlib.sha256(b).hexdigest().startswith('36201ca2'), 'source units is not main 36201ca2')
+U = json.loads(b); need(canon(U) == b, 'source units not canonical'); need('C4' not in U and 'code_root_prefixes' not in U, 'source already has C4 / code_root_prefixes')
+R = 'mvp/meta-ai-v0/'
+D = 'audit/data/C4/'
+T = D + 'test_output.txt'
+MAN = D + 'screens/manifest.json'
+A1T = R + 'impl/backend/tests/test_api_v2.py'
+bc = lambda i, t: {'id': 'C4.' + i, 'kind': 'body_contains', 'text': t}
+hc = lambda i, p, t: {'id': 'C4.' + i, 'kind': 'head_contains', 'path': p, 'text': t}
+bac = lambda i, p, t: {'id': 'C4.' + i, 'kind': 'base_contains', 'path': p, 'text': t}
+mf = lambda i, p, h: {'id': 'C4.' + i, 'kind': 'main_file_sha256', 'path': p, 'prefix': h}
+rc = lambda i, ln, t: {'id': 'C4.' + i, 'kind': 'receipt_contains', 'line': ln, 'text': t}
+HO = '92703f1aff4d57e3a6f83af7a2a4a97b35650133bd1fcb46f3d6cd921dcedf09'
+RUL6 = '02c45765'
+_mb = open(os.path.join(FIX, 'C4', 'head', *MAN.split('/')), 'rb').read()
+need(hashlib.sha1(b'blob %d\0' % len(_mb) + _mb).hexdigest().startswith('c61d3c97'), 'C4 manifest blob is not c61d3c97')
+SHOTS = {e['file']: e['sha256'] for e in json.loads(_mb)}; need(len(SHOTS) == 6, 'C4 manifest does not list 6 screens')  # file -> sha256 listed in screens/manifest.json at head 8d29f866
+FORBIDDEN = [R + p for p in ('impl/recommender/', 'pyproject.toml', 'impl/handoff/', 'impl/backend/store/',
+                             'impl/backend/migrations/', 'impl/backend/api_v2.py', 'impl/backend/requirements-v2.txt',
+                             'impl/backend/tests/test_store_v2.py', 'impl/backend/tests/test_api_v2.py', 'impl/poller/',
+                             'impl/license_gate/')] + \
+            ['audit/data/B2/', 'audit/data/B1/', 'audit/data/D1/', 'audit/data/A1/', 'audit/data/U5/', 'qa/', 'audit/receipts.log']
+U['C4'] = {
+    'track': 'v2', 'pr': 32, 'head': '8d29f8663dedc055724a646b72258423328b833b', 'branch': 'cursor/v2-c4-paper-detail',
+    'base': '375c27fdb9ac7524867982efd0dc1ff7d4c41534', 'agent': 'bc-f97ed1f2-9528-5ee7-b79d-75825913d398',
+    'brief': 'spec/briefs/C4.md', 'brief8': '40551c8b', 'brief_attested_by': 'launch', 'prompt8': '975fd89a',
+    'prompt': {'sha256': '975fd89a71d88261c91c7daff81c28bc450ff4f3945dd627a57b5aebe7a81b2d',
+               'git_blob': '02170e24fbad8d044ed6a29382896d57bd4c7609', 'manifest': 'audit/phase2/wave3/MANIFEST.sha256'},
+    'binary_manifests': [MAN],  # v4: PNG sha256 values recorded from this manifest as backed claims
+    'n_files': 17, 'adds_dels': [1224, 0], 'minutes': [6, 60], 'model': 'claude-sonnet-5-5',
+    # gate (310 REVISE, 314 PASS), canonical launch 331, RESULT 335, Plan Auditor ruling 337. Not 306/313/332 (COMMITTED lines naming D1/D2 packages).
+    'pick': r'\| GATE-[A-Z]+ \| C4 \||\| unit=C4 \| phase=launch \||\| RESULT \| C4 \||\| RULINGS \| A1,C4 \|',
+    'verified': {
+        'launch_handoff': {'fields': {'path': 'audit/phase2/wave3/C4_handoff.json', 'sha256': HO},
+                           'checks': [mf('inbound_handoff.sha256', 'audit/phase2/wave3/C4_handoff.json', HO),
+                                      bc('body.handoff_preflight', 'handoff sha256 `92703f1a...` both matched')]},
+        'model_and_tier': {'fields': {'model': 'claude-sonnet-5-5', 'tier': 'B', 'agent_minutes_self_reported': 6, 'budget': 60},
+                           'checks': [rc('launch.tier', 'launch', 'tier=B '), rc('launch.budget', 'launch', 'budget=60 agent-min'),
+                                      bc('body.minutes', 'about 6 wall-clock (21:59:46 to 22:05:13 UTC) against the 60-minute budget'),
+                                      bc('body.model', 'Model:** Claude Sonnet 5.5 (Tier B)')]},
+        'self_tests': {'fields': {'pytest_api_detail': '18 passed', 'node_c4': '17 pass', 'v1_swipe_ui': '36 passed, 0 failed',
+                                  'source': 'audit/data/C4/test_output.txt (builder-written) + PR body; self-test, not a Verdict score'},
+                       'checks': [hc('test_output.pytest_18', T, '18 passed in 0.61s'), hc('test_output.node_17', T, 'ℹ pass 17'),
+                                  hc('test_output.v1_36', T, '36 passed, 0 failed')]},
+        'screens_manifest': {'fields': {'path': MAN, 'entries': 6, 'sha256_by_file': SHOTS,
+                                        'png_bytes_hashed_here': False,
+                                        'note': 'the API contents read returns PNG bytes as lossy text, so the manifest sha256 values are quoted, not recomputed; each PNG git blob is in changed_files'},
+                             'checks': [hc('manifest.%s' % f.replace('.png', ''), MAN, '"file": "%s",\n    "sha256": "%s"' % (f, h)) for f, h in SHOTS.items()]},
+        'other_units_untouched': {'fields': {'paths': FORBIDDEN},
+                                  'checks': [{'id': 'C4.prfiles.none_forbidden', 'kind': 'pr_files_none_on_list', 'paths': FORBIDDEN},
+                                             {'id': 'C4.tree.a1_receipts_poller_store_unchanged', 'kind': 'blob_unchanged',
+                                              'paths': ['audit/receipts.log', R + 'impl/poller/', R + 'impl/backend/store/',
+                                                        R + 'impl/backend/api_v2.py', A1T]}]},
+    },
+    'findings': [
+        {'text': "A1's test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating FAILs at C4's head: lines 24 and 33 assert loaded == [] and modules == [], so adding the brief-required api_detail module breaks it; C4 did not edit the A1 file. Plan Auditor RULINGS_6 (02c45765) grants a test-file-only fix (Tier C, Lingxi) that Verdict checks separately before C4 merges",
+         'label': 'open', 'kind': 'cross_unit_test_failure',
+         'source': 'base tree file + audit/data/C4/test_output.txt + PR body + audit/phase1/U0_GATE_RULINGS_6.md on main (receipts line 337)',
+         'backed_by': [bac('a1_test.line24', A1T, '    loaded, _routes = _load_routes()\n    assert loaded == []\n'),
+                       bac('a1_test.line33', A1T, '        assert body["modules"] == []\n'),
+                       hc('test_output.a1_fail', T, 'FAILED impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating'),
+                       bc('body.a1_finding', 'A1 test breaks on any module landing (needs a ruling).'),
+                       mf('rulings6.sha256', 'audit/phase1/U0_GATE_RULINGS_6.md', RUL6)]},
+        {'text': 'on Node 22, node --test on the tests/v2/ directory fails; the builder ran the glob form node --test "tests/v2/c4_*.test.mjs"',
+         'backed_by': [bc('body.node22_glob', 'I used the glob form `node --test "tests/v2/c4_*.test.mjs"`.'),
+                       hc('test_output.node_glob', T, 'node --test --test-reporter=spec "tests/v2/c4_*.test.mjs"')]},
+        {'text': "of the builder's own 5 mutants, the node suite missed the 404 mutant; pytest caught all 5",
+         'backed_by': [bc('body.mutants', 'the 404 mutant was caught by the pytest suite only.')]},
+        {'text': 'C1 router is not on main: the screen is tested through a stub root and the harness; #/handoff/<id> has no target yet (GATE-REVISE (c))',
+         'backed_by': [bc('body.router_absent', '**Router not on main.**')]},
+    ],
+}
+# ---------------- D2 (PR #33, head 1acfde87): write list from audit/phase2/wave3/D2_LAUNCH_PROMPT.md (3a53610c) = spec/briefs/D2.md Files line
+def mk(u):
+    return (lambda i, t: {'id': u + '.' + i, 'kind': 'body_contains', 'text': t},
+            lambda i, p, t: {'id': u + '.' + i, 'kind': 'head_contains', 'path': p, 'text': t},
+            lambda i, p, t: {'id': u + '.' + i, 'kind': 'base_contains', 'path': p, 'text': t},
+            lambda i, p, h: {'id': u + '.' + i, 'kind': 'main_file_sha256', 'path': p, 'prefix': h},
+            lambda i, ln, t: {'id': u + '.' + i, 'kind': 'receipt_contains', 'line': ln, 'text': t})
+bc, hc, bac, mf, rc = mk('D2')
+D2D = 'audit/data/D2/'
+D2T = D2D + 'pytest_output.txt'
+D2HO = 'ca6cf7bcd3ca37d918e354733c15be30c218710093d875095418b86536d36bff'
+D2FORBIDDEN = [R + p for p in (  # D1 read-only files, B2 and C4 files, A1 files: all named in the D2 launch prompt
+                   'impl/handoff/__init__.py', 'impl/handoff/package.py', 'impl/handoff/schema.json', 'impl/handoff/requirements.txt',
+                   'impl/handoff/tests/test_package.py', 'impl/handoff/tests/fixtures/d1/',
+                   'impl/recommender/rec_v3.py', 'impl/recommender/tests/test_rec_v3.py', 'impl/recommender/embeddings.py',
+                   'impl/recommender/tests/test_embeddings.py', 'impl/recommender/requirements-v2.txt', 'pyproject.toml',
+                   'impl/swipe-ui/src/detail/', 'impl/backend/api_detail.py', 'impl/backend/tests/test_api_detail.py',
+                   'impl/backend/store/', 'impl/backend/migrations/', 'impl/backend/api_v2.py', 'impl/backend/requirements-v2.txt',
+                   'impl/backend/tests/test_store_v2.py', 'impl/backend/tests/test_api_v2.py',
+                   'impl/poller/openalex.py', 'impl/poller/links.py')] + \
+              ['audit/data/D1/', 'audit/data/D1_handoff.json', 'audit/data/B2/', 'audit/data/B1/', 'audit/data/C4/', 'audit/data/A1/',
+               'audit/receipts.log']
+U['D2'] = {
+    'track': 'v2', 'pr': 33, 'head': '1acfde87e820bd76c39cefa209af49f8b89ef21e', 'branch': 'cursor/v2-d2-env-adapter',
+    'base': 'b3ea11cf52149fc58983cbee9b39e49b775b547a', 'agent': 'bc-7dd4475b-0fb7-55c3-8a30-2ba4f3d621e8',
+    'brief': 'spec/briefs/D2.md', 'brief8': '0a44628d', 'brief_attested_by': 'launch', 'prompt8': '3a53610c',
+    'prompt': {'sha256': '3a53610c15b442445d0503879c52649ec9816ef0e8916faa8e415e27b3a62acf',
+               'git_blob': '3916a48dfaaa628991e822b85fc76181a9de87dc', 'manifest': 'audit/phase2/wave3/MANIFEST.sha256'},
+    'n_files': 58, 'adds_dels': [2188, 0], 'minutes': [14, 60], 'model': 'claude-opus-5-5',
+    # GATE-PASS 333, RULINGS 334, canonical launch 336, SEAL 339 (the verbatim seal; 340 says 339 governs), RESULT 345.
+    # Not 318/319 (blind), 332/341 (COMMITTED package lines), 338 (superseded seal paraphrase), 340 (correction), 342 (count confirm).
+    'pick': r'\| GATE-[A-Z]+ \| D2 \||\| RULINGS \| D2 \||\| unit=D2 \| phase=launch \||\| SEAL \| D2 \| bar-3 set sha256=|\| RESULT \| D2 \|',
+    'verified': {
+        'launch_handoff': {'fields': {'path': 'audit/phase2/wave3/D2_handoff.json', 'sha256': D2HO},
+                           'checks': [mf('inbound_handoff.sha256', 'audit/phase2/wave3/D2_handoff.json', D2HO),
+                                      bc('body.handoff_preflight', 'handoff `%s`: match' % D2HO),
+                                      bc('body.prompt_preflight', 'prompt `3a53610c15b442445d0503879c52649ec9816ef0e8916faa8e415e27b3a62acf`: match')]},
+        'model_and_tier': {'fields': {'model': 'claude-opus-5-5', 'effort': 'high', 'tier': 'A', 'agent_minutes_self_reported': 14, 'budget': 60},
+                           'checks': [rc('launch.tier', 'launch', 'tier=A '), rc('launch.budget', 'launch', 'budget=60 agent-min'),
+                                      rc('launch.model', 'launch', 'model=claude-opus-5-5 effort=high'),
+                                      bc('body.minutes', 'about 14 of the 60-minute budget'),
+                                      bc('body.model', '**Model:** claude-opus-5-5, high effort (Tier A)')]},
+        'self_tests': {'fields': {'pytest_d2': '160 passed', 'pytest_handoff_suite_self_reported': '207 passed',
+                                  'source': 'audit/data/D2/pytest_output.txt + audit/data/D2/self_check.json (builder-written) + PR body; self-test, not a Verdict score'},
+                       'checks': [hc('pytest_output.160', D2T, '160 passed in 2.39s'),
+                                  bc('body.suite_207', "`207 passed` (D1's 47 plus D2's 160)"),
+                                  {'id': 'D2.self_check.fixture_trees', 'kind': 'head_json_equals', 'path': D2D + 'self_check.json', 'key': 'fixture_trees', 'value': 12},
+                                  {'id': 'D2.self_check.cases', 'kind': 'head_json_equals', 'path': D2D + 'self_check.json', 'key': 'summary.cases', 'value': 52},
+                                  {'id': 'D2.self_check.detections', 'kind': 'head_json_equals', 'path': D2D + 'self_check.json', 'key': 'summary.detections_equal_expected', 'value': 12}]},
+        'flag': {'fields': {'flag': 'handoff', 'default': 'off', 'flags_py_edited': False},
+                 'checks': [hc('detect.gated', R + 'impl/handoff/detect.py', 'if not enabled("handoff"):'),
+                            hc('render.gated', R + 'impl/handoff/render.py', 'if not enabled("handoff"):'),
+                            bc('body.flag', '**Flag:** `handoff` (default off). I did not edit `flags.py`.')]},
+        'other_units_untouched': {'fields': {'paths': D2FORBIDDEN},
+                                  'checks': [{'id': 'D2.prfiles.none_forbidden', 'kind': 'pr_files_none_on_list', 'paths': D2FORBIDDEN},
+                                             {'id': 'D2.tree.d1_a1_receipts_unchanged', 'kind': 'blob_unchanged',
+                                              'paths': ['audit/receipts.log', 'audit/data/D1_handoff.json', R + 'impl/handoff/package.py',
+                                                        R + 'impl/handoff/schema.json', R + 'impl/backend/store/']}]},
+    },
+    'findings': [
+        {'text': "detection reads package_manager, test_runner and deps only from the detected language's manifests (fixture py_hatch_docs_lock gives package_manager null, not npm); the builder flags this as the reading most likely to differ from Verdict's bar-3 labels",
+         'backed_by': [bc('body.ecosystem_reading', "**This is the reading most likely to differ from Verdict's labels.**"),
+                       bc('body.ecosystem_example', 'gives `package_manager: null`, not `npm`')]},
+        {'text': 'pytest detection is wider than the brief wording: setup.cfg [tool:pytest], tox.ini [pytest] and conftest.py at any depth outside skipped directories also count',
+         'backed_by': [bc('body.pytest_wider', '**pytest detection is slightly wider than the brief\'s wording.**')]},
+        {'text': 'the brief has no Java runner rule, so Java repos always get test_runner null',
+         'backed_by': [bc('body.java_runner', 'Java has no runner rule in the brief, so Java repos always get `test_runner: null`.')]},
+        {'text': 'deps lists direct declared names from root manifests only; subdirectory manifests in monorepos are not read',
+         'backed_by': [bc('body.monorepo', 'Subdirectory manifests in monorepos are not read.')]},
+        {'text': 'gate note: the launch message says the gate lists four prep_gaps, but D2_handoff.json (ca6cf7bc) lists three (flag, default_agent, C4 slot); the builder followed the prompt for all three',
+         'backed_by': [bc('body.prep_gaps', "the launch message says the gate lists four `prep_gaps`, but `D2_handoff.json` (ca6cf7bc) lists three"),
+                       mf('inbound_handoff.sha256_for_prep_gaps', 'audit/phase2/wave3/D2_handoff.json', D2HO)]},
+        {'text': 'bar 3 (detection over Verdict-picked real repos) is not self-tested: the builder picked and read no real repos and ships audit/data/D2/detect_repos.py for Verdict',
+         'backed_by': [bc('body.no_real_repos', 'I picked and read no real repos.')]},
+    ],
+}
+
+# ---------------- A1fix (PR #34, head 7200dd66): write list from audit/phase2/a1fix/A1FIX_LAUNCH_PROMPT.md (e99dbcbe) section 3:
+# "Write ONLY mvp/meta-ai-v0/impl/backend/tests/test_api_v2.py". A1fix has no brief of its own; it fixes A1's behavior test 6
+# under RULINGS_6 (02c45765), so the brief is A1's (spec/briefs/A1.md, whose Files line lists test_api_v2.py).
+bc, hc, bac, mf, rc = mk('A1fix')
+A1OTHER = [R + p for p in ('impl/backend/store/', 'impl/backend/migrations/', 'impl/backend/api_v2.py', 'impl/backend/requirements-v2.txt',
+                           'impl/backend/tests/test_store_v2.py', 'impl/backend/api_detail.py', 'impl/backend/tests/test_api_detail.py')] + \
+          ['audit/data/A1/', 'audit/data/C4/', 'audit/receipts.log']
+U['A1fix'] = {
+    'track': 'v2', 'pr': 34, 'head': '7200dd66db5531e867dc102c603fbef54ad5f789', 'branch': 'cursor/v2-a1fix-test-modules',
+    'base': 'b848cab035b9f0350613be9b14abbdc8d1c882a0', 'agent': 'bc-b105340b-b367-5c7c-9d53-af8e7e1bcaf3',
+    'brief': 'spec/briefs/A1.md', 'brief8': '620582b0', 'brief_attested_by': 'gate', 'prompt8': 'e99dbcbe',
+    'prompt': {'sha256': 'e99dbcbe965ab2693da87d0cb6f16769d18c4fb774fc9b86566bf6a940328de2',
+               'git_blob': '867ba43b72e0630a4b4bc7eafaeebcb412fa7311', 'manifest': 'audit/phase2/a1fix/SHA256SUMS'},
+    'n_files': 1, 'adds_dels': [20, 2], 'minutes': [12, 15], 'model': 'composer-2.5',
+    # GATE-PASS 343, canonical launch 346, and any later RESULT. Not 341 (COMMITTED package line).
+    'pick': r'\| GATE-[A-Z]+ \| A1fix \||\| unit=A1fix \| phase=launch \||\| RESULT \| A1fix \|',
+    'verified': {
+        'model_and_tier': {'fields': {'model': 'composer-2.5', 'tier': 'C', 'budget': 15},
+                           'checks': [rc('launch.tier', 'launch', 'tier=C '), rc('launch.budget', 'launch', 'budget=15 agent-min'),
+                                      rc('launch.rulings6', 'launch', 'rulings6=02c45765'),
+                                      mf('rulings6.sha256', 'audit/phase1/U0_GATE_RULINGS_6.md', '02c45765')]},
+        'write_scope': {'fields': {'write_only': [R + 'impl/backend/tests/test_api_v2.py'], 'not_touched': A1OTHER},
+                        'checks': [{'id': 'A1fix.prfiles.none_other', 'kind': 'pr_files_none_on_list', 'paths': A1OTHER},
+                                   {'id': 'A1fix.tree.api_v2_store_receipts_unchanged', 'kind': 'blob_unchanged',
+                                    'paths': ['audit/receipts.log', R + 'impl/backend/api_v2.py', R + 'impl/backend/store/']}]},
+        'test_6_fix': {'fields': {'path': R + 'impl/backend/tests/test_api_v2.py'},
+                       'checks': [bac('base.line24', R + 'impl/backend/tests/test_api_v2.py', '    assert loaded == []\n'),
+                                  hc('head.expected', R + 'impl/backend/tests/test_api_v2.py', '    assert loaded == expected\n'),
+                                  hc('head.modules_expected', R + 'impl/backend/tests/test_api_v2.py', '        assert body["modules"] == expected\n'),
+                                  hc('head.test_6b', R + 'impl/backend/tests/test_api_v2.py', 'def test_behavior_6b_skip_and_list(monkeypatch):')]},
+    },
+    'findings': [],
+}
+# v4: brief file-list entries starting with one of these prefixes resolve under that code root
+# (impl/ -> mvp/meta-ai-v0/ is the v3 rule; some briefs write the code directories under impl/ without it)
+U['code_root_prefixes'] = {R: ['impl/'], R + 'impl/': ['backend/', 'handoff/', 'poller/', 'recommender/', 'swipe-ui/']}
+out = canon(U); open(OUT, 'wb').write(out); print(OUT, hashlib.sha256(out).hexdigest(), sorted(U))

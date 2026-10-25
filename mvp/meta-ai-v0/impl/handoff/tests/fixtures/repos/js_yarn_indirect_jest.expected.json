@@ -1,0 +1,8 @@
+{
+  "ci": null,
+  "deps": ["eslint", "jest"],
+  "gaps": ["ci"],
+  "language": "javascript",
+  "package_manager": "yarn",
+  "test_runner": "jest"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "arxiv": "2610.06679v1",
+    "bytes": 829890,
+    "pages": 14,
+    "pdf_sha256": "7ef7f8ba7dc30d4f5b8b6815b0fa0dbcee94a1f77bce1f173fb228d0ca1f1eda",
+    "pdf_url": "https://arxiv.org/pdf/2610.06679v1"
+  },
+  {
+    "arxiv": "2610.13118v1",
+    "bytes": 1487645,
+    "pages": 21,
+    "pdf_sha256": "12d4d5b434eaf1c8c3f09d0ef45ba92503594324b84ea928956e50a65bf7bc50",
+    "pdf_url": "https://arxiv.org/pdf/2610.13118v1"
+  },
+  {
+    "arxiv": "2610.05879v1",
+    "bytes": 592238,
+    "pages": 15,
+    "pdf_sha256": "6d08fac8c115abfeb93a281f5701c79ea87afb29c168c642b25e6d75470a1c28",
+    "pdf_url": "https://arxiv.org/pdf/2610.05879v1"
+  }
+]

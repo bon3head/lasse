@@ -1,0 +1,8 @@
+{
+  "ci": null,
+  "deps": ["httpx"],
+  "gaps": ["package_manager", "test_runner", "ci"],
+  "language": "python",
+  "package_manager": null,
+  "test_runner": null
+}

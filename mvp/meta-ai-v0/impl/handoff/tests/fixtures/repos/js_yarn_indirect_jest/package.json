@@ -1,0 +1,13 @@
+{
+  "name": "toy-yarn",
+  "version": "0.0.1",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "yarn lint && yarn test:unit",
+    "test:unit": "jest --ci"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "jest": "^29.7.0"
+  }
+}

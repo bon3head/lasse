@@ -1,0 +1,16 @@
+{
+  "org/allow-repo": {
+    "README.md": "# allow\n\n| model | top1 |\n|---|---|\n| fixture | 76.1 |\n\n```\npython eval.py\n```\n\nPre-trained checkpoint: see releases.\n",
+    "eval.py": "def evaluate():\n    return 0\n",
+    "requirements.txt": "numpy==1.26.0\n",
+    "train.py": "def train():\n    return 0\n"
+  },
+  "org/block-repo": {
+    "README.md": "# block\n\nWe propose Fixture Net,\na small image classifier that is easy to train and evaluate.\n\n```\nsecret_function_call(argument_one, argument_two, argument_three)\n```\n",
+    "main.py": "def secret_function_call(argument_one, argument_two, argument_three):\n    return argument_one + argument_two + argument_three\n"
+  },
+  "org/flag-repo": {
+    "README.md": "# flag\n\nA GPL implementation of the method with a very long descriptive sentence about training.\n",
+    "train.py": "def gpl_training_loop_with_a_long_distinctive_name(model, data, optimizer):\n    pass\n"
+  }
+}

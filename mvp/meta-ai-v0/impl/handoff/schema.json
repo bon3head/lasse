@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lasse-v2/handoff_package.schema.json",
+  "title": "HandoffPackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["paper", "claims", "min_experiment", "data", "compute", "eval_targets", "provenance", "repro_checklist", "gaps", "package_sha256"],
+  "properties": {
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "version", "url", "pdf_sha256"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^([0-9]{4}\\.[0-9]{4,5}|[a-z-]+(\\.[A-Z]{2})?/[0-9]{7})$"},
+        "title": {"type": "string", "minLength": 1},
+        "version": {"type": "integer", "minimum": 1},
+        "url": {"type": "string", "format": "uri"},
+        "pdf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "locator"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1},
+          "locator": {"$ref": "#/$defs/locator"}
+        }
+      }
+    },
+    "min_experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["goal", "steps", "expected_output"],
+      "properties": {
+        "goal": {"type": "string"},
+        "steps": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "expected_output": {"type": "string"}
+      }
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "size", "license", "access"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "size": {"type": "string"},
+          "license": {"type": ["string", "null"]},
+          "access": {"type": "string"}
+        }
+      }
+    },
+    "compute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cpu_or_gpu", "vram", "est_time"],
+      "properties": {
+        "cpu_or_gpu": {"enum": ["cpu", "gpu", "UNSPECIFIED"]},
+        "vram": {"type": ["string", "null"]},
+        "est_time": {"type": "string"}
+      }
+    },
+    "eval_targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metric", "value", "locator", "tolerance"],
+        "properties": {
+          "metric": {"type": "string", "minLength": 1},
+          "value": {"type": "string", "minLength": 1, "description": "Transcribed exactly as printed in the PDF."},
+          "locator": {"$ref": "#/$defs/locator"},
+          "tolerance": {"oneOf": [{"type": "number", "minimum": 0}, {"const": "UNSPECIFIED"}], "description": "Applies only to reproduction outcomes (D4), never to transcription checks."}
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["licenses", "code_reuse", "clean_room_rules"],
+      "properties": {
+        "licenses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["spdx", "source_url"],
+            "properties": {
+              "spdx": {"type": ["string", "null"]},
+              "source_url": {"type": "string", "format": "uri"}
+            }
+          }
+        },
+        "code_reuse": {"enum": ["ALLOWED_WITH_ATTRIBUTION", "DEPENDENCY_OR_CLEAN_ROOM", "NO_CODE_REUSE"], "description": "allow -> ALLOWED_WITH_ATTRIBUTION; flag -> DEPENDENCY_OR_CLEAN_ROOM; block, missing or no repo -> NO_CODE_REUSE."},
+        "clean_room_rules": {"type": "string"}
+      }
+    },
+    "repro_checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "item", "status", "locator"],
+        "properties": {
+          "source": {"enum": ["neurips_paper_checklist_2026_page", "pineau_ml_repro_checklist_v2.0", "pwc_ml_code_completeness"]},
+          "item": {"type": "string", "minLength": 1},
+          "status": {"enum": ["yes", "no", "na", "unknown"]},
+          "locator": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/locator"}]}
+        }
+      }
+    },
+    "gaps": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "package_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256 of canonical JSON of the package with package_sha256 removed."}
+  },
+  "$defs": {
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page", "anchor"],
+      "properties": {
+        "page": {"type": "integer", "minimum": 1, "description": "1-based PDF page."},
+        "anchor": {"type": "string", "minLength": 1, "description": "e.g. 'Table 2', 'Section 4.1', 'Abstract', 'Figure 3'."}
+      }
+    }
+  }
+}

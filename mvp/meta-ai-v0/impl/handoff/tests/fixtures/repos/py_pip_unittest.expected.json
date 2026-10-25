@@ -1,0 +1,8 @@
+{
+  "ci": null,
+  "deps": ["black", "numpy", "pyyaml", "scipy", "seaborn", "tqdm"],
+  "gaps": ["test_runner", "ci"],
+  "language": "python",
+  "package_manager": "pip",
+  "test_runner": null
+}
