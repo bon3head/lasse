@@ -3,9 +3,11 @@
 GATE-PASS receipts line 295), spec/briefs/<UNIT>.md and every audit/phase1 RULINGS file, all fetched from
 bon3head/lasse main 375c27fd and git-blob verified against main's tree. Ruling items are quoted verbatim; the
 quote list per unit must equal what TERMS greps. Generalizes v2-b2/tools/build_b2_prompt.py.
+D2 (wave 3b, slot 2 after D1 merged) is built the same way from main b3ea11cf (WAVE3_D2_INPUTS, which adds RULINGS_4)
+and embeds the sha256 of OUT/D2_handoff.json, so run gen_wave3_handoff.py for D2 first.
 Deterministic: no clock, no network, no randomness. Usage: build_prompts.py"""
 import hashlib, json, os, re
-SRC = os.environ.get('WAVE3_INPUTS', '/workspace/v2-wave3-src'); OUT = '/workspace/v2-wave3'
+SRC = os.environ.get('WAVE3_INPUTS', '/workspace/v2-wave3-src'); OUT = os.environ.get('WAVE3_OUT', '/workspace/v2-wave3')
 BLIND_FILE = os.environ.get('WAVE3_BLIND', '/workspace/v2-b2-src2/blind_patterns.txt')  # read as a filter only
 sha = lambda b: hashlib.sha256(b).hexdigest()
 blob = lambda b: hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
@@ -210,3 +212,142 @@ for u in UNITS:
 for p, fh, _, t in RUL: open(os.path.join(OUT, 'rulings', os.path.basename(p)), 'wb').write(t.encode())
 for U, ph, bh, tier, budget, q in results:
     print(U, 'prompt', ph, 'brief', bh, 'tier', tier, 'budget', budget, 'quote', json.dumps(q, sort_keys=True))
+
+# ---- D2 (wave 3b): main b3ea11cf, after D1 merged (PR #31 head e9628a03 -> merge f1fef5d7). D1 and C4 above are unchanged. ----
+SRC2 = os.environ.get('WAVE3_D2_INPUTS', '/workspace/v2-wave3-src-d2')
+rd2 = lambda f: open(os.path.join(SRC2, f), 'rb').read()
+MAIN2 = 'b3ea11cf52149fc58983cbee9b39e49b775b547a'
+tree2 = json.loads(rd2('tree.json')); assert tree2['sha'] == MAIN2 and not tree2.get('truncated')
+tm2 = {e['path']: e['sha'] for e in tree2['tree'] if e['type'] == 'blob'}
+assert tpl.decode().count(HDR) == 1 and blob(tpl) == tm2['audit/phase2/b2/B2_LAUNCH_PROMPT.md']
+RFILES2 = RFILES + [('audit/phase1/U0_GATE_RULINGS_4.md', '7cf4bbc5')]
+assert sorted(p for p in tm2 if p.startswith('audit/phase1/') and 'RULINGS' in p) == [p for p, _ in RFILES2]
+RUL2 = []
+for p, pre in RFILES2:
+    b = rd2(os.path.basename(p)); assert blob(b) == tm2[p], p
+    h = sha(b); assert h.startswith(pre), (p, h)
+    RUL2.append((p, h, items(b.decode()), b.decode()))
+for f, p in (('store.py', 'backend/store/store.py'), ('flags.py', 'backend/store/flags.py'), ('package.py', 'handoff/package.py'),
+             ('handoff_init.py', 'handoff/__init__.py'), ('handoff_package.schema.json', 'handoff/schema.json')):
+    assert blob(rd2(f)) == tm2[IMPL + p], p
+assert rd2('flags.py').decode() == fl and blob(rd2('handoff_package.schema.json')) == tm2['spec/schemas/handoff_package.schema.json']
+PKG = rd2('package.py').decode(); INI = rd2('handoff_init.py').decode()
+sig = lambda name: 'def ' + name + '(' + ' '.join(PKG.split('\ndef %s(' % name, 1)[1].split(':\n', 1)[0].split()).replace('( ', '(').replace(', )', ')')
+BUILD_SIG, GEN_SIG = sig('build_package'), sig('generate_package')
+assert BUILD_SIG.startswith('def build_package(paper: Mapping[str, Any], repos:') and GEN_SIG.startswith('def generate_package(store: Any, paper_id: str,')
+assert 'if not enabled("handoff"):' in PKG and 'store.put("handoff_package", package)' in PKG
+assert 'def package_hash(package: Mapping[str, Any]) -> str:\n    body = {k: v for k, v in package.items() if k != "package_sha256"}' in PKG
+EXPORTS = re.search(r'__all__ = \[(.*?)\]', INI, re.S).group(1); EXPORTS = sorted(re.findall(r'"(\w+)"', EXPORTS))
+assert EXPORTS == ['build_package', 'canonical_json', 'fetch_pdf', 'fetch_repo_files', 'generate_package', 'norm'], EXPORTS
+assert not any(p.startswith(IMPL + 'handoff/' + x) for p in tm2 for x in ('detect.py', 'render.py', 'templates/', 'tests/fixtures/repos/'))
+assert not any('settings' in p for p in tm2)
+SPEC2 = rd2('SPEC_V2.md').decode().split('\n'); assert 'default_agent: "generic"' in SPEC2[229] and blob(rd2('SPEC_V2.md')) == tm2['spec/SPEC_V2.md']
+D3B = rd2('D3.md'); assert blob(D3B) == tm2['spec/briefs/D3.md'] and 'D2 `detect`, `render`; A1 `Store`, `api_v2`, flag `handoff`; C5 `settings.default_agent`' in D3B.decode()
+D1PK = open(os.environ.get('WAVE3_D1_PACKET', '/workspace/d1-handoff/official/D1_handoff.json'), 'rb').read()
+assert sha(D1PK) == '1101ed1068f61372caca40abf2aa040086691daadebdfcd2cc9ae9406e3187fc' and blob(D1PK) == tm2['audit/data/D1_handoff.json']
+HO = open(os.path.join(OUT, 'D2_handoff.json'), 'rb').read(); HOJ = json.loads(HO)
+CARRY_D1 = ("D1's extractor (impl/handoff/package.py) was tuned on the same 3 acceptance PDFs it was evaluated on. It is an existence check "
+            "only; its precision and recall on unseen papers are unmeasured. Do not treat it as validated, do not cite D1's bar-5 result as "
+            "accuracy evidence, and if D2 depends on extraction quality, measure it on papers other than 2610.06679v1, 2610.13118v1 and "
+            "2610.05879v1 and report the numbers.")
+BLIND_RULE = ("Don't pass NOMINATIONS.md, /workspace/hp-reseal/raw/, Research Arbiter's message, or any nominee id or title to a builder, "
+              "persona, or judge. Don't add any nominee to the pool or the fixtures.")
+NEVER = "Never read or reference those sources yourself."
+D2_FILES = ['impl/handoff/detect.py', 'impl/handoff/render.py', 'impl/handoff/templates/*', 'impl/handoff/tests/test_detect.py',
+            'impl/handoff/tests/test_render.py', 'impl/handoff/tests/fixtures/repos/*', 'audit/data/D2/']
+u = dict(unit='D2', slot=2, branch='cursor/v2-d2-env-adapter', files=D2_FILES, deps='D1',
+         quote={0: [], 1: [2, 3], 2: [1, 2, 3], 3: []},
+         terms=r'\bD2\b|\bD1\b|\bA1\b|package\.py|schema\.json|generate_package|build_package|canonical_json|Store|set_meta|get_meta|handoff_package|HandoffPackage|751446a4|package_sha256|detect|render|templates|default_agent|settings|launch prompt|handoff|\bD3\b|\bC5\b')
+assert HOJ['unit'] == 'D2' and HOJ['base_sha'] == MAIN2 and HOJ['branch'] == u['branch'] and HOJ['write_list'] == D2_FILES
+assert HOJ['rulings_items_quoted'] == {p: u['quote'][i] for i, (p, _) in enumerate(RFILES2)}
+U = 'D2'; bp = 'spec/briefs/D2.md'
+brief = rd2('D2.md'); assert blob(brief) == tm2[bp]; bh = sha(brief); bt = brief.decode(); assert HOJ['brief_sha256'] == bh
+budget = int(re.search(r'\*\*Budget:\*\* (\d+) agent-min', bt).group(1)); assert budget == 60
+tier = re.search(r'\*\*Tier:\*\* (.+)', bt).group(1); assert tier == 'A (Opus 5.5 or GPT-5.6 Sol, high effort).'
+assert re.search(r'\*\*Depends on:\*\* D1\.', bt)
+assert '`' + '`, `'.join(D2_FILES[:6]) + '` (at least 6 fixture trees' in bt and '2 with no test runner), `audit/data/D2/`.' in bt
+T = re.compile(u['terms'])
+for i, (p, fh, its, _) in enumerate(RUL2):
+    hit = sorted(n for n, t in its.items() if T.search(t)); assert hit == u['quote'][i], (U, p, hit, u['quote'][i])
+C4U = BY['C4']
+PRE_OLD = "Before you start, check that the brief file on main hashes to that value, and stop with a STALL note in the PR if it doesn't."
+PRE_NEW = ("Before you start, check three hashes and stop with a STALL note in the PR if any of them differs: this prompt file must hash to the "
+           "`prompt=` sha256 in your LAUNCH message; the inbound handoff packet `D2_handoff.json` that comes with the LAUNCH must hash to %s "
+           "(generated_at %s); and the brief file on main must hash to the brief sha256 above." % (sha(HO), HOJ['generated_at']))
+h = HDR
+for old, new in (('# Lassë V2 unit B2 launch prompt', '# Lassë V2 unit D2 launch prompt'),
+                 ('Start from main at 2c451d4e (2c451d4ee96812316f65d5819ec4fa29b63a82b1).', 'Start from main at b3ea11cf (%s).' % MAIN2),
+                 ('`cursor/v2-b2-rec-v3-ranker`', '`%s`' % u['branch']),
+                 ('(spec/briefs/B2.md, sha256 d33becc682808692ebb749a88d6b42736eba94e9b72b35ef0ce1603548089e6a,', '(%s, sha256 %s,' % (bp, bh)),
+                 (PRE_OLD, PRE_NEW),
+                 ('you are slot 2 of 5; the A2b redo holds slot 1.', 'you are slot 2 of 5; B2 (PR #30) holds slot 1 and C4 holds slot 3.'),
+                 ("or touch any file outside the brief's list and the B1 carry-forward allowance below.", "or touch any file outside the brief's list."),
+                 ('against the 90-minute budget', 'against the %d-minute budget' % budget)):
+    assert h.count(old) == 1, (U, old); h = h.replace(old, new)
+for old in ('B2 launch', '2c451d4e', 'cursor/v2-b2', 'B2.md', 'd33becc6', 'A2b redo', '90-minute', 'carry-forward allowance', '375c27fd'):
+    assert old not in h, (U, old)
+h += ('\n\nTier and budget: Tier %s, %d agent-min (PLAN_V2_TRACK 8f1e711e and the brief). Run as claude-opus-5-5 at high effort. '
+      'The unit is killed at 3 FAILs or %d agent-min (2x budget).' % (tier.rstrip('.'), budget, 2 * budget))
+h += ('\n\nDependencies: the brief depends on D1 only. D1 is merged: PR #31 (head e9628a03) went into main at f1fef5d7 (Verdict CONFIRM, receipts line 328), '
+      'and main b3ea11cf adds only receipts after that merge. D1 has closed, so its files are read-only to you: import from `impl.handoff`, never edit '
+      + fmt(D1_FILES) + '. D1\'s outbound packet `audit/data/D1_handoff.json` on main is sha256 %s (git blob %s). D2 needs nothing from B1, B2, C4 or A2a.'
+      % (sha(D1PK), tm2['audit/data/D1_handoff.json']) +
+      ' B2 (PR #30) is running: never touch its files (%s).' % fmt(B2_FILES) +
+      ' C4 (slot 3 of 5, branch `%s`) is cleared to run in parallel: never touch its files (%s).\n' % (C4U['branch'], fmt(C4U['files'])))
+sec = ['## Binding rulings', '',
+       'These RULINGS files on main bind you. Each item below that names you or an interface you own or call is quoted verbatim. Each file\'s sha256 was verified against main b3ea11cf.', '']
+for p, fh, _, _ in RUL2: sec.append('- `%s` sha256 %s (git blob %s)' % (p, fh, tm2[p]))
+sec.append('')
+for i, (p, fh, its, _) in enumerate(RUL2):
+    if not u['quote'][i]:
+        sec += ['### `%s` (%s): no items' % (p, fh[:8]), '', 'No item in this file names D2 or an interface D2 owns or calls.', '']; continue
+    sec += ['### `%s` (%s), items %s' % (p, fh[:8], ', '.join(map(str, u['quote'][i]))), '', '```text']
+    for n in u['quote'][i]: sec.append(its[n])
+    sec += ['```', '']
+CA = 'You call the A1 Store (`impl/backend/store`), merged'; assert CARRY_A1.count(CA) == 1
+CARRY_A1_D2 = CARRY_A1.replace(CA, 'You may read or write the A1 Store (`impl/backend/store`), merged')
+D2_CARRY = ("## Carry-forward from D1 review\n\n"
+ "Verdict's D1 CONFIRM (receipts line 328) carries this forward to you, verbatim:\n\n" + CARRY_D1 + "\n\n"
+ "Your bars score detection and rendering, not extraction. Self-test on `build_package` output for your own fixtures. If any D2 result you report "
+ "depends on extraction quality, report that dependence and the numbers measured on other papers.\n")
+D2_EXTRA = """## Interfaces on main at b3ea11cf
+
+- D1 package API: `impl/handoff/__init__.py` (git blob {ib}) exports {ex}. `{bs}` returns the HandoffPackage dict. `{gs}` is gated on `enabled("handoff")` and stores through `Store.put("handoff_package", package)`. Call these; don't change them.
+- Schema: `impl/handoff/schema.json` (git blob {sb}) is byte-identical to `spec/schemas/handoff_package.schema.json` sha256 {hs}.
+- `package_sha256`: D1's `package_hash()` computes it over canonical JSON of the package without `package_sha256`. RULINGS_2 item 3 (quoted above) binds D3's download to it. Copy it unchanged into the template header and into RenderedPrompt.package_sha256; never recompute it another way.
+- Flag: your brief says new behavior sits behind a default-off flag but names none. `FLAG_NAMES` in `impl/backend/store/flags.py` is {flags}, and `enabled()` raises ValueError on any other name, so you can't add one. Use `handoff`, the flag D1 uses and D3's brief names. This choice is put to Plan Auditor at the launch gate; if the gate names another flag, follow the gate. Name the flag in RESULT, and don't edit flags.py.
+- Agent choice: the brief's default comes from `settings.default_agent`, which C5 owns (SPEC_V2 line 230 sets `default_agent: "generic"`). C5 is not on main and there is no settings module. Take the agent as an explicit argument that defaults to `"generic"`. Don't create or import a settings module; D3 wires the setting in.
+- D3 owns CLI and deep-link strings (your brief says so). D3's brief consumes your `detect` and `render`, so keep their signatures stable and document them in RESULT.
+
+## Acceptance repos
+
+Bar 3 runs on R >= 6 real repos that Verdict picks and labels. This prompt names none of them on purpose. Don't pick repos yourself, and don't read any file to find candidates. Build and self-test on the fixture trees you write under `impl/handoff/tests/fixtures/repos/`.
+
+## Blindness
+
+{blind} {never}
+
+## Inbound handoff packet
+
+`D2_handoff.json` (fleet-handoff/1.0, inbound, generated_at {ga}, sha256 {hh}) comes with your LAUNCH. It records base main b3ea11cf, the D1 merge f1fef5d7, D1's packet hash, the receipts lines this prompt relies on, the RULINGS file hashes, the files you must not touch, and the open findings. Check its sha256 first (see the top of this prompt), then read it. Its `prep_gaps` list says which choices above are still open for the gate.
+""".format(ib=tm2[IMPL + 'handoff/__init__.py'][:8], ex=', '.join('`%s`' % e for e in EXPORTS), bs=BUILD_SIG[4:], gs=GEN_SIG[4:],
+           sb=tm2[IMPL + 'handoff/schema.json'][:8], hs=SCH['handoff_package'][1], flags=FLAGS, blind=BLIND_RULE, never=NEVER,
+           ga=HOJ['generated_at'], hh=sha(HO))
+body = h.rstrip('\n') + '\n\n' + '\n'.join(sec) + '\n' + CARRY_A1_D2 + '\n' + D2_CARRY + '\n' + D2_EXTRA + '\n' + PENDING + '\n---\n\n'
+out = body.encode() + brief; txt = out.decode()
+for i, (p, fh, its, rt) in enumerate(RUL2):
+    assert fh in txt
+    for n in u['quote'][i]: assert its[n] in txt and its[n] in rt
+for must in (KEEP, 'slot 2 of 5', 'Fleet cap: 5 concurrent agents', MAIN2, 'STALL', 'must not spawn any agents', '`audit/receipts.log`',
+             'write main', SETMETA, 'Tier A (Opus 5.5 or GPT-5.6 Sol, high effort), 60 agent-min', 'claude-opus-5-5', 'e9628a03', 'f1fef5d7',
+             sha(D1PK), sha(HO), HOJ['generated_at'], 'prompt=', bh, '`impl/handoff/package.py`'):
+    assert must in txt, (U, must)
+for f in B2_FILES + C4U['files'] + D1_FILES + D2_FILES: assert f in txt, (U, f)
+assert txt.count(CARRY_D1) == 1 and txt.count(BLIND_RULE) == 1 and txt.count(NEVER) == 1
+assert not BLIND.search(txt.replace(BLIND_RULE, '')), U + ': blind pattern in prompt outside the verbatim blind rule'
+assert not BLIND.search(HO.decode()), U + ': blind pattern in handoff'
+open(os.path.join(OUT, 'D2_LAUNCH_PROMPT.md'), 'wb').write(out)
+open(os.path.join(OUT, 'briefs', 'D2.md'), 'wb').write(brief)
+open(os.path.join(OUT, 'rulings', 'U0_GATE_RULINGS_4.md'), 'wb').write(RUL2[3][3].encode())
+for p, fh, _, t in RUL2[:3]: assert t.encode() == open(os.path.join(OUT, 'rulings', os.path.basename(p)), 'rb').read()
+print('D2', 'prompt', sha(out), 'brief', bh, 'tier', tier, 'budget', budget, 'quote', json.dumps(u['quote'], sort_keys=True), 'handoff', sha(HO))
