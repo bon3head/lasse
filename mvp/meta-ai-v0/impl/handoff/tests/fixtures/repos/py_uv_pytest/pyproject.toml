@@ -1,0 +1,16 @@
+[project]
+name = "toy-uv"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "Requests[socks]>=2.31 ; python_version >= '3.10'",
+]
+
+[project.optional-dependencies]
+plots = ["matplotlib"]
+self = ["toy-uv[plots]"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", { include-group = "lint" }]
+lint = ["ruff"]

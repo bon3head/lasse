@@ -1,0 +1,6 @@
+# runtime
+numpy==1.26.4
+scipy>=1.11 # comment after a spec
+-r requirements-dev.txt
+-e .
+git+https://example.invalid/pkg.git

@@ -1,0 +1,8 @@
+{
+  "ci": "circleci",
+  "deps": ["express", "nodemon"],
+  "gaps": ["test_runner"],
+  "language": "javascript",
+  "package_manager": "npm",
+  "test_runner": null
+}

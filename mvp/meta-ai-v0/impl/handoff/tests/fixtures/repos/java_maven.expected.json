@@ -1,0 +1,8 @@
+{
+  "ci": null,
+  "deps": ["com.google.guava:guava", "org.junit.jupiter:junit-jupiter"],
+  "gaps": ["test_runner", "ci"],
+  "language": "java",
+  "package_manager": "maven",
+  "test_runner": null
+}

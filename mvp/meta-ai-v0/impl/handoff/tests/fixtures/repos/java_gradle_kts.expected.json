@@ -1,0 +1,8 @@
+{
+  "ci": null,
+  "deps": ["junit:junit", "org.apache.commons:commons-lang3"],
+  "gaps": ["test_runner", "ci"],
+  "language": "java",
+  "package_manager": "gradle",
+  "test_runner": null
+}
