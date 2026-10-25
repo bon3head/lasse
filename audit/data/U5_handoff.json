@@ -1,0 +1,163 @@
+{
+ "agent_id": "bc-db3c9c2b-cb56-5bbe-aa5b-2a477fb3f003",
+ "base_sha": "764d3b301e4a4226d19a2937c380df974dd2e386",
+ "branch": "cursor/u5-v1-baseline-qa-v2-before-set-f003",
+ "brief_gate_receipt_line": 243,
+ "brief_path": "audit/phase1/U5_BRIEF.md",
+ "brief_sha256": "2c3443ad277755de0e8c8720f24678a3b5ee85aeb1c69c3ed21add23b01bd194",
+ "ci_output_path": "audit/data/U5_ci_output.txt",
+ "ci_output_sha256": "abaf4d8ae86dc7dc7f782be712e6702a1f2beed81f86dae08effd5d776b9f1a4",
+ "direction": "outbound",
+ "discrepancies": [
+  {
+   "pr_head": "cee61825",
+   "receipt": "36a15699",
+   "source": "receipts + git",
+   "what": "receipt 259 head= is pre-redo"
+  },
+  {
+   "pr_head": "283a4580",
+   "receipt": "f7799338",
+   "source": "receipts + git",
+   "what": "receipt 259 manifest= is pre-redo"
+  }
+ ],
+ "generated_at": "2026-10-25T20:00:00Z",
+ "generated_by": "gen_u5_handoff.py (orchestrator prep, subagent) from main receipts.log + git/PR via connector; pattern audit/tools/gen_u2b2_handoff.py@68539365; not committed",
+ "head_sha": "cee61825beb420a1b48129f22e508e6969a9a28c",
+ "main_commit": {
+  "committer_date": "2026-10-25T19:36:30Z",
+  "sha": "6853936500c6780b20ccb471c392d3897abc4de6",
+  "subject": "audit: wave 2 launch prompts, handoffs, generators + receipts"
+ },
+ "manifest": {
+  "git_blob": "440e936449f3b2c883ebeb49778dd4bce27400ca",
+  "matches_claim": true,
+  "path": "audit/data/U5/manifest.json",
+  "png_git_blobs": {
+   "card-expanded__1280x800.png": "222971c7aba6791f6b7bd906694a8aa6e40b6991",
+   "card-expanded__390x844.png": "35955e869c68be40b4f4df5737dafe30cf19b9e6",
+   "card-license-chip__1280x800.png": "db49815d6ddf59655bf7ffccf71006657ab151c7",
+   "card-license-chip__390x844.png": "02d9d97454424c796e527291e1eb5acdbb33a0ed",
+   "card-no-code-chip__1280x800.png": "4ac8e9416f963759423c77e5a743e686de06eb9e",
+   "card-no-code-chip__390x844.png": "dd24790221dc4685c7e3f698c17083f35b08b7e1",
+   "empty__1280x800.png": "a029c1a6e9994b8ffe5299544c76defdd280eb90",
+   "empty__390x844.png": "2ed18eae880836a583e8a53703dc259089310fcd",
+   "error__1280x800.png": "823ef12799db8df0132c09e2c9145ccc742fc5f8",
+   "error__390x844.png": "88becf84654577a67e20623b0731d428215b1df9",
+   "feed-top-card__1280x800.png": "4ac8e9416f963759423c77e5a743e686de06eb9e",
+   "feed-top-card__390x844.png": "dd24790221dc4685c7e3f698c17083f35b08b7e1",
+   "loading__1280x800.png": "f509ce2ccb699d85ebedbe8fe081fa1dc643e7d5",
+   "loading__390x844.png": "0044cbbfba2264957ae61c2ed8e593250c0d0484",
+   "swipe-preview-overlay__1280x800.png": "abbd7c6e4a0954ee3d7db23c224b2aee8cb88ba9",
+   "swipe-preview-overlay__390x844.png": "48c01e18a3ee2be5fea06d140bf5cfde4ee488c0"
+  },
+  "rows": 16,
+  "sha256": "283a45806dc762a5ca35daba4208bbd9ede4b3f4e7eaa8ad526ab7608eb565ee"
+ },
+ "open_findings": [
+  {
+   "against_head": "36a15699",
+   "kind": "verdict_fail",
+   "line": 265,
+   "sha256": "63b7e508a791d4414658aef38aa5a2380afd600f0e00b29e2927811623083256",
+   "source": "receipts.log",
+   "status": "open; redo commit cee61825 pushed after it, no Verdict on it in receipts",
+   "text": "2026-10-25 3:30 PM ET | FAIL | U5 PR #25 36a15699 | (1) loading.png = empty.png, slow API returns cards:[], U5.json self-marks bar met; (2) E missing license-allow chip state; (3) no handoff packet | suites reproduce (126+1 skip, 26, 36/36, 8/8, 11/11) | fail 1 of 3 | by=Verdict"
+  },
+  {
+   "expected": "audit/data/U1.json",
+   "gap": "U1.json missing",
+   "kind": "self_reported_gap",
+   "note": "U1 ran (receipts READY_FOR_VERDICT); no unit JSON committed",
+   "receipt_line": 259,
+   "source": "receipts.log line 259 + audit/data/U5.json@cee61825"
+  },
+  {
+   "expected": "audit/data/U2b.5.json",
+   "gap": "U2b.5.json parked",
+   "kind": "self_reported_gap",
+   "note": "parked e4c266a per U5 brief; non-blocking",
+   "receipt_line": 259,
+   "source": "receipts.log line 259 + audit/data/U5.json@cee61825"
+  },
+  {
+   "gap": "card-flag-notice not in the snapshot fixture",
+   "kind": "self_reported_gap",
+   "note": "FLAG + clean-room notice variant not present on any card in the recorded snapshot fixture; not faked",
+   "source": "audit/data/U5.json@cee61825 screenshot_set.gaps (not in receipts.log)"
+  }
+ ],
+ "plan_format_ref": "audit/phase1/PLAN.md line 65",
+ "plan_path": "audit/phase1/PLAN.md",
+ "plan_receipt_line": 217,
+ "plan_sha": "9b18143dd2279c7c5279dc54e8be947eba01ca64e72e604b0a84739deabd884f",
+ "pr": {
+  "base_ref": "main",
+  "base_ref_sha": "a3c814ce347b922784efefce28bb020733793a14",
+  "changed_files": 22,
+  "commits": [
+   {
+    "committer_date": "2026-10-25T19:14:13Z",
+    "sha": "36a15699e022b1d9b5c3d771f1eb848b954f2bc4",
+    "subject": "U5: v1 baseline QA artifacts and v2 before-set screenshots"
+   },
+   {
+    "committer_date": "2026-10-25T19:32:57Z",
+    "sha": "895cdc167106b5ab0b05e0be8c8c91341cc9b950",
+    "subject": "U5 redo: fix loading capture, add card-license-chip (|E|=16)"
+   },
+   {
+    "committer_date": "2026-10-25T19:37:16Z",
+    "sha": "cee61825beb420a1b48129f22e508e6969a9a28c",
+    "subject": "U5: set manifest_sha256 in U5.json (fix PLACEHOLDER)"
+   }
+  ],
+  "draft": true,
+  "number": 25,
+  "state": "open",
+  "title": "U5: v1 baseline QA + v2 before-set"
+ },
+ "receipts": [
+  {
+   "line": 243,
+   "sha256": "686eca099496e32efd216542f212a26480310bf88b422d33fc4fd521ba20b9fd",
+   "text": "2026-10-25 2:39 PM ET | GATE-PASS | U5_BRIEF | 2c3443ad | v1 baseline QA + v2 before-set (14 shots), locked U5 bars kept"
+  },
+  {
+   "line": 245,
+   "sha256": "c00695237e770be8fbc89077bc8a7dccf57c14e77e02429e1bcd1dce96adab17",
+   "text": "2026-10-25 2:40 PM ET | unit=U5 | phase=launch | gate=GATE-PASS U5_BRIEF 2c3443ad (receipts.log at 764d3b30) | agent=bc-db3c9c2b-cb56-5bbe-aa5b-2a477fb3f003 | model=composer-2.5 (Tier C) | start=764d3b30 | scope=locked U5 bars + 14 baseline shots (7 states x 2 viewports), hashed manifest, paired (p_baseline, seed 42) | budget=45 agent-min, outside v2 1080 | running=2/5 (U0 bc-86575c51, U5) | by=orchestrator"
+  },
+  {
+   "line": 259,
+   "sha256": "e342635f3e60fc82ecb866a74e626150b96226df4470e74f885b4d61364cf6a0",
+   "text": "2026-10-25 3:14 PM ET | unit=U5 | phase=result | agent=bc-db3c9c2b-cb56-5bbe-aa5b-2a477fb3f003 | pr=25 | head=36a15699 | start=764d3b30 | brief=2c3443ad | manifest=f7799338 | agent_min=~33 | cap=2/5 at launch, 1/5 now (A1 running) | self-reported=suites 126+26 pass (1 skip), swipe 36/36, license-card 8/8, mutation 11/11, 14 PNGs hashed | gaps=U1.json missing; U2b.5.json parked; loading PNG matches empty | by=orchestrator"
+  },
+  {
+   "line": 265,
+   "sha256": "63b7e508a791d4414658aef38aa5a2380afd600f0e00b29e2927811623083256",
+   "text": "2026-10-25 3:30 PM ET | FAIL | U5 PR #25 36a15699 | (1) loading.png = empty.png, slow API returns cards:[], U5.json self-marks bar met; (2) E missing license-allow chip state; (3) no handoff packet | suites reproduce (126+1 skip, 26, 36/36, 8/8, 11/11) | fail 1 of 3 | by=Verdict"
+  },
+  {
+   "line": 266,
+   "sha256": "271f97cffc10869fdd333c237e38316e4df11e78579cb5c0879d3f4975a674cf",
+   "text": "2026-10-25 3:30 PM ET | unit=U5 | phase=redo-launch | iter=2 of 3 | agent=bc-db3c9c2b-cb56-5bbe-aa5b-2a477fb3f003 (follow-up run-3641903b) | branch=cursor/u5-v1-baseline-qa-v2-before-set-f003 | from_head=36a15699 | fix=loading via port-8000 fixture (Verdict diff fa077f95) + card-license-chip x2 viewports + honest manifest/U5.json; flag-notice to gaps[] | impl=no change | tier=C composer-2.5 | cap=1/5 at launch | gate=none (FAIL-redo inside iteration budget, no locked metric/test/seal change) | by=orchestrator"
+  }
+ ],
+ "receipts_log": {
+  "git_blob": "048f1e34132adabc8088c54e59505817c8bf17b1",
+  "ref": "main@6853936500c6780b20ccb471c392d3897abc4de6",
+  "sha256": "abf90eeb621396e557ac157f135fc2aebb0b368d9543b1892f4b115ab3af87d6"
+ },
+ "receipts_source": "audit/receipts.log@main@6853936500c6780b20ccb471c392d3897abc4de6 lines 243,245,259,265,266",
+ "schema": "fleet-handoff/1.0",
+ "unit": "U5",
+ "unit_json": {
+  "claimed_sha256": "4bd23b4430be59481937a10b6c9755a2af9afd8ae83f36a90a4db21bc032184d",
+  "git_blob": "32fd92b43a7f917e65a663ddb93c812ee080f418",
+  "matches_claim": true,
+  "path": "audit/data/U5.json",
+  "sha256": "4bd23b4430be59481937a10b6c9755a2af9afd8ae83f36a90a4db21bc032184d"
+ }
+}
