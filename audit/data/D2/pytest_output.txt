@@ -165,4 +165,4 @@ impl/handoff/tests/test_render.py::test_template_validation_rejects_placeholders
 impl/handoff/tests/test_render.py::test_crlf_template_renders_the_same_bytes PASSED [ 99%]
 impl/handoff/tests/test_render.py::test_render_is_gated_on_handoff_flag PASSED [100%]
 
-============================= 160 passed in <t>s ==============================
+============================= 160 passed in 2.39s ==============================
