@@ -144,3 +144,49 @@ class GithubRateLimits:
         if path.startswith("/search/"):
             return self.search
         return self.core
+
+
+class BudgetExhausted(RuntimeError):
+    """Raised by ``RequestBudget.acquire`` when the next request would exceed the cap."""
+
+
+class RequestBudget:
+    """Hard per-run request cap with optional minimum spacing between requests.
+
+    ``acquire()`` must be called immediately before each request is sent. It refuses request
+    cap+1 by raising ``BudgetExhausted`` before anything is sent (and before any sleeping), so a
+    fetcher guarded by it can never see more than ``cap`` calls.
+    """
+
+    def __init__(self, cap: int, min_interval_seconds: float = 0.0,
+                 clock: Callable[[], float] = time.monotonic,
+                 sleeper: Callable[[float], None] = time.sleep) -> None:
+        if cap < 0:
+            raise ValueError("cap must be >= 0")
+        if min_interval_seconds < 0:
+            raise ValueError("min_interval_seconds must be >= 0")
+        self.cap = cap
+        self.min_interval = float(min_interval_seconds)
+        self.clock = clock
+        self.sleeper = sleeper
+        self.requests = 0
+        self.stopped_by_budget = False
+        self._last_at: Optional[float] = None
+
+    @property
+    def remaining(self) -> int:
+        return self.cap - self.requests
+
+    def acquire(self) -> None:
+        if self.requests >= self.cap:
+            self.stopped_by_budget = True
+            raise BudgetExhausted(
+                "request budget of {} exhausted; request {} refused".format(self.cap, self.requests + 1))
+        now = self.clock()
+        if self._last_at is not None:
+            wait = self.min_interval - (now - self._last_at)
+            if wait > 0:
+                self.sleeper(wait)
+                now = self.clock()
+        self._last_at = now
+        self.requests += 1
