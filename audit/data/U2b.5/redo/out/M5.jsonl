@@ -1,0 +1,81 @@
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2501.12948","grade":3,"reason":"2501.12948 (DeepSeek-R1) trains reasoning through pure RL with verifiable rewards, a central in-lane save with little surprise."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2201.11903","grade":3,"reason":"2201.11903 is the foundational chain-of-thought prompting paper, exactly what this user saves."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2005.14165","grade":1,"reason":"2005.14165 (GPT-3) is general LM scaling and few-shot learning, which the interest explicitly skips, and offers no reasoning technique to apply."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2106.09685","grade":1,"reason":"2106.09685 (LoRA) is a fine-tuning efficiency trick, the kind of thing this user skips, with no multi-step reasoning angle."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2205.14135","grade":3,"reason":"2205.14135 (FlashAttention) is the canonical IO-aware attention kernel with wall-clock and memory gains, central for this user."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2307.08691","grade":3,"reason":"2307.08691 (FlashAttention-2) is a direct attention-kernel speedup with measured throughput gains, squarely in lane."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"1706.03762","grade":1,"reason":"1706.03762 introduces the Transformer architecture, a neighbor the user would not save since the card is architecture-focused rather than an efficiency result."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2001.08361","grade":1,"reason":"2001.08361 (scaling laws) is empirical theory about loss versus compute, a neighbor without a concrete wall-clock or memory gain to save."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2004.12832","grade":3,"reason":"2004.12832 (ColBERT) is late-interaction retrieval, a named central topic for this user."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2004.04906","grade":3,"reason":"2004.04906 (DPR) is the canonical dense passage retrieval paper, an in-lane save."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"1810.04805","grade":1,"reason":"1810.04805 (BERT) is general NLP pretraining, which the interest says to skip, and not itself a ranking paper."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"1301.3781","grade":1,"reason":"1301.3781 (word2vec) is general word-embedding work, a distant neighbor of retrieval that this user would not save."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2405.15793","grade":3,"reason":"2405.15793 (SWE-agent) is an agent-computer interface for end-to-end software engineering, central to this user."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2303.11366","grade":3,"reason":"2303.11366 (Reflexion) is a reflection-loop language agent, directly in the stated interest."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2308.12950","grade":1,"reason":"2308.12950 (Code Llama) is a code foundation model without an agent or eval loop, which the interest says to skip."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2203.13474","grade":1,"reason":"2203.13474 (CodeGen) is mainly a code model release, though its multi-turn benchmark is a faint neighbor; not something this agent-focused user would save."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2103.00020","grade":3,"reason":"2103.00020 (CLIP) is image-text contrastive alignment, a central example of this user's interest."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2304.07193","grade":3,"reason":"2304.07193 (DINOv2) learns robust visual features with self-supervision, squarely what this user saves."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2112.10752","grade":1,"reason":"2112.10752 (latent diffusion) is generative image synthesis, which the interest skips, though its learned latent space is a faint neighbor."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2006.11239","grade":1,"reason":"2006.11239 (DDPM) is generative image synthesis, explicitly skipped, and not about representation learning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2210.03629","grade":2,"reason":"2210.03629 (ReAct) interleaves reasoning with actions, a useful agent-side idea a reasoning researcher could apply, but not a core reasoning-training paper."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 solves the Schrodinger equation for kaon and D meson resonance states, with no connection to LLM reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2401.10001","grade":0,"reason":"2401.10001 reviews thermal emission engineering in nanophotonics, an unrelated field with no use for LLM reasoning."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10013","grade":0,"reason":"2401.10013 is an editorial note on spinning particles in general relativity, irrelevant to efficient training or inference."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 concerns super-sample covariance in galaxy cluster cosmology, with nothing for efficient ML systems."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10025","grade":0,"reason":"2401.10025 studies quasitopological black holes in 2+1 dimensions, unrelated to retrieval or recommendation."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2401.10026","grade":0,"reason":"2401.10026 covers jet quenching simulations in heavy-ion physics, with no use for ranking or retrieval."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10031","grade":0,"reason":"2401.10031 derives structure functions for spin-3/2 hadron production in deep inelastic scattering, unrelated to LLM agents."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2401.10035","grade":0,"reason":"2401.10035 reports vortex production in Bose-Einstein condensates, nothing for agents acting on tasks."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10046","grade":0,"reason":"2401.10046 proposes RESURF Ga2O3 transistors for breakdown voltage, unrelated to learned visual representations."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 images ferroelectric nematic liquid crystal molecules by STM, no relevance to multimodal representation learning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2305.20050","grade":3,"reason":"2305.20050 (Let's Verify Step by Step) is process supervision for multi-step reasoning, a core save."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2203.11171","grade":3,"reason":"2203.11171 (self-consistency) improves chain-of-thought reasoning through sampled reasoning paths, central to the interest."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2402.03300","grade":3,"reason":"2402.03300 (DeepSeekMath) advances math reasoning with RL-based training, an in-lane paper this user would save."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2305.10601","grade":3,"reason":"2305.10601 (Tree of Thoughts) is search over thoughts, named explicitly in the interest."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2210.03493","grade":3,"reason":"2210.03493 (Auto-CoT) automates chain-of-thought demonstrations, a direct in-lane reasoning paper."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2302.00923","grade":2,"reason":"2302.00923 extends chain-of-thought to a multimodal setting, a useful out-of-modality variation the user could apply but not a core language-reasoning paper."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2210.03057","grade":2,"reason":"2210.03057 evaluates chain-of-thought in ten languages via MGSM, a useful benchmark angle on reasoning though it is evaluation rather than a method to improve reasoning."}
+{"mindset":"M5","persona_id":"P1","arxiv_id":"2305.15021","grade":1,"reason":"2305.15021 (EmbodiedGPT) applies chain-of-thought to robotics planning, a distant neighbor that this user would probably not save."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2407.08608","grade":3,"reason":"2407.08608 (FlashAttention-3) delivers faster attention on new GPU hardware with low precision, a central in-lane save."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2312.00752","grade":3,"reason":"2312.00752 (Mamba) is a linear-time state-space alternative to attention with efficiency results, named in the interest."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2309.06180","grade":3,"reason":"2309.06180 (PagedAttention/vLLM) improves LLM serving throughput through KV-cache memory management, central to this user."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2211.17192","grade":3,"reason":"2211.17192 (speculative decoding) is a decoding speedup with identical outputs, directly in the interest."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2412.03317","grade":2,"reason":"2412.03317 uses diagrams to derive FlashAttention-style tiling and performance models, a useful theory-leaning tool for kernel work but with no direct wall-clock result."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2312.11918","grade":3,"reason":"2312.11918 implements FlashAttention-2 as a fused Hopper kernel with 20-50% higher FLOPs/s, a clear throughput gain this user saves."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2610.29489","grade":2,"reason":"2610.29489 restructures FlashAttention for long-vector RISC-V CPUs, a useful out-of-lane hardware target whose vectorization ideas this GPU-centric user could borrow."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2610.21483","grade":2,"reason":"2610.21483 computes attention statistics inside the FlashAttention pass for hallucination detection with measured low latency overhead, a useful surprise outside the efficiency lane."}
+{"mindset":"M5","persona_id":"P2","arxiv_id":"2609.39361","grade":2,"reason":"2609.39361 proposes mixed-precision FlashAttention for a dedicated accelerator, evaluated only in simulation, so a useful but not central off-GPU idea."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2005.11401","grade":3,"reason":"2005.11401 is the original RAG paper, central to this user's retrieval interest."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"1708.05031","grade":3,"reason":"1708.05031 (Neural Collaborative Filtering) ranks items for users with neural recommenders, an in-lane save."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"1808.09781","grade":3,"reason":"1808.09781 (SASRec) is a sequential recommender, named in the interest."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2309.10621","grade":3,"reason":"2309.10621 shows LLMs can produce relevance labels that agree with searchers, matching the LLM relevance labeling interest."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2010.08191","grade":3,"reason":"2010.08191 (RocketQA) optimizes dense passage retrieval training, a central retrieval paper."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2107.11976","grade":3,"reason":"2107.11976 (CORA) uses cross-lingual dense passage retrieval for QA, in the dense retrieval lane."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2205.09153","grade":3,"reason":"2205.09153 (ERNIE-Search) distills cross-encoders into dual-encoders for dense retrieval, a central save."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2207.02578","grade":3,"reason":"2207.02578 (SimLM) is pretraining designed specifically for dense passage retrieval, so in lane rather than general pretraining."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2208.11503","grade":3,"reason":"2208.11503 (DPTDR) adapts deep prompt tuning to dense passage retrieval, an in-lane retrieval paper."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2110.01599","grade":3,"reason":"2110.01599 studies encoder adaptation in dense passage retrievers, a core dense retrieval paper."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2210.15133","grade":3,"reason":"2210.15133 proposes retrieval-oriented masking pretraining for dense passage retrieval, squarely in lane."}
+{"mindset":"M5","persona_id":"P3","arxiv_id":"2205.00970","grade":2,"reason":"2205.00970 (LIDER) is a learned ANN index for dense retrieval, a useful systems-side neighbor for retrieval work but not about ranking models themselves."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2310.06770","grade":3,"reason":"2310.06770 (SWE-bench) is the central SWE benchmark for agents resolving GitHub issues."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2107.03374","grade":2,"reason":"2107.03374 (Codex) introduces HumanEval and repeated-sampling evaluation, useful code-eval background but a code model rather than an agent paper."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2210.03629","grade":3,"reason":"2210.03629 (ReAct) interleaves reasoning and tool actions, a central agent paper for this user."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2302.04761","grade":3,"reason":"2302.04761 (Toolformer) teaches models to use tools, named in the interest."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2410.06992","grade":3,"reason":"2410.06992 (SWE-Bench+) audits SWE-bench via agent solutions and fixes its flaws, a direct SWE benchmark and eval paper."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2509.16941","grade":3,"reason":"2509.16941 (SWE-Bench Pro) is a harder long-horizon agent benchmark, central to this user."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2408.14354","grade":3,"reason":"2408.14354 (SWE-bench-java) extends issue-resolving benchmarks to Java, an in-lane SWE benchmark."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2410.03859","grade":3,"reason":"2410.03859 (SWE-bench Multimodal) evaluates agents on visual software tasks, a core SWE benchmark paper."}
+{"mindset":"M5","persona_id":"P4","arxiv_id":"2506.17208","grade":2,"reason":"2506.17208 profiles SWE-Bench leaderboard submissions and agent architectures, a useful landscape study but not a method or benchmark this user would treat as central."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2010.11929","grade":3,"reason":"2010.11929 (ViT) is the foundational vision transformer, named in the interest."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2111.06377","grade":3,"reason":"2111.06377 (MAE) is masked self-supervised visual representation learning, a central save."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2002.05709","grade":3,"reason":"2002.05709 (SimCLR) is contrastive visual representation learning, squarely in lane."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2405.07987","grade":3,"reason":"2405.07987 (Platonic Representation Hypothesis) argues representations converge across modalities, matching the representation convergence interest."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2110.02178","grade":2,"reason":"2110.02178 (MobileViT) is a light-weight ViT for mobile, a useful architecture variant but not a core representation-learning paper."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2104.13840","grade":2,"reason":"2104.13840 (Twins) redesigns spatial attention in ViTs for dense prediction, a useful ViT design paper but peripheral to learned features."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2108.08810","grade":3,"reason":"2108.08810 compares ViT and CNN internal representations, a central learned-features analysis."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2102.10882","grade":2,"reason":"2102.10882 proposes conditional positional encodings for ViTs, a useful ViT component but peripheral to representation learning."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2106.02034","grade":2,"reason":"2106.02034 (DynamicViT) prunes tokens for efficient ViTs, a useful efficiency idea outside representation learning proper."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2105.10497","grade":3,"reason":"2105.10497 investigates properties of the features ViTs learn, a central ViT representation paper."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2103.11886","grade":2,"reason":"2103.11886 (DeepViT) addresses attention collapse when ViTs get deeper, a useful ViT scaling fix but not a core representation-learning paper."}
+{"mindset":"M5","persona_id":"P5","arxiv_id":"2202.06709","grade":3,"reason":"2202.06709 explains how ViT self-attention works and what features it learns, a central understanding-of-representations paper."}
