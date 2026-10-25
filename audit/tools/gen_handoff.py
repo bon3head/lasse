@@ -20,6 +20,14 @@ Inputs (read-only; nothing else is read). INPUTS = $HANDOFF_INPUTS or /workspace
 All git/PR inputs were fetched through the GitHub API (contents with the raw media type) and are
 accepted only when sha1("blob <len>\\0"+bytes) equals the tree entry.
 
+Per-unit settings (head, branch, agent, brief, prompt, file and line counts, minutes, sibling, receipt pick
+pattern, expected values, redo) live in a data file, not in this script, so a redo changes only that file:
+UNITS = $HANDOFF_UNITS or handoff_units.json next to this script (audit/tools/handoff_units.json). It must be
+canonical JSON (sorted keys, no whitespace, UTF-8, no trailing newline); the script exits 2 when it is missing,
+unparsable, not canonical, lacks the unit, or lacks a required key. Its path and sha256 go into every packet next
+to generator_sha256. A unit with a "redo" entry also reads <UNIT>/redo/compare.json (compare/<from_head>...<head>),
+<UNIT>/redo/fromtree.json (git/trees/<from_head>) and <UNIT>/redo/from/<repo path> (each git-blob checked).
+
 REQUIRED leak guard, not a content source: $HANDOFF_BLIND_PATTERNS or /workspace/handoff-gen/blind_patterns.txt
 (one case-insensitive substring per whitespace-separated token). The script exits 2 before reading any input
 when that file is missing, unreadable or has no tokens, and exits 2 without writing when the packet matches.
@@ -48,7 +56,6 @@ if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', GEN_AT):
 IN = os.environ.get('HANDOFF_INPUTS', '/workspace/handoff-gen/inputs')
 OUT = sys.argv[3] if len(sys.argv) > 3 else '/workspace/%s-handoff' % UNIT.lower()
 GUARD = os.environ.get('HANDOFF_BLIND_PATTERNS', '/workspace/handoff-gen/blind_patterns.txt')
-BASE = '17a25fc68333aa7c0057b95dc0b89f173a3a3f66'
 ROOT = 'mvp/meta-ai-v0/'
 GEN_PATH = 'audit/tools/gen_handoff.py'
 
@@ -69,27 +76,37 @@ def load_guard(path):
 
 BLIND = load_guard(GUARD)
 
-UNITS = {
- 'U5': dict(track='v1', pr=25, head='cee61825beb420a1b48129f22e508e6969a9a28c', branch='cursor/u5-v1-baseline-qa-v2-before-set-f003',
-            base='764d3b301e4a4226d19a2937c380df974dd2e386', agent='bc-db3c9c2b-cb56-5bbe-aa5b-2a477fb3f003',
-            brief='audit/phase1/U5_BRIEF.md', brief8='2c3443ad',
-            pick=r'\| unit=U5 \||\| U5_BRIEF \||\| U5 PR #25 |U5_handoff\.json'),
- 'B1': dict(track='v2', pr=27, head='97514858582cd70133cf20cecfa7cbbbc8f53b6e', branch='cursor/v2-b1-embedding-cache', base=BASE,
-            agent='bc-5fbca13f-8836-50f2-90f1-4ac894e758bd', brief='spec/briefs/B1.md', brief8='78a9b8cd', prompt8='50f988dd',
-            n_files=6, adds_dels=(8718, 0), minutes=(10, 45)),
- 'A2a': dict(track='v2', pr=28, head='40ce0ccb167b5eb64e4bd6c0300fcc7f92547feb', branch='cursor/v2-a2a-ingest-arxiv-hf', base=BASE,
-            agent='bc-0792ae66-b947-5f57-88ae-0fd6caf64377', brief='spec/briefs/A2a.md', brief8='73a54a9b', prompt8='bd4afc0d',
-            n_files=8, adds_dels=(958, 4), minutes=(12, 60), sibling='A2b'),
- 'A2b': dict(track='v2', pr=29, head='ab023a2a40185ecfa886f8b48ee68bf9951b52ca', branch='cursor/v2-a2b-repo-links', base=BASE,
-            agent='bc-74c7a887-5577-52d2-b518-0820281a77c3', brief='spec/briefs/A2b.md', brief8='42b6ab6d', prompt8='dd047c07',
-            n_files=14, adds_dels=(1913, 0), minutes=(12, 60), sibling='A2a'),
-}
+# ---------------- per-unit settings: data, not code (loaded after the leak guard, before any input)
+UNITS_PATH = os.environ.get('HANDOFF_UNITS') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'handoff_units.json')
+UNITS_REF = UNITS_PATH if os.environ.get('HANDOFF_UNITS') else 'audit/tools/handoff_units.json'
+REQ = {'v1': ('track', 'pr', 'head', 'branch', 'base', 'agent', 'brief', 'brief8', 'pick'),
+       'v2': ('track', 'pr', 'head', 'branch', 'base', 'agent', 'brief', 'brief8', 'prompt8', 'n_files', 'adds_dels', 'minutes', 'pick')}
+canon = lambda o: json.dumps(o, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+
+
+def load_units(path):
+    if not os.path.isfile(path):
+        die(2, 'unit settings file missing: %s (set $HANDOFF_UNITS or restore audit/tools/handoff_units.json)' % path)
+    try:
+        b = open(path, 'rb').read(); u = json.loads(b)
+    except (OSError, ValueError) as e:
+        die(2, 'unit settings file unreadable or not JSON: %s (%s)' % (path, e))
+    if not isinstance(u, dict) or b != canon(u):
+        die(2, 'unit settings file is not canonical JSON (sorted keys, no whitespace, UTF-8, no trailing newline): %s' % path)
+    for k, c in u.items():
+        miss = [r for r in REQ.get(c.get('track') if isinstance(c, dict) else None, ('track',)) if r not in c] if isinstance(c, dict) else ['(not an object)']
+        if miss or c.get('track') not in REQ:
+            die(2, 'unit settings for %s in %s lack %s' % (k, path, ', '.join(miss) or 'a valid track (v1 or v2)'))
+        for t in ('adds_dels', 'minutes'):
+            if t in c: c[t] = tuple(c[t])
+    return b, u
+
+
+UNITS_BYTES, UNITS = load_units(UNITS_PATH)
 if UNIT not in UNITS:
-    die(2, 'UNIT must be one of %s' % ', '.join(UNITS))
+    die(2, 'UNIT must be one of %s (from %s)' % (', '.join(sorted(UNITS)), UNITS_PATH))
 C = UNITS[UNIT]
-for u, c in UNITS.items():
-    if c['track'] == 'v2':
-        c.setdefault('pick', r'\| unit=%s \||\| GATE-[A-Z]+ \| %s \||\| %s PR #%d ' % (u, u, u, c['pr']))
+BASE = C['base']
 
 sha = lambda b: hashlib.sha256(b).hexdigest()
 blob = lambda b: hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
@@ -178,12 +195,14 @@ def head_file(p, u=UNIT):
 HP = lambda p, u=UNIT: '%s/head/%s' % (u, p)
 
 findings, discrepancies, verified, CODE_IDS = [], [], {}, set()
+DUPES, IMPORT_EXTRA = {}, []  # filled by unit sections; read by the Verdict carry-forward block
 def sr(text, backed_by, **kw):
     findings.append({'kind': 'deviation', 'label': 'self-reported', 'text': text, 'source': 'PR #%d body (head %s)' % (C['pr'], HEAD[:8]),
                      'backed_by': backed_by, **kw})
 
 pkt = {'schema': 'fleet-handoff/1.0', 'direction': 'outbound', 'generated_at': GEN_AT, 'unit': UNIT,
        'generated_by': GEN_PATH, 'generator_sha256': sha(open(os.path.abspath(__file__), 'rb').read()),
+       'units_file': UNITS_REF, 'units_sha256': sha(UNITS_BYTES),
        'generator_args': [UNIT, GEN_AT], 'plan_format_ref': 'audit/phase1/PLAN.md line 65',
        'branch': C['branch'], 'base_sha': C['base'], 'head_sha': HEAD, 'agent_id': C['agent']}
 
@@ -324,7 +343,8 @@ else:
                 for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
                     if isinstance(t, ast.Name): d[t.id] = None
         return {k: v for k, v in d.items() if not k.split('.')[-1].startswith('_') or k.endswith('.__init__')}
-    BT = tree(J('base_tree_17a25fc6.json')); assert J('base_tree_17a25fc6.json')['sha'] == BASE
+    BTF = 'base_tree_%s.json' % BASE[:8]
+    BT = tree(J(BTF)); assert J(BTF)['sha'] == BASE
     RL = ROOT + 'impl/poller/rate_limits.py'; PL = ROOT + 'impl/poller/poller.py'
     def base_file(u, p):
         b = rd(u, 'base', p); assert blob(b) == BT[p][0], p; return b
@@ -338,8 +358,7 @@ else:
                                             ev('cross.%s.pr_head' % sib, '%s/pr.json' % sib, 'equals', UNITS[sib]['head'], J(sib, 'pr.json')['head']['sha'], field='head.sha')]}
 
 if UNIT == 'B1':
-    POOL = '427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa'
-    VEC = '7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42'
+    POOL, VEC = C['expect']['pool_sha256'], C['expect']['vectors_sha256']
     IDX, TST, EMB = 'audit/data/B1/index.json', ROOT + 'impl/recommender/tests/test_embeddings.py', ROOT + 'impl/recommender/embeddings.py'
     idx = json.loads(head_file(IDX))
     test = head_file(TST).decode(); emb = head_file(EMB).decode()
@@ -460,6 +479,7 @@ if UNIT == 'A2b':
                       ev('A2b.imports.rate_limits_exist_at_A2a_head', HP(RL, 'A2a'), 'equals', rl_imp, [x for x in rl_imp if x in a2a_rl], field='expected = rate_limits names A2b imports; actual = those of them public at A2a head'),
                       ev('A2b.imports.poller_exist_at_A2a_head', HP(PL, 'A2a'), 'equals', pl_imp, [x for x in pl_imp if x in a2a_pl], field='expected = poller names A2b imports; actual = those of them public at A2a head')]}
     extra = verified['imports_from_a2a_files']['imported_but_not_on_brief_list']
+    IMPORT_EXTRA[:] = extra
     if extra:
         discrepancies.append({'what': "links.py imports rate_limits names beyond the brief's 'import only' list", 'names': extra,
                               'brief_list': brief_imp, 'impact': 'none on A2a: each name exists at 17a25fc6 and at A2a head', 'source': 'git + brief',
@@ -472,13 +492,24 @@ if UNIT == 'A2b':
             a2b_defs.update({k: p for k in pub(head_file(p).decode()) if '.' not in k})
     a2a_added = set(pub(head_file(RL, 'A2a').decode())) - base_rl
     both = sorted(a2a_added & set(a2b_defs))
-    pkt['cross_check']['same_name_defined_by_both'] = [{'name': k, 'A2b_module': a2b_defs[k], 'A2a_module': RL} for k in both]
+    def bases(src, k):
+        n = next((n for n in ast.parse(src).body if isinstance(n, ast.ClassDef) and n.name == k), None)
+        return None if n is None else [ast.unparse(b) for b in n.bases]
+    A2B_SRC = {k: head_file(a2b_defs[k]).decode() for k in both}; A2A_RL = head_file(RL, 'A2a').decode()
+    pkt['cross_check']['same_name_defined_by_both'] = [dict({'name': k, 'A2b_module': a2b_defs[k], 'A2a_module': RL},
+        **({'A2b_bases': bases(A2B_SRC[k], k), 'A2a_bases': bases(A2A_RL, k), 'same_bases': bases(A2B_SRC[k], k) == bases(A2A_RL, k)}
+           if bases(A2B_SRC[k], k) is not None and bases(A2A_RL, k) is not None else {})) for k in both]
     pkt['cross_check']['note'] = 'separate modules, so no file overlap; a later merge keeps both definitions'
     for k in both:
         dre = r'^(class|def) %s\b|^%s\s*[:=]' % (k, k)
         pkt['cross_check']['backed_by'] += [ev('cross.same_name.%s.A2b' % k, HP(a2b_defs[k]), 'regex', dre, text=head_file(a2b_defs[k]).decode(), field='top-level definition'),
                                             ev('cross.same_name.%s.A2a' % k, HP(RL, 'A2a'), 'regex', dre, text=head_file(RL, 'A2a').decode(), field='top-level definition'),
                                             ev('cross.same_name.%s.not_at_base' % k, 'A2a/base/' + RL, 'regex_absent', dre, text=base_file('A2a', RL).decode(), field='top-level definition')]
+        b2, b1 = bases(A2B_SRC[k], k), bases(A2A_RL, k)
+        if b2 is not None and b1 is not None:
+            pkt['cross_check']['backed_by'] += [ev('cross.same_name.%s.A2b_bases' % k, HP(a2b_defs[k]), 'regex', r'^class %s%s:' % (k, r'\(%s\)' % re.escape(', '.join(b2)) if b2 else r'(\(\))?'), text=A2B_SRC[k], field='class statement'),
+                                                ev('cross.same_name.%s.A2a_bases' % k, HP(RL, 'A2a'), 'regex', r'^class %s%s:' % (k, r'\(%s\)' % re.escape(', '.join(b1)) if b1 else r'(\(\))?'), text=A2A_RL, field='class statement')]
+        DUPES[k] = [r for r in pkt['cross_check']['backed_by'] if r['id'].startswith('cross.same_name.%s.' % k)]
     CODE_IDS.update(both)
     G = man['gaps']
     def gi(s):
@@ -498,6 +529,75 @@ if UNIT == 'A2b':
     sr('3 backend test files were not collected because scipy is missing',
        backed_by=[body_ev('A2b.body.scipy_missing', 'fail collection here (`scipy` not installed)')])
 
+# ---------------- redo: commits pushed after a FAIL verdict (only when the unit settings name one)
+R = C.get('redo')
+if R:
+    F8 = R['from_head'][:8]; RD = '%s/redo/' % UNIT
+    rc, ft = J(UNIT, 'redo', 'compare.json'), J(UNIT, 'redo', 'fromtree.json')
+    FT = tree(ft); assert ft['sha'] == R['from_head'] and not ft.get('truncated')
+    pcs = [c['sha'] for c in prc]; assert R['from_head'] in pcs
+    assert rc['base_commit']['sha'] == R['from_head'] and rc['commits'][-1]['sha'] == HEAD and rc['behind_by'] == 0
+    rnames = sorted(f['filename'] for f in rc['files'])
+    radds, rdels = sum(f['additions'] for f in rc['files']), sum(f['deletions'] for f in rc['files'])
+    tdiff = sorted(p for p in set(FT) | set(H) if FT.get(p, (None,))[0] != H.get(p, (None,))[0])
+    rrefs = [ev('%s.redo.compare.files' % UNIT, RD + 'compare.json', 'equals', sorted(R['files']), rnames, field='files[].filename (compare %s...%s)' % (F8, HEAD[:8])),
+             ev('%s.redo.compare.adds_dels' % UNIT, RD + 'compare.json', 'equals', list(R['adds_dels']), [radds, rdels], field='sum of files[].additions, files[].deletions'),
+             ev('%s.redo.compare.commits' % UNIT, RD + 'compare.json', 'equals', pcs[pcs.index(R['from_head']) + 1:], [c['sha'] for c in rc['commits']], field='commits[].sha; expected = PR commits after %s' % F8),
+             ev('%s.redo.tree_diff' % UNIT, '%s/headtree.json' % UNIT, 'equals', sorted(R['files']), tdiff, field='paths whose blob differs between %sfromtree.json (%s) and headtree.json (%s)' % (RD, F8, HEAD[:8]))]
+    fixes, new_tests = [], []
+    for p, pats in sorted(R['fix_patterns'].items()):
+        new = head_file(p).decode(); ob = rd(UNIT, 'redo', 'from', p); assert blob(ob) == FT[p][0], p; old = ob.decode()
+        for i, pat in enumerate(pats):
+            a = ev('%s.redo.fix.%s[%d].at_head' % (UNIT, p.split('/')[-1], i), HP(p), 'regex', pat, text=new, field='file text at %s' % HEAD[:8])
+            b = ev('%s.redo.fix.%s[%d].absent_at_from_head' % (UNIT, p.split('/')[-1], i), RD + 'from/' + p, 'regex_absent', pat, text=old, field='file text at %s' % F8)
+            rrefs += [a, b]; fixes.append({'path': p, 'pattern': pat, 'at_head_line': a.get('at_line_of_field'), 'at_head_text': a['actual'], 'absent_at_from_head': True})
+        new_tests += sorted(set(re.findall(r'^def (test_\w+)', new, re.M)) - set(re.findall(r'^def (test_\w+)', old, re.M)))
+    aud = 'audit/data/%s/' % UNIT
+    verified['redo'] = {'from_head': R['from_head'], 'head': HEAD, 'commits': [{'sha': c['sha'], 'committer_date': c['commit']['committer']['date'], 'subject': subj(c)} for c in rc['commits']],
+                        'files': rnames, 'additions': radds, 'deletions': rdels, 'fixes': fixes, 'tests_added': new_tests,
+                        'audit_data_unchanged': sorted(p for p in H if p.startswith(aud) and p not in tdiff),
+                        'source': 'compare %s...%s, both trees, file bytes at both heads' % (F8, HEAD[:8]), 'backed_by': rrefs}
+    for f in findings:
+        if f['kind'] == 'verdict_fail' and R['from_head'].startswith(f['against_head']):
+            vf = {k: m.group(1) for k, m in (('fix_requested', re.search(r'\| fix = (.*?) \|', f['text'])), ('fail_count', re.search(r'\| fail (\d+ of \d+) \|', f['text']))) if m}
+            f['redo'] = {'head': HEAD, 'fix_check': 'verified.redo', 'fix_pushed': True, **vf,
+                         'status': 'fix pushed at %s; Verdict has not re-checked it (no CONFIRM after line %d)' % (HEAD[:8], f['line'])}
+            f['backed_by'] = f['backed_by'] + [r for r in rrefs if r['id'] in ('%s.redo.tree_diff' % UNIT, '%s.redo.compare.commits' % UNIT)]
+    # the PR body is the builder's self-report; flag it when it does not describe the redo
+    stale = [ev('%s.body.redo_head_absent' % UNIT, '%s/pr.json' % UNIT, 'regex_absent', HEAD[:7], text=body, field='body')]
+    stale += [ev('%s.body.redo_test_absent.%s' % (UNIT, t), '%s/pr.json' % UNIT, 'regex_absent', r'\b%s\b' % t, text=body, field='body') for t in new_tests]
+    if all(r['ok'] for r in stale):
+        if F8[:7] in body: stale.append(ev('%s.body.names_from_head' % UNIT, '%s/pr.json' % UNIT, 'contains', F8[:7], text=body, field='body'))
+        discrepancies.append({'what': 'PR body is stale: it does not mention the redo head %s or its added tests' % HEAD[:8], 'redo_head': HEAD,
+                              'tests_added_not_in_body': new_tests, 'body_sha256': sha(body.encode()), 'body_names_from_head': F8[:7] in body,
+                              'impact': 'the self-reported test output and minutes in the body were written before %s' % HEAD[:8], 'source': 'PR body + git', 'backed_by': stale})
+    CODE_IDS.update(new_tests)
+
+# ---------------- Verdict carry-forward items from the open FAIL receipt(s) a redo answers
+carry = []
+for f in (findings if R else []):
+    m = re.search(r'\| carry: (.*?) \|', f['text']) if f['kind'] == 'verdict_fail' and 'redo' in f else None
+    if not m: continue
+    for i, item in enumerate(x.strip() for x in m.group(1).split(';')):
+        toks = re.findall(r'[A-Za-z_][\w*]*', item)
+        refs = [ev('receipts.L%d.carry[%d]' % (f['line'], i), REC, 'contains', item, text=f['text'], field='line %d carry:' % f['line'])]
+        e = {'item': item, 'receipt_line': f['line'], 'source': 'receipts.log line %d (Verdict carry)' % f['line']}
+        dn = [t for t in toks if t in DUPES]
+        im = sorted(x for x in IMPORT_EXTRA if any('*' in t and fnmatch.fnmatchcase(x, t) for t in toks))
+        if dn:
+            sn = {d['name']: d for d in pkt['cross_check']['same_name_defined_by_both']}
+            e.update(status='still open at %s: both definitions exist' % HEAD[:8], see='cross_check.same_name_defined_by_both',
+                     names=[sn[k] for k in dn]); refs += [r for k in dn for r in DUPES[k]]
+        elif im:
+            d = next(d for d in discrepancies if d.get('names') == IMPORT_EXTRA)
+            e.update(status='still open at %s: imported but not on the brief list' % HEAD[:8], see='discrepancies: %s' % d['what'], names=im)
+            refs += d['backed_by']
+        else:
+            e.update(status='not checked by this generator')
+        e['backed_by'] = refs; carry.append(e)
+if carry:
+    pkt['carry_forward'] = carry
+
 pkt.update(open_findings=findings, discrepancies=discrepancies, verified=verified,
            main_commit={'sha': MAIN, 'subject': subj(mc), 'committer_date': mc['commit']['committer']['date']},
            receipts_log={'ref': 'main@' + MAIN, 'sha256': sha(rec), 'git_blob': M['audit/receipts.log'][0], 'lines': len(lines) - (lines[-1] == '')},
@@ -511,6 +611,7 @@ def claims(p):
     for i, d in enumerate(p['discrepancies']): yield 'discrepancies[%d]' % i, d
     for k in sorted(p['verified']): yield 'verified.%s' % k, p['verified'][k]
     if 'cross_check' in p: yield 'cross_check', p['cross_check']
+    for i, c in enumerate(p.get('carry_forward', [])): yield 'carry_forward[%d]' % i, c
 
 
 errs, n_claims = [], 0
@@ -536,7 +637,7 @@ if errs:
     die(3, 'unbacked claims; no packet written:\n  ' + '\n  '.join(errs))
 pkt['evidence'] = sorted(EVID.values(), key=lambda e: e['id'])
 pkt['evidence_check'] = {'claims': n_claims, 'evidence_entries': len(EVID), 'all_claims_backed': True,
-                         'rule': 'each claim (open_findings[], discrepancies[], verified.*, cross_check) cites >=1 passing evidence[] entry in backed_by[]'}
+                         'rule': 'each claim (open_findings[], discrepancies[], verified.*, cross_check%s) cites >=1 passing evidence[] entry in backed_by[]' % (', carry_forward[]' if 'carry_forward' in pkt else '')}
 out = (json.dumps(pkt, indent=1, sort_keys=True, ensure_ascii=False) + '\n').encode()
 
 # ---------------- leak guard (BLIND was loaded at start; it is never optional)
