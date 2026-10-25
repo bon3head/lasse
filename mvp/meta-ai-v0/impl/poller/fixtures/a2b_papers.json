@@ -1,0 +1,147 @@
+{
+  "_note": "Synthetic offline fixture for A2b tests; shapes follow the live GitHub, OpenAlex, HF and S2 responses. Not live data.",
+  "papers": [
+    {
+      "abstract": "We release code at https://github.com/acme/mit-lib.",
+      "authors": [
+        "Ada Author"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "embedding_ref": null,
+      "id": "2501.00001",
+      "listed_at": "2026-10-24T00:00:00Z",
+      "repo_ids": [],
+      "sources": {
+        "arxiv": {
+          "fetched_at": "2026-10-25T12:00:00Z",
+          "url": "https://arxiv.org/abs/2501.00001"
+        },
+        "hf": null,
+        "openalex": null,
+        "s2": null
+      },
+      "title": "Paper with an MIT repo",
+      "version": 1
+    },
+    {
+      "abstract": "No link in this abstract.",
+      "authors": [],
+      "categories": [
+        "cs.LG"
+      ],
+      "embedding_ref": null,
+      "id": "2501.00002",
+      "listed_at": "2026-10-24T00:00:00Z",
+      "repo_ids": [],
+      "sources": {
+        "arxiv": {
+          "fetched_at": "2026-10-25T12:00:00Z",
+          "url": "https://arxiv.org/abs/2501.00002"
+        },
+        "hf": null,
+        "openalex": null,
+        "s2": null
+      },
+      "title": "Paper whose repo comes from HF",
+      "version": 1
+    },
+    {
+      "abstract": "Code: github.com/acme/no-license, and also github.com/acme/noassertion-lib).",
+      "authors": [
+        "Bo Writer"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "embedding_ref": null,
+      "id": "2501.00003",
+      "listed_at": "2026-10-24T00:00:00Z",
+      "repo_ids": [],
+      "sources": {
+        "arxiv": {
+          "fetched_at": "2026-10-25T12:00:00Z",
+          "url": "https://arxiv.org/abs/2501.00003"
+        },
+        "hf": null,
+        "openalex": null,
+        "s2": null
+      },
+      "title": "Paper with two unlicensed repos",
+      "version": 1
+    },
+    {
+      "abstract": "See https://github.com/acme/old-name.git for code.",
+      "authors": [
+        "Cy Coder"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "embedding_ref": null,
+      "id": "2501.00004",
+      "listed_at": "2026-10-24T00:00:00Z",
+      "repo_ids": [],
+      "sources": {
+        "arxiv": {
+          "fetched_at": "2026-10-25T12:00:00Z",
+          "url": "https://arxiv.org/abs/2501.00004"
+        },
+        "hf": null,
+        "openalex": null,
+        "s2": null
+      },
+      "title": "Paper linking a renamed repo",
+      "version": 1
+    },
+    {
+      "abstract": "Weights: github.com/acme/other-license.",
+      "authors": [
+        "Existing Author"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "embedding_ref": null,
+      "id": "2501.00005",
+      "listed_at": "2026-10-24T00:00:00Z",
+      "repo_ids": [],
+      "sources": {
+        "arxiv": {
+          "fetched_at": "2026-10-25T12:00:00Z",
+          "url": "https://arxiv.org/abs/2501.00005"
+        },
+        "hf": null,
+        "openalex": null,
+        "s2": null
+      },
+      "title": "Paper that already has authors",
+      "version": 1
+    },
+    {
+      "abstract": "Repository: https://github.com/acme/gone-repo",
+      "authors": [
+        "Di Dev"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "embedding_ref": null,
+      "id": "2501.00006",
+      "listed_at": "2026-10-24T00:00:00Z",
+      "repo_ids": [],
+      "sources": {
+        "arxiv": {
+          "fetched_at": "2026-10-25T12:00:00Z",
+          "url": "https://arxiv.org/abs/2501.00006"
+        },
+        "hf": null,
+        "openalex": null,
+        "s2": null
+      },
+      "title": "Paper with a dead link",
+      "version": 1
+    }
+  ]
+}

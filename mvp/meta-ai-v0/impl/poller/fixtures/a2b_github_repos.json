@@ -1,0 +1,85 @@
+{
+  "_note": "Synthetic offline fixture for A2b tests; shapes follow the live GitHub, OpenAlex, HF and S2 responses. Not live data.",
+  "repos": {
+    "acme/gpl-lib": {
+      "default_branch": "master",
+      "full_name": "acme/gpl-lib",
+      "html_url": "https://github.com/acme/gpl-lib",
+      "language": "C++",
+      "license": {
+        "key": "gpl-3.0",
+        "name": "GNU General Public License v3.0",
+        "spdx_id": "GPL-3.0"
+      },
+      "stargazers_count": 40
+    },
+    "acme/mit-lib": {
+      "default_branch": "main",
+      "full_name": "acme/mit-lib",
+      "html_url": "https://github.com/acme/mit-lib",
+      "language": "Python",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT"
+      },
+      "stargazers_count": 120
+    },
+    "acme/new-name": {
+      "default_branch": "main",
+      "full_name": "acme/new-name",
+      "html_url": "https://github.com/acme/new-name",
+      "language": "Python",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0"
+      },
+      "stargazers_count": 55
+    },
+    "acme/no-license": {
+      "default_branch": "main",
+      "full_name": "acme/no-license",
+      "html_url": "https://github.com/acme/no-license",
+      "language": null,
+      "license": null,
+      "stargazers_count": 3
+    },
+    "acme/noassertion-lib": {
+      "default_branch": "main",
+      "full_name": "acme/noassertion-lib",
+      "html_url": "https://github.com/acme/noassertion-lib",
+      "language": "Rust",
+      "license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION"
+      },
+      "stargazers_count": 7
+    },
+    "acme/old-name": {
+      "default_branch": "main",
+      "full_name": "acme/new-name",
+      "html_url": "https://github.com/acme/new-name",
+      "language": "Python",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0"
+      },
+      "stargazers_count": 55
+    },
+    "acme/other-license": {
+      "default_branch": "main",
+      "full_name": "acme/other-license",
+      "html_url": "https://github.com/acme/other-license",
+      "language": "Go",
+      "license": {
+        "key": "other",
+        "name": "Custom",
+        "spdx_id": "LicenseRef-custom"
+      },
+      "stargazers_count": 1
+    }
+  }
+}

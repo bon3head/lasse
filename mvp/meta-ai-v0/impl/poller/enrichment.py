@@ -44,6 +44,13 @@ MAX_RETRIES = 3
 RETRY_BACKOFF_SECONDS = 2.0
 
 
+class RequestRefused(Exception):
+    """Raised by an injected ``post`` that declines to send (e.g. a run budget is spent).
+
+    The client never retries a refused request: a retry would be refused again.
+    """
+
+
 @dataclass
 class Enrichment:
     """Enrichment record for one paper, keyed by arXiv ID."""
@@ -99,6 +106,8 @@ class SemanticScholarClient:
             try:
                 raw = self.post(url, payload)
                 data = json.loads(raw.decode("utf-8"))
+            except RequestRefused:
+                raise
             except Exception as exc:
                 last_exc = exc
             else:

@@ -1,0 +1,59 @@
+{
+  "_note": "Synthetic offline fixture for A2b tests; shapes follow the live GitHub, OpenAlex, HF and S2 responses. Not live data.",
+  "works": {
+    "2501.00001": {
+      "authorships": [
+        {
+          "author": {
+            "display_name": "Ada Author",
+            "id": "https://openalex.org/A0"
+          }
+        }
+      ],
+      "cited_by_count": 12,
+      "id": "https://openalex.org/W1001"
+    },
+    "2501.00002": {
+      "authorships": [
+        {
+          "author": {
+            "display_name": "Eve Filled",
+            "id": "https://openalex.org/A0"
+          }
+        },
+        {
+          "author": {
+            "display_name": "Fay Filled",
+            "id": "https://openalex.org/A1"
+          }
+        }
+      ],
+      "cited_by_count": 0,
+      "id": "https://openalex.org/W1002"
+    },
+    "2501.00003": {
+      "authorships": [
+        {
+          "author": {
+            "display_name": "Bo Writer",
+            "id": "https://openalex.org/A0"
+          }
+        }
+      ],
+      "cited_by_count": 3,
+      "id": "https://openalex.org/W1003"
+    },
+    "2501.00005": {
+      "authorships": [
+        {
+          "author": {
+            "display_name": "Someone Else",
+            "id": "https://openalex.org/A0"
+          }
+        }
+      ],
+      "cited_by_count": 99,
+      "id": "https://openalex.org/W1005"
+    }
+  }
+}
