@@ -361,6 +361,19 @@ def test_s2_budget_stops_at_the_cap_and_counts_retries(tmp_path, net, clock):
     assert line(summary, "s2")["requests"] == 2 and line(summary, "s2")["stopped_by_budget"] is True
 
 
+def test_caps_above_the_spec_ceilings_are_clamped(tmp_path, net, clock, monkeypatch):
+    monkeypatch.setattr(links, "BATCH_SIZE", 1)
+    store = seeded_store(tmp_path, many_papers(600))
+    summary = run(store, net, clock, openalex_cap=10_000, hf_cap=10_000, s2_cap=10_000)
+    assert len(net.calls["openalex"]) == links.OPENALEX_MAX_REQUESTS == 500
+    assert len(net.calls["hf"]) == links.HF_MAX_REQUESTS == 100
+    assert len(net.calls["s2"]) == links.S2_MAX_REQUESTS
+    for source, ceiling in (("openalex", 500), ("hf", 100), ("s2", links.S2_MAX_REQUESTS)):
+        entry = line(summary, source)
+        assert entry["request_cap"] == ceiling and entry["requests"] == ceiling
+        assert entry["stopped_by_budget"] is True
+
+
 def test_request_budget_refuses_cap_plus_one_before_sending():
     sent = []
     budget = RequestBudget(2)

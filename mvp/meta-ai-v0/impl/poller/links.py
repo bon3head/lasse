@@ -348,6 +348,9 @@ def run_a2b(
     if github_cap is None:
         github_cap = github_run_cap_default(authenticated)
     github_cap = min(github_cap, quota // 2)
+    openalex_cap = min(openalex_cap, OPENALEX_MAX_REQUESTS)
+    hf_cap = min(hf_cap, HF_MAX_REQUESTS)
+    s2_cap = min(s2_cap, S2_MAX_REQUESTS)
 
     hf_limiter = RateLimiter(60.0 / HF_MIN_INTERVAL_S, clock=clock, sleeper=sleeper)
     openalex_limiter = RateLimiter(60.0 / OPENALEX_MIN_INTERVAL_S, clock=clock, sleeper=sleeper)
