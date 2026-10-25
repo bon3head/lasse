@@ -1,26 +1,39 @@
-"""Tests for audit/tools/gen_handoff.py. Run: python3 -m pytest tests/ -q   or   python3 tests/test_gen_handoff.py"""
-import hashlib, json, os, shutil, subprocess, sys, tempfile
+"""Tests for audit/tools/gen_handoff.py (v4). Run: python3 -m pytest tests/ -q   or   python3 tests/test_gen_handoff.py
+
+All inputs are fixtures under tests/fixtures/ (copied from the recorded input sets); all outputs go to temp dirs.
+HANDOFF_TEST_GEN / HANDOFF_TEST_UNITS point the suite at another generator / units file (used once to show that
+the v4 tests fail on v3)."""
+import ast, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GEN = os.path.join(HERE, '..', 'audit', 'tools', 'gen_handoff.py')
+FIX = os.path.join(HERE, 'fixtures')
+GEN = os.environ.get('HANDOFF_TEST_GEN', os.path.join(HERE, '..', 'audit', 'tools', 'gen_handoff.py'))
 # current inputs: main 2c451d4e, A2a head 40ce0ccb, A2b redo head 51eb5eac (the A2a cross-check reads A2b's PR head)
-INPUTS = os.environ.get('HANDOFF_TEST_INPUTS', '/workspace/a2b-redo/inputs')
-OLD_INPUTS = os.path.join(HERE, '..', 'inputs')  # main ac0f515d, A2b head ab023a2a (the confirmed first packets)
+INPUTS = os.path.join(FIX, 'inputs-a2-2c451d4e')
+OLD_INPUTS = os.path.join(FIX, 'inputs-a2b-ac0f515d')  # main ac0f515d, A2b head ab023a2a (the confirmed first packets)
 GUARD = os.path.join(HERE, '..', 'blind_patterns.txt')
-UNITS = os.path.join(HERE, '..', 'audit', 'tools', 'handoff_units.json')
+UNITS = os.environ.get('HANDOFF_TEST_UNITS', os.path.join(HERE, '..', 'audit', 'tools', 'handoff_units.json'))
+REPO_UNITS = 'audit/tools/handoff_units.json'
 AT = '2026-10-25T20:40:00Z'  # after the latest input commit (A2b redo 51eb5eac, 20:23:47Z)
 # B2 inputs: main 5190321a with main/tip.json (the main tip when the inputs were fetched), PR #30 head 2d6d7c42
-B2_INPUTS = os.environ.get('HANDOFF_TEST_B2_INPUTS', os.path.join(HERE, '..', 'inputs-b2-5190321a'))
+B2_INPUTS = os.path.join(FIX, 'inputs-b2-5190321a')
 B2_AT = '2026-10-25T21:00:00Z'  # after the latest input commit (main 5190321a, 20:53:47Z)
+# C4 inputs: main b848cab0 with tip.json (22:08:50Z), PR #32 head 8d29f866 (six PNG screens + manifest)
+C4_INPUTS = os.path.join(FIX, 'inputs-c4-b848cab0')
+C4_AT = '2026-10-25T22:13:24Z'
+D1_INPUTS = os.path.join(FIX, 'inputs-d1-ae8fe10a')
 # the A2a/A2b inputs predate the main-tip snapshot and main has moved on: those runs pass the explicit override
 STALE = {INPUTS: '2c451d4e', OLD_INPUTS: 'ac0f515d'}
+ATS = {'B2': B2_AT, 'C4': C4_AT}
 
 
-def run(unit, out, gen=GEN, inputs=INPUTS, guard=GUARD, units=UNITS, stale='auto', at=None):
+def run(unit, out, gen=GEN, inputs=INPUTS, guard=GUARD, units=UNITS, stale='auto', at=None, override='auto'):
+    """A units file that is not at a checkout path (.../audit/tools/handoff_units.json) needs --units-path-override."""
     env = dict(os.environ, HANDOFF_INPUTS=inputs, HANDOFF_BLIND_PATTERNS=guard, HANDOFF_UNITS=units)
     if stale == 'auto': stale = STALE.get(inputs)
-    extra = ['--allow-stale-main', stale] if stale else []
-    return subprocess.run([sys.executable, gen, unit, at or (B2_AT if unit == 'B2' else AT), out] + extra, env=env, capture_output=True, text=True)
+    if override == 'auto': override = not os.path.abspath(units).replace(os.sep, '/').endswith('/' + REPO_UNITS)
+    extra = (['--allow-stale-main', stale] if stale else []) + (['--units-path-override'] if override else [])
+    return subprocess.run([sys.executable, gen, unit, at or ATS.get(unit, AT), out] + extra, env=env, capture_output=True, text=True)
 
 
 def test_missing_blind_list_fails():
@@ -269,10 +282,165 @@ def test_stale_main_needs_the_override_and_records_it():
         assert pkt['main_tip_check']['override'] == '--allow-stale-main 2c451d4e'
 
 
+# ======================= v4: one test per change; each fails on v3 (fc8ca66a) and passes on v4
+def _units_at_checkout_path(t, u):
+    """Write a units dict where a checkout keeps it, so no --units-path-override is needed."""
+    d = os.path.join(t, 'checkout', 'audit', 'tools'); os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, 'handoff_units.json'); open(p, 'wb').write(canon(u)); return p
+
+
+def _set_pr_body(inp, unit, old, new):
+    p = os.path.join(inp, unit, 'pr.json'); pr = json.load(open(p))
+    assert old in pr['body'], old
+    pr['body'] = pr['body'].replace(old, new); open(p, 'w').write(json.dumps(pr))
+
+
+def _pkt(out, unit): return json.load(open(os.path.join(out, unit + '_handoff.json')))
+
+
+B2_MIN = 'about 15 of the 90 budget'
+
+
+def test_v4_minutes_known_forms_parse_and_units_are_the_source():
+    """Change 1: "about N of M", "about N ... against the M-minute budget" and "N of M agent-min" all parse;
+    the minutes come from the units entry and are cross-checked (body N, body M, launch budget)."""
+    forms = {'about N of M': B2_MIN,
+             'about N ... against the M-minute budget': 'about 15 wall-clock (20:01 to 20:16 UTC) against the 90-minute budget',
+             'N of M agent-min': 'used 15 of 90 agent-min'}
+    with tempfile.TemporaryDirectory() as t:
+        for i, (form, text) in enumerate(forms.items()):
+            inp = os.path.join(t, 'in%d' % i); shutil.copytree(B2_INPUTS, inp)
+            if text != B2_MIN: _set_pr_body(inp, 'B2', B2_MIN, text)
+            out = os.path.join(t, 'out%d' % i); r = run('B2', out, inputs=inp)
+            assert r.returncode == 0, (form, r.stderr)
+            pkt = _pkt(out, 'B2'); v = pkt['verified']['agent_minutes']
+            assert v['body_form'] == form and (v['self_reported'], v['budget']) == (15, 90)
+            assert pkt['agent_minutes']['self_reported'] == 15 and pkt['agent_minutes']['budget'] == 90
+            assert {b['id'] for b in v['backed_by']} == {'B2.minutes.body_form', 'B2.minutes.self_reported', 'B2.minutes.budget_in_body', 'B2.minutes.launch_budget'}
+        r = run('C4', os.path.join(t, 'c4'), inputs=C4_INPUTS)  # PR #32: "about 6 wall-clock (...) against the 60-minute budget"
+        assert r.returncode == 0, r.stderr
+        assert _pkt(os.path.join(t, 'c4'), 'C4')['verified']['agent_minutes']['body_form'] == 'about N ... against the M-minute budget'
+
+
+def test_v4_minutes_unparsable_or_mismatched_exits_3_without_a_traceback():
+    with tempfile.TemporaryDirectory() as t:
+        inp = os.path.join(t, 'none'); shutil.copytree(B2_INPUTS, inp); _set_pr_body(inp, 'B2', B2_MIN, 'a quarter hour of the budget')
+        r = run('B2', os.path.join(t, 'o1'), inputs=inp)
+        assert r.returncode == 3 and 'none of the known forms' in r.stderr and 'units entry says 15 of 90' in r.stderr, r
+        assert 'Traceback' not in r.stderr and not os.path.exists(os.path.join(t, 'o1'))
+        inp = os.path.join(t, 'bad'); shutil.copytree(B2_INPUTS, inp); _set_pr_body(inp, 'B2', B2_MIN, 'about 14 of the 90 budget')
+        r = run('B2', os.path.join(t, 'o2'), inputs=inp)
+        assert r.returncode == 3 and 'B2.minutes.self_reported failed' in r.stderr and 'Traceback' not in r.stderr, r
+        assert not os.path.exists(os.path.join(t, 'o2'))
+
+
+C4_MAN = 'audit/data/C4/screens/manifest.json'
+
+
+def test_v4_png_is_blob_only_and_manifest_sha256_is_a_backed_claim():
+    """Change 2: PNGs are not hashed; the git blob is checked against the head tree and the manifest sha256 is
+    recorded with sha256_source "manifest", backed by the blob check and the manifest bytes."""
+    man = json.load(open(os.path.join(C4_INPUTS, 'C4', 'head', *C4_MAN.split('/'))))
+    want = {'audit/data/C4/screens/' + e['file']: e['sha256'] for e in man}
+    tree = {e['path']: e['sha'] for e in json.load(open(os.path.join(C4_INPUTS, 'C4', 'headtree.json')))['tree']}
+    with tempfile.TemporaryDirectory() as t:
+        r = run('C4', os.path.join(t, 'out'), inputs=C4_INPUTS)
+        assert r.returncode == 0, r.stderr
+        pkt = _pkt(os.path.join(t, 'out'), 'C4')
+        pngs = {e['path']: e for e in pkt['changed_files'] if e['path'].endswith('.png')}
+        assert len(pngs) == 6 and set(pngs) == set(want)
+        for p, e in pngs.items():
+            assert e['sha256'] == want[p] and e['sha256_source'] == 'manifest' and e['git_blob'] == tree[p]
+        assert all('sha256_source' not in e for e in pkt['changed_files'] if not e['path'].endswith('.png'))
+        v = pkt['verified']['binary_files_by_manifest']
+        assert sorted(f['path'] for f in v['files']) == sorted(want) and v['manifests'] == [C4_MAN]
+        ids = {b['id'] for b in v['backed_by']}
+        for p in want:
+            n = p.split('/')[-1]
+            assert {'C4.binary.%s.git_blob' % n, 'C4.binary.%s.manifest_sha256' % n} <= ids
+        assert 'C4.binary_manifest.manifest.json.covers' in ids and all(b['ok'] for b in v['backed_by'])
+
+
+def test_v4_non_utf8_file_returned_lossy_is_blob_only():
+    """Change 2: a text-extension file whose bytes came back lossy (U+FFFD, blob mismatch) is blob-only, not a crash."""
+    p = 'audit/data/C4/seed_fixture.py'
+    with tempfile.TemporaryDirectory() as t:
+        inp = os.path.join(t, 'in'); shutil.copytree(C4_INPUTS, inp)
+        f = os.path.join(inp, 'C4', 'head', *p.split('/')); open(f, 'ab').write('\ufffd'.encode())
+        r = run('C4', os.path.join(t, 'out'), inputs=inp)
+        assert r.returncode == 0, r.stderr
+        e = next(e for e in _pkt(os.path.join(t, 'out'), 'C4')['changed_files'] if e['path'] == p)
+        assert e['sha256'] is None and e['sha256_source'] is None and 'lossy' in e['sha256_note']
+        # a blob mismatch without the lossy marker is still an integrity failure
+        open(f, 'wb').write(b'tampered\n')
+        r = run('C4', os.path.join(t, 'out2'), inputs=inp)
+        assert r.returncode == 2 and 'git blob mismatch' in r.stderr and 'Traceback' not in r.stderr, r
+
+
+def test_v4_brief_entries_resolve_under_code_root_prefixes_from_the_units_file():
+    """Change 3: C4's brief lists swipe-ui/... entries; code_root_prefixes in the units file puts them under
+    mvp/meta-ai-v0/impl/. Remove swipe-ui/ from the setting and they are reported off the brief list."""
+    with tempfile.TemporaryDirectory() as t:
+        r = run('C4', os.path.join(t, 'ok'), inputs=C4_INPUTS)
+        assert r.returncode == 0, r.stderr
+        pkt = _pkt(os.path.join(t, 'ok'), 'C4'); flc = pkt['file_list_check']
+        assert flc['off_brief_list'] == [] and 'mvp/meta-ai-v0/impl/swipe-ui/src/detail/*' in pkt['brief_file_list']
+        assert 'mvp/meta-ai-v0/impl/backend/api_detail.py' in pkt['brief_file_list'] and 'audit/data/C4/' in pkt['brief_file_list']
+        assert flc['code_root_prefixes']['mvp/meta-ai-v0/impl/'] == ['backend/', 'handoff/', 'poller/', 'recommender/', 'swipe-ui/']
+        u = json.load(open(UNITS)); u['code_root_prefixes'] = {'mvp/meta-ai-v0/': ['impl/']}
+        r = run('C4', os.path.join(t, 'v3rule'), inputs=C4_INPUTS, units=_units_at_checkout_path(t, u))
+        assert r.returncode == 0, r.stderr
+        off = _pkt(os.path.join(t, 'v3rule'), 'C4')['file_list_check']['off_brief_list']
+        assert off and all(p.startswith('mvp/meta-ai-v0/impl/swipe-ui/') for p in off)
+
+
+def test_v4_missing_launch_line_exits_2():
+    """Change 4: no launch receipt line among the picked lines -> clean exit 2 (v3: IndexError)."""
+    with tempfile.TemporaryDirectory() as t:
+        u = json.load(open(UNITS)); u['B2']['pick'] = r'\| GATE-[A-Z]+ \| B2 \||\| B2 launch package '
+        r = run('B2', os.path.join(t, 'out'), inputs=B2_INPUTS, units=_units_at_checkout_path(t, u))
+        assert r.returncode == 2 and 'no launch receipt line' in r.stderr and 'Traceback' not in r.stderr, r
+        assert not os.path.exists(os.path.join(t, 'out'))
+
+
+def test_v4_units_file_is_repo_relative_unless_overridden():
+    """Change 5: the checkout units file is recorded as audit/tools/handoff_units.json (v3 recorded the box path
+    whenever $HANDOFF_UNITS was set). Another path needs --units-path-override, which is recorded with a note."""
+    with tempfile.TemporaryDirectory() as t:
+        r = run('B2', os.path.join(t, 'repo'), inputs=B2_INPUTS)
+        assert r.returncode == 0, r.stderr
+        pkt = _pkt(os.path.join(t, 'repo'), 'B2')
+        assert pkt['units_file'] == REPO_UNITS and 'units_file_override' not in pkt and pkt['units_sha256'] == sha_file(UNITS)
+        box = os.path.join(t, 'my_units.json'); shutil.copy(UNITS, box)
+        r = run('B2', os.path.join(t, 'no_flag'), inputs=B2_INPUTS, units=box, override=False)
+        assert r.returncode == 2 and '--units-path-override' in r.stderr and not os.path.exists(os.path.join(t, 'no_flag')), r
+        r = run('B2', os.path.join(t, 'flag'), inputs=B2_INPUTS, units=box, override=True)
+        assert r.returncode == 0, r.stderr
+        pkt = _pkt(os.path.join(t, 'flag'), 'B2')
+        assert pkt['units_file'] == os.path.abspath(box) and pkt['units_file_override']['path'] == os.path.abspath(box)
+        assert pkt['generator_args'][-1] == '--units-path-override' and 'note' in pkt['units_file_override']
+
+
+def test_v4_no_control_flow_asserts_and_no_clock_reads():
+    """Change 7: the generator has no assert statements (they vanish under -O); it never reads the clock."""
+    src = open(GEN).read()
+    assert [n.lineno for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Assert)] == []
+    assert not re.search(r'\b(time\.time|time\.gmtime|time\.localtime|datetime\.now|datetime\.utcnow|date\.today)\b', src)
+
+
+def test_v4_missing_input_file_is_a_clean_exit_2():
+    """Change 7: a missing input is an explicit check with exit 2, not a traceback."""
+    with tempfile.TemporaryDirectory() as t:
+        inp = os.path.join(t, 'in'); shutil.copytree(C4_INPUTS, inp)
+        os.remove(os.path.join(inp, 'C4', 'head', 'audit', 'data', 'C4', 'test_output.txt'))
+        r = run('C4', os.path.join(t, 'out'), inputs=inp)
+        assert r.returncode == 2 and 'input missing' in r.stderr and 'Traceback' not in r.stderr, r
+
+
 if __name__ == '__main__':
     fails = 0
     for name, fn in sorted(globals().items()):
         if name.startswith('test_') and callable(fn):
             try: fn(); print('PASS', name)
-            except AssertionError as e: fails += 1; print('FAIL', name, e)
+            except Exception as e: fails += 1; print('FAIL', name, type(e).__name__, str(e)[:300])
     sys.exit(1 if fails else 0)
