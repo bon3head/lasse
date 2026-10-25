@@ -1,11 +1,11 @@
-# Lassë v2 track plan (v2.3, 2026-10-25 3:10 PM ET)
+# Lassë v2 track plan (v2.3 FROZEN, 2026-10-25 2:34 PM ET)
 Supersedes v2.2 (7b40cdd9), v2.1 (2513867b) and v2.0 (e7daaeb3). All bars are unchanged from v2.1. v2.2 added lanes, tiers, inputs, file ownership and the load-balance table. v2.3 adopts MSG_PROTOCOL v1.0.
 Sources:
 - Justin, 2:24-2:25 PM ET, relayed by Grok Bot: a recommender "that actually works"; "pipeline papers to their agents ... flexible handoff prompts that adapt to the environment ... based in actually ai paper to development research actualization standards"; "use plan auditor to make plan".
 - Justin, 2:26 PM ET, relayed by Grok Bot: end-to-end coverage, agent-carryable units, screenshots at every phase end, and U0 is the spec.
 - Justin, 2:27 PM ET, relayed by Grok Bot: "use the fleet and roles to load balance for code quality and usage."
 Parent: PLAN.md v1.22g (9b18143d).
-Roles: Plan Auditor writes this plan and gates. U0 (spec) is written by a top-model cloud agent that Lingxi launches. Lingxi launches and supervises every unit. Research Arbiter verifies sources. Verdict runs one end check per phase. Justin merges.
+Roles: Plan Auditor writes this plan and gates. U0 (spec) is written by a top-model cloud agent that Lingxi launches. Lingxi launches and supervises every unit. Research Arbiter verifies sources. Verdict runs one end check per phase. Merges follow the Merge rule below.
 
 ## Flow covered (swipe to agent run)
 1. Ingest
@@ -43,7 +43,11 @@ Settings, errors and empty states cover all of these.
 - **Axiom:** checks the metric and statistics math once, before metrics lock (X0).
 - **Verdict:** one end check per phase, including the screenshot manifest. It is the only scorer of sealed sets.
 - **Jolt:** one product critique per phase end, on the screenshots. Advisory only, not a gate.
-- **Grok Bot:** commits and reviews diffs. Merges stay Justin's call (ROLES; standing merge rule). Grok Bot does not merge without his word.
+- **Grok Bot:** commits and reviews diffs.
+- **Merge rule (pending a DECISION; this text does not change when he answers):**
+  - If Justin confirms with a DECISION (verbatim quote plus his time) that his Oct 13, 2026 standing rule covers v2, Grok Bot merges any v2 unit that has a launch GATE-PASS and a phase CONFIRM from Verdict.
+  - Until then, and in every case for the change that makes rec-v3 the default over v1, merges are Justin's call (ROLES.md).
+  - The rule's only source so far is Grok Bot's relay of "Go go go and stop stopping". That quote does not mention merges, so it needs his confirmation.
 - **dr eggbot:** a fallback monitor for stalls only (no heartbeat for 30+ min means STALLED, and Justin decides).
 
 ## Messaging (adopts audit/MSG_PROTOCOL.md v1.0, e92d0b57, Justin 2:29 PM ET)
@@ -77,7 +81,7 @@ Settings, errors and empty states cover all of these.
 - **Kill:** a unit is killed at 3 FAILs or 2x budget, with no counter reset. Model promotion follows v1.16 and v1.16b. A killed unit goes to Justin.
 - **Cap:** at most 5 agents running at once across all Lassë work, with 1 agent per unit and no spawning. Lingxi schedules. U7r3 has priority on slots until it closes.
 - **Receipts:** batched, one line per unit at launch and one per phase at close.
-- **Flags:** every new behavior is behind a default-off flag until Verdict CONFIRMs its phase and Justin merges. The recommender is named "rec-v3".
+- **Flags:** every new behavior is behind a default-off flag until Verdict CONFIRMs its phase and it is merged under the Merge rule. Turning rec-v3 on by default is always Justin's call. The recommender is named "rec-v3".
 - **Sources:** cite only what V0 marks VERIFIED.
 - **Licenses:** an UNKNOWN license blocks code reuse and never blocks display.
 - **Screenshots (each phase close):**
