@@ -316,3 +316,24 @@ Budget and kill
 - The bootstrap seed is locked at 616850301.
 - From now on, outputs store hold-out positive ids.
 - Recorded finding: Verdict reports main's recommender AT_CHANCE on harness hold-out (0.038 vs random 0.024, LB95 -0.009), with syn_cs_cl and syn_cs_lg at 0.0 on every hold-out unit. This is routed to Justin and U7 as evidence. It is not a U2b.5 bar.
+
+## v1.22e (2026-10-25 12:18 PM ET): U7 H_p re-seal (Verdict 12:15 PM structural blocker, PR #20)
+Ruling: RE-SEAL. Moving the files is rejected, because git history and the PR #12, #13 and #20 tuning logs already carry the old H_p. Hiding the files now cannot un-expose them.
+- The old H_p (seal e478ad48) is retired. All 6 original seeds per persona are now VISIBLE taste, and personas may see them. Stripped bundle ff61efa4 is moot.
+- New H_p, 2 per persona, from papers that have NEVER been on main:
+  1. Research Arbiter receives only each persona's public taste text, not its seeds or any repo access. It nominates at least 4 papers per persona from HF Papers in the same date window as pool 427d8373 (2026-10-06 to 2026-10-12) that are NOT among the pool's 356 cards. The nominations go only to Verdict, never to the repo.
+  2. Verdict leak-checks each nominee: 0 hits for its id AND title in `git log --all -p` across all refs. Any hit makes the nominee ineligible.
+  3. Verdict picks the 2 lowest sha256(salt||persona||id) among eligible nominees. The salt is private to Verdict. Ids are stored in Verdict's own store, and only the sha256 of the sealed manifest goes in receipts.log.
+  4. The rounds pool stays exactly 427d8373. Nothing is removed, so a diff reveals nothing. At evaluation only, Verdict injects H_p and ranks, using the real dates as pre-registered.
+- The builder, judge and personas never receive repo paths into Verdict's store. Verdict's FAIL lines report sealed results as aggregate numbers only, never per-item.
+- Leak-check toy:
+  - A nominee whose id appears once in any commit has hits=1, so it is INELIGIBLE.
+  - A nominee with 0 id hits but a title hit in a persona file is INELIGIBLE.
+  - 0 and 0 makes it ELIGIBLE.
+  - A persona with fewer than 2 eligible nominees STOPs, and Research Arbiter nominates again.
+  - Verdict self-tests the toy.
+- Fix choice: Verdict's MMR/β suggestion is advisory. The builder picks the change, and the v1.21 bars decide.
+- U7 iteration count: 2 Verdict FAILs so far (PR #12 at 11:35 AM Oct 13 and PR #20 at 12:15 PM Oct 25; PR #13 was a judge MOOT, not a build).
+  - The next build is iteration 3 of 3, the last one. A FAIL there kills U7, and Justin decides what follows.
+  - Under v1.16 promotion is allowed, so the last iteration may run on Opus. The model and the reason are logged first.
+- Agent cap: U7r2 had 6 unit agents with builder-spawned personas, which violates R2 and the v1.22 limit of 3 personas at once. This is logged, not charged as an iteration. Going forward the orchestrator alone spawns personas, at most 3 at once, with receipts.
