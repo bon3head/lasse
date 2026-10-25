@@ -1,0 +1,81 @@
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2501.12948", "grade": 3, "reason": "2501.12948 is a central reasoning paper for this user."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2201.11903", "grade": 3, "reason": "2201.11903 is a central reasoning paper for this user."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2005.14165", "grade": 3, "reason": "2005.14165 is a central reasoning paper for this user."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2106.09685", "grade": 2, "reason": "2106.09685 is a useful surprise for the reasoning lane."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2205.14135", "grade": 3, "reason": "2205.14135 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2307.08691", "grade": 3, "reason": "2307.08691 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "1706.03762", "grade": 3, "reason": "1706.03762 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2001.08361", "grade": 3, "reason": "2001.08361 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2004.12832", "grade": 3, "reason": "2004.12832 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2004.04906", "grade": 3, "reason": "2004.04906 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "1810.04805", "grade": 3, "reason": "1810.04805 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "1301.3781", "grade": 3, "reason": "1301.3781 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2405.15793", "grade": 3, "reason": "2405.15793 is a central agentic SWE paper for this user."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2303.11366", "grade": 3, "reason": "2303.11366 is a central agentic SWE paper for this user."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2308.12950", "grade": 3, "reason": "2308.12950 is a central agentic SWE paper for this user."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2203.13474", "grade": 3, "reason": "2203.13474 is a central agentic SWE paper for this user."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2103.00020", "grade": 3, "reason": "2103.00020 is a central visual-representation paper for this user."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2304.07193", "grade": 3, "reason": "2304.07193 is a central visual-representation paper for this user."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2112.10752", "grade": 1, "reason": "2112.10752 is a neighboring paper for the visual-representation lane, but not something this user would save."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2006.11239", "grade": 1, "reason": "2006.11239 is a neighboring paper for the visual-representation lane, but not something this user would save."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2210.03629", "grade": 3, "reason": "2210.03629 is a central reasoning paper for this user."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2401.10000", "grade": 0, "reason": "2401.10000 is unrelated to the reasoning lane."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2401.10001", "grade": 0, "reason": "2401.10001 is unrelated to the reasoning lane."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2401.10013", "grade": 0, "reason": "2401.10013 is unrelated to the efficiency lane."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2401.10024", "grade": 0, "reason": "2401.10024 is unrelated to the efficiency lane."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2305.20050", "grade": 0, "reason": "2305.20050 is unrelated to the reasoning lane."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2203.11171", "grade": 0, "reason": "2203.11171 is unrelated to the reasoning lane."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2402.03300", "grade": 0, "reason": "2402.03300 is unrelated to the reasoning lane."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2305.10601", "grade": 0, "reason": "2305.10601 is unrelated to the reasoning lane."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2210.03493", "grade": 0, "reason": "2210.03493 is unrelated to the reasoning lane."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2302.00923", "grade": 3, "reason": "2302.00923 is a central reasoning paper for this user."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2210.03057", "grade": 3, "reason": "2210.03057 is a central reasoning paper for this user."}
+{"mindset": "M5", "persona_id": "P1", "arxiv_id": "2305.15021", "grade": 3, "reason": "2305.15021 is a central reasoning paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2407.08608", "grade": 3, "reason": "2407.08608 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2312.00752", "grade": 3, "reason": "2312.00752 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2309.06180", "grade": 3, "reason": "2309.06180 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2211.17192", "grade": 3, "reason": "2211.17192 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2412.03317", "grade": 3, "reason": "2412.03317 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2312.11918", "grade": 3, "reason": "2312.11918 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2610.29489", "grade": 3, "reason": "2610.29489 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2610.21483", "grade": 3, "reason": "2610.21483 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P2", "arxiv_id": "2609.39361", "grade": 3, "reason": "2609.39361 is a central efficiency paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2005.11401", "grade": 1, "reason": "2005.11401 is a neighboring paper for the retrieval lane, but not something this user would save."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "1708.05031", "grade": 3, "reason": "1708.05031 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "1808.09781", "grade": 2, "reason": "1808.09781 is a useful surprise for the retrieval lane."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2309.10621", "grade": 1, "reason": "2309.10621 is a neighboring paper for the retrieval lane, but not something this user would save."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2010.08191", "grade": 2, "reason": "2010.08191 is a useful surprise for the retrieval lane."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2107.11976", "grade": 3, "reason": "2107.11976 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2205.09153", "grade": 3, "reason": "2205.09153 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2207.02578", "grade": 3, "reason": "2207.02578 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2208.11503", "grade": 3, "reason": "2208.11503 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2110.01599", "grade": 3, "reason": "2110.01599 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2210.15133", "grade": 2, "reason": "2210.15133 is a useful surprise for the retrieval lane."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2205.00970", "grade": 3, "reason": "2205.00970 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2401.10025", "grade": 3, "reason": "2401.10025 is a central retrieval paper for this user."}
+{"mindset": "M5", "persona_id": "P3", "arxiv_id": "2401.10026", "grade": 2, "reason": "2401.10026 is a useful surprise for the retrieval lane."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2310.06770", "grade": 2, "reason": "2310.06770 is a useful surprise for the agentic SWE lane."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2107.03374", "grade": 2, "reason": "2107.03374 is a useful surprise for the agentic SWE lane."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2210.03629", "grade": 2, "reason": "2210.03629 is a useful surprise for the agentic SWE lane."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2302.04761", "grade": 3, "reason": "2302.04761 is a central agentic SWE paper for this user."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2410.06992", "grade": 2, "reason": "2410.06992 is a useful surprise for the agentic SWE lane."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2509.16941", "grade": 3, "reason": "2509.16941 is a central agentic SWE paper for this user."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2408.14354", "grade": 3, "reason": "2408.14354 is a central agentic SWE paper for this user."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2410.03859", "grade": 2, "reason": "2410.03859 is a useful surprise for the agentic SWE lane."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2506.17208", "grade": 2, "reason": "2506.17208 is a useful surprise for the agentic SWE lane."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2401.10031", "grade": 2, "reason": "2401.10031 is a useful surprise for the agentic SWE lane."}
+{"mindset": "M5", "persona_id": "P4", "arxiv_id": "2401.10035", "grade": 2, "reason": "2401.10035 is a useful surprise for the agentic SWE lane."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2010.11929", "grade": 1, "reason": "2010.11929 is a neighboring paper for the visual-representation lane, but not something this user would save."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2111.06377", "grade": 3, "reason": "2111.06377 is a central visual-representation paper for this user."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2002.05709", "grade": 3, "reason": "2002.05709 is a central visual-representation paper for this user."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2405.07987", "grade": 3, "reason": "2405.07987 is a central visual-representation paper for this user."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2110.02178", "grade": 3, "reason": "2110.02178 is a central visual-representation paper for this user."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2104.13840", "grade": 2, "reason": "2104.13840 is a useful surprise for the visual-representation lane."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2108.08810", "grade": 2, "reason": "2108.08810 is a useful surprise for the visual-representation lane."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2102.10882", "grade": 2, "reason": "2102.10882 is a useful surprise for the visual-representation lane."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2106.02034", "grade": 2, "reason": "2106.02034 is a useful surprise for the visual-representation lane."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2105.10497", "grade": 2, "reason": "2105.10497 is a useful surprise for the visual-representation lane."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2103.11886", "grade": 2, "reason": "2103.11886 is a useful surprise for the visual-representation lane."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2202.06709", "grade": 2, "reason": "2202.06709 is a useful surprise for the visual-representation lane."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2401.10046", "grade": 2, "reason": "2401.10046 is a useful surprise for the visual-representation lane."}
+{"mindset": "M5", "persona_id": "P5", "arxiv_id": "2401.10048", "grade": 2, "reason": "2401.10048 is a useful surprise for the visual-representation lane."}
