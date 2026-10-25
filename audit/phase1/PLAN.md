@@ -337,3 +337,16 @@ Ruling: RE-SEAL. Moving the files is rejected, because git history and the PR #1
   - The next build is iteration 3 of 3, the last one. A FAIL there kills U7, and Justin decides what follows.
   - Under v1.16 promotion is allowed, so the last iteration may run on Opus. The model and the reason are logged first.
 - Agent cap: U7r2 had 6 unit agents with builder-spawned personas, which violates R2 and the v1.22 limit of 3 personas at once. This is logged, not charged as an iteration. Going forward the orchestrator alone spawns personas, at most 3 at once, with receipts.
+
+## v1.22f (2026-10-25 12:30 PM ET): U7 H_p source amended (Verdict STOP: 0/28 clean)
+- Source: option (b). Nominees must be arXiv cs papers first listed 2026-10-06 to 2026-10-12 that are NOT on HF Papers and NOT in pool 427d8373. Option (a) is rejected, because an out-of-window week would shift freshness either way.
+- Eval dates: real arXiv listing dates are used. These fall inside the pool window, so no date normalization is applied, as pre-registered.
+- Feature parity:
+  - Injected H_p get every feature computed by the same code path as pool cards.
+  - Any HF-only field (for example, upvotes) that is missing is imputed with the pool median for that field. The rule is fixed now, before any scoring.
+  - Verdict also reports, as a secondary result that gates nothing, the score with the field at the pool minimum.
+- Pick hash:
+  - sha256 over the UTF-8 bytes of salt + "||" + persona_id + "||" + paper_id, with a literal two-byte "||" and no spaces.
+  - The lowest 2 eligible per persona are picked.
+- Nominations go only to /home/box/agent-data/verdict-u7-hp2-inbox/ (mode 700, Verdict-only), never to /workspace or the repo.
+- Verdict tooling: leakcheck 3bdf14e0 and seal c588e7ab are accepted as self-tested. The v1.22e leak-check toy still applies.
