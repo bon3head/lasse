@@ -1,0 +1,7 @@
+Verdict U2b.2v2 re-check (Task A packet + Task B v1.22c recompute), 2026-10-25 ET.
+Task A generator runs (from reconstructed 48325ff tree cb4e223c, receipts.log@d86b458 blob 1720e6c0):
+  gen_run1.json / gen_run2.json: --receipts-ref "main f032cf3 + 2 drafted" --generated-at 2026-10-25T15:59:00Z -> c0961b61 (byte-identical, PYTHONHASHSEED 0/12345)
+  gen_honest_ref_d86b458.json: same but --receipts-ref main@d86b458... -> differs only in receipts_source
+  gen_main_e9f5d57.json: receipts.log@e9f5d57 -> also picks line 181 (token match), differs in receipts + receipts_source
+  receipts.log@f032cf3 (the ref the packet names) -> generator exits 1 (0/0 lock/evidence lines)
+Task B: recompute_v122c.py run twice (out_run1.json == out_run2.json).
