@@ -1,0 +1,115 @@
+{
+  "meta": [
+    {
+      "key": "openalex.cited_by_count",
+      "paper_id": "1706.03762",
+      "value_json": "78340"
+    },
+    {
+      "key": "openalex.cited_by_count",
+      "paper_id": "2203.02155",
+      "value_json": "4205"
+    }
+  ],
+  "papers": [
+    {
+      "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+      "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar",
+        "Jakob Uszkoreit",
+        "Llion Jones",
+        "Aidan N. Gomez",
+        "Lukasz Kaiser",
+        "Illia Polosukhin"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "embedding_ref": null,
+      "id": "1706.03762",
+      "ingest_sha256": "bd2a36b3fb571500e7c7ab8181c37bddacae9e51b6ceb61fe821cf1802bb7d32",
+      "listed_at": "2017-06-12T17:57:34Z",
+      "repo_ids": [],
+      "sources": {
+        "arxiv": {
+          "fetched_at": "2026-10-25T19:44:35Z",
+          "url": "https://arxiv.org/abs/1706.03762v7"
+        },
+        "hf": null,
+        "openalex": {
+          "fetched_at": "2026-10-25T19:44:46Z",
+          "url": "https://openalex.org/W2626778328"
+        },
+        "s2": null
+      },
+      "title": "Attention Is All You Need",
+      "version": 7
+    },
+    {
+      "abstract": "Making language models bigger does not inherently make them better at following a user's intent. For example, large language models can generate outputs that are untruthful, toxic, or simply not helpful to the user. In other words, these models are not aligned with their users. In this paper, we show an avenue for aligning language models with user intent on a wide range of tasks by fine-tuning with human feedback. Starting with a set of labeler-written prompts and prompts submitted through the OpenAI API, we collect a dataset of labeler demonstrations of the desired model behavior, which we use to fine-tune GPT-3 using supervised learning. We then collect a dataset of rankings of model outputs, which we use to further fine-tune this supervised model using reinforcement learning from human feedback. We call the resulting models InstructGPT. In human evaluations on our prompt distribution, outputs from the 1.3B parameter InstructGPT model are preferred to outputs from the 175B GPT-3, despite having 100x fewer parameters. Moreover, InstructGPT models show improvements in truthfulness and reductions in toxic output generation while having minimal performance regressions on public NLP datasets. Even though InstructGPT still makes simple mistakes, our results show that fine-tuning with human feedback is a promising direction for aligning language models with human intent.",
+      "authors": [
+        "Long Ouyang",
+        "Jeff Wu",
+        "Xu Jiang",
+        "Diogo Almeida",
+        "Carroll L. Wainwright",
+        "Pamela Mishkin",
+        "Chong Zhang",
+        "Sandhini Agarwal",
+        "Katarina Slama",
+        "Alex Ray",
+        "John Schulman",
+        "Jacob Hilton",
+        "Fraser Kelton",
+        "Luke Miller",
+        "Maddie Simens",
+        "Amanda Askell",
+        "Peter Welinder",
+        "Paul Christiano",
+        "Jan Leike",
+        "Ryan Lowe"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "embedding_ref": null,
+      "id": "2203.02155",
+      "ingest_sha256": "e5484272747380e3d62fea5fa3a58503ae88a2a713cf7888c38b2042161eb69f",
+      "listed_at": "2022-03-04T07:04:42Z",
+      "repo_ids": [
+        "openai/following-instructions-human-feedback"
+      ],
+      "sources": {
+        "arxiv": {
+          "fetched_at": "2026-10-25T19:44:35Z",
+          "url": "https://arxiv.org/abs/2203.02155v1"
+        },
+        "hf": null,
+        "openalex": {
+          "fetched_at": "2026-10-25T19:44:46Z",
+          "url": "https://openalex.org/W4226278401"
+        },
+        "s2": null
+      },
+      "title": "Training language models to follow instructions with human feedback",
+      "version": 1
+    }
+  ],
+  "repos": [
+    {
+      "default_branch": "main",
+      "fetched_at": "2026-10-25T19:44:39Z",
+      "id": "openai/following-instructions-human-feedback",
+      "languages": [],
+      "license_state": "block",
+      "spdx": null,
+      "stars": 1258,
+      "url": "https://github.com/openai/following-instructions-human-feedback"
+    }
+  ]
+}
