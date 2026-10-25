@@ -3,3 +3,5 @@ torch==2.14.1
 transformers==4.57.6
 adapters==1.3.0
 numpy>=1.24
+# impl/recommender/tests need jsonschema through impl.backend.store (A1 pins it in impl/backend/requirements-v2.txt).
+jsonschema>=4.18
