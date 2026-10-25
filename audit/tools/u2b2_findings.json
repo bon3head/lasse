@@ -1,0 +1,5 @@
+[
+ {"source":"audit/receipts.log@main L175","kind":"packet","unfixed":false,"note":"The builder's hand-written U2b.2_handoff.json (54f64073) cited 2 receipts that are not in receipts.log and had no generator (PLAN:65, PLAN:141). This packet replaces it: the orchestrator generated it from receipts.log and git facts."},
+ {"source":"audit/receipts.log@main L176-177","kind":"validity","unfixed":true,"note":"Under PLAN v1.22c, sigma_d is not valid for U2b.5 sizing because the visible side is in-sample. Sizing uses sigma_h plus a chance-baseline validity check (U2B2_DQ_SPEC_v2 cf865861)."},
+ {"source":"audit/receipts.log@main L175","kind":"validity","unfixed":true,"note":"Hold-out NDCG@8 is 0.038, close to the chance level of 0.029. This is a validity flag for U2b.5."}
+]
