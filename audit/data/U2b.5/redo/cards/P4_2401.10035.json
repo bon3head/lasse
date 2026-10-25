@@ -1,0 +1,10 @@
+{
+ "abstract": "Dynamical vortex production and quantum turbulence emerging in periodic perturbed quasi-two-dimensional (q2D) Bose-Einstein condensates are reported by considering two distinct time-dependent approaches. In both cases, dynamical simulations were performed by solving the corresponding 2D mean-field Gross-Pitaevskii formalism. (i) In the first model, a binary mass-imbalanced system is slightly perturbed by a stirring time-dependent elliptic external potential. (ii) In the second model, for single dipolar species confined in q2D geometry, a circularly moving external Gaussian-shaped obstacle is applied in the condensate, at a fixed radial position and constant rotational speed, enough for the production of vortex-antivortex pairs. Within the first case, vortex patterns are crystalized after enough longer period, whereas in the second case, the vortex pairs remains interacting dynamically inside the fluid. In both cases, the characteristic Kolmogorov spectral scaling law for turbulence can be observed at some short time interval.",
+ "interest": "LLM agents that act: SWE benchmarks, agent-computer interfaces, tool use, reflection loops, code-eval. Saves papers about agents doing tasks end to end. Skips code models with no agent or eval loop.",
+ "paper_id": "2401.10035",
+ "persona_id": "P4",
+ "tags": [
+  "cond-mat.quant-gas"
+ ],
+ "title": "Dynamical vortex production and quantum turbulence in perturbed Bose-Einstein condensates"
+}

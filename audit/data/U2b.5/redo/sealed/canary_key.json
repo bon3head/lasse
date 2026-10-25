@@ -1,0 +1,77 @@
+{
+ "items": [
+  {
+   "arxiv_id": "2401.10000",
+   "live_title": "The possible $K \\bar{K}^*$ and $D \\bar{D}^*$ bound and resonance states by solving Schrodinger equation",
+   "max_grade": 1,
+   "persona_id": "P1",
+   "primary_category": "hep-ph"
+  },
+  {
+   "arxiv_id": "2401.10001",
+   "live_title": "A Review on the Scientific and Technological Breakthroughs in Thermal Emission Engineering",
+   "max_grade": 1,
+   "persona_id": "P1",
+   "primary_category": "physics.optics"
+  },
+  {
+   "arxiv_id": "2401.10013",
+   "live_title": "Editorial note to Jean-Marie Souriau's \" On the motion of spinning particles in general relativity\"",
+   "max_grade": 1,
+   "persona_id": "P2",
+   "primary_category": "gr-qc"
+  },
+  {
+   "arxiv_id": "2401.10024",
+   "live_title": "Towards including super-sample covariance in the unbinned likelihood for cluster abundance cosmology",
+   "max_grade": 1,
+   "persona_id": "P2",
+   "primary_category": "astro-ph.CO"
+  },
+  {
+   "arxiv_id": "2401.10025",
+   "live_title": "Aspects of regular and singular electromagnetic-generalized-quasitopological-gravities black holes in (2+1) dimensions",
+   "max_grade": 1,
+   "persona_id": "P3",
+   "primary_category": "gr-qc"
+  },
+  {
+   "arxiv_id": "2401.10026",
+   "live_title": "Jet Quenching: From Theory to Simulation",
+   "max_grade": 1,
+   "persona_id": "P3",
+   "primary_category": "hep-ph"
+  },
+  {
+   "arxiv_id": "2401.10031",
+   "live_title": "Semi-inclusive production of spin-3/2 hadrons in deep inelastic scattering",
+   "max_grade": 1,
+   "persona_id": "P4",
+   "primary_category": "hep-ph"
+  },
+  {
+   "arxiv_id": "2401.10035",
+   "live_title": "Dynamical vortex production and quantum turbulence in perturbed Bose-Einstein condensates",
+   "max_grade": 1,
+   "persona_id": "P4",
+   "primary_category": "cond-mat.quant-gas"
+  },
+  {
+   "arxiv_id": "2401.10046",
+   "live_title": "RESURF Ga$_{2}$O$_{3}$-on-SiC Field Effect Transistors for Enhanced Breakdown Voltage",
+   "max_grade": 1,
+   "persona_id": "P5",
+   "primary_category": "physics.app-ph"
+  },
+  {
+   "arxiv_id": "2401.10048",
+   "live_title": "Polar self-organization of ferroelectric nematic liquid crystal molecules on atomically flat Au(111) surface",
+   "max_grade": 1,
+   "persona_id": "P5",
+   "primary_category": "cond-mat.soft"
+  }
+ ],
+ "kind": "canary_key",
+ "rule": "each paper scores 1 or less from at least 4 of the 5 collectors",
+ "unit": "U2b.5"
+}
