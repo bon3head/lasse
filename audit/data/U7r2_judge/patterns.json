@@ -1,0 +1,1469 @@
+{
+  "n_failures": 201,
+  "pattern_names": [
+    "3D generation or graphics",
+    "agent memory or self-improvement",
+    "coding-agent paper",
+    "embodied robots or navigation",
+    "generic LLM paper",
+    "graph math or theory",
+    "multi-agent coordination",
+    "narrow domain application",
+    "spatial multimodal reasoning",
+    "speech or dialogue",
+    "systems or inference speedup",
+    "training method without systems claim",
+    "unrelated benchmark or eval",
+    "video-audio generation",
+    "vision task not representation learning"
+  ],
+  "totals": {
+    "embodied robots or navigation": 28,
+    "coding-agent paper": 27,
+    "generic LLM paper": 23,
+    "graph math or theory": 19,
+    "video-audio generation": 17,
+    "multi-agent coordination": 13,
+    "vision task not representation learning": 13,
+    "training method without systems claim": 11,
+    "spatial multimodal reasoning": 10,
+    "agent memory or self-improvement": 9,
+    "narrow domain application": 9,
+    "systems or inference speedup": 8,
+    "3D generation or graphics": 6,
+    "unrelated benchmark or eval": 5,
+    "speech or dialogue": 3
+  },
+  "by_persona": {
+    "P1": {
+      "embodied robots or navigation": 8,
+      "coding-agent paper": 7,
+      "agent memory or self-improvement": 3,
+      "graph math or theory": 3,
+      "multi-agent coordination": 3,
+      "spatial multimodal reasoning": 3,
+      "unrelated benchmark or eval": 3,
+      "video-audio generation": 3,
+      "speech or dialogue": 2,
+      "3D generation or graphics": 1,
+      "systems or inference speedup": 1,
+      "vision task not representation learning": 1
+    },
+    "P2": {
+      "training method without systems claim": 11,
+      "coding-agent paper": 6,
+      "embodied robots or navigation": 4,
+      "generic LLM paper": 4,
+      "graph math or theory": 3,
+      "multi-agent coordination": 3,
+      "video-audio generation": 3,
+      "3D generation or graphics": 2,
+      "narrow domain application": 2,
+      "unrelated benchmark or eval": 2,
+      "agent memory or self-improvement": 1,
+      "spatial multimodal reasoning": 1,
+      "vision task not representation learning": 1
+    },
+    "P3": {
+      "coding-agent paper": 8,
+      "generic LLM paper": 8,
+      "graph math or theory": 7,
+      "embodied robots or navigation": 5,
+      "spatial multimodal reasoning": 5,
+      "multi-agent coordination": 4,
+      "narrow domain application": 4,
+      "systems or inference speedup": 4,
+      "video-audio generation": 4,
+      "agent memory or self-improvement": 3,
+      "vision task not representation learning": 3,
+      "3D generation or graphics": 2,
+      "speech or dialogue": 1
+    },
+    "P4": {
+      "embodied robots or navigation": 6,
+      "video-audio generation": 3,
+      "generic LLM paper": 2,
+      "narrow domain application": 1,
+      "spatial multimodal reasoning": 1,
+      "systems or inference speedup": 1,
+      "vision task not representation learning": 1
+    },
+    "P5": {
+      "generic LLM paper": 9,
+      "vision task not representation learning": 7,
+      "coding-agent paper": 6,
+      "graph math or theory": 6,
+      "embodied robots or navigation": 5,
+      "video-audio generation": 4,
+      "multi-agent coordination": 3,
+      "agent memory or self-improvement": 2,
+      "narrow domain application": 2,
+      "systems or inference speedup": 2,
+      "3D generation or graphics": 1
+    }
+  },
+  "by_round": {
+    "1": {
+      "coding-agent paper": 22,
+      "embodied robots or navigation": 18,
+      "video-audio generation": 15,
+      "multi-agent coordination": 12,
+      "generic LLM paper": 5,
+      "3D generation or graphics": 3,
+      "narrow domain application": 2,
+      "vision task not representation learning": 2,
+      "agent memory or self-improvement": 1,
+      "spatial multimodal reasoning": 1,
+      "systems or inference speedup": 1
+    },
+    "2": {
+      "graph math or theory": 17,
+      "generic LLM paper": 13,
+      "training method without systems claim": 7,
+      "vision task not representation learning": 7,
+      "agent memory or self-improvement": 4,
+      "narrow domain application": 4,
+      "spatial multimodal reasoning": 4,
+      "systems or inference speedup": 4,
+      "coding-agent paper": 3,
+      "embodied robots or navigation": 3,
+      "3D generation or graphics": 2,
+      "video-audio generation": 2,
+      "speech or dialogue": 1,
+      "unrelated benchmark or eval": 1
+    },
+    "3": {
+      "embodied robots or navigation": 7,
+      "generic LLM paper": 5,
+      "spatial multimodal reasoning": 5,
+      "agent memory or self-improvement": 4,
+      "training method without systems claim": 4,
+      "unrelated benchmark or eval": 4,
+      "vision task not representation learning": 4,
+      "narrow domain application": 3,
+      "systems or inference speedup": 3,
+      "coding-agent paper": 2,
+      "graph math or theory": 2,
+      "speech or dialogue": 2,
+      "3D generation or graphics": 1,
+      "multi-agent coordination": 1
+    }
+  },
+  "by_persona_round": {
+    "P1": {
+      "1": {
+        "embodied robots or navigation": 5,
+        "coding-agent paper": 3,
+        "multi-agent coordination": 3,
+        "video-audio generation": 3,
+        "3D generation or graphics": 1,
+        "vision task not representation learning": 1
+      },
+      "2": {
+        "coding-agent paper": 3,
+        "graph math or theory": 3,
+        "spatial multimodal reasoning": 3,
+        "agent memory or self-improvement": 2,
+        "embodied robots or navigation": 2,
+        "systems or inference speedup": 1
+      },
+      "3": {
+        "unrelated benchmark or eval": 3,
+        "speech or dialogue": 2,
+        "agent memory or self-improvement": 1,
+        "coding-agent paper": 1,
+        "embodied robots or navigation": 1
+      }
+    },
+    "P2": {
+      "1": {
+        "coding-agent paper": 6,
+        "embodied robots or navigation": 3,
+        "multi-agent coordination": 3,
+        "video-audio generation": 3,
+        "3D generation or graphics": 2,
+        "narrow domain application": 1
+      },
+      "2": {
+        "training method without systems claim": 7,
+        "generic LLM paper": 3,
+        "graph math or theory": 2,
+        "agent memory or self-improvement": 1,
+        "unrelated benchmark or eval": 1
+      },
+      "3": {
+        "training method without systems claim": 4,
+        "embodied robots or navigation": 1,
+        "generic LLM paper": 1,
+        "graph math or theory": 1,
+        "narrow domain application": 1,
+        "spatial multimodal reasoning": 1,
+        "unrelated benchmark or eval": 1,
+        "vision task not representation learning": 1
+      }
+    },
+    "P3": {
+      "1": {
+        "coding-agent paper": 7,
+        "embodied robots or navigation": 3,
+        "multi-agent coordination": 3,
+        "video-audio generation": 3,
+        "agent memory or self-improvement": 1,
+        "generic LLM paper": 1,
+        "spatial multimodal reasoning": 1
+      },
+      "2": {
+        "graph math or theory": 7,
+        "generic LLM paper": 5,
+        "3D generation or graphics": 2,
+        "narrow domain application": 2,
+        "vision task not representation learning": 2,
+        "spatial multimodal reasoning": 1,
+        "speech or dialogue": 1,
+        "systems or inference speedup": 1,
+        "video-audio generation": 1
+      },
+      "3": {
+        "spatial multimodal reasoning": 3,
+        "systems or inference speedup": 3,
+        "agent memory or self-improvement": 2,
+        "embodied robots or navigation": 2,
+        "generic LLM paper": 2,
+        "narrow domain application": 2,
+        "coding-agent paper": 1,
+        "multi-agent coordination": 1,
+        "vision task not representation learning": 1
+      }
+    },
+    "P4": {
+      "1": {
+        "embodied robots or navigation": 4,
+        "video-audio generation": 3,
+        "generic LLM paper": 2,
+        "systems or inference speedup": 1
+      },
+      "2": {
+        "embodied robots or navigation": 1,
+        "narrow domain application": 1,
+        "vision task not representation learning": 1
+      },
+      "3": {
+        "embodied robots or navigation": 1,
+        "spatial multimodal reasoning": 1
+      }
+    },
+    "P5": {
+      "1": {
+        "coding-agent paper": 6,
+        "embodied robots or navigation": 3,
+        "multi-agent coordination": 3,
+        "video-audio generation": 3,
+        "generic LLM paper": 2,
+        "narrow domain application": 1,
+        "vision task not representation learning": 1
+      },
+      "2": {
+        "generic LLM paper": 5,
+        "graph math or theory": 5,
+        "vision task not representation learning": 4,
+        "systems or inference speedup": 2,
+        "agent memory or self-improvement": 1,
+        "narrow domain application": 1,
+        "video-audio generation": 1
+      },
+      "3": {
+        "embodied robots or navigation": 2,
+        "generic LLM paper": 2,
+        "vision task not representation learning": 2,
+        "3D generation or graphics": 1,
+        "agent memory or self-improvement": 1,
+        "graph math or theory": 1
+      }
+    }
+  },
+  "ids": {
+    "embodied robots or navigation": {
+      "all": [
+        "2606.03335",
+        "2610.13021",
+        "2610.12470",
+        "2610.10528",
+        "2610.12126",
+        "2610.09280",
+        "2610.09228",
+        "2610.08761",
+        "2610.13118",
+        "2610.08244"
+      ],
+      "by_persona": {
+        "P1": [
+          "2606.03335",
+          "2610.13021",
+          "2610.12470",
+          "2610.12126",
+          "2610.09228"
+        ],
+        "P2": [
+          "2606.03335",
+          "2610.09280"
+        ],
+        "P3": [
+          "2606.03335",
+          "2610.08761",
+          "2610.13118"
+        ],
+        "P4": [
+          "2606.03335",
+          "2610.10528",
+          "2610.09280",
+          "2610.08761"
+        ],
+        "P5": [
+          "2606.03335",
+          "2610.08244",
+          "2610.12126"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2606.03335",
+          "2610.13021",
+          "2610.12470",
+          "2610.10528"
+        ],
+        "2": [
+          "2610.12126",
+          "2610.13021",
+          "2610.09280"
+        ],
+        "3": [
+          "2610.09228",
+          "2610.09280",
+          "2610.08761",
+          "2610.13118",
+          "2610.08244",
+          "2610.12126"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "1": [
+            "2606.03335",
+            "2610.13021",
+            "2610.12470"
+          ],
+          "2": [
+            "2610.12126",
+            "2610.13021"
+          ],
+          "3": [
+            "2610.09228"
+          ]
+        },
+        "P2": {
+          "1": [
+            "2606.03335"
+          ],
+          "3": [
+            "2610.09280"
+          ]
+        },
+        "P3": {
+          "1": [
+            "2606.03335"
+          ],
+          "3": [
+            "2610.08761",
+            "2610.13118"
+          ]
+        },
+        "P4": {
+          "1": [
+            "2606.03335",
+            "2610.10528"
+          ],
+          "2": [
+            "2610.09280"
+          ],
+          "3": [
+            "2610.08761"
+          ]
+        },
+        "P5": {
+          "1": [
+            "2606.03335"
+          ],
+          "3": [
+            "2610.08244",
+            "2610.12126"
+          ]
+        }
+      }
+    },
+    "coding-agent paper": {
+      "all": [
+        "2609.33678",
+        "2609.33987",
+        "2610.12289",
+        "2610.09633",
+        "2610.03036",
+        "2610.12611",
+        "2610.08773"
+      ],
+      "by_persona": {
+        "P1": [
+          "2609.33678",
+          "2610.09633",
+          "2610.03036",
+          "2610.12611"
+        ],
+        "P2": [
+          "2609.33678",
+          "2609.33987"
+        ],
+        "P3": [
+          "2609.33678",
+          "2609.33987",
+          "2610.12289",
+          "2610.08773"
+        ],
+        "P5": [
+          "2609.33678",
+          "2609.33987"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2609.33678",
+          "2609.33987",
+          "2610.12289"
+        ],
+        "2": [
+          "2610.09633",
+          "2610.03036"
+        ],
+        "3": [
+          "2610.12611",
+          "2610.08773"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "1": [
+            "2609.33678"
+          ],
+          "2": [
+            "2610.09633",
+            "2610.03036"
+          ],
+          "3": [
+            "2610.12611"
+          ]
+        },
+        "P2": {
+          "1": [
+            "2609.33678",
+            "2609.33987"
+          ]
+        },
+        "P3": {
+          "1": [
+            "2609.33678",
+            "2609.33987",
+            "2610.12289"
+          ],
+          "3": [
+            "2610.08773"
+          ]
+        },
+        "P5": {
+          "1": [
+            "2609.33678",
+            "2609.33987"
+          ]
+        }
+      }
+    },
+    "generic LLM paper": {
+      "all": [
+        "2610.08448",
+        "2610.12582",
+        "2610.11291",
+        "2610.10533",
+        "2610.07591",
+        "2610.08630",
+        "2610.09087",
+        "2610.04631",
+        "2610.12114",
+        "2610.09639",
+        "2610.06666",
+        "2610.10114",
+        "2610.09788",
+        "2610.05842",
+        "2610.05894"
+      ],
+      "by_persona": {
+        "P2": [
+          "2610.10533",
+          "2610.08630",
+          "2610.09087",
+          "2610.05894"
+        ],
+        "P3": [
+          "2610.08448",
+          "2610.04631",
+          "2610.12114",
+          "2610.09639",
+          "2610.06666",
+          "2610.09087",
+          "2610.12582"
+        ],
+        "P4": [
+          "2610.12582",
+          "2610.11291"
+        ],
+        "P5": [
+          "2610.10533",
+          "2610.07591",
+          "2610.12114",
+          "2610.10114",
+          "2610.09788",
+          "2610.04631",
+          "2610.05842",
+          "2610.06666",
+          "2610.09087"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2610.08448",
+          "2610.12582",
+          "2610.11291",
+          "2610.10533",
+          "2610.07591"
+        ],
+        "2": [
+          "2610.10533",
+          "2610.08630",
+          "2610.09087",
+          "2610.04631",
+          "2610.12114",
+          "2610.09639",
+          "2610.06666",
+          "2610.10114",
+          "2610.09788",
+          "2610.05842"
+        ],
+        "3": [
+          "2610.05894",
+          "2610.09087",
+          "2610.12582",
+          "2610.06666"
+        ]
+      },
+      "by_persona_round": {
+        "P2": {
+          "2": [
+            "2610.10533",
+            "2610.08630",
+            "2610.09087"
+          ],
+          "3": [
+            "2610.05894"
+          ]
+        },
+        "P3": {
+          "1": [
+            "2610.08448"
+          ],
+          "2": [
+            "2610.04631",
+            "2610.12114",
+            "2610.09639",
+            "2610.06666"
+          ],
+          "3": [
+            "2610.09087",
+            "2610.12582"
+          ]
+        },
+        "P4": {
+          "1": [
+            "2610.12582",
+            "2610.11291"
+          ]
+        },
+        "P5": {
+          "1": [
+            "2610.10533",
+            "2610.07591"
+          ],
+          "2": [
+            "2610.12114",
+            "2610.10114",
+            "2610.09788",
+            "2610.04631",
+            "2610.05842"
+          ],
+          "3": [
+            "2610.06666",
+            "2610.09087"
+          ]
+        }
+      }
+    },
+    "graph math or theory": {
+      "all": [
+        "2610.06354",
+        "2610.09059",
+        "2610.11216",
+        "2610.11975"
+      ],
+      "by_persona": {
+        "P1": [
+          "2610.06354",
+          "2610.09059"
+        ],
+        "P2": [
+          "2610.06354"
+        ],
+        "P3": [
+          "2610.09059",
+          "2610.06354",
+          "2610.11216"
+        ],
+        "P5": [
+          "2610.06354",
+          "2610.09059",
+          "2610.11216",
+          "2610.11975"
+        ]
+      },
+      "by_round": {
+        "2": [
+          "2610.06354",
+          "2610.09059",
+          "2610.11216",
+          "2610.11975"
+        ],
+        "3": [
+          "2610.06354",
+          "2610.11975"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "2": [
+            "2610.06354",
+            "2610.09059"
+          ]
+        },
+        "P2": {
+          "2": [
+            "2610.06354"
+          ],
+          "3": [
+            "2610.06354"
+          ]
+        },
+        "P3": {
+          "2": [
+            "2610.09059",
+            "2610.06354",
+            "2610.11216"
+          ]
+        },
+        "P5": {
+          "2": [
+            "2610.06354",
+            "2610.09059",
+            "2610.11216",
+            "2610.11975"
+          ],
+          "3": [
+            "2610.11975"
+          ]
+        }
+      }
+    },
+    "video-audio generation": {
+      "all": [
+        "2609.38748",
+        "2610.10524"
+      ],
+      "by_persona": {
+        "P1": [
+          "2609.38748"
+        ],
+        "P2": [
+          "2609.38748"
+        ],
+        "P3": [
+          "2609.38748",
+          "2610.10524"
+        ],
+        "P4": [
+          "2609.38748"
+        ],
+        "P5": [
+          "2609.38748",
+          "2610.10524"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2609.38748"
+        ],
+        "2": [
+          "2610.10524"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "1": [
+            "2609.38748"
+          ]
+        },
+        "P2": {
+          "1": [
+            "2609.38748"
+          ]
+        },
+        "P3": {
+          "1": [
+            "2609.38748"
+          ],
+          "2": [
+            "2610.10524"
+          ]
+        },
+        "P4": {
+          "1": [
+            "2609.38748"
+          ]
+        },
+        "P5": {
+          "1": [
+            "2609.38748"
+          ],
+          "2": [
+            "2610.10524"
+          ]
+        }
+      }
+    },
+    "multi-agent coordination": {
+      "all": [
+        "2605.22949",
+        "2610.12453"
+      ],
+      "by_persona": {
+        "P1": [
+          "2605.22949"
+        ],
+        "P2": [
+          "2605.22949"
+        ],
+        "P3": [
+          "2605.22949",
+          "2610.12453"
+        ],
+        "P5": [
+          "2605.22949"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2605.22949"
+        ],
+        "3": [
+          "2610.12453"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "1": [
+            "2605.22949"
+          ]
+        },
+        "P2": {
+          "1": [
+            "2605.22949"
+          ]
+        },
+        "P3": {
+          "1": [
+            "2605.22949"
+          ],
+          "3": [
+            "2610.12453"
+          ]
+        },
+        "P5": {
+          "1": [
+            "2605.22949"
+          ]
+        }
+      }
+    },
+    "vision task not representation learning": {
+      "all": [
+        "2610.12307",
+        "2610.12416",
+        "2610.13944",
+        "2610.13181",
+        "2610.13316",
+        "2610.10893",
+        "2610.09146",
+        "2610.06293",
+        "2610.12343",
+        "2610.09823"
+      ],
+      "by_persona": {
+        "P1": [
+          "2610.12307"
+        ],
+        "P2": [
+          "2610.13944"
+        ],
+        "P3": [
+          "2610.12307",
+          "2610.13944"
+        ],
+        "P4": [
+          "2610.13181"
+        ],
+        "P5": [
+          "2610.12416",
+          "2610.13316",
+          "2610.10893",
+          "2610.09146",
+          "2610.06293",
+          "2610.12343",
+          "2610.09823"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2610.12307",
+          "2610.12416"
+        ],
+        "2": [
+          "2610.12307",
+          "2610.13944",
+          "2610.13181",
+          "2610.13316",
+          "2610.10893",
+          "2610.09146",
+          "2610.06293"
+        ],
+        "3": [
+          "2610.13944",
+          "2610.12307",
+          "2610.12343",
+          "2610.09823"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "1": [
+            "2610.12307"
+          ]
+        },
+        "P2": {
+          "3": [
+            "2610.13944"
+          ]
+        },
+        "P3": {
+          "2": [
+            "2610.12307",
+            "2610.13944"
+          ],
+          "3": [
+            "2610.12307"
+          ]
+        },
+        "P4": {
+          "2": [
+            "2610.13181"
+          ]
+        },
+        "P5": {
+          "1": [
+            "2610.12416"
+          ],
+          "2": [
+            "2610.13316",
+            "2610.10893",
+            "2610.09146",
+            "2610.06293"
+          ],
+          "3": [
+            "2610.12343",
+            "2610.09823"
+          ]
+        }
+      }
+    },
+    "training method without systems claim": {
+      "all": [
+        "2610.11291",
+        "2610.13205",
+        "2610.10460",
+        "2610.12114",
+        "2610.08448",
+        "2610.07874",
+        "2610.05954",
+        "2610.10164",
+        "2610.09832",
+        "2610.10893"
+      ],
+      "by_persona": {
+        "P2": [
+          "2610.11291",
+          "2610.13205",
+          "2610.10460",
+          "2610.12114",
+          "2610.08448",
+          "2610.07874",
+          "2610.05954",
+          "2610.10164",
+          "2610.09832",
+          "2610.10893"
+        ]
+      },
+      "by_round": {
+        "2": [
+          "2610.11291",
+          "2610.13205",
+          "2610.10460",
+          "2610.12114",
+          "2610.08448",
+          "2610.07874"
+        ],
+        "3": [
+          "2610.05954",
+          "2610.10164",
+          "2610.09832",
+          "2610.10893"
+        ]
+      },
+      "by_persona_round": {
+        "P2": {
+          "2": [
+            "2610.11291",
+            "2610.13205",
+            "2610.10460",
+            "2610.12114",
+            "2610.08448",
+            "2610.07874"
+          ],
+          "3": [
+            "2610.05954",
+            "2610.10164",
+            "2610.09832",
+            "2610.10893"
+          ]
+        }
+      }
+    },
+    "spatial multimodal reasoning": {
+      "all": [
+        "2610.11366",
+        "2610.13527",
+        "2610.13316",
+        "2610.12402",
+        "2610.06293",
+        "2610.12355"
+      ],
+      "by_persona": {
+        "P1": [
+          "2610.13527",
+          "2610.13316",
+          "2610.12402"
+        ],
+        "P2": [
+          "2610.12355"
+        ],
+        "P3": [
+          "2610.11366",
+          "2610.06293",
+          "2610.13527"
+        ],
+        "P4": [
+          "2610.12402"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2610.11366"
+        ],
+        "2": [
+          "2610.13527",
+          "2610.13316",
+          "2610.12402",
+          "2610.06293"
+        ],
+        "3": [
+          "2610.12355",
+          "2610.13527",
+          "2610.11366",
+          "2610.12402"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "2": [
+            "2610.13527",
+            "2610.13316",
+            "2610.12402"
+          ]
+        },
+        "P2": {
+          "3": [
+            "2610.12355"
+          ]
+        },
+        "P3": {
+          "1": [
+            "2610.11366"
+          ],
+          "2": [
+            "2610.06293"
+          ],
+          "3": [
+            "2610.13527",
+            "2610.11366"
+          ]
+        },
+        "P4": {
+          "3": [
+            "2610.12402"
+          ]
+        }
+      }
+    },
+    "agent memory or self-improvement": {
+      "all": [
+        "2610.12668",
+        "2610.11287",
+        "2610.11794",
+        "2609.37950",
+        "2610.08048",
+        "2610.08902",
+        "2610.11566"
+      ],
+      "by_persona": {
+        "P1": [
+          "2610.11287",
+          "2610.08048"
+        ],
+        "P2": [
+          "2610.11794"
+        ],
+        "P3": [
+          "2610.12668",
+          "2610.08902"
+        ],
+        "P5": [
+          "2609.37950",
+          "2610.11566"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2610.12668"
+        ],
+        "2": [
+          "2610.11287",
+          "2610.11794",
+          "2609.37950"
+        ],
+        "3": [
+          "2610.08048",
+          "2610.08902",
+          "2610.12668",
+          "2610.11566"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "2": [
+            "2610.11287"
+          ],
+          "3": [
+            "2610.08048"
+          ]
+        },
+        "P2": {
+          "2": [
+            "2610.11794"
+          ]
+        },
+        "P3": {
+          "1": [
+            "2610.12668"
+          ],
+          "3": [
+            "2610.08902",
+            "2610.12668"
+          ]
+        },
+        "P5": {
+          "2": [
+            "2609.37950"
+          ],
+          "3": [
+            "2610.11566"
+          ]
+        }
+      }
+    },
+    "narrow domain application": {
+      "all": [
+        "2610.08585",
+        "2610.07862",
+        "2610.09146",
+        "2610.12423",
+        "2610.13627"
+      ],
+      "by_persona": {
+        "P2": [
+          "2610.08585",
+          "2610.13627"
+        ],
+        "P3": [
+          "2610.08585",
+          "2610.12423"
+        ],
+        "P4": [
+          "2610.09146"
+        ],
+        "P5": [
+          "2610.07862",
+          "2610.12423"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2610.08585",
+          "2610.07862"
+        ],
+        "2": [
+          "2610.08585",
+          "2610.09146",
+          "2610.12423"
+        ],
+        "3": [
+          "2610.13627",
+          "2610.12423",
+          "2610.08585"
+        ]
+      },
+      "by_persona_round": {
+        "P2": {
+          "1": [
+            "2610.08585"
+          ],
+          "3": [
+            "2610.13627"
+          ]
+        },
+        "P3": {
+          "2": [
+            "2610.08585"
+          ],
+          "3": [
+            "2610.12423",
+            "2610.08585"
+          ]
+        },
+        "P4": {
+          "2": [
+            "2610.09146"
+          ]
+        },
+        "P5": {
+          "1": [
+            "2610.07862"
+          ],
+          "2": [
+            "2610.12423"
+          ]
+        }
+      }
+    },
+    "systems or inference speedup": {
+      "all": [
+        "2610.12939",
+        "2610.11251",
+        "2610.07348",
+        "2610.04875",
+        "2610.07767"
+      ],
+      "by_persona": {
+        "P1": [
+          "2610.12939"
+        ],
+        "P3": [
+          "2610.11251",
+          "2610.04875",
+          "2610.07767",
+          "2610.07348"
+        ],
+        "P4": [
+          "2610.12939"
+        ],
+        "P5": [
+          "2610.12939",
+          "2610.07348"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2610.12939"
+        ],
+        "2": [
+          "2610.12939",
+          "2610.11251",
+          "2610.07348"
+        ],
+        "3": [
+          "2610.04875",
+          "2610.07767",
+          "2610.07348"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "2": [
+            "2610.12939"
+          ]
+        },
+        "P3": {
+          "2": [
+            "2610.11251"
+          ],
+          "3": [
+            "2610.04875",
+            "2610.07767",
+            "2610.07348"
+          ]
+        },
+        "P4": {
+          "1": [
+            "2610.12939"
+          ]
+        },
+        "P5": {
+          "2": [
+            "2610.12939",
+            "2610.07348"
+          ]
+        }
+      }
+    },
+    "3D generation or graphics": {
+      "all": [
+        "2610.13947",
+        "2610.12399",
+        "2610.10539"
+      ],
+      "by_persona": {
+        "P1": [
+          "2610.13947"
+        ],
+        "P2": [
+          "2610.13947",
+          "2610.12399"
+        ],
+        "P3": [
+          "2610.12399"
+        ],
+        "P5": [
+          "2610.10539"
+        ]
+      },
+      "by_round": {
+        "1": [
+          "2610.13947",
+          "2610.12399"
+        ],
+        "2": [
+          "2610.12399"
+        ],
+        "3": [
+          "2610.10539"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "1": [
+            "2610.13947"
+          ]
+        },
+        "P2": {
+          "1": [
+            "2610.13947",
+            "2610.12399"
+          ]
+        },
+        "P3": {
+          "2": [
+            "2610.12399"
+          ]
+        },
+        "P5": {
+          "3": [
+            "2610.10539"
+          ]
+        }
+      }
+    },
+    "unrelated benchmark or eval": {
+      "all": [
+        "2610.12289",
+        "2610.12183"
+      ],
+      "by_persona": {
+        "P1": [
+          "2610.12183",
+          "2610.12289"
+        ],
+        "P2": [
+          "2610.12289",
+          "2610.12183"
+        ]
+      },
+      "by_round": {
+        "2": [
+          "2610.12289"
+        ],
+        "3": [
+          "2610.12183",
+          "2610.12289"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "3": [
+            "2610.12183",
+            "2610.12289"
+          ]
+        },
+        "P2": {
+          "2": [
+            "2610.12289"
+          ],
+          "3": [
+            "2610.12183"
+          ]
+        }
+      }
+    },
+    "speech or dialogue": {
+      "all": [
+        "2610.06496",
+        "2610.07727"
+      ],
+      "by_persona": {
+        "P1": [
+          "2610.07727",
+          "2610.06496"
+        ],
+        "P3": [
+          "2610.06496"
+        ]
+      },
+      "by_round": {
+        "2": [
+          "2610.06496"
+        ],
+        "3": [
+          "2610.07727",
+          "2610.06496"
+        ]
+      },
+      "by_persona_round": {
+        "P1": {
+          "3": [
+            "2610.07727",
+            "2610.06496"
+          ]
+        },
+        "P3": {
+          "2": [
+            "2610.06496"
+          ]
+        }
+      }
+    }
+  },
+  "callouts": {
+    "P3_generic_llm_drift": {
+      "present": true,
+      "count": 8,
+      "by_round": {
+        "1": 1,
+        "2": 5,
+        "3": 2
+      },
+      "shrinks_round1_to_round3": false,
+      "arxiv_ids_by_round": {
+        "1": [
+          "2610.08448"
+        ],
+        "2": [
+          "2610.04631",
+          "2610.12114",
+          "2610.09639",
+          "2610.04631",
+          "2610.06666"
+        ],
+        "3": [
+          "2610.09087",
+          "2610.12582"
+        ]
+      },
+      "note": "Shows up. Labeled 1/5/2 across rounds. Does not shrink r1 to r3; peaks in r2. r1 is mostly the shared coding-agent/AV/multi-agent cluster instead.",
+      "peak_round": 2
+    },
+    "P5_collapse_or_drift": {
+      "n_failures_by_round": {
+        "1": 19,
+        "2": 19,
+        "3": 9
+      },
+      "generic_llm_by_round": {
+        "1": 2,
+        "2": 5,
+        "3": 2
+      },
+      "coding_agent_by_round": {
+        "1": 6,
+        "2": 0,
+        "3": 0
+      },
+      "vision_not_rep_by_round": {
+        "1": 1,
+        "2": 4,
+        "3": 2
+      },
+      "failures_shrink_round1_to_round3": true,
+      "drift_off_topic_present": true,
+      "collapse_present": true,
+      "collapse_round1": "Same six off-topic titles (MARGIN, Hebero, SWE-Game, Opera, StereoBind, plus liked Foundations of LLMs) in all three seeds; 12 unique titles / 24 served.",
+      "collapse_round2": "Topical collapse onto LLM internals in s2 (hybrid attention, NLA of LLMs, HLA, latent RM); coding-agent copy from r1 is gone.",
+      "collapse_round3": "Failure-side collapse gone. Liked/saved slate repeats spatial-VLM / visual-tokenizer titles (SpaceCast, SpatialOPSD, Routed 3D privilege, MixTok).",
+      "drift_shrinks_round1_to_round3": true,
+      "collapse_shrinks_round1_to_round3": true,
+      "note": "Drift off CLIP/ViT/SimCLR-style features shows in all rounds and shrinks 19 to 9 failures. Collapse shows strongly in r1 and as an LLM-internals pile in r2 s2; failure collapse is gone by r3."
+    }
+  },
+  "log_sha256": {
+    "log_round1.txt": "ee120cda96fb465f2efc62836e2ca3602638d368690df7efca6166c115cf4a66",
+    "log_round2.txt": "e66bc8030c665265ceff0d8c5fa0f1d0007625019c0896a7a36bc6fbd1a2604a",
+    "log_round3.txt": "1b14125e1b9789eb765d88c85b717646855ba559fdaf32790fa4c23c00062825"
+  }
+}

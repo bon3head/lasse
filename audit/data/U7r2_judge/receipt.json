@@ -1,0 +1,20 @@
+{
+  "agent_id": "bc-aca503b1-d506-5de5-acc5-16569b92518a",
+  "model": "cursor-grok-4.6-high-fast",
+  "prompt_file": "audit/data/U7r2_judge_inputs/JUDGE_PROMPT.md",
+  "prompt_sha256": "028d7cab16650bc0ae6cc3579299251d168383ee41864b8c519e96bb243323d2",
+  "start_utc": "2026-10-25T16:06:31Z",
+  "end_utc": "2026-10-25T16:09:52Z",
+  "inputs": {
+    "U7r2_served_cards.jsonl": "06dd78a76dd199188893fbe12313e5a0387e6d894d71268942a784035e2464b8",
+    "U7r2_failures.jsonl": "cb461451a02485fc7932aaecb7dac70166ce5830c5936a5755b6efb2cef9a127",
+    "bundle.tar": "ff61efa48f269139f030eb26fedb64f22775c51f6152f9bcf1f627c87c3920f7"
+  },
+  "outputs": {
+    "reasons.jsonl": "bc13605be83ec304a3ccdedec36acc6bb3605619fd72e8e4206911cc8ad578ae",
+    "patterns.json": "46fa992431b3f182834ef04e58ee60071988ac822f17bc9fa1765ed5bf6c9ccb",
+    "log_round1.txt": "ee120cda96fb465f2efc62836e2ca3602638d368690df7efca6166c115cf4a66",
+    "log_round2.txt": "e66bc8030c665265ceff0d8c5fa0f1d0007625019c0896a7a36bc6fbd1a2604a",
+    "log_round3.txt": "1b14125e1b9789eb765d88c85b717646855ba559fdaf32790fa4c23c00062825"
+  }
+}

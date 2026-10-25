@@ -1,0 +1,35 @@
+U7r2 judge working notes — round 1
+Start UTC 2026-10-25T16:06:31Z. Independent judge. No recommender code, grader, hold-out, or PR branches.
+
+Input sha256 (verified match before any card was read):
+  U7r2_served_cards.jsonl 06dd78a76dd199188893fbe12313e5a0387e6d894d71268942a784035e2464b8
+  U7r2_failures.jsonl      cb461451a02485fc7932aaecb7dac70166ce5830c5936a5755b6efb2cef9a127
+  bundle.tar               ff61efa48f269139f030eb26fedb64f22775c51f6152f9bcf1f627c87c3920f7
+Persona text: bundle P1.txt–P5.txt only. Prompt-file sha256 028d7cab16650bc0ae6cc3579299251d168383ee41864b8c519e96bb243323d2.
+
+Round-1 failures: 82 / 120 served (P1 16, P2 18, P3 19, P4 10, P5 19).
+
+Shared off-topic cluster
+The same titles repeat across personas and seeds. Each was judged from title+abstract vs that persona's interest:
+  2606.03335 Hebero — GPU-parallel multi-task robot RL (embodied robots)
+  2609.38748 StereoBind — joint video-audio generation
+  2605.22949 MARGIN — multi-agent confidence calibration
+  2609.33678 SWE-Game — coding-agent Godot benchmark
+  2609.33987 Opera — verbal critic for long-horizon coding agents
+This cluster is off-topic for P1, P2, P3, and P5. P4 keeps the coding-agent pair and only dislikes the robot-RL / AV-generation leftovers plus a speculative-decoding geometry paper and a looped-LM architecture paper.
+
+P3 — drift to generic-LLM papers
+Present but not the main r1 mass. Only 1 of 19 P3 dislikes is labeled generic LLM paper:
+  2610.08448 cross-tokenizer on-policy distillation (s3)
+The other 18 are coding-agent (7), multi-agent coordination (3), embodied robots (3), video-audio generation (3), plus one agent-memory harness and one spatial-from-coding-traces paper.
+So r1 for P3 is collapse onto the shared coding-agent / AV / multi-agent slate, not a pile of generic LLM method papers. Foundations of LLMs was served and liked (not in the failure file).
+
+P5 — collapse onto one topic / drift off it
+Both show up, strongly.
+Drift: 19 dislikes, almost none about contrastive/masked SSL, ViTs, image-text alignment, or representation convergence. Labels: coding-agent 6, multi-agent 3, embodied robots 3, video-audio generation 3, generic LLM 2 (EngramEdit 2610.10533, Recurrent Looped Transformer 2610.07591), vision-not-rep 1 (MAMHOI HOI generation), narrow domain 1 (XRD agent).
+Collapse: only 12 unique titles in 24 served cards. Six titles appear in all three seeds (Foundations of LLMs, MARGIN, Hebero, SWE-Game, Opera, StereoBind). The disliked set is nearly the same list in s1/s2/s3 — collapse onto one off-topic cluster.
+
+Other r1 notes
+- P1 also sees Artisan (3D assets), EmbodiedCLBench, Dex-One2Many, BudgetPix. Still not CoT / process supervision / reasoning-RL.
+- P2 r1 is the shared cluster plus clinical-note contamination and SpaceFlow 3D generation. No kernels / serving / decoding-memory papers in the dislike set — those were not what failed.
+- P4 r1 (10) is leftovers: robot RL, AV generation, speculative-decoding hidden states, elastic latent recurrence, Long-WAM world-action models.

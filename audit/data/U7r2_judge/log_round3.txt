@@ -1,0 +1,35 @@
+U7r2 judge working notes — round 3
+Round-3 failures: 47 / 120 (P1 8, P2 11, P3 17, P4 2, P5 9).
+Total dislikes shrink again (82 → 72 → 47). P4 is almost clean. P3 stays the noisiest.
+
+P3 — drift to generic-LLM papers
+Still present: 2 of 17 dislikes labeled generic LLM paper
+  2610.09087 U-Space (LM uncertainty; s1)
+  2610.12582 Elastic latent recurrence (s2)
+Neighboring r3 leftovers are systems (SpecFold speculative decoding, TRACE FP4 MoE RL, Stepped MoE routing), spatial MLLM workspace (S-Space x2), coding/web agents (AdvSim2Real), agent memory/plasticity, mental-models for MAS, embodied verification, e-puck communication, BudgetPix, clinical notes, Pumpire.
+The r1 SWE-Game / Opera / MARGIN / StereoBind copy is gone. The r2 teaching / distillation / NLA-of-LLMs pile is thinner (those exact titles do not return).
+Does generic-LLM drift shrink r1 → r3? The labeled count is 1 → 5 → 2. It does not shrink from r1 to r3 (it rises by one); it peaks in r2 and then recedes. The bigger r1 story was coding-agent collapse, not generic LLM methods. r3 still is not IR/recsys: no dense/late-interaction retrieval, RAG, sequential recommenders, or LLM relevance labeling in the dislike set. Some likes/saves (personalized preference alignment, in-parameter memory, structured research harness, multimodal search agents) sit closer to ranking/preferences than r1–r2 did.
+
+P5 — collapse onto one topic / drift off it
+Failures drop 19 → 19 → 9. Remaining dislikes:
+  generic LLM 2 (latent reasoning with flow matching 2610.06666; U-Space 2610.09087)
+  vision-not-rep 2 (reasoning-informed visual editing 2610.12343; UltraText rendering bench 2610.09823)
+  embodied/nav 2 (sensor-language-action 2610.08244; SuperNav 2610.12126)
+  plus cable-dynamics physics, Tetris3D scene generation, incremental deep-research harness
+Drift off CLIP/ViT/SimCLR-style features still appears, but the volume shrinks.
+Collapse onto one topic: the r1 six-title copy is gone from the failure set (coding-agent labels 6 → 0 → 0). What repeats in r3 is mostly on the liked/saved side: SpaceCast-Bench, SpatialOPSD, Distilling Routed 3D Privilege, MixTok, representation-guided pixel diffusion. That is a spatial-VLM / visual-tokenizer cluster — closer to vision than r1's coding-agent pile, but it is still a narrow topic, not the contrastive / masked / image-text representation diet in the persona prompt.
+So: drift still shows, and it shrinks r1 → r3 (19 → 9). Collapse still shows in r1 (and as an LLM-internals pile in r2 s2); failure-side collapse shrinks and is gone by r3, while the like-set collapses onto spatial VLMs.
+
+P1 r3
+Eight dislikes: HiPLEX duplex speech, agentic BBO, dialogue intent, TestPrism (x2), DAEDALUS agent memory, robot orchestrators, SoftwareGym computer-use. None are process-supervised / CoT / reasoning-RL. Volume down vs r1 (16 → 8).
+
+P2 r3
+Still mostly training / generation / eval without systems measurements: flow-model RL, skill discovery, InstantFusion, VLM spatial distillation, GraphDecisionBench, video-reasoning RL, agentic BBO, AML eval downsampling, 2D→3D comms transfer, activation-steering. Volume down vs r1 (18 → 11), especially s3 (1 dislike).
+
+P4 r3
+Two leftovers only (SpaceCast-Bench spatial VLM eval, VeriFine embodied verification). Not SWE / tool / reflection agents.
+
+Cross-round callout (no scores)
+- P3 generic-LLM drift: yes, it shows up. Labeled counts 1 / 5 / 2. Does not shrink r1 → r3; peaks in r2. r1 is dominated by a repeated non-IR coding-agent cluster instead.
+- P5 collapse onto one topic: yes in r1 (same six off-topic titles in every seed). r2 topical collapse onto LLM internals (s2). r3 failure collapse gone; likes collapse onto spatial VLMs.
+- P5 drift off representation learning: yes in all rounds; failure count shrinks 19 → 19 → 9.

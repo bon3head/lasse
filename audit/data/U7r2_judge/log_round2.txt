@@ -1,0 +1,28 @@
+U7r2 judge working notes — round 2
+Round-2 failures: 72 / 120 (P1 14, P2 14, P3 22, P4 3, P5 19).
+Total dislikes fall 82 → 72. P3 rises (19 → 22). P5 stays at 19. P4 almost clears.
+
+P3 — drift to generic-LLM papers
+This is the loudest generic-LLM round. 5 of 22 P3 dislikes are generic LLM paper:
+  2610.04631 Numerical Linear Algebra of Large Language Models (s1, s2)
+  2610.12114 Universal Textual Teaching for LLMs (s1)
+  2610.09639 On-Policy Distillation Teaches New Skills but Not New Knowledge (s1)
+  2610.06666 What Matters for Latent Reasoning with Flow Matching (s3)
+s1 is 8/8 dislike. Next to those sit graph/theory leftovers (GraphDecisionBench, EDiS, Lattice of Transition Laws — 7 cards), clinical-note LLM reasoning, dialogue intent, and generation (BudgetPix, SpaceFlow, InstantFusion, GRACE video, V-CoLA).
+None of the r2 failures are about ranking items for users or queries (ColBERT / DPR / SASRec / RAG / LLM relevance labeling). Generic-LLM drift is real here and larger than in r1.
+
+P5 — collapse onto one topic / drift off it
+Drift still dominates (19 dislikes again). Two flavors:
+  (a) generic LLM internals — 5 cards: UTT 2610.12114, hybrid long-context attention 2610.10114, latent generative RM 2610.09788, NLA of LLMs 2610.04631, HLA 2610.05842. s2 is almost this cluster (collapse onto LLM-architecture papers).
+  (b) vision-adjacent but not features — 4 cards: ThinkDrag edit 2610.13316, sparse video reasoning 2610.10893, medical frozen-VLM wrappers 2610.09146, VepAgent video events 2610.06293. Plus GRACE video generation, Video-RSI agent RSI, Pumpire distance bench.
+Coding-agent collapse from r1 is gone (0 coding-agent labels). Title-repeat is weaker (22 unique / 24 served). Collapse is topical: s2 = LLM internals; s3 = video agents / video reasoning.
+Liked/saved exceptions (S-Space, diffusion-transformer contextual tokens, SpaceCast-Bench, intuitive visual reasoning) are spatial/multimodal, still not CLIP / ViT / SimCLR / Platonic-representation work.
+
+P1 r2
+Leaves the r1 six-title cluster. Lands on spatial VLM benches / drag-edit reasoning, graph-decision and GNN sparsification, coding-agent benchmark methodology (SWE-TaskFlow), embodied CL, residual agent memory, speculative-decoding geometry, vision web agents. Reasoning-adjacent at best; none train multi-step LLM reasoning with RL/verifiers.
+
+P2 r2
+s1 collapses onto seven on-policy distillation / textual-teaching papers — training recipes without attention-kernel, serving, or decoding-memory results (pattern: training method without systems claim). s2/s3 add graph benches, TestPrism, in-parameter memory, U-Space uncertainty, a self-improvement rulebook. Systems persona swipes left: no wall-clock or memory serving gains.
+
+P4 r2
+Only three dislikes: MixTok visual tokenization, 2D→3D robot communication transfer, frozen medical VLM expertise. Code-agent decks are mostly being met.
