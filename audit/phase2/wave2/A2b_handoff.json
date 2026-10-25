@@ -1,0 +1,130 @@
+{
+ "a1_files_on_main": {
+  "audit/data/A1/fixtures.py": "790b9f7ebe11d7dfd44f0846bdbfa62c11bb4ef0",
+  "mvp/meta-ai-v0/impl/backend/api_v2.py": "4210ef7f9463e05b612039e668c6f204cff42233",
+  "mvp/meta-ai-v0/impl/backend/migrations/0001_init.sql": "a2afc3c5c69ca3b52d7c76b4a6005e1403e36316",
+  "mvp/meta-ai-v0/impl/backend/requirements-v2.txt": "983eae9d53236638f2a1b7d403e81fb771dc8ade",
+  "mvp/meta-ai-v0/impl/backend/store/__init__.py": "1d8cd304d252ac500c49eb35bf60bf0337412567",
+  "mvp/meta-ai-v0/impl/backend/store/flags.py": "27e00eb440c3019ce6ae70be2bcade94d6c6127d",
+  "mvp/meta-ai-v0/impl/backend/store/store.py": "5e9eb9745bc9bf4eb55961d93e1c99da9b021bdc",
+  "mvp/meta-ai-v0/impl/backend/tests/test_api_v2.py": "603bcb8775bbe5b9d7c572f2e2b771401164c473",
+  "mvp/meta-ai-v0/impl/backend/tests/test_store_v2.py": "a098836fb548494dc1cd76e9200307c0da07b248"
+ },
+ "a1_merge_commit": {
+  "message": "Merge PR #26: V2-A1 store (GATE-PASS 617598c4 + Verdict CONFIRM)",
+  "sha": "2e2b0e0cbbc97c99aa3cc0cbdbc324b48b77dc9a"
+ },
+ "base_sha": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+ "branch": "cursor/v2-a2b-repo-links",
+ "brief_path": "spec/briefs/A2b.md",
+ "brief_sha256": "42b6ab6dea7ef5c10efac52c151285d1faaaafde222d1bc291bda23a3e9f2426",
+ "ci_output_sha256": null,
+ "direction": "inbound",
+ "generated_at": "2026-10-25T19:31:51Z",
+ "generated_by": "orchestrator prep (subagent) via tools/gen_wave2_handoff.py from main receipts.log + git via connector; not committed",
+ "generator": "tools/gen_wave2_handoff.py",
+ "head_sha": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+ "main_commit": {
+  "committer_date": "2026-10-25T19:27:17Z",
+  "message": "receipts: A1 CONFIRM + MERGED",
+  "sha": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66"
+ },
+ "open_findings": [],
+ "plan_format_ref": "audit/phase1/PLAN.md line 65",
+ "plan_sha": "8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4",
+ "pr": null,
+ "receipts": [
+  {
+   "line": 225,
+   "sha256": "2b612110199520d4e4649cb96e025d12d971a73f1f32d73d92fd930230981a3c",
+   "text": "2026-10-25 2:34 PM ET PLAN_V2_TRACK.md v2.3 FROZEN sha256=8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4 supersedes e7daaeb3/2513867b/7b40cdd9/7b9a0994 (never committed) | end-to-end units V0,X0,U0,A1-A2b,B1-B3,C1-C6,D1-D4,E; lanes+tiers+file ownership; load table peak 4/5; MSG_PROTOCOL v1.0 e92d0b57 adopted; merge rule conditional on Justin DECISION; budget 1080 agent-min PROPOSED, only V0+X0 may run | source=Justin 2:24-2:29 PM ET relayed by Grok Bot | written_by=Plan Auditor | gate=PASS gate_hash=8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4 by=Plan Auditor"
+  },
+  {
+   "line": 230,
+   "sha256": "5efa1d042e8e00241cef3c669df4c466b6d9fe3a54fcaa3d3d66452e459a0af7",
+   "text": "2026-10-25 2:38 PM ET PLAN_V2_AMENDMENT_1.md sha256=62762d14ddd94a966569b450cbd91d3c82690d922c4a58bf629fd6daa1ca2322 base=PLAN_V2_TRACK 8f1e711e | V0 sources.json 1c385c96 binds U0: specter2_base+proximity adapter (Apache-2.0) or SciNCL (MIT); NeurIPS Paper Checklist + Pineau v2.0, no ICML checklist; PaperBench at openai/frontier-evals; PwC dead -> A2b uses HF Papers+GitHub; verified rate limits, unverified ones capped conservatively + logged; D3 handoff formats limited to verified Cursor/Claude Code/Codex | no scope, no bar change; logged per v1.22g, not re-gated | by=Plan Auditor"
+  },
+  {
+   "line": 231,
+   "sha256": "91b8443349967c517824fbf606ced64a6649d83741beb26cc43c185eac0fbea9",
+   "text": "2026-10-25 2:40 PM ET CORRECTION by=Grok Bot: PLAN_V2_AMENDMENT_1.md as committed hashes sha256=5a0a6cd37cadc41b6189f0594be05ca90e267a669ecd3f8e0a66c5a78d42455b, not 62762d14 as stated; committed file is authoritative."
+  },
+  {
+   "line": 232,
+   "sha256": "e83bb513e772b7ba24c9852c63ab57792d368f3fbbd609f387601bc8c2ef6eaa",
+   "text": "2026-10-25 2:34 PM ET PLAN_V2_AMENDMENT_1.md sha256=5a0a6cd37cadc41b6189f0594be05ca90e267a669ecd3f8e0a66c5a78d42455b (Plan Auditor confirms committed file at 636dca1b is the frozen version; 62762d14 and the 2:38 PM stamp SUPERSEDED) | merge DECISION 870101e2 satisfies v2.3 merge rule | by=Plan Auditor"
+  },
+  {
+   "line": 249,
+   "sha256": "45d9a31f5caad188318b7f1e0515f760d055bd55f3e6c38a26bebeaa102f6339",
+   "text": "2026-10-25 3:02 PM ET | GATE-PASS | V2-U0 SPEC_V2.md | 73cb396f | 22 sections = briefs = Z3; bars equal or stricter; rulings 30000a3b | by=Plan Auditor"
+  },
+  {
+   "line": 250,
+   "sha256": "eaecab1c509722fa404a5c4ef0bc9773402df3eba10de2890d778aa08931fa9e",
+   "text": "2026-10-25 3:02 PM ET | RULINGS | V2-U0 | audit/phase1/U0_GATE_RULINGS.md 30000a3b (verified) | Z1.1-Z1.4 resolved, log-only | by=Plan Auditor"
+  },
+  {
+   "line": 253,
+   "sha256": "b5444c221238157bb8192b5d2b851c7de6b3f65b4be906a551554198778e0d34",
+   "text": "2026-10-25 3:09 PM ET | RULINGS | V2-U0 | audit/phase1/U0_GATE_RULINGS_2.md af71deb6 (verified) | rho_hat pinned to PR #14 d71b642 (restores AMENDMENT_2:7); C2 event_id via Store meta; D3 download = hash body; log-only, SPEC 73cb396f unchanged | by=Plan Auditor"
+  },
+  {
+   "line": 254,
+   "sha256": "09af0aad9cb35bce96292261c2b69f1fa532db7834bcb8335951ae971ffcb8cb",
+   "text": "2026-10-25 3:11 PM ET | CONFIRM | V2-U0 PR #24 ef62a154 | SPEC 73cb396f + RULINGS 30000a3b + RULINGS_2 af71deb6 | by=Verdict"
+  },
+  {
+   "line": 255,
+   "sha256": "f0257cb97ffc02d7f5ca6492a8cf77bb11aa6d3a817f2e5ecc61500dff48b93c",
+   "text": "2026-10-25 3:12 PM ET | MERGED | V2-U0 PR #24 ef62a154 into main | 31 files, SPEC 73cb396f re-verified post-merge, A1 brief 620582b0 verified | under Justin standing merge rule (870101e2) | by=Grok Bot"
+  },
+  {
+   "line": 261,
+   "sha256": "a1022a762e4bc108708337b0d0b3b9cef0d92aeeec8c6eb06990839d95edcfa6",
+   "text": "2026-10-25 3:25 PM ET | FAIL | A1 PR #26 7d880a29 | all A1.md bars pass; set_meta takes str but RULINGS_2 item 2 (af71deb6) binds C2 to pass a dict; launch prompt 617598c4 omitted rulings (orchestrator miss) | fix = log-only ruling (a) or A1 code change (b) | by=Verdict"
+  },
+  {
+   "line": 262,
+   "sha256": "ebddc71a6ddcae06903f7ed5c0d5bbf9be86cdc46f432729e75e8d2622d0b5b0",
+   "text": "2026-10-25 3:26 PM ET | RULINGS | A1/C2 | audit/phase1/U0_GATE_RULINGS_3.md 3960ac3f (verified) | set_meta takes canonical_json(v).decode(\"utf-8\"); no A1 code change; launch prompts must quote the RULINGS items that touch them | log-only | by=Plan Auditor"
+  },
+  {
+   "line": 263,
+   "sha256": "5aa589dea3263b2e0b687c862a336f2988950d4fb06959595b939e1a2ee6b0da",
+   "text": "2026-10-25 3:28 PM ET | CONFIRM | A1 PR #26 7d880a29 | with RULINGS_3 3960ac3f; 3:25 PM FAIL not counted toward kill (orchestrator miss) | by=Verdict"
+  },
+  {
+   "line": 264,
+   "sha256": "fd91d9adbf9bd1ab7dc0bfac14c70e9205e0c4d6d2f5d2bcc9b1af60188b5d58",
+   "text": "2026-10-25 3:29 PM ET | MERGED | A1 PR #26 7d880a29 into main | 9 files added, none modified | under Justin standing merge rule (870101e2) | by=Grok Bot"
+  }
+ ],
+ "receipts_log": {
+  "git_blob": "e1e7ef3b93f7030194f33a13b6199d53a2663361",
+  "lines": 264,
+  "sha256": "039280ab4f80cf256e1147c094899fbf9d6063738a04c0b2fe27b734b412c00c"
+ },
+ "rulings": {
+  "audit/phase1/U0_GATE_RULINGS.md": {
+   "git_blob": "1ec8a3f98946510a31587c5ff430b783f8a69951",
+   "sha256": "30000a3b9f02984dfa49433bbf576a29986268b89cabfd78daf14ec17d951cd2"
+  },
+  "audit/phase1/U0_GATE_RULINGS_2.md": {
+   "git_blob": "ebb3a30b65f21fb5ed1a5535bd0af379dd97b652",
+   "sha256": "af71deb60bf99444203ea09252a3c164dac246e8755260f182b553b552584f33"
+  },
+  "audit/phase1/U0_GATE_RULINGS_3.md": {
+   "git_blob": "213f0823e6e6adbddf75f87d855466b3ce8dbcd2",
+   "sha256": "3960ac3f47350bc186b5b285f650ac8a3adc20710e76e8c4c77b766f05fb53f0"
+  }
+ },
+ "schema": "fleet-handoff/1.0",
+ "spec": {
+  "spec/SPEC_V2.md": {
+   "git_blob": "521286a7f7fed7d9a897296e4ee6114dad0ab3fe",
+   "sha256": "73cb396fd5dbf11a518ca7098027d11042d59e6a4e3a6f8ceaa0197d5e75fbe2"
+  }
+ },
+ "unit": "A2b"
+}

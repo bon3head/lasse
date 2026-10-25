@@ -1,0 +1,20 @@
+## A2b Ingest repo links and metadata
+- **Scope:** link papers to GitHub repos, store Repo records with their license state from `license_gate`, fill authors and citation counts from OpenAlex, and reuse the Semantic Scholar client. Papers with Code is not live (V0), so it is not used.
+- **Inputs:** A1 `Store` and `flags`; schemas paper 6f71b048, repo 676ab318; `impl/license_gate/license_gate.py` (`resolve_license`, `resolve_state`, `allowed_code_actions`); `impl/poller/enrichment.py` (`SemanticScholarClient`); `impl/poller/rate_limits.py` (import only: `GithubRateLimits`, `WindowLimiter`, `RateLimiter`).
+- **Limits (V0):** GitHub REST 5,000/h authenticated and 60/h unauthenticated (VERIFIED, already in `GithubRateLimits`). OpenAlex keyless 10 req/s (VERIFIED), but the keyless daily budget is UNVERIFIED, so use the ASSUMPTION cap of 1 req/s and at most 500 requests per run. HF Papers is UNVERIFIED, so use the ASSUMPTION cap of 1 request per 3 s and at most 100 per run. Log every assumption.
+- **Data shape (write first):** Repo per schema. `license_state` is the `LicenseState` value (`allow`, `flag`, `block`); `block` is the plan's UNKNOWN (null, NOASSERTION or unrecognized SPDX). Paper updates: `repo_ids`, `sources.openalex`, `sources.s2`, and `authors` only when empty. Citation counts go to store meta: `openalex.cited_by_count`, `s2.citation_count`. Run log lines use the A2a shape with `source` in {"github", "openalex", "s2", "hf"}.
+- **Behavior:** repo candidates come from HF `githubRepo` and from `github.com/<owner>/<name>` links in the arXiv abstract or comment. Each candidate gets one `GET /repos/{owner}/{repo}`, then `resolve_license(payload)`; follow GitHub's rename redirect to the new owner/name. Behind flag `ingest_v2`. Do not edit `rate_limits.py`; build OpenAlex and HF limiters in your own files from its classes.
+- **Files (write only these):** `impl/poller/enrichment.py`, `impl/poller/links.py`, `impl/poller/openalex.py`, `impl/poller/fixtures/a2b_*.json`, `impl/poller/tests/test_a2b_links.py`, `audit/data/A2b/`.
+- **Behavior tests (no network):** a fixture paper with a known repo is linked and a valid Repo is stored; MIT is `allow` with code actions; GPL-3.0 is `flag` with none; null and NOASSERTION are `block` with none; the GitHub and OpenAlex budget stops trip at the cap; OpenAlex fills empty authors only; existing `impl/poller/tests` and `impl/license_gate` tests pass.
+- **Acceptance (each fails as stated):**
+  - Toy: a repo with spdx MIT is `allow` and PASSES. A repo with spdx null is `block` with `allowed_code_actions == []` and PASSES; if it shows `allow` or any code action, it FAILS.
+  - Budget: with cap N the fake fetcher sees exactly N calls. N+1 FAILS.
+  - Integrity: every stored Repo and updated Paper validates. Any invalid record FAILS.
+  - Phase A artifact: `audit/data/A2b/run_log_sample.jsonl` from one live flag-on run (caps of 2 per source), hashed in `audit/data/A2b/manifest.json`, or a `gaps[]` entry if there is no network. A fabricated log FAILS.
+- **Tier:** B (Sonnet 5.5).
+- **Budget:** 60 agent-min.
+- **Depends on:** A1, V0.
+- **Shares files with:** none (it imports A2a's `rate_limits.py` without editing it, so it may run in parallel with A2a).
+- **Messages:** LAUNCH / RESULT / STALL / BATCH (Lingxi); GATE-PASS / GATE-REVISE (Plan Auditor launch hash check); CONFIRM / FAIL (Verdict, Phase A close); COMMITTED / HOLD (Grok Bot). Stamp `[LASSE] <date> <h:mm AM/PM> ET | KEYWORD | from=<lane> | to=<lane> | unit=A2b | ref=<sha8>`.
+- **Rules:** code root is `mvp/meta-ai-v0/impl/`. Write only the files above, on your own branch; never main, never `audit/receipts.log`, never another unit's files. New behavior sits behind a default-off flag. Canonical JSON is `json.dumps(x, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")`; every sha256 is over canonical JSON or raw file bytes. Self-test with the behavior tests; Verdict alone scores bars. Cite only V0 VERIFIED sources. Spawn no agents. The unit is killed at 3 FAILs or 2x budget. RESULT reports head sha, test output, agent-minutes vs budget, and model.
+
