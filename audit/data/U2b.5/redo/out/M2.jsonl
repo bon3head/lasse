@@ -1,0 +1,81 @@
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2501.12948","grade":3,"reason":"2501.12948 contributes a landmark RL method that elicits multi-step reasoning and verification without human traces, a central save for this user."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2201.11903","grade":3,"reason":"2201.11903 states the core chain-of-thought prompting result that created this user's field of multi-step LLM reasoning."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2005.14165","grade":1,"reason":"2005.14165 is a technically real few-shot scaling paper, but it sits in the general LM-scaling class this user skips."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2106.09685","grade":1,"reason":"2106.09685 is a real parameter-efficient adaptation method, which is exactly the fine-tuning trick class this user skips."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2205.14135","grade":3,"reason":"2205.14135 contributes the IO-aware exact-attention kernel with measured wall-clock and memory gains, a landmark save for this user."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2307.08691","grade":3,"reason":"2307.08691 is a central follow-on kernel paper that reports higher FLOPs utilization and end-to-end training speedups."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"1706.03762","grade":1,"reason":"1706.03762 is a landmark architecture paper without an attention-kernel or serving result, the theory class this user skips."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2001.08361","grade":1,"reason":"2001.08361 is a real compute-allocation study with no wall-clock kernel, serving, or decoding measurement this user would save."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2004.12832","grade":3,"reason":"2004.12832 introduces late-interaction ranking over BERT, a central technical contribution in this user's retrieval field."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2004.04906","grade":3,"reason":"2004.04906 establishes dual-encoder dense passage retrieval for open-domain QA, a landmark ranking contribution this user saves."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"1810.04805","grade":1,"reason":"1810.04805 is a technically real general NLP pretraining paper, which this user explicitly skips."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"1301.3781","grade":1,"reason":"1301.3781 contributes word-vector pretraining rather than a ranking method, so it is in the skip class for this user."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2405.15793","grade":3,"reason":"2405.15793 contributes an agent-computer interface that lets models edit, navigate, and test repositories end to end, a central save."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2303.11366","grade":3,"reason":"2303.11366 states a landmark verbal reflection loop for language agents, matching the reflection and eval-loop work this user saves."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2308.12950","grade":1,"reason":"2308.12950 is a real code foundation model without an agent or tool-use loop, the skip class for this user."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2203.13474","grade":1,"reason":"2203.13474 is a technically real code LM with multi-turn synthesis but no agent-computer loop, so this user would not save it."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2103.00020","grade":3,"reason":"2103.00020 contributes contrastive image-text pretraining that yields transferable visual features, a central save for this user."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2304.07193","grade":3,"reason":"2304.07193 scales self-supervised ViT pretraining to robust all-purpose visual features, a landmark representation result."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2112.10752","grade":1,"reason":"2112.10752 is a real latent diffusion generator, which is the image-synthesis class this user skips."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2006.11239","grade":1,"reason":"2006.11239 contributes denoising diffusion for image synthesis rather than learned features, so it is outside this user's save class."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2210.03629","grade":3,"reason":"2210.03629 contributes interleaved reasoning traces and actions that improve multi-step problem solving, a central example for this user."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 is a technically real hadron-spectroscopy calculation with no contribution in LLM reasoning."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10001","grade":0,"reason":"2401.10001 surveys thermal-emission engineering and states no technical result in this user's reasoning field."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10013","grade":0,"reason":"2401.10013 is an editorial note on spinning particles in GR, unrelated to attention kernels or serving efficiency."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 contributes a cosmology likelihood for cluster surveys, with no wall-clock or memory result this user would use."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10025","grade":0,"reason":"2401.10025 studies (2+1)D quasitopological black holes and offers no ranking or retrieval contribution."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10026","grade":0,"reason":"2401.10026 reviews jet quenching in heavy-ion collisions, an unrelated field with no retrieval technical content."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10031","grade":0,"reason":"2401.10031 derives DIS structure functions for spin-3/2 hadrons and has no agent or code-eval contribution."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10035","grade":0,"reason":"2401.10035 simulates vortex turbulence in Bose-Einstein condensates, outside this user's agent-systems field."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10046","grade":0,"reason":"2401.10046 is a TCAD study of Ga2O3 FETs and states no visual-representation contribution."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 reports STM of ferroelectric nematic monolayers, an unrelated materials result with no learned-feature content."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2305.20050","grade":3,"reason":"2305.20050 contributes process-supervised reward modeling and PRM800K, a landmark verifier result this user would save."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2203.11171","grade":3,"reason":"2203.11171 introduces self-consistency over sampled reasoning paths, a central search-over-thoughts contribution."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2402.03300","grade":3,"reason":"2402.03300 contributes GRPO reinforcement learning that raises mathematical reasoning, a core RL-for-reasoning save."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2305.10601","grade":3,"reason":"2305.10601 states Tree-of-Thoughts search over intermediate thoughts, a landmark contribution in this user's field."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2210.03493","grade":2,"reason":"2210.03493 is a solid automatic-demonstration method for CoT, useful but not a central reasoning advance."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2302.00923","grade":2,"reason":"2302.00923 contributes a real two-stage multimodal CoT pipeline that is in-field but an extension rather than a core method."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2210.03057","grade":2,"reason":"2210.03057 offers a multilingual CoT evaluation (MGSM) that is useful evidence, not a new reasoning algorithm."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2305.15021","grade":2,"reason":"2305.15021 contributes embodied CoT planning data and a closed control loop, a real but neighboring robotics application of reasoning."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2407.08608","grade":3,"reason":"2407.08608 is a central Hopper attention kernel with measured H100 utilization and FP8 speedups this user would save."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2312.00752","grade":3,"reason":"2312.00752 contributes selective state spaces with a hardware-aware algorithm and higher inference throughput, a landmark SSM alternative."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2309.06180","grade":3,"reason":"2309.06180 introduces PagedAttention and vLLM with 2-4x serving throughput, a central memory-management result."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2211.17192","grade":3,"reason":"2211.17192 contributes speculative decoding with 2-3x faster exact sampling, a landmark decoding-speedup paper."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2412.03317","grade":1,"reason":"2412.03317 is a diagrammatic theory of IO-awareness with no new wall-clock kernel, the architecture/theory class this user skips."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2312.11918","grade":2,"reason":"2312.11918 is a solid CUTLASS port of FlashAttention-2 on Hopper with measured FLOPs gains, useful but not a new algorithm."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2610.29489","grade":2,"reason":"2610.29489 restructures FlashAttention for long-vector RISC-V with 1.8-2.1x cycle cuts, a real but specialized efficiency result."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2610.21483","grade":1,"reason":"2610.21483 uses a FlashAttention pass to score hallucination detectors, a technically real paper outside the efficiency field this user saves."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2609.39361","grade":2,"reason":"2609.39361 proposes mixed-precision FlashAttention for a dedicated accelerator, a useful in-field kernel idea without a production wall-clock result."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2005.11401","grade":3,"reason":"2005.11401 introduces retrieval-augmented generation with a dense Wikipedia index, a landmark ranking-plus-generation contribution."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"1708.05031","grade":3,"reason":"1708.05031 replaces inner-product CF with a neural interaction model, a central item-ranking contribution this user would save."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"1808.09781","grade":3,"reason":"1808.09781 introduces self-attentive sequential recommendation, a landmark method in the sequential-recommender field this user saves."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2309.10621","grade":3,"reason":"2309.10621 shows LLMs can label searcher preferences at scale, a central relevance-labeling contribution."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2010.08191","grade":3,"reason":"2010.08191 contributes cross-batch and denoised-hard-negative training that materially advanced dense passage retrieval."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2107.11976","grade":2,"reason":"2107.11976 is a solid cross-lingual dense-retrieval system, useful in-field but not a defining ranking method."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2205.09153","grade":2,"reason":"2205.09153 contributes on-the-fly distillation from late interaction into dual-encoders, a real but ordinary retrieval improvement."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2207.02578","grade":2,"reason":"2207.02578 is a bottleneck pretraining recipe for dense retrievers, technically sound and useful without being central."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2208.11503","grade":2,"reason":"2208.11503 applies deep prompt tuning to dense retrieval with deployment savings, a solid incremental contribution."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2110.01599","grade":2,"reason":"2110.01599 analyzes DPR encoder pairing under domain shift, a real in-field study rather than a new ranker."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2210.15133","grade":2,"reason":"2210.15133 proposes retrieval-oriented masking for PLM pretraining, a useful but ordinary dense-retrieval tweak."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2205.00970","grade":2,"reason":"2205.00970 contributes a high-dimensional learned index for dense embeddings, a real retrieval-systems result but not a ranking method."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2310.06770","grade":3,"reason":"2310.06770 introduces SWE-bench, the central end-to-end GitHub-issue agent evaluation this user saves."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2107.03374","grade":3,"reason":"2107.03374 contributes Codex and the HumanEval functional code-eval, a landmark eval-loop paper in this user's field."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2210.03629","grade":3,"reason":"2210.03629 contributes interleaved reasoning and environment actions, a central tool-using agent method this user would save."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2302.04761","grade":3,"reason":"2302.04761 trains a model to decide when and how to call APIs, a landmark tool-use contribution."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2410.06992","grade":2,"reason":"2410.06992 is a real quality audit of SWE-bench leakage and weak tests, useful to this user but not a new agent or benchmark."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2509.16941","grade":3,"reason":"2509.16941 contributes a harder long-horizon enterprise SWE benchmark for agents, a central evaluation this user would save."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2408.14354","grade":2,"reason":"2408.14354 ports SWE-bench to Java with a Docker eval, a solid but ordinary language extension."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2410.03859","grade":2,"reason":"2410.03859 adds visual JavaScript issues to SWE-bench, a useful multimodal extension rather than the core agent method."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2506.17208","grade":2,"reason":"2506.17208 profiles SWE-bench leaderboard agents and architectures, an in-field survey without a new acting system."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2010.11929","grade":3,"reason":"2010.11929 introduces the Vision Transformer patch encoder, a landmark representation architecture this user would save."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2111.06377","grade":3,"reason":"2111.06377 contributes scalable masked autoencoding for visual features, a central self-supervision result."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2002.05709","grade":3,"reason":"2002.05709 states the SimCLR contrastive framework for visual representations, a landmark feature-learning paper."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2405.07987","grade":3,"reason":"2405.07987 argues that model representations are converging across modalities, a central representation-convergence contribution."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2110.02178","grade":2,"reason":"2110.02178 is a solid mobile ViT hybrid with accuracy gains, useful architecture work but not a core representation method."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2104.13840","grade":2,"reason":"2104.13840 revisits spatial attention in ViTs for dense prediction, a real but ordinary backbone design paper."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2108.08810","grade":2,"reason":"2108.08810 analyzes how ViT internal features differ from CNNs, a useful representation study rather than a new learner."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2102.10882","grade":2,"reason":"2102.10882 contributes conditional positional encodings for ViTs, a technically real incremental architecture tweak."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2106.02034","grade":2,"reason":"2106.02034 sparsifies ViT tokens for speed, a solid in-field efficiency result but not a new feature-learning method."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2105.10497","grade":2,"reason":"2105.10497 measures robustness and shape bias of ViT features, a useful analysis paper rather than a central method."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2103.11886","grade":2,"reason":"2103.11886 proposes Re-attention so deeper ViTs keep diverse maps, an ordinary in-field architecture fix."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2202.06709","grade":2,"reason":"2202.06709 explains MSA filter behavior and offers AlterNet, a real analysis-plus-tweak paper this user might use but not save as central."}
