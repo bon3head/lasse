@@ -2,7 +2,7 @@
 // Usage: node qa/u5-baseline-capture.mjs <out-dir> <git-commit>
 import { createHash } from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [outDir, commit] = process.argv.slice(2);
@@ -18,15 +18,17 @@ const VIEWPORTS = [
   { id: '390x844', width: 390, height: 844 },
   { id: '1280x800', width: 1280, height: 800 },
 ];
-const STATES = [
+const ALL_STATES = [
   'feed-top-card',
   'card-expanded',
   'card-no-code-chip',
+  'card-license-chip',
   'swipe-preview-overlay',
   'loading',
   'empty',
   'error',
 ];
+const STATES = (process.env.ONLY ? [process.env.ONLY] : null) || ALL_STATES;
 
 const repoRoot = new URL('../../../../..', import.meta.url).pathname;
 const mvp = join(repoRoot, 'mvp/meta-ai-v0');
@@ -34,7 +36,6 @@ const uiRoot = new URL('..', import.meta.url).pathname;
 const dbPath = '/tmp/u5-baseline.sqlite3';
 const staticPort = 5173;
 const apiPort = 8000;
-const slowApiPort = 8001;
 const emptyDb = '/tmp/u5-empty.sqlite3';
 
 function sha256File(path) {
@@ -178,26 +179,27 @@ async function captureState(state, viewport, pageUrl, apiUrl) {
         });
         await sleep(350);
       }
+    } else if (state === 'card-license-chip') {
+      await waitForCard(evaluate);
+      for (let i = 0; i < 80; i += 1) {
+        const ok = await evaluate(() => {
+          const card = document.querySelector('.card');
+          return card && card.querySelector('.chip.allow') !== null && card.querySelector('button.copy') !== null;
+        });
+        if (ok) break;
+        await evaluate(() => document.querySelector('[data-direction="left"]')?.click());
+        await sleep(300);
+      }
     } else if (state === 'swipe-preview-overlay') {
       await waitForCard(evaluate);
       await dragCard(send, evaluate, 120);
     } else if (state === 'loading') {
       await waitForCard(evaluate);
-      for (let i = 0; i < 5; i += 1) {
+      for (let i = 0; i < 60; i += 1) {
+        const text = String(await evaluate(() => document.getElementById('status')?.textContent ?? '') ?? '');
+        if (text.includes('Loading more papers')) break;
         await evaluate(() => document.querySelector('[data-direction="left"]')?.click());
-        await sleep(150);
-      }
-      for (let i = 0; i < 5; i += 1) {
-        await evaluate(() => document.querySelector('[data-direction="left"]')?.click());
-        await sleep(80);
-      }
-      for (let i = 0; i < 80; i += 1) {
-        const snap = await evaluate(() => ({
-          text: document.getElementById('status')?.textContent || '',
-          cards: document.querySelectorAll('.card').length,
-        }));
-        if (snap?.text?.includes('Loading more papers')) break;
-        await sleep(100);
+        await sleep(300);
       }
     } else if (state === 'empty') {
       for (let i = 0; i < 60; i += 1) {
@@ -212,41 +214,24 @@ async function captureState(state, viewport, pageUrl, apiUrl) {
         await sleep(250);
       }
     }
-    const meta = await evaluate(() => ({
-      status: document.getElementById('status').textContent,
-      expanded: document.querySelector('.card.expanded') !== null,
-      nocode: document.querySelector('.chip.nocode') !== null,
-      overlay: document.querySelector('.card .overlay')?.textContent || '',
-      hasCard: document.querySelector('.card') !== null,
-    }));
+    const meta = await evaluate(() => {
+      const card = document.querySelector('.card');
+      return {
+        status: document.getElementById('status')?.textContent || '',
+        expanded: document.querySelector('.card.expanded') !== null,
+        nocode: card?.querySelector('.chip.nocode') !== null,
+        allowChip: card?.querySelector('.chip.allow') !== null,
+        copyButton: card?.querySelector('button.copy') !== null,
+        overlay: card?.querySelector('.overlay')?.textContent || '',
+        hasCard: card !== null,
+      };
+    });
     await sleep(400);
     const shot = await send('Page.captureScreenshot', { format: 'png' });
     const data = shot?.data;
     if (!data) throw new Error(`screenshot missing data for ${state}/${viewport.width}`);
     return { meta, png: data };
   });
-}
-
-function startSlowApi() {
-  const py = `
-import json, time
-from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
-class H(BaseHTTPRequestHandler):
-    def log_message(self, *a): pass
-    def do_GET(self):
-        time.sleep(3)
-        q = {k: v[0] for k, v in parse_qs(urlsplit(self.path).query).items()}
-        body = json.dumps({"user": q.get("user","u"), "seed": int(q.get("seed","0")), "cards": []}).encode()
-        self.send_response(200)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
-HTTPServer(("127.0.0.1", ${slowApiPort}), H).serve_forever()
-`;
-  return startProc('python3', ['-c', py]);
 }
 
 async function main() {
@@ -260,17 +245,18 @@ async function main() {
 
   const pageUrl = `http://127.0.0.1:${staticPort}/index.html`;
   const apiUrl = `http://127.0.0.1:${apiPort}`;
-  const manifest = [];
+  const manifestPath = join(outDir, 'manifest.json');
+  let manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : [];
+  if (process.env.ONLY) {
+    manifest = manifest.filter((row) => !STATES.includes(row.state));
+  } else {
+    manifest = [];
+  }
 
   for (const vp of VIEWPORTS) {
     for (const state of STATES) {
       let api = apiUrl;
-      let slow = null;
-      if (state === 'loading') {
-        slow = startSlowApi();
-        await sleep(200);
-        api = `http://127.0.0.1:${slowApiPort}`;
-      } else if (state === 'empty') {
+      if (state === 'empty') {
         api = 'http://127.0.0.1:8002';
       } else if (state === 'error') {
         api = 'http://127.0.0.1:9';
@@ -279,7 +265,6 @@ async function main() {
       const path = join(outDir, file);
       const { meta, png } = await captureState(state, vp, pageUrl, api);
       writeFileSync(path, Buffer.from(png, 'base64'));
-      if (slow) slow.kill('SIGKILL');
       manifest.push({
         state,
         viewport: vp.id,
@@ -293,7 +278,9 @@ async function main() {
     }
   }
 
-  writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  const order = (state) => ALL_STATES.indexOf(state);
+  manifest.sort((a, b) => order(a.state) - order(b.state) || a.viewport.localeCompare(b.viewport));
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
   staticSrv.kill('SIGKILL');
   apiSrv.kill('SIGKILL');
   emptyApi.kill('SIGKILL');

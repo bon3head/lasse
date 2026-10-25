@@ -1,5 +1,10 @@
 {
   "unit": "U5",
+  "verdict_redo": {
+    "fail": 1,
+    "prior_head": "36a15699e022b1d9b5c3d771f1eb848b954f2bc4",
+    "loading_fix_diff_sha256": "fa077f950d68ef6e68ac10801de96f5cc67d5d34844bb0e8649ae6f2813b303f"
+  },
   "suites": {
     "mvp_impl_pytest": {
       "passed": 126,
@@ -22,7 +27,8 @@
   },
   "ruff": {
     "touched_files": [
-      "mvp/meta-ai-v0/impl/swipe-ui/qa/u5-fixture-api.py"
+      "mvp/meta-ai-v0/impl/swipe-ui/qa/u5-fixture-api.py",
+      "mvp/meta-ai-v0/impl/swipe-ui/qa/u5-baseline-capture.mjs"
     ],
     "status": "clean"
   },
@@ -31,7 +37,7 @@
       "mvp/meta-ai-v0/impl/swipe-ui/qa/u5-fixture-api.py"
     ],
     "status": "clean",
-    "command": "python3 -m mypy --follow-imports=skip"
+    "command": "PYTHONPATH=mvp/meta-ai-v0 python3 -m mypy --follow-imports=skip impl/swipe-ui/qa/u5-fixture-api.py"
   },
   "mutation": {
     "sample_size": 11,
@@ -130,5 +136,31 @@
       }
     ]
   },
-  "manifest_sha256": "f77993385735f0553cecd87b79f139606b3d3b81cc7f29ee6c0bf460c9cdf3ad"
+  "screenshot_set": {
+    "expected_count": 16,
+    "manifest_count": 16,
+    "persona": "p_baseline",
+    "seed": 42,
+    "capture_meta_loading_redo": {
+      "390x844": "Loading more papers…",
+      "1280x800": "Loading more papers…"
+    },
+    "capture_meta_card_license_chip": {
+      "390x844": {
+        "allowChip": true,
+        "copyButton": true
+      },
+      "1280x800": {
+        "allowChip": true,
+        "copyButton": true
+      }
+    },
+    "gaps": [
+      {
+        "state": "card-flag-notice",
+        "note": "FLAG + clean-room notice variant not present on any card in the recorded snapshot fixture; not faked"
+      }
+    ]
+  },
+  "manifest_sha256": "PLACEHOLDER"
 }
