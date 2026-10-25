@@ -8,27 +8,20 @@
  "ci_output_path": "audit/data/U5_ci_output.txt",
  "ci_output_sha256": "abaf4d8ae86dc7dc7f782be712e6702a1f2beed81f86dae08effd5d776b9f1a4",
  "direction": "outbound",
- "discrepancies": [
-  {
-   "pr_head": "cee61825",
-   "receipt": "36a15699",
-   "source": "receipts + git",
-   "what": "receipt 259 head= is pre-redo"
-  },
-  {
-   "pr_head": "283a4580",
-   "receipt": "f7799338",
-   "source": "receipts + git",
-   "what": "receipt 259 manifest= is pre-redo"
-  }
+ "discrepancies": [],
+ "generated_at": "2026-10-25T19:53:13Z",
+ "generated_by": "audit/tools/gen_handoff.py",
+ "generator_args": [
+  "U5",
+  "2026-10-25T19:53:13Z"
  ],
- "generated_at": "2026-10-25T20:00:00Z",
- "generated_by": "gen_u5_handoff.py (orchestrator prep, subagent) from main receipts.log + git/PR via connector; pattern audit/tools/gen_u2b2_handoff.py@68539365; not committed",
+ "generator_sha256": "5b2eb25f3a91817769e44d5e210fbf599a88c9f4422a2dee94637a9cf5b2fd44",
  "head_sha": "cee61825beb420a1b48129f22e508e6969a9a28c",
+ "launch_receipt_line": 245,
  "main_commit": {
-  "committer_date": "2026-10-25T19:36:30Z",
-  "sha": "6853936500c6780b20ccb471c392d3897abc4de6",
-  "subject": "audit: wave 2 launch prompts, handoffs, generators + receipts"
+  "committer_date": "2026-10-25T19:46:42Z",
+  "sha": "ac0f515d2ee78381e56a923f8f911641abab7bbf",
+  "subject": "receipts: U5 handoff FAIL"
  },
  "manifest": {
   "git_blob": "440e936449f3b2c883ebeb49778dd4bce27400ca",
@@ -52,6 +45,7 @@
    "swipe-preview-overlay__1280x800.png": "abbd7c6e4a0954ee3d7db23c224b2aee8cb88ba9",
    "swipe-preview-overlay__390x844.png": "48c01e18a3ee2be5fea06d140bf5cfde4ee488c0"
   },
+  "receipt_claim": "283a4580",
   "rows": 16,
   "sha256": "283a45806dc762a5ca35daba4208bbd9ede4b3f4e7eaa8ad526ab7608eb565ee"
  },
@@ -62,30 +56,46 @@
    "line": 265,
    "sha256": "63b7e508a791d4414658aef38aa5a2380afd600f0e00b29e2927811623083256",
    "source": "receipts.log",
-   "status": "open; redo commit cee61825 pushed after it, no Verdict on it in receipts",
+   "status": "open; head cee61825 pushed after it, no CONFIRM after it",
    "text": "2026-10-25 3:30 PM ET | FAIL | U5 PR #25 36a15699 | (1) loading.png = empty.png, slow API returns cards:[], U5.json self-marks bar met; (2) E missing license-allow chip state; (3) no handoff packet | suites reproduce (126+1 skip, 26, 36/36, 8/8, 11/11) | fail 1 of 3 | by=Verdict"
   },
   {
+   "against_head": "cee61825",
+   "kind": "verdict_fail",
+   "line": 277,
+   "sha256": "685f47499adf323606d44bcadf1deb22df08b899734da6b10d8e7d50cdcbc04d",
+   "source": "receipts.log",
+   "status": "open; names the current head, no CONFIRM after it",
+   "text": "2026-10-25 3:46 PM ET | FAIL | U5 PR #25 cee61825 | orchestrator handoff only: gen_u5_handoff.py not committed; generated_at 4:00 PM ET postdates 3:39 PM commit | builder redo PASS, not a builder iteration | fix = commit generator, real generated_at, regenerate, log sha | by=Verdict"
+  },
+  {
+   "also_in": "audit/data/U5.json@cee61825 screenshot_set.gaps",
+   "gap": "card-flag-notice (no fixture)",
+   "kind": "self_reported_gap",
+   "label": "self-reported",
+   "note": "FLAG + clean-room notice variant not present on any card in the recorded snapshot fixture; not faked",
+   "receipt_line": 275,
+   "source": "receipts.log line 275"
+  },
+  {
+   "also_in": "audit/data/U5.json@cee61825 unit_json_presence.gaps",
    "expected": "audit/data/U1.json",
    "gap": "U1.json missing",
    "kind": "self_reported_gap",
+   "label": "self-reported",
    "note": "U1 ran (receipts READY_FOR_VERDICT); no unit JSON committed",
-   "receipt_line": 259,
-   "source": "receipts.log line 259 + audit/data/U5.json@cee61825"
+   "receipt_line": 275,
+   "source": "receipts.log line 275"
   },
   {
+   "also_in": "audit/data/U5.json@cee61825 unit_json_presence.gaps",
    "expected": "audit/data/U2b.5.json",
    "gap": "U2b.5.json parked",
    "kind": "self_reported_gap",
+   "label": "self-reported",
    "note": "parked e4c266a per U5 brief; non-blocking",
-   "receipt_line": 259,
-   "source": "receipts.log line 259 + audit/data/U5.json@cee61825"
-  },
-  {
-   "gap": "card-flag-notice not in the snapshot fixture",
-   "kind": "self_reported_gap",
-   "note": "FLAG + clean-room notice variant not present on any card in the recorded snapshot fixture; not faked",
-   "source": "audit/data/U5.json@cee61825 screenshot_set.gaps (not in receipts.log)"
+   "receipt_line": 275,
+   "source": "receipts.log line 275"
   }
  ],
  "plan_format_ref": "audit/phase1/PLAN.md line 65",
@@ -94,7 +104,6 @@
  "plan_sha": "9b18143dd2279c7c5279dc54e8be947eba01ca64e72e604b0a84739deabd884f",
  "pr": {
   "base_ref": "main",
-  "base_ref_sha": "a3c814ce347b922784efefce28bb020733793a14",
   "changed_files": 22,
   "commits": [
    {
@@ -143,21 +152,40 @@
    "line": 266,
    "sha256": "271f97cffc10869fdd333c237e38316e4df11e78579cb5c0879d3f4975a674cf",
    "text": "2026-10-25 3:30 PM ET | unit=U5 | phase=redo-launch | iter=2 of 3 | agent=bc-db3c9c2b-cb56-5bbe-aa5b-2a477fb3f003 (follow-up run-3641903b) | branch=cursor/u5-v1-baseline-qa-v2-before-set-f003 | from_head=36a15699 | fix=loading via port-8000 fixture (Verdict diff fa077f95) + card-license-chip x2 viewports + honest manifest/U5.json; flag-notice to gaps[] | impl=no change | tier=C composer-2.5 | cap=1/5 at launch | gate=none (FAIL-redo inside iteration budget, no locked metric/test/seal change) | by=orchestrator"
+  },
+  {
+   "line": 275,
+   "sha256": "a15269fc8211da3d4ee199e6d7d05cfbe133bf6797b36c0ddb811b8b325c8d13",
+   "text": "2026-10-25 3:38 PM ET | unit=U5 | phase=result | iter=2 of 3 | agent=bc-db3c9c2b-cb56-5bbe-aa5b-2a477fb3f003 | pr=25 | head=cee61825 (895cdc16 redo + U5.json PLACEHOLDER fix) | manifest=283a4580 (16 PNG rows) | U5.json=4bd23b44 (verified at cee61825) | handoff=af0e6ae5 (from main 68539365 receipts + git) | loading PNGs 9d231294/7c2be0e9 != empty | card-license-chip ef3e10ee/cf8e9f66 | |E|=16 | gaps=card-flag-notice (no fixture), U1.json missing, U2b.5.json parked | CI not re-run (only QA capture changed, impl untouched) | agent_min=~3 redo | cap=3/5 running | by=orchestrator"
+  },
+  {
+   "line": 276,
+   "sha256": "c6117c86e99ec542eed25c56c598aa1f34e6773ab1f168f84d95fdbd3fbbc913",
+   "text": "2026-10-25 3:39 PM ET | COMMITTED | audit/data/U5_handoff.json af0e6ae5 (verified) | PR #25 head cee61825 confirmed; 895cdc16..cee61825 touches only audit/data/U5.json | by=Grok Bot"
+  },
+  {
+   "line": 277,
+   "sha256": "685f47499adf323606d44bcadf1deb22df08b899734da6b10d8e7d50cdcbc04d",
+   "text": "2026-10-25 3:46 PM ET | FAIL | U5 PR #25 cee61825 | orchestrator handoff only: gen_u5_handoff.py not committed; generated_at 4:00 PM ET postdates 3:39 PM commit | builder redo PASS, not a builder iteration | fix = commit generator, real generated_at, regenerate, log sha | by=Verdict"
   }
  ],
  "receipts_log": {
-  "git_blob": "048f1e34132adabc8088c54e59505817c8bf17b1",
-  "ref": "main@6853936500c6780b20ccb471c392d3897abc4de6",
-  "sha256": "abf90eeb621396e557ac157f135fc2aebb0b368d9543b1892f4b115ab3af87d6"
+  "git_blob": "3f8ebf2fffdd68a642e88b85b4c5498b247f9f7e",
+  "lines": 277,
+  "ref": "main@ac0f515d2ee78381e56a923f8f911641abab7bbf",
+  "sha256": "4c7deb99ef707d908c0bcf77ca78a98b12fd39cc44913b7f6c5b93098af880cd"
  },
- "receipts_source": "audit/receipts.log@main@6853936500c6780b20ccb471c392d3897abc4de6 lines 243,245,259,265,266",
+ "receipts_source": "audit/receipts.log@main@ac0f515d2ee78381e56a923f8f911641abab7bbf lines 243,245,259,265,266,275,276,277",
+ "result_receipt_line": 275,
  "schema": "fleet-handoff/1.0",
+ "supersedes_packet_sha256_prefix": "af0e6ae5",
  "unit": "U5",
  "unit_json": {
-  "claimed_sha256": "4bd23b4430be59481937a10b6c9755a2af9afd8ae83f36a90a4db21bc032184d",
   "git_blob": "32fd92b43a7f917e65a663ddb93c812ee080f418",
   "matches_claim": true,
   "path": "audit/data/U5.json",
+  "receipt_claim": "4bd23b44",
   "sha256": "4bd23b4430be59481937a10b6c9755a2af9afd8ae83f36a90a4db21bc032184d"
- }
+ },
+ "verified": {}
 }
