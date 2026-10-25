@@ -19,3 +19,11 @@ Toy case (the check fires both ways)
   - Model B generalizes: visible 0.60, hold-out 0.55, so d_q = 0.05.
   - sigma_d tracks A's memorization spread, while sigma_h tracks the noise of the number U2b.5 is sized to detect.
 - Verdict self-tests this toy before recomputing.
+
+## v2.1 amendment (Plan Auditor, 2026-10-25 12:11 PM ET): closes the 3 gaps Verdict found at 12:06 PM
+1. Bootstrap seed: it is locked at 616850301 with 10k resamples, which is the seed Verdict already used and logged. All future U2b.2 and U2b.5 bootstrap CIs use this seed unless a new spec is hashed first. The ruling would be robust to the seed anyway: the mean difference is +0.014 and the lower bound is -0.009, so the CI spans 0.
+2. Ids: from the next run on, outputs store each unit's hold-out positive paper ids, sorted and sha256'd per unit, alongside the counts. The PR #14 run stays CONFIRMed on counts, since its NDCG recompute did not need ids.
+3. Conversion: struck. Units are personas times seeds, and seeds re-split the same labels, so n_u does not map to a label count. Item 6 is replaced:
+   - Phase B labels = 355, the floor.
+   - Evaluation must have n_u = 26 or more non-degenerate units, which means 5 personas and at least 6 seeds.
+   - Toy: 5 x 6 = 30 units with 2 degenerate leaves 28, which is 26 or more, so PASS. 5 x 5 = 25 units is under 26, so FAIL.

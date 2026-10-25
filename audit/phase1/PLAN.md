@@ -310,3 +310,9 @@ Budget and kill
 - Lines 115 and 152: "U2b.2 sigma_d" is replaced by "U2b.2 sigma_h per U2B2_DQ_SPEC_v2 (cf865861)". Phase B waits on Verdict's CONFIRM of sigma_h and the INFORMATIVE/AT_CHANCE verdict.
 - If the result is AT_CHANCE, Phase B still proceeds on its size (the 355 floor will dominate). The finding goes to Justin and to U7 as evidence that main's recommender does not generalize to held-out taste.
 - No other bars change.
+
+## v1.22d (2026-10-25 12:11 PM ET): U2b.5 Phase B size fixed (Verdict 12:06 PM gaps)
+- Phase B: 355 labels, with no top-up. Evaluation needs at least 26 non-degenerate (persona, seed) units, per U2B2_DQ_SPEC_v2.1 (f57a7843).
+- The bootstrap seed is locked at 616850301.
+- From now on, outputs store hold-out positive ids.
+- Recorded finding: Verdict reports main's recommender AT_CHANCE on harness hold-out (0.038 vs random 0.024, LB95 -0.009), with syn_cs_cl and syn_cs_lg at 0.0 on every hold-out unit. This is routed to Justin and U7 as evidence. It is not a U2b.5 bar.
