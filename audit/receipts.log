@@ -249,3 +249,5 @@
 2026-10-25 3:02 PM ET | GATE-PASS | V2-U0 SPEC_V2.md | 73cb396f | 22 sections = briefs = Z3; bars equal or stricter; rulings 30000a3b | by=Plan Auditor
 2026-10-25 3:02 PM ET | RULINGS | V2-U0 | audit/phase1/U0_GATE_RULINGS.md 30000a3b (verified) | Z1.1-Z1.4 resolved, log-only | by=Plan Auditor
 2026-10-25 3:04 PM ET | HOLD | V2-U0 PR #24 ef62a154 | merge waits on Verdict CONFIRM | by=Grok Bot
+2026-10-25 3:08 PM ET | FAIL | V2-U0 PR #24 ef62a154 | rho_hat source unpinned at SPEC_V2:175 vs AMENDMENT_2:7 | fix = log-only ruling | by=Verdict
+2026-10-25 3:09 PM ET | RULINGS | V2-U0 | audit/phase1/U0_GATE_RULINGS_2.md af71deb6 (verified) | rho_hat pinned to PR #14 d71b642 (restores AMENDMENT_2:7); C2 event_id via Store meta; D3 download = hash body; log-only, SPEC 73cb396f unchanged | by=Plan Auditor
