@@ -1,0 +1,125 @@
+{
+  "acceptance_flag_off_by_default": true,
+  "all_behavior_tests_pass": true,
+  "behavior_tests": [
+    {
+      "cases": {
+        "test_bt1_same_inputs_and_seed_give_identical_feed_bytes": "passed"
+      },
+      "description": "same inputs and seed give identical Feed canonical bytes",
+      "pass": true,
+      "test": 1
+    },
+    {
+      "cases": {
+        "test_bt2_cold_start_puts_at_least_6_x_items_in_top_8[False-topics0]": "passed",
+        "test_bt2_cold_start_puts_at_least_6_x_items_in_top_8[False-topics1]": "passed",
+        "test_bt2_cold_start_puts_at_least_6_x_items_in_top_8[True-topics0]": "passed",
+        "test_bt2_cold_start_puts_at_least_6_x_items_in_top_8[True-topics1]": "passed"
+      },
+      "description": "cold start with seeds in cluster X puts >= 6 X items in the top 8",
+      "pass": true,
+      "test": 2
+    },
+    {
+      "cases": {
+        "test_bt3_dislike_on_y_lowers_held_aside_y": "passed",
+        "test_bt3_like_on_x_raises_held_aside_x": "passed",
+        "test_bt3_w0_extra_changes_no_score": "passed"
+      },
+      "description": "like on X raises held-aside X; dislike on Y lowers held-aside Y; w=0 extra changes no score (<=1e-12)",
+      "pass": true,
+      "test": 3
+    },
+    {
+      "cases": {
+        "test_bt4_skip_after_like_returns_scores_to_pre_like": "passed",
+        "test_bt4_skip_on_unrated_paper_changes_no_score": "passed"
+      },
+      "description": "skip on unrated paper changes no score; skip after like returns to pre-like (<=1e-12)",
+      "pass": true,
+      "test": 4
+    },
+    {
+      "cases": {
+        "test_bt5_explore_slots_at_8_and_16_and_none_when_off": "passed",
+        "test_bt5_same_seed_same_pick_and_20_seeds_give_at_least_2_picks": "passed"
+      },
+      "description": "K=8 explore at rank 8, K=16 at 8 and 16, off gives 0; same seed same pick; 20 seeds >= 2 picks",
+      "pass": true,
+      "test": 5
+    },
+    {
+      "cases": {
+        "test_bt6_flag_off_never_touches_embeddings": "passed",
+        "test_bt6_flag_off_order_equals_v1_ranked_slate[cold]": "passed",
+        "test_bt6_flag_off_order_equals_v1_ranked_slate[warm]": "passed"
+      },
+      "description": "flag off: order equals v1 ranked_slate on the same fixture",
+      "pass": true,
+      "test": 6
+    },
+    {
+      "cases_failed": [],
+      "cases_total": 45,
+      "description": "existing impl/recommender/tests pass",
+      "files": [
+        "test_embeddings.py",
+        "test_recommender.py",
+        "test_recsys_spec.py"
+      ],
+      "pass": true,
+      "test": 7
+    }
+  ],
+  "diagnostics": {
+    "cold_first_dislike_on_y": {
+      "after": 0.013239540064211278,
+      "before": -0.018092791228613313,
+      "direction": "raised",
+      "gates_nothing": true,
+      "what": "from pure cold start (3 X seeds, no swipes) one dislike on Y; mean score of held-aside Y",
+      "why": "first non-seed y=0 event turns on s=(1-b)c+b(2p-1); the 3:1 class ratio puts p>0.5 on Y"
+    }
+  },
+  "fixtures": "synthetic only: 3 clusters x 30 papers, 768-d, center + N(0, 1/768) noise; ids 9901.00001-9901.00230",
+  "other_tests": {
+    "test_bad_extra_is_rejected": "passed",
+    "test_flag_rec_v3_is_off_by_default": "passed",
+    "test_outcome_hook_extras_are_used_when_flag_on": "passed",
+    "test_outcome_hook_missing_module_means_no_extras": "passed",
+    "test_score_is_pure_and_ignores_flags": "passed",
+    "test_score_matches_pre_registered_formula": "passed",
+    "test_seeds_are_y1_w1_and_n_counts_non_seed_events_with_positive_w": "passed",
+    "test_swipe_labels_follow_latest_like_state_and_saved": "passed",
+    "test_topic_bonus_is_0_1_on_category_overlap": "passed"
+  },
+  "seeds": {
+    "explore_sweep": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "fixture_vectors": 20261025,
+    "model": 7,
+    "note": "model seed is RecV3 seed: LogisticRegression random_state and numpy default_rng for explore picks"
+  },
+  "unit": "B2"
+}
