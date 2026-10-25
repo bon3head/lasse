@@ -91,7 +91,8 @@ _NAMED_HEADINGS = (
     "Conclusion", "Conclusions", "Discussion", "Limitations", "Broader Impact", "Broader Impacts",
     "Acknowledgements", "Acknowledgments", "References",
 )
-_ABSTRACT_LINE = re.compile(r"^Abstract\b")
+_ABSTRACT_LINE = re.compile(r"^(?:Abstract|ABSTRACT)\b")
+_BARE_NUMBERS = re.compile(r"^[\d.,%\s\-\u2212+]+$")
 _CAPTION = re.compile(r"^(Table|Figure|Fig\.)\s+(\d+)\s*[:.]")
 
 
@@ -105,6 +106,8 @@ def _heading_anchor(line: str) -> Optional[str]:
         return s
     if s.isupper() and s.title() in _NAMED_HEADINGS:
         return s.title()
+    if s.isupper() and s.title() == "Abstract":
+        return "Abstract"
     m = _APPENDIX_HEADING.match(s)
     if m and len(s) < 60:
         return "Appendix " + m.group(1)
@@ -138,7 +141,7 @@ class _Page:
             text = ln.strip()
             if not text:
                 continue
-            hard = bool(_heading_anchor(text) or _CAPTION.match(text) or _ROW.match(text))
+            hard = bool(_heading_anchor(text) or _CAPTION.match(text) or _ROW.match(text) or _BARE_NUMBERS.match(text))
             if parts and (hard or prev_hard):
                 joiner = "\n"
             elif parts and parts[-1].endswith("-"):
@@ -243,22 +246,28 @@ def extract_claims(pages: Sequence[_Page]) -> List[Dict[str, Any]]:
 
 _METRIC = (
     r"top-?[15]\s+accuracy|top-?[15]\s+error|top-?[15]|accuracy|F1(?:\s+score)?|BLEU|ROUGE-?[L12]?|perplexity|"
-    r"mAP|AUROC|AUC|exact match|WER|CER|mIoU|IoU|recall|precision|error rate|PSNR|SSIM|FID|CIDEr|METEOR|MRR|"
-    r"NDCG(?:@\d+)?|Hits@\d+"
+    r"mAP|AUROC|ROC-?AUC|AUC|exact match|WER|CER|mIoU|IoU|recall|precision|error rate|PSNR|SSIM|FID|CIDEr|METEOR|MRR|"
+    r"NDCG(?:@\d+)?|Hits@\d+|win rates?|fitness|log-?loss|bits per (?:byte|symbol)"
 )
 _NUM = r"\d+\.\d+|\d+"
 _VALUE = r"(?<![\w.\-+])(?P<v>(?:{n})(?:\s?%)?)(?![\w])(?!\.\d)".format(n=_NUM)
 _METRIC_RE = re.compile(r"(?<![\w-])(?:{})(?![\w])".format(_METRIC), re.IGNORECASE)
 _METRIC_THEN_VALUE = re.compile(
-    r"(?P<m>(?<![\w-])(?:{m})(?![\w]))(?P<gap>[^0-9\n]{{0,40}}?)".format(m=_METRIC) + _VALUE, re.IGNORECASE)
+    r"(?P<m>(?<![\w-])(?:{m})(?![\w]))(?P<gap>[^0-9\n;()]{{0,40}}?)".format(m=_METRIC) + _VALUE, re.IGNORECASE)
 _VALUE_THEN_METRIC = re.compile(
     _VALUE + r"\s(?P<m>(?<![\w-])(?:{m})(?![\w]))".format(m=_METRIC), re.IGNORECASE)
 _DELTA_WORDS = re.compile(r"\b(by|over|than|gain|gains|improv\w*|reduc\w*|drop\w*|increas\w*|decreas\w*|from|relative|points?)\b|\+", re.IGNORECASE)
+_P_VALUE_BEFORE = re.compile(r"\bp\s*[<=>\u2264\u2265]\s*$", re.IGNORECASE)
 _TABLE_REF = re.compile(r"\bTable\s+(\d+)\b")
 
 
 def _value_ok(v: str) -> bool:
     return "." in v or "%" in v
+
+
+def _skip_context(sentence: str, start: int) -> bool:
+    before = sentence[max(0, start - 12):start]
+    return bool(_DELTA_WORDS.search(before) or _P_VALUE_BEFORE.search(before))
 
 
 def _clean_metric(m: str) -> str:
@@ -279,7 +288,7 @@ def _sentence_targets(sentence: str, section_anchor: str, page: int) -> List[Dic
         v = m.group("v")
         if not _value_ok(v) or _DELTA_WORDS.search(m.group("gap")):
             continue
-        if _DELTA_WORDS.search(sentence[max(0, m.start("v") - 12):m.start("v")]):
+        if _skip_context(sentence, m.start("v")):
             continue
         if m.start("v") in used:
             continue
@@ -289,7 +298,7 @@ def _sentence_targets(sentence: str, section_anchor: str, page: int) -> List[Dic
         v = m.group("v")
         if not _value_ok(v) or m.start("v") in used:
             continue
-        if _DELTA_WORDS.search(sentence[max(0, m.start("v") - 12):m.start("v")]):
+        if _skip_context(sentence, m.start("v")):
             continue
         used.add(m.start("v"))
         add(m.group("m"), v)
@@ -455,8 +464,7 @@ def clean_room_rules(repos: Sequence[Mapping[str, Any]], code_reuse: str, paper:
         owner, _, name = repo["id"].partition("/")
         spdx = repo.get("spdx") or "UNKNOWN"
         parts.append(render_clean_room_notice(
-            owner, name, spdx, spdx, paper_id=paper["id"], paper_title=paper["title"],
-            state=LicenseState(state)).strip())
+            owner, name, spdx, spdx, paper_id=paper["id"], state=LicenseState(state)).strip())
     return "\n\n".join(parts) if parts else _NO_REUSE_TEXT
 
 

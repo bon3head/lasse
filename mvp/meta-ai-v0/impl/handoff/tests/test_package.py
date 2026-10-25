@@ -386,3 +386,54 @@ def test_unknown_paper_in_store_raises(tmp_path, monkeypatch, paper, repos):
     store = _store_with_paper(tmp_path, paper, repos)
     with pytest.raises(KeyError):
         P.generate_package(store, "2401.99999", lambda p: b"", lambda r: {})
+
+
+# --- generalization checks added after the first real-PDF acceptance run ----
+
+@pytest.mark.parametrize("sentence,expected", [
+    ("TabPFN achieves an 82.2% win rate over all evaluated pairs.", [("win rate", "82.2%")]),
+    ("The population reached a fitness of 0.9 in fewer than 40 generations.", [("fitness", "0.9")]),
+    ("The cost falls to 0.04 bits per symbol by a million digits.", [("bits per symbol", "0.04")]),
+    ("We reach an ROC-AUC of 0.91 on the test set.", [("ROC-AUC", "0.91")]),
+    ("Accuracy falls from 0.97 to 0.68 as the ratio shrinks.", []),
+    ("The aligned student improves accuracy by 2.3% over the baseline.", []),
+    ("We evaluate on 38 datasets with 5 repeats in 2026.", []),
+])
+def test_sentence_target_extraction_cases(sentence, expected):
+    got = [(t["metric"], t["value"]) for t in P._sentence_targets(sentence, "Section 4", 1)]
+    assert got == expected
+
+
+def test_uppercase_abstract_heading_splits_front_matter_from_first_claim():
+    assert P._heading_anchor("ABSTRACT") == "Abstract"
+    assert P._heading_anchor("Abstract") == "Abstract"
+    assert P._heading_anchor("INTRODUCTION") == "Introduction"
+    pages = P._build_pages(["TITLE LINE\nAuthor Name\nABSTRACT\nWe present a thing that works well in practice here.\n"])
+    claims = P.extract_claims(pages)
+    assert claims and claims[0]["text"].startswith("We present") and claims[0]["locator"]["anchor"] == "Abstract"
+
+
+def test_clean_room_rules_do_not_carry_the_paper_title(paper, repos, pdf):
+    long_title = "A Very Long Descriptive Paper Title About Tabular In-Context Learning"
+    p2 = dict(paper, title=long_title)
+    files = {"org/block-repo": {"README.md": "# " + long_title + "\n"}, "org/flag-repo": {"README.md": long_title}}
+    for kind in ("block", "flag"):
+        pkg = P.build_package(p2, [repos[kind]], pdf, files)
+        assert long_title not in pkg["provenance"]["clean_room_rules"]
+        assert pkg["paper"]["title"] == long_title
+
+
+@pytest.mark.parametrize("sentence", [
+    "TabPFN has a win rate of 82.2% with significant gains (p<0.0001) overall.",
+    "The runs do not differ in fitness (p > 0.38 in all paired comparisons).",
+    "The runs do not differ in fitness, p = 0.38 in all paired comparisons.",
+])
+def test_p_values_are_not_targets(sentence):
+    values = [t["value"] for t in P._sentence_targets(sentence, "Section 4", 1)]
+    assert "0.0001" not in values and "0.38" not in values
+
+
+def test_figure_axis_tick_lines_do_not_pair_with_a_metric_label():
+    text = "Intro line.\n0.0\n0.2\n0.4\n0.6\n0.8\n1.0\nbits per symbol\nprimes\n"
+    pages = P._build_pages([text])
+    assert P.extract_eval_targets(pages, [text]) == []
