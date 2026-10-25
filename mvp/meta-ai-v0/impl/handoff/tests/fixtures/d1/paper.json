@@ -1,0 +1,28 @@
+{
+  "abstract": "We propose Fixture Net.",
+  "authors": [
+    "Ada Lovelace"
+  ],
+  "categories": [
+    "cs.LG"
+  ],
+  "embedding_ref": null,
+  "id": "2401.00001",
+  "listed_at": "2026-01-15T12:00:00+00:00",
+  "repo_ids": [
+    "org/allow-repo",
+    "org/block-repo",
+    "org/flag-repo"
+  ],
+  "sources": {
+    "arxiv": {
+      "fetched_at": "2026-01-15T12:00:00+00:00",
+      "url": "https://arxiv.org/abs/2401.00001"
+    },
+    "hf": null,
+    "openalex": null,
+    "s2": null
+  },
+  "title": "Fixture Net: A Tiny Classifier",
+  "version": 1
+}

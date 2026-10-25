@@ -1,0 +1,38 @@
+{
+  "allow": {
+    "default_branch": "main",
+    "fetched_at": "2026-01-15T12:00:00+00:00",
+    "id": "org/allow-repo",
+    "languages": [
+      "Python"
+    ],
+    "license_state": "allow",
+    "spdx": "MIT",
+    "stars": 5,
+    "url": "https://github.com/org/allow-repo"
+  },
+  "block": {
+    "default_branch": "main",
+    "fetched_at": "2026-01-15T12:00:00+00:00",
+    "id": "org/block-repo",
+    "languages": [
+      "Python"
+    ],
+    "license_state": "block",
+    "spdx": null,
+    "stars": 5,
+    "url": "https://github.com/org/block-repo"
+  },
+  "flag": {
+    "default_branch": "main",
+    "fetched_at": "2026-01-15T12:00:00+00:00",
+    "id": "org/flag-repo",
+    "languages": [
+      "Python"
+    ],
+    "license_state": "flag",
+    "spdx": "GPL-3.0",
+    "stars": 5,
+    "url": "https://github.com/org/flag-repo"
+  }
+}
