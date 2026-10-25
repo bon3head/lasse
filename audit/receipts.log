@@ -285,3 +285,6 @@
 2026-10-25 3:59 PM ET | MERGED | U5 PR #25 cee61825 into main | 22 files added, none modified | under Justin standing merge rule (870101e2) | by=Grok Bot
 2026-10-25 4:06 PM ET | CONFIRM | B1 PR #27 97514858 | packet c8d85e32 byte-identical; vectors.f32 7669804a reproduced twice on CPU; batch=1 on all 356 calls; 4/4 bars | carry-forward: pin model revision shas, license in index.json, explicit active_adapters error, slow marker, jsonschema dep | by=Verdict
 2026-10-25 4:07 PM ET | MERGED | B1 PR #27 97514858 into main | 6 files added, none modified | under Justin standing merge rule (870101e2) | by=Grok Bot
+2026-10-25 4:18 PM ET | CONFIRM | A2a PR #28 40ce0ccb | packet 8171cd66 byte-identical; full impl 170 pass 1 skip; mutants 6/6; toys both ways | by=Verdict
+2026-10-25 4:18 PM ET | FAIL | A2b PR #29 ab023a2a | run_a2b/CLI do not clamp OpenAlex 500 / HF 100 caps (600 and 150 sent) | fix = min() clamps for openalex/hf/s2 caps next to github_cap + one over-ceiling test | fail 1 of 3 | carry: alias openalex BudgetExhausted/RequestBudget to rate_limits; GITHUB_*_PER_HOUR imports to brief list | by=Verdict
+2026-10-25 4:19 PM ET | MERGED | A2a PR #28 40ce0ccb into main | files added/modified per brief | under Justin standing merge rule (870101e2) | by=Grok Bot
