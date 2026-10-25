@@ -71,7 +71,24 @@ blob-only, with a manifest sha256 recorded as a backed claim (sha256_source "man
 names a binary_manifests file; brief file-list entries resolve under the code roots named by the units file's
 top-level code_root_prefixes {root: [entry prefixes]} (default {"mvp/meta-ai-v0/": ["impl/"]}, the v3 rule);
 a missing gate or launch receipt line is a clean exit 2; units_file is the repo-relative path unless
---units-path-override is given."""
+--units-path-override is given.
+
+v4.1 (see CHANGES.md): optional units-entry field updated_base (full sha) for a head that was merged or rebased
+onto main after launch; base stays the launch base. Absent -> byte-identical behaviour to v4. Present:
+  - the launch line is still checked against base (base=<base8>);
+  - <UNIT>/compare.json is compare/<updated_base>...<head>: merge base == updated_base, behind_by 0,
+    ahead_by == the commits the compare lists, those commits == the PR commits (the merge commit included);
+    the file list, off-brief and brief checks use that comparison;
+  - a picked receipts line "| unit=<UNIT> | phase=result |" naming head=<head8> and base=<updated_base8> is
+    required, and it must be the latest picked phase=result line for the unit (else exit 2); when the head is a
+    merge commit its parents must include updated_base, its other parents must be PR commits, and the line's
+    merge_parents= must match the parents in order (else exit 2); a single-parent head with merge_parents= is exit 2;
+  - verified.bases records launch_base, updated_base and merge_parents as backed claims;
+  - base_tree_<updated_base8>.json and <UNIT>/base/<repo path> are read at updated_base; a finding whose
+    base_contains / base_regex_absent check does not hold there becomes a backed discrepancy, never a crash;
+  - agent minutes: "about N of M agent-min" on that result line is preferred over the PR body (source recorded);
+    a body form that disagrees is a backed discrepancy; no form on the result line -> the v4 PR-body path.
+  - updated_base together with redo is not supported (exit 2)."""
 import ast, difflib, fnmatch, hashlib, json, os, re, sys
 
 
@@ -190,6 +207,13 @@ def resolve_brief_entry(p):
     return roots[0] + p if roots else p
 C = UNITS[UNIT]
 BASE = C['base']
+UPD = C.get('updated_base')  # v4.1: base after the head was merged/rebased onto main; None -> v4 behaviour
+if UPD is not None:
+    need(isinstance(UPD, str) and re.fullmatch(r'[0-9a-f]{40}', UPD) is not None and UPD != BASE,
+         'units entry for %s: updated_base must be a full 40-hex sha other than base' % UNIT, UPD)
+    need('redo' not in C, 'units entry for %s: updated_base together with redo is not supported' % UNIT)
+    need(C.get('track') != 'v1', 'units entry for %s: updated_base needs a v2 unit' % UNIT)
+BB = UPD or BASE  # base the content checks and the comparison read
 
 sha = lambda b: hashlib.sha256(b).hexdigest()
 blob = lambda b: hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
@@ -214,6 +238,8 @@ OPS = {
     'startswith': lambda e, a: isinstance(a, str) and a.startswith(e),
     'not_startswith': lambda e, a: isinstance(a, str) and not a.startswith(e),
     'contains': lambda e, a: a == e,          # actual is the matched text, or None
+    'not_contains': lambda e, a: a is None,   # v4.1: actual is the matched text, or None
+    'not_equals': lambda e, a: e != a,        # v4.1
     'regex': lambda e, a: a is not None,      # actual is the first match, or None
     'regex_absent': lambda e, a: a is None,
     'subset_of': lambda e, a: set(a) <= set(e),
@@ -237,7 +263,7 @@ def meta(src):
 def ev(eid, src, check, expected, actual=None, text=None, field=None):
     """Record one check against input `src` (path under INPUTS) and return its reference."""
     line = None
-    if check == 'contains':
+    if check in ('contains', 'not_contains'):
         i = text.find(expected); actual = text[i:i + len(expected)] if i >= 0 else None
         line = text.count('\n', 0, i) + 1 if i >= 0 else None
     elif check in ('regex', 'regex_absent'):
@@ -420,6 +446,32 @@ else:
     else:
         need(C['brief_attested_by'] == 'gate' and 'brief %s' % C['brief8'] in GL, "check failed: C['brief_attested_by'] == 'gate' and 'brief %s' % C['brief8'] in GL")
     budget = int(grab(r'\| budget=(\d+)', LL, 'launch receipt line %d budget=' % launch))
+    if UPD:  # v4.1: the result line naming the new head on updated_base, and the head's merge parents
+        U8 = UPD[:8]
+        def _tok(k, t):
+            m = re.search(r'\| %s=([0-9a-f]{8,40}) \|' % k, t); return m.group(1) if m else None
+        _results = [n for n in pick if re.search(r'\| unit=%s \| phase=result \|' % re.escape(UNIT), L(n))]
+        _named = [n for n in _results if (_tok('head', L(n)) or '-').startswith(HEAD[:8]) and HEAD.startswith(_tok('head', L(n)) or '-')
+                  and UPD.startswith(_tok('base', L(n)) or '-')]
+        need(_named, 'updated_base: no phase=result receipt line for %s naming head=%s and base=%s among the picked receipt lines %s (units pick %r)'
+             % (UNIT, HEAD[:8], U8, pick, C['pick']))
+        RES = _named[-1]; RLN = L(RES)
+        need(RES == _results[-1], 'updated_base: the latest picked phase=result line for %s is line %d, not line %d (head=%s base=%s)' % (UNIT, _results[-1], RES, HEAD[:8], U8))
+        PAR = [p['sha'] for p in prc[-1]['parents']]
+        _mp = re.search(r'\| merge_parents=([0-9a-f,]+) \|', RLN)
+        _prior = [c['sha'] for c in prc[:-1]]
+        if len(PAR) > 1:
+            need(UPD in PAR, 'updated_base: head %s is a merge commit whose parents %s do not include updated_base %s' % (HEAD[:8], [p[:8] for p in PAR], U8))
+            need(all(p == UPD or p in _prior for p in PAR), 'updated_base: head %s merge parent(s) %s are neither updated_base nor PR commits'
+                 % (HEAD[:8], [p[:8] for p in PAR if p != UPD and p not in _prior]))
+            need(_mp is not None, 'updated_base: head %s is a merge commit but result receipt line %d has no merge_parents=' % (HEAD[:8], RES))
+            MPT = _mp.group(1).split(',')
+            need(len(MPT) == len(PAR) and all(len(t) >= 8 and p.startswith(t) for t, p in zip(MPT, PAR)),
+                 'updated_base: result receipt line %d merge_parents=%s does not match the head commit parents %s' % (RES, _mp.group(1), ','.join(p[:8] for p in PAR)))
+            MERGE_PARENTS = PAR
+        else:
+            need(_mp is None, 'updated_base: head %s has one parent but result receipt line %d names merge_parents=%s' % (HEAD[:8], RES, _mp.group(1) if _mp else ''))
+            MPT, MERGE_PARENTS = None, None
     # agent minutes: the units entry is the source; the PR body (self-report) and the launch budget cross-check it
     MIN_FORMS = (('about N of M', r'about (\d+) of (?:the )?(\d+)'),
                  ('about N ... against the M-minute budget', r'about (\d+)\b[^\n]*?against the (\d+)-minute budget'),
@@ -427,17 +479,67 @@ else:
     need(isinstance(C['minutes'], tuple) and len(C['minutes']) == 2 and all(isinstance(x, int) for x in C['minutes']),
          'units entry for %s: minutes must be [self_reported, budget] integers' % UNIT)
     mform = next(((nm, rx, m) for nm, rx in MIN_FORMS for m in [re.search(rx, body)] if m), None)
-    if mform is None:
+    RMIN = r'about (\d+) of (\d+) agent-min'
+    rmin = re.search(RMIN, RLN) if UPD else None
+    if rmin is not None:  # v4.1: the latest phase=result receipt is the minutes source
+        mins_n, mins_m = int(rmin.group(1)), int(rmin.group(2))
+        mrefs = [ev('%s.minutes.result_form' % UNIT, REC, 'regex', RMIN, text=RLN, field='line %d' % RES),
+                 ev('%s.minutes.self_reported' % UNIT, REC, 'equals', C['minutes'][0], mins_n, field='line %d N in "about N of M agent-min"; expected = units minutes[0]' % RES),
+                 ev('%s.minutes.budget_in_result' % UNIT, REC, 'equals', C['minutes'][1], mins_m, field='line %d M in "about N of M agent-min"; expected = units minutes[1]' % RES),
+                 ev('%s.minutes.launch_budget' % UNIT, REC, 'equals', C['minutes'][1], budget, field='line %d budget=; expected = units minutes[1]' % launch)]
+        va = {'self_reported': C['minutes'][0], 'budget': C['minutes'][1],
+              'source': 'receipts.log line %d (latest phase=result, head %s, base %s), preferred over the PR body; cross-checked against the units entry and the launch receipt' % (RES, HEAD[:8], U8),
+              'result_receipt_line': RES, 'result_form': 'about N of M agent-min', 'result_text': rmin.group(0)}
+        if mform is not None:
+            bn, bm = int(mform[2].group(1)), int(mform[2].group(2))
+            bref = ev('%s.minutes.body_form' % UNIT, '%s/pr.json' % UNIT, 'regex', mform[1], text=body, field='body')
+            va.update(body_form=mform[0], body_text=mform[2].group(0), body_self_reported=bn, body_budget=bm)
+            mrefs.append(bref)
+            if [bn, bm] != list(C['minutes']):
+                discrepancies.append({'what': 'PR #%d body minutes (%d of %d) differ from result receipt line %d (%d of %d); the receipt is the source' % (C['pr'], bn, bm, RES, mins_n, mins_m),
+                                      'body_text': mform[2].group(0), 'result_text': rmin.group(0), 'result_receipt_line': RES, 'source': 'PR body + receipts',
+                                      'backed_by': [bref, mrefs[0], ev('%s.minutes.body_vs_result' % UNIT, '%s/pr.json' % UNIT, 'not_equals', list(C['minutes']), [bn, bm],
+                                                                       field='body [N, M] in "%s"; expected != units minutes (= line %d)' % (mform[0], RES))]})
+        verified['agent_minutes'] = dict(va, backed_by=mrefs)
+    elif mform is None:
         die(3, 'agent minutes: PR #%d body states them in none of the known forms (%s); the units entry says %d of %d. '
                'No packet written: fix the PR body or teach the generator the new form.' % (C['pr'], '; '.join('"%s"' % f[0] for f in MIN_FORMS), C['minutes'][0], C['minutes'][1]))
-    mins_n, mins_m = int(mform[2].group(1)), int(mform[2].group(2))
-    verified['agent_minutes'] = {'self_reported': C['minutes'][0], 'budget': C['minutes'][1], 'source': 'units entry minutes; cross-checked against the PR body and the launch receipt',
+    if rmin is None:
+      mins_n, mins_m = int(mform[2].group(1)), int(mform[2].group(2))
+      verified['agent_minutes'] = {'self_reported': C['minutes'][0], 'budget': C['minutes'][1], 'source': 'units entry minutes; cross-checked against the PR body and the launch receipt',
                                  'body_form': mform[0], 'body_text': mform[2].group(0),
                                  'backed_by': [ev('%s.minutes.body_form' % UNIT, '%s/pr.json' % UNIT, 'regex', mform[1], text=body, field='body'),
                                                ev('%s.minutes.self_reported' % UNIT, '%s/pr.json' % UNIT, 'equals', C['minutes'][0], mins_n, field='body N in "%s"; expected = units minutes[0]' % mform[0]),
                                                ev('%s.minutes.budget_in_body' % UNIT, '%s/pr.json' % UNIT, 'equals', C['minutes'][1], mins_m, field='body M in "%s"; expected = units minutes[1]' % mform[0]),
                                                ev('%s.minutes.launch_budget' % UNIT, REC, 'equals', C['minutes'][1], budget, field='line %d budget=; expected = units minutes[1]' % launch)]}
-    need(cmp['merge_base_commit']['sha'] == BASE and cmp['behind_by'] == 0 and cmp['ahead_by'] == len(prc), "check failed: cmp['merge_base_commit']['sha'] == BASE and cmp['behind_by'] == 0 and cmp['ahead_by'] == len(prc)")
+    if UPD is None:
+        need(cmp['merge_base_commit']['sha'] == BASE and cmp['behind_by'] == 0 and cmp['ahead_by'] == len(prc), "check failed: cmp['merge_base_commit']['sha'] == BASE and cmp['behind_by'] == 0 and cmp['ahead_by'] == len(prc)",
+             'compare merge base %s, behind %s, ahead %s, %d PR commits, head parents %s; a head merged or rebased onto main needs updated_base in the units entry'
+             % (str(cmp.get('merge_base_commit', {}).get('sha'))[:8], cmp.get('behind_by'), cmp.get('ahead_by'), len(prc), ','.join(p['sha'][:8] for p in prc[-1].get('parents', []))))
+    else:  # v4.1: the comparison is compare/<updated_base>...<head>
+        CS = [c['sha'] for c in cmp.get('commits', [])]
+        need(cmp.get('base_commit', {}).get('sha') == UPD, 'updated_base: %s/compare.json is not compare/%s...<head> (base_commit %s)' % (UNIT, U8, str(cmp.get('base_commit', {}).get('sha'))[:8]))
+        need(cmp['merge_base_commit']['sha'] == UPD and cmp['behind_by'] == 0,
+             'updated_base: compare merge base %s behind %s; expected merge base %s behind 0' % (cmp['merge_base_commit']['sha'][:8], cmp['behind_by'], U8))
+        need(cmp['ahead_by'] == len(CS) and CS and CS[-1] == HEAD and CS == [c['sha'] for c in prc],
+             'updated_base: compare ahead_by %s / commits %s do not match the PR commits %s ending at head %s' % (cmp['ahead_by'], [c[:8] for c in CS], [c['sha'][:8] for c in prc], HEAD[:8]))
+        CMPF = '%s/compare.json' % UNIT; PCF = '%s/prcommits.json' % UNIT
+        brefs = [ev('%s.bases.launch_line_base' % UNIT, REC, 'contains', 'base=%s' % BASE[:8], text=LL, field='line %d' % launch),
+                 ev('%s.bases.result_line_head' % UNIT, REC, 'contains', 'head=%s' % _tok('head', RLN), text=RLN, field='line %d; head token is a prefix of the PR head' % RES),
+                 ev('%s.bases.result_line_base' % UNIT, REC, 'contains', 'base=%s' % _tok('base', RLN), text=RLN, field='line %d; base token is a prefix of updated_base' % RES),
+                 ev('%s.bases.compare_base_commit' % UNIT, CMPF, 'equals', UPD, cmp['base_commit']['sha'], field='base_commit.sha; expected = units updated_base'),
+                 ev('%s.bases.compare_merge_base' % UNIT, CMPF, 'equals', UPD, cmp['merge_base_commit']['sha'], field='merge_base_commit.sha; expected = units updated_base'),
+                 ev('%s.bases.compare_behind_by' % UNIT, CMPF, 'equals', 0, cmp['behind_by'], field='behind_by'),
+                 ev('%s.bases.compare_ahead_by' % UNIT, CMPF, 'equals', len(CS), cmp['ahead_by'], field='ahead_by; expected = len(commits[])'),
+                 ev('%s.bases.compare_commits' % UNIT, CMPF, 'equals', [c['sha'] for c in prc], CS, field='commits[].sha; expected = PR commits (%s)' % PCF)]
+        if MERGE_PARENTS:
+            brefs += [ev('%s.bases.head_parents_include_updated_base' % UNIT, PCF, 'equals', True, UPD in PAR, field='[-1].parents[].sha contains units updated_base'),
+                      ev('%s.bases.merge_parents' % UNIT, PCF, 'equals', MPT, [p[:len(t)] for t, p in zip(MPT, PAR)],
+                         field='[-1].parents[].sha (prefixes); expected = receipts line %d merge_parents=' % RES),
+                      ev('%s.bases.merge_parents_in_result_line' % UNIT, REC, 'contains', 'merge_parents=' + ','.join(MPT), text=RLN, field='line %d' % RES)]
+        verified['bases'] = {'launch_base': BASE, 'updated_base': UPD, 'merge_parents': MERGE_PARENTS, 'head': HEAD,
+                             'launch_receipt_line': launch, 'result_receipt_line': RES, 'compare': 'compare/%s...%s' % (U8, HEAD[:8]),
+                             'ahead_by': cmp['ahead_by'], 'behind_by': cmp['behind_by'], 'backed_by': brefs}
     names = sorted(f['filename'] for f in prf)
     need(names == sorted(f['filename'] for f in cmp['files']) and len(names) == C['n_files'] == pr['changed_files'], "check failed: names == sorted(f['filename'] for f in cmp['files']) and len(names) == C['n_files'] == pr['changed_files']")
     adds, dels = sum(f['additions'] for f in prf), sum(f['deletions'] for f in prf)
@@ -519,6 +621,11 @@ else:
                changed_files=files,
                file_list_check={'count': len(files), 'expected': C['n_files'], 'pr_files_equal_compare_from_base': True,
                                 'off_brief_list': off, 'brief_entries_untouched': unused, 'code_root_prefixes': CODE_ROOTS})
+    if UPD:  # v4.1
+        pkt['agent_minutes']['source'] = verified['agent_minutes']['source'] if rmin is not None else 'PR body (self-reported; no minutes on result receipt line %d); budget from launch receipt' % RES
+        pkt['pr'].update(merge_base=UPD, launch_base=BASE, updated_base=UPD, merge_parents=MERGE_PARENTS, pr_base_sha=pr['base']['sha'])
+        pkt['file_list_check'].update(compare_from=UPD)
+        pkt.update(launch_base_sha=BASE, updated_base_sha=UPD, merge_parents=MERGE_PARENTS, result_receipt_line=RES)
     if AL:
         pkt['file_list_check'].update(allowance_list=sorted(AL), on_allowance=sorted(p for p in F if p in AL))
     # launch receipt written in a shorter form than the full one (short agent id, no brief=, prompt prefix)
@@ -575,11 +682,12 @@ else:
                 for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
                     if isinstance(t, ast.Name): d[t.id] = None
         return {k: v for k, v in d.items() if not k.split('.')[-1].startswith('_') or k.endswith('.__init__')}
-    BTF = 'base_tree_%s.json' % BASE[:8]
-    BT = tree(J(BTF)); need(J(BTF)['sha'] == BASE, "check failed: J(BTF)['sha'] == BASE")
+    BTF = 'base_tree_%s.json' % BB[:8]
+    BT = tree(J(BTF)); need(J(BTF)['sha'] == BB, "check failed: J(BTF)['sha'] == BB")
+    if UPD: verified['bases']['backed_by'].append(ev('%s.bases.base_tree' % UNIT, BTF, 'equals', UPD, J(BTF)['sha'], field='sha; expected = units updated_base (base content is read here)'))
     RL = ROOT + 'impl/poller/rate_limits.py'; PL = ROOT + 'impl/poller/poller.py'
     def base_file(u, p):
-        need(p in BT, 'base tree %s has no entry %s' % (BASE[:8], p))
+        need(p in BT, 'base tree %s has no entry %s' % (BB[:8], p))
         b = rd(u, 'base', p); need(blob(b) == BT[p][0], 'git blob mismatch: %s/base/%s vs %s' % (u, p, BTF)); return b
     if AL:  # extra paths besides the brief list, each granted on the gate line, constraints checked against the base
         arefs = [ev('%s.gate.L%d.allowance[%d]' % (UNIT, gate, i), REC, 'contains', g, text=GL, field='line %d' % gate)
@@ -595,7 +703,7 @@ else:
                     if op in ('replace', 'delete'): rem += old[i1:i2]
                     if op in ('replace', 'insert'): add += new[j1:j2]
                 fid = '%s.allowance.%s' % (UNIT, p.split('/')[-1])
-                arefs += [ev(fid + '.removed_lines', HP(p), 'equals', [], rem, field='lines removed versus %s/base/%s (%s)' % (UNIT, p, BASE[:8])),
+                arefs += [ev(fid + '.removed_lines', HP(p), 'equals', [], rem, field='lines removed versus %s/base/%s (%s)' % (UNIT, p, BB[:8])),
                           ev(fid + '.added_lines_off_constraint', HP(p), 'equals', [], [x for x in add if not re.match(pat, x)],
                              field='added lines versus %s/base/%s not matching %s' % (UNIT, p, pat)),
                           ev(fid + '.added_lines_present', HP(p), 'equals', True, bool(add), field='at least one added line versus the base')]
@@ -790,12 +898,12 @@ def dcheck(c):
     if k == 'brief_contains': return ev(i, BR, 'contains', c['text'], text=brief.decode(), field='file text')
     if k.startswith('head_') and k in TXT: return ev(i, HP(c['path']), TXT[k], c['text'], text=head_file(c['path']).decode(), field='file text')
     if k.startswith('base_') and k in TXT:
-        return ev(i, '%s/base/%s' % (UNIT, c['path']), TXT[k], c['text'], text=base_file(UNIT, c['path']).decode(), field='file text at base %s' % BASE[:8])
+        return ev(i, '%s/base/%s' % (UNIT, c['path']), TXT[k], c['text'], text=base_file(UNIT, c['path']).decode(), field='file text at base %s' % BB[:8])
     if k == 'head_json_equals': return ev(i, HP(c['path']), 'equals', c['value'], jget(json.loads(head_file(c['path'])), c['key']), field=c['key'])
     if k in ('json_keys_added', 'json_base_keys_unchanged'):
         b, h = json.loads(base_file(UNIT, c['path'])), json.loads(head_file(c['path']))
         if k == 'json_keys_added':
-            return ev(i, HP(c['path']), 'equals', sorted(c['keys']), sorted(set(h) - set(b)), field='top-level keys at head not in %s/base/%s (%s)' % (UNIT, c['path'], BASE[:8]))
+            return ev(i, HP(c['path']), 'equals', sorted(c['keys']), sorted(set(h) - set(b)), field='top-level keys at head not in %s/base/%s (%s)' % (UNIT, c['path'], BB[:8]))
         return ev(i, HP(c['path']), 'equals', [], sorted(x for x in b if x not in h or h[x] != b[x]), field='top-level keys of %s/base/%s removed or changed at head' % (UNIT, c['path']))
     if k == 'blob_unchanged':
         sel = sorted(p for p in set(BT) | set(H) if on_list(p, c['paths'])); need(sel, 'check failed: sel', c['paths'])
@@ -813,7 +921,32 @@ def dcheck(c):
     die(2, 'units entry for %s: unknown check kind %r' % (UNIT, k))
 for name, d in sorted(C.get('verified', {}).items()):
     verified[name] = dict(d.get('fields', {}), backed_by=[dcheck(c) for c in d['checks']])
+def base_check_holds(c):
+    """v4.1: evaluate a base_contains / base_regex_absent check at updated_base without registering it."""
+    if c['path'] not in BT: return False
+    t = base_file(UNIT, c['path']).decode()
+    return c['text'] in t if c['kind'] == 'base_contains' else re.search(c['text'], t, re.M) is None
+def unbacked_at_updated_base(d, bad):
+    """v4.1: a finding whose base-content checks fail at updated_base -> a backed discrepancy."""
+    refs = []
+    for c in bad:
+        if c['path'] not in BT:
+            refs.append(ev(c['id'] + '.path_absent_at_updated_base', BTF, 'equals', False, False, field='tree has an entry %s' % c['path']))
+        elif c['kind'] == 'base_contains':
+            refs.append(ev(c['id'] + '.absent_at_updated_base', '%s/base/%s' % (UNIT, c['path']), 'not_contains', c['text'], text=base_file(UNIT, c['path']).decode(), field='file text at base %s' % U8))
+        else:
+            refs.append(ev(c['id'] + '.present_at_updated_base', '%s/base/%s' % (UNIT, c['path']), 'regex', c['text'], text=base_file(UNIT, c['path']).decode(), field='file text at base %s' % U8))
+    refs += [dcheck(c) for c in d['backed_by'] if c not in bad]
+    discrepancies.append({'what': 'finding not backed at updated_base %s: check(s) %s do not hold there (they were written against launch base %s)' % (U8, ', '.join(c['id'] for c in bad), BASE[:8]),
+                          'finding_text': d['text'], 'finding_label': d.get('label', 'self-reported'), 'finding_kind': d.get('kind', 'deviation'),
+                          'finding_source': d.get('source', 'PR #%d body (head %s)' % (C['pr'], HEAD[:8])),
+                          'launch_base': BASE, 'updated_base': UPD,
+                          'unbacked_checks': [{'id': c['id'], 'kind': c['kind'], 'path': c['path'], 'text': c['text']} for c in bad],
+                          'source': 'units entry finding + git at updated_base', 'backed_by': refs})
 for d in C.get('findings', []):
+    _bad = [c for c in d['backed_by'] if c['kind'] in ('base_contains', 'base_regex_absent') and not base_check_holds(c)] if UPD else []
+    if _bad:
+        unbacked_at_updated_base(d, _bad); continue
     refs = [dcheck(c) for c in d['backed_by']]
     if d.get('label', 'self-reported') == 'self-reported' and 'source' not in d:
         sr(d['text'], refs, **d.get('extra', {}))

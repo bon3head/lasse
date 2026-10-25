@@ -1,7 +1,9 @@
 """make_units_v4: build audit/tools/handoff_units.json for generator v4.
 
 = main's audit/tools/handoff_units.json at b848cab0 (sha256 36201ca2; units U5 B1 A2a A2b B2 D1, unchanged)
-+ a C4 entry (PR #32, head 8d29f866), now with binary_manifests for its six PNG screens
++ a C4 entry (PR #32), now with binary_manifests for its six PNG screens. v4.1: head 9f6e58e3 (the merge of main
+  59449452 into the 8d29f866 branch head), updated_base 59449452 (base stays the launch base 375c27fd), the
+  phase=result receipt (main line 358) in the pick, minutes [7, 60] from that result line
 + a D2 entry (PR #33, head 1acfde87) and an A1fix entry (PR #34, head 7200dd66), added for the official wave-3 packets
 + the top-level code_root_prefixes setting that drives brief file-list path resolution.
 
@@ -40,20 +42,23 @@ FORBIDDEN = [R + p for p in ('impl/recommender/', 'pyproject.toml', 'impl/handof
                              'impl/license_gate/')] + \
             ['audit/data/B2/', 'audit/data/B1/', 'audit/data/D1/', 'audit/data/A1/', 'audit/data/U5/', 'qa/', 'audit/receipts.log']
 U['C4'] = {
-    'track': 'v2', 'pr': 32, 'head': '8d29f8663dedc055724a646b72258423328b833b', 'branch': 'cursor/v2-c4-paper-detail',
-    'base': '375c27fdb9ac7524867982efd0dc1ff7d4c41534', 'agent': 'bc-f97ed1f2-9528-5ee7-b79d-75825913d398',
+    'track': 'v2', 'pr': 32, 'head': '9f6e58e337122d73195a76657489e6ea4aef561b', 'branch': 'cursor/v2-c4-paper-detail',
+    'base': '375c27fdb9ac7524867982efd0dc1ff7d4c41534',  # launch base (launch receipt line 331)
+    'updated_base': '594494522ed54dedf5154a97f7e35eca4aae63d7',  # v4.1: main after A1fix; head 9f6e58e3 merges it
+    'agent': 'bc-f97ed1f2-9528-5ee7-b79d-75825913d398',
     'brief': 'spec/briefs/C4.md', 'brief8': '40551c8b', 'brief_attested_by': 'launch', 'prompt8': '975fd89a',
     'prompt': {'sha256': '975fd89a71d88261c91c7daff81c28bc450ff4f3945dd627a57b5aebe7a81b2d',
                'git_blob': '02170e24fbad8d044ed6a29382896d57bd4c7609', 'manifest': 'audit/phase2/wave3/MANIFEST.sha256'},
     'binary_manifests': [MAN],  # v4: PNG sha256 values recorded from this manifest as backed claims
-    'n_files': 17, 'adds_dels': [1224, 0], 'minutes': [6, 60], 'model': 'claude-sonnet-5-5',
-    # gate (310 REVISE, 314 PASS), canonical launch 331, RESULT 335, Plan Auditor ruling 337. Not 306/313/332 (COMMITTED lines naming D1/D2 packages).
-    'pick': r'\| GATE-[A-Z]+ \| C4 \||\| unit=C4 \| phase=launch \||\| RESULT \| C4 \||\| RULINGS \| A1,C4 \|',
+    'n_files': 17, 'adds_dels': [1224, 0], 'minutes': [7, 60], 'model': 'claude-sonnet-5-5',
+    # gate (310 REVISE, 314 PASS), canonical launch 331, RESULT 335, Plan Auditor ruling 337, phase=result 358 (head 9f6e58e3
+    # on base 59449452). Not 306/313/332 (COMMITTED lines naming D1/D2 packages).
+    'pick': r'\| GATE-[A-Z]+ \| C4 \||\| unit=C4 \| phase=launch \||\| RESULT \| C4 \||\| RULINGS \| A1,C4 \||\| unit=C4 \| phase=result \|',
     'verified': {
         'launch_handoff': {'fields': {'path': 'audit/phase2/wave3/C4_handoff.json', 'sha256': HO},
                            'checks': [mf('inbound_handoff.sha256', 'audit/phase2/wave3/C4_handoff.json', HO),
                                       bc('body.handoff_preflight', 'handoff sha256 `92703f1a...` both matched')]},
-        'model_and_tier': {'fields': {'model': 'claude-sonnet-5-5', 'tier': 'B', 'agent_minutes_self_reported': 6, 'budget': 60},
+        'model_and_tier': {'fields': {'model': 'claude-sonnet-5-5', 'tier': 'B', 'agent_minutes_in_pr_body': 6, 'budget': 60},
                            'checks': [rc('launch.tier', 'launch', 'tier=B '), rc('launch.budget', 'launch', 'budget=60 agent-min'),
                                       bc('body.minutes', 'about 6 wall-clock (21:59:46 to 22:05:13 UTC) against the 60-minute budget'),
                                       bc('body.model', 'Model:** Claude Sonnet 5.5 (Tier B)')]},

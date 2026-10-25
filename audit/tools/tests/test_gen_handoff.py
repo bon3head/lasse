@@ -1,4 +1,4 @@
-"""Tests for audit/tools/gen_handoff.py (v4). Run: python3 -m pytest tests/ -q   or   python3 tests/test_gen_handoff.py
+"""Tests for audit/tools/gen_handoff.py (v4.1). Run: python3 -m pytest tests/ -q   or   python3 tests/test_gen_handoff.py
 
 All inputs are fixtures under tests/fixtures/ (copied from the recorded input sets); all outputs go to temp dirs.
 HANDOFF_TEST_GEN / HANDOFF_TEST_UNITS point the suite at another generator / units file (used once to show that
@@ -18,9 +18,11 @@ AT = '2026-10-25T20:40:00Z'  # after the latest input commit (A2b redo 51eb5eac,
 # B2 inputs: main 5190321a with main/tip.json (the main tip when the inputs were fetched), PR #30 head 2d6d7c42
 B2_INPUTS = os.path.join(FIX, 'inputs-b2-5190321a')
 B2_AT = '2026-10-25T21:00:00Z'  # after the latest input commit (main 5190321a, 20:53:47Z)
-# C4 inputs: main b848cab0 with tip.json (22:08:50Z), PR #32 head 8d29f866 (six PNG screens + manifest)
-C4_INPUTS = os.path.join(FIX, 'inputs-c4-b848cab0')
-C4_AT = '2026-10-25T22:13:24Z'
+# C4 inputs (v4.1): main eb60f469 with tip.json (22:48:28Z), PR #32 head 9f6e58e3 = merge of main 59449452 into
+# the 8d29f866 branch head; compare.json is compare/59449452...9f6e58e3, base files and base tree at 59449452.
+# The old fixture inputs-c4-b848cab0 (head 8d29f866) is kept unchanged; make_units_v4.py reads it.
+C4_INPUTS = os.path.join(FIX, 'inputs-c4-eb60f469')
+C4_AT = '2026-10-25T23:00:00Z'
 D1_INPUTS = os.path.join(FIX, 'inputs-d1-ae8fe10a')
 # the A2a/A2b inputs predate the main-tip snapshot and main has moved on: those runs pass the explicit override
 STALE = {INPUTS: '2c451d4e', OLD_INPUTS: 'ac0f515d'}
@@ -437,6 +439,64 @@ def test_v4_missing_input_file_is_a_clean_exit_2():
         assert r.returncode == 2 and 'input missing' in r.stderr and 'Traceback' not in r.stderr, r
 
 
+# ---------------- v4.1: updated_base (a head merged or rebased onto main after launch)
+C4_UPD = '594494522ed54dedf5154a97f7e35eca4aae63d7'
+
+
+def test_v41_merged_onto_main_head_passes_with_updated_base():
+    """(a) C4 head 9f6e58e3 merges main 59449452: with updated_base the launch line is still checked against 375c27fd,
+    the comparison is from 59449452 (2 commits incl. the merge, 17 files), both bases and merge_parents are backed
+    claims, minutes come from receipts line 358, and the A1 base-line finding becomes a backed discrepancy."""
+    with tempfile.TemporaryDirectory() as t:
+        r = run('C4', os.path.join(t, 'out'), inputs=C4_INPUTS)
+        assert r.returncode == 0, r.stderr
+        pkt = _pkt(os.path.join(t, 'out'), 'C4'); v = pkt['verified']
+        b = v['bases']
+        assert (b['launch_base'][:8], b['updated_base'], b['result_receipt_line']) == ('375c27fd', C4_UPD, 358)
+        assert [p[:8] for p in b['merge_parents']] == ['8d29f866', '59449452'] and all(e['ok'] for e in b['backed_by'])
+        assert {'C4.bases.launch_line_base', 'C4.bases.compare_merge_base', 'C4.bases.merge_parents', 'C4.bases.base_tree'} <= {e['id'] for e in b['backed_by']}
+        assert pkt['updated_base_sha'] == C4_UPD and pkt['pr']['merge_base'] == C4_UPD and pkt['pr']['ahead_by'] == 2
+        assert pkt['file_list_check']['compare_from'] == C4_UPD and pkt['file_list_check']['count'] == 17 and pkt['file_list_check']['off_brief_list'] == []
+        m = v['agent_minutes']
+        assert (m['self_reported'], m['budget'], m['result_receipt_line']) == (7, 60, 358) and 'line 358' in pkt['agent_minutes']['source']
+        assert any('differ from result receipt line 358' in d['what'] for d in pkt['discrepancies'])
+        a1 = [d for d in pkt['discrepancies'] if 'not backed at updated_base 59449452' in d['what']]
+        assert len(a1) == 1 and {e['id'] for e in a1[0]['backed_by']} >= {'C4.a1_test.line24.absent_at_updated_base', 'C4.a1_test.line33.absent_at_updated_base'}
+        assert not any(f.get('kind') == 'cross_unit_test_failure' for f in pkt['open_findings'])
+
+
+def test_v41_merged_head_without_updated_base_exits_2():
+    """(b) the same inputs with updated_base removed from the units entry: the v4 compare check fails, exit 2, and the
+    message names updated_base."""
+    with tempfile.TemporaryDirectory() as t:
+        u = json.load(open(UNITS)); del u['C4']['updated_base']
+        r = run('C4', os.path.join(t, 'out'), inputs=C4_INPUTS, units=_units_at_checkout_path(t, u))
+        assert r.returncode == 2 and 'needs updated_base in the units entry' in r.stderr and 'Traceback' not in r.stderr, r
+        assert not os.path.exists(os.path.join(t, 'out'))
+
+
+def test_v41_missing_updated_base_result_line_exits_2():
+    """(c) no picked phase=result line naming head=9f6e58e3 and base=59449452 -> exit 2."""
+    with tempfile.TemporaryDirectory() as t:
+        u = json.load(open(UNITS)); u['C4']['pick'] = u['C4']['pick'].replace(r'|\| unit=C4 \| phase=result \|', '')
+        assert 'phase=result' not in u['C4']['pick']
+        r = run('C4', os.path.join(t, 'out'), inputs=C4_INPUTS, units=_units_at_checkout_path(t, u))
+        assert r.returncode == 2 and 'no phase=result receipt line for C4 naming head=9f6e58e3 and base=59449452' in r.stderr and 'Traceback' not in r.stderr, r
+        assert not os.path.exists(os.path.join(t, 'out'))
+
+
+def test_v41_wrong_merge_parent_exits_2():
+    """(d) the head commit's second parent is not updated_base -> exit 2."""
+    with tempfile.TemporaryDirectory() as t:
+        inp = os.path.join(t, 'in'); shutil.copytree(C4_INPUTS, inp)
+        p = os.path.join(inp, 'C4', 'prcommits.json'); prc = json.load(open(p))
+        assert prc[-1]['parents'][1]['sha'] == C4_UPD
+        prc[-1]['parents'][1]['sha'] = '375c27fdb9ac7524867982efd0dc1ff7d4c41534'; open(p, 'w').write(json.dumps(prc))
+        r = run('C4', os.path.join(t, 'out'), inputs=inp)
+        assert r.returncode == 2 and 'do not include updated_base 59449452' in r.stderr and 'Traceback' not in r.stderr, r
+        assert not os.path.exists(os.path.join(t, 'out'))
+
+
 if __name__ == '__main__':
     fails = 0
     for name, fn in sorted(globals().items()):
@@ -444,3 +504,4 @@ if __name__ == '__main__':
             try: fn(); print('PASS', name)
             except Exception as e: fails += 1; print('FAIL', name, type(e).__name__, str(e)[:300])
     sys.exit(1 if fails else 0)
+
