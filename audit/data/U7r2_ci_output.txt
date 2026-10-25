@@ -1,0 +1,14 @@
+# U7r2 CI output, head base 135856f + working tree (receipts commit follows)
+# started: 2026-10-25T16:02:47Z  python: Python 3.12.3  defusedxml         0.7.1 numpy              2.5.4 pytest             9.1.1 scikit-learn       1.9.1 scipy              1.18.1  env: LASSE_LIVE=unset
+# recommender sha256: a314ed5ca273019f1832202b440c1a62ecb469e29b1223549a7ea8d9f5be3470  mvp/meta-ai-v0/impl/recommender/recommender.py
+# test sha256: 9c945165d12f56ea693a1768214320acec8dc7c6e302f8f6492e782224d538fa  mvp/meta-ai-v0/impl/recommender/tests/test_recommender_v2.py
+
+$ cd mvp/meta-ai-v0 && python3 -m pytest impl -q -p no:cacheprovider
+.s................................................................................................................ [ 92%]
+.........                                                                [100%]
+122 passed, 1 skipped, 30 subtests passed in 9.29s
+
+$ cd <repo root> && python3 -m pytest -q -p no:cacheprovider
+................s................................................................................................. [ 82%]
+........................                                                 [100%]
+137 passed, 1 skipped, 30 subtests passed in 10.10s

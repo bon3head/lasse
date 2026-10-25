@@ -1,0 +1,107 @@
+{
+ "unit": "U7r2",
+ "plan": "f3c7c8c3",
+ "start_sha": "cecf953",
+ "base_head_sha_impl": "135856f",
+ "branch": "cursor/u7-redo-recommender-v2b-6248",
+ "iteration": 1,
+ "iterations_budget": 3,
+ "pool_sha256": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+ "bundle_sha256": "ff61efa48f269139f030eb26fedb64f22775c51f6152f9bcf1f627c87c3920f7",
+ "bundle_manifest": "60de7b10",
+ "persona_prompt_sha256": {
+  "P1": "14c74c115227419f37185ccbb3e1a1febdd1bb73b6f4bc3f91a487a0994e1a20",
+  "P2": "7afe3ce5e0413408198583bbb2dfdacfbf7365d1250b1114512a3168545a7226",
+  "P3": "68ce2492b1f5463b5c276079eeceb8d7273ea1a0cbe7bb0dc1cbf97bc8413227",
+  "P4": "20ccbc87e5d810675a5924cf4d8fed0ebbc7a6c58e6899c20879f5f642a16ba9",
+  "P5": "d6cce0453b45942eac4286d352886cec97f02df2d3186d695770a6d2d24e1da4"
+ },
+ "persona_agents": {
+  "P1": "bc-286e1247-7171-5623-95da-d53b825ff591",
+  "P2": "bc-c4610853-cbd3-5df2-917c-0989e0621332",
+  "P3": "bc-67ec5623-6c26-56d4-bdfd-6e3096a8ed7a",
+  "P4": "bc-39f74314-f213-5567-8de0-16364d65a176",
+  "P5": "bc-3059c41f-1a6a-5dd1-8707-642484d6502b"
+ },
+ "served_cards": {
+  "path": "audit/data/U7r2_served_cards.jsonl",
+  "rows": 360,
+  "sha256": "06dd78a76dd199188893fbe12313e5a0387e6d894d71268942a784035e2464b8"
+ },
+ "served_jsonl_sha256": "ff7a0c45679ec0036ba4ea7a096ea3942d9a9e17ae69352de60ec925b19d9d53",
+ "actions_jsonl_sha256": "f63e0e216e87fd221fedae72ea71f5d233356a8d6fb26c0c7942bf10d04ed3d0",
+ "replay": {
+  "slates": 45,
+  "drift": 0,
+  "verdict": "PASS"
+ },
+ "metrics": {
+  "right_rate_by_round": {
+   "1": 0.3167,
+   "2": 0.4,
+   "3": 0.6083
+  },
+  "right_rate_by_persona_round": {
+   "P1": {
+    "1": 0.3333,
+    "2": 0.4167,
+    "3": 0.6667
+   },
+   "P2": {
+    "1": 0.25,
+    "2": 0.4167,
+    "3": 0.5417
+   },
+   "P3": {
+    "1": 0.2083,
+    "2": 0.0833,
+    "3": 0.2917
+   },
+   "P4": {
+    "1": 0.5833,
+    "2": 0.875,
+    "3": 0.9167
+   },
+   "P5": {
+    "1": 0.2083,
+    "2": 0.2083,
+    "3": 0.625
+   }
+  },
+  "explore_hits_by_round": {
+   "1": "11/30",
+   "2": "11/30",
+   "3": "10/30"
+  },
+  "all_hit_every_round": [],
+  "last_minus_first": {
+   "units": 15,
+   "mean_d": 0.2917,
+   "lb95_one_sided": 0.1917,
+   "resamples": 10000,
+   "seed": 20261013
+  }
+ },
+ "tests": {
+  "recommender_sha256": "a314ed5ca273019f1832202b440c1a62ecb469e29b1223549a7ea8d9f5be3470",
+  "test_file_sha256": "9c945165d12f56ea693a1768214320acec8dc7c6e302f8f6492e782224d538fa",
+  "mvp/meta-ai-v0 `python3 -m pytest impl -q`": "122 passed, 1 skipped, 0 failed (baseline 113+1s; +9 new)",
+  "repo root `python3 -m pytest -q`": "137 passed, 1 skipped, 0 failed (baseline 128+1s; +9 new)",
+  "ci_output": "audit/data/U7r2_ci_output.txt",
+  "ci_output_sha256": "92f99a063c7e531b627e5adffdb1e4f36e6dd293e6372bb59702fe38b9b4346d"
+ },
+ "keep_rule": {
+  "i_right_rate_lb95": 0.1917,
+  "i_note": "hits (like/save)/8 by the persona subagents, NOT the independent judge's RIGHT marks; Verdict/judge decide the keep rule",
+  "ii_sealed_holdout_ndcg8": "NOT RUN by the builder (never tune against hold-out); bar is v1 0.7269, judged by Verdict only"
+ },
+ "locked_files": "untouched: diff vs cecf953 touches only recommender.py, backend/api.py, backend/pipeline.py, new test_recommender_v2.py, audit/tools/u7r2_loop.py, audit/data/U7*, no receipts.log edit",
+ "limitations": [
+  "Persona agents are Task subagents resumed across rounds with only the new decks; they were told not to use tools, not sandboxed from them.",
+  "Card texts for rounds 2-3 were relayed by hand with abstracts cut to 350 chars; a few paste deviations in the relay are known (round 3: 2610.13944 abstract tail, 2610.13118 one extra word, 2610.13181 one missing word; P4 round 1 prompt tail 'exh' vs 'exhaustive'). Immaterial to topic, but not byte-exact.",
+  "Hit rates here come from persona agents' own swipes; they are not comparable one-for-one with the judge's RIGHT counts in PR #13 (9/29/46 of 120).",
+  "P3 stayed weak (round 3 hit rate 0.29, round 2 0.08); no IR papers are in the pool for the specificity weights to surface.",
+  "Specificity weights lower relevance for P1 in an offline TF-IDF oracle sim (0.58 to about 0.38) and MMR may cost hold-out NDCG when relevant papers cluster; sealed NDCG was not measured by the builder."
+ ],
+ "offline_dev_note": "Offline analysis used visible swipes from PR #12/#13 logs only; no sealed hold-out and no judge-hidden material was read."
+}

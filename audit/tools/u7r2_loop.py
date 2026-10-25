@@ -3,7 +3,8 @@
   python3 audit/tools/u7r2_loop.py db                  # frozen pool.json -> /tmp/u7r2/app.sqlite3
   python3 -m impl.backend --skip-ingest --db /tmp/u7r2/app.sqlite3 --port 8077 --recommender v2 \
       --now 2026-10-13T00:00:00+00:00
-  python3 audit/tools/u7r2_loop.py deal --round R [--persona P]    # GET /api/feed per unit -> served.jsonl, decks
+  python3 audit/tools/u7r2_loop.py deal --round R [--persona P]    # GET /api/feed per unit -> served.jsonl
+  python3 audit/tools/u7r2_loop.py deck --round R [--persona P]    # persona input files in /tmp/u7r2
   python3 audit/tools/u7r2_loop.py swipe --round R --persona P --actions FILE   # POST /api/feedback per card
   python3 audit/tools/u7r2_loop.py cards               # served + swipes -> U7r2_served_cards.jsonl (the judge's file)
   python3 audit/tools/u7r2_loop.py replay              # rebuild every served slate in-process; exit 1 on drift
@@ -45,6 +46,7 @@ NOW = datetime(2026, 10, 13, tzinfo=timezone.utc)
 PERSONAS = ["P1", "P2", "P3", "P4", "P5"]
 RUN_SEEDS = [1, 2, 3]
 SERVED_K = 8
+ABSTRACT_CHARS = 350
 SIGNALS = {"like", "save", "dislike"}
 HIT = {"like", "save"}
 BOOT_SEED = 20261013
@@ -115,7 +117,6 @@ def cmd_deal(rnd: int, personas: list[str], recommender: str) -> None:
             raise SystemExit(f"{p} round {rnd - 1} has no swipes yet")
     rows = []
     for p in personas:
-        deck = {}
         for s in RUN_SEEDS:
             cards = http_json(f"{API}/api/feed?user={unit_user(p, s)}&seed={slate_seed(p, s, rnd)}")["cards"][:SERVED_K]
             if seeds & {c["arxiv_id"] for c in cards}:
@@ -124,11 +125,23 @@ def cmd_deal(rnd: int, personas: list[str], recommender: str) -> None:
                          "recommender": recommender,
                          "cards": [{"rank": i + 1, "arxiv_id": c["arxiv_id"], "slot": c["slot"], "score": c["score"]}
                                    for i, c in enumerate(cards)]})
-            deck[f"s{s}"] = [{"arxiv_id": c["arxiv_id"], "title": c["title"], "abstract": c["abstract"]} for c in cards]
-        WORK.mkdir(parents=True, exist_ok=True)
-        (WORK / f"persona_{p}_r{rnd}.txt").write_text(prompt(p) + f"\nRound {rnd} decks:\n" + json.dumps(deck, indent=1) + "\n")
     append_jsonl(SERVED, rows)
     print(f"round={rnd} personas={','.join(personas)} served_units={len(rows)}")
+
+
+def cmd_deck(rnd: int, personas: list[str]) -> None:
+    """Persona input: the locked bundle prompt, then each unit's 8 ids and one shared card list (abstracts cut)."""
+    pool = {c.arxiv_id: c for c in pool_cards()}
+    WORK.mkdir(parents=True, exist_ok=True)
+    for p in personas:
+        units = {r["unit"]: [c["arxiv_id"] for c in r["cards"]] for r in read_jsonl(SERVED)
+                 if r["round"] == rnd and r["persona"] == p}
+        cards = {i: {"title": pool[i].title, "abstract": pool[i].abstract[:ABSTRACT_CHARS]}
+                 for i in sorted({i for ids in units.values() for i in ids})}
+        (WORK / f"persona_{p}_r{rnd}.txt").write_text(
+            prompt(p) + f"\nRound {rnd} decks (each session lists its 8 arXiv ids; card text is shared):\n"
+            + json.dumps({"decks": units, "cards": cards}, indent=1) + "\n")
+        print(f"{p} round={rnd} bytes={(WORK / f'persona_{p}_r{rnd}.txt').stat().st_size}")
 
 
 def cmd_swipe(rnd: int, persona: str, actions_file: Path) -> None:
@@ -234,6 +247,9 @@ def main() -> int:
     deal.add_argument("--round", type=int, required=True)
     deal.add_argument("--recommender", default="v2")
     deal.add_argument("--persona", action="append", choices=PERSONAS)
+    deck = sub.add_parser("deck")
+    deck.add_argument("--round", type=int, required=True)
+    deck.add_argument("--persona", action="append", choices=PERSONAS)
     swipe = sub.add_parser("swipe")
     swipe.add_argument("--round", type=int, required=True)
     swipe.add_argument("--persona", required=True, choices=PERSONAS)
@@ -241,6 +257,8 @@ def main() -> int:
     args = ap.parse_args()
     if args.cmd == "deal":
         cmd_deal(args.round, args.persona or PERSONAS, args.recommender)
+    elif args.cmd == "deck":
+        cmd_deck(args.round, args.persona or PERSONAS)
     elif args.cmd == "swipe":
         cmd_swipe(args.round, args.persona, args.actions)
     elif args.cmd == "replay":
