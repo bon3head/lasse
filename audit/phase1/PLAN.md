@@ -350,3 +350,12 @@ Ruling: RE-SEAL. Moving the files is rejected, because git history and the PR #1
   - The lowest 2 eligible per persona are picked.
 - Nominations go only to /home/box/agent-data/verdict-u7-hp2-inbox/ (mode 700, Verdict-only), never to /workspace or the repo.
 - Verdict tooling: leakcheck 3bdf14e0 and seal c588e7ab are accepted as self-tested. The v1.22e leak-check toy still applies.
+
+## v1.22g (2026-10-25 2:38 PM ET): Gate cadence and U7 closure (Justin "do it" 2:21 PM ET, relayed by Grok Bot)
+- Gate cadence: Plan Auditor gates each unit once, at launch. A mid-run change to a brief is logged in receipts.log only, with its sha256 and reason. It gets a re-gate only if it changes a locked metric, test, seal, bar, budget or iteration count. Gate supremacy (one hash under review, no unit starts without a logged PASS) is unchanged.
+- U7r3 is the last U7 attempt. There is no iteration 4 and no further H_p redesign.
+- U7 closure rule: v2 replaces the v1 baseline only if both hold:
+  - (1) Verdict CONFIRMs the v1.21 pre-registered H_p bars (a), (b) and (c).
+  - (2) v2 scores strictly above 0.7269 on sealed lasse-v1 (seal 94fb621c), scored by Verdict only.
+  - Otherwise v1 stays, U7 closes, and the project moves to U5 QA. Merge is still Justin's call.
+- Toy for (2) (shows it fires both ways): 0.7300 PASSES. 0.7269 FAILS (a tie fails). 0.7153 FAILS (PR #20's value).
