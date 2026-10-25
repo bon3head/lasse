@@ -1,0 +1,166 @@
+{
+  "unit": "U5",
+  "verdict_redo": {
+    "fail": 1,
+    "prior_head": "36a15699e022b1d9b5c3d771f1eb848b954f2bc4",
+    "loading_fix_diff_sha256": "fa077f950d68ef6e68ac10801de96f5cc67d5d34844bb0e8649ae6f2813b303f"
+  },
+  "suites": {
+    "mvp_impl_pytest": {
+      "passed": 126,
+      "skipped": 1,
+      "subtests_passed": 30,
+      "failed": 0
+    },
+    "recommender_own_cwd": {
+      "passed": 26,
+      "failed": 0
+    },
+    "swipe_ui_run_tests_cjs": {
+      "passed": 36,
+      "failed": 0
+    },
+    "swipe_ui_license_card": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "ruff": {
+    "touched_files": [
+      "mvp/meta-ai-v0/impl/swipe-ui/qa/u5-fixture-api.py",
+      "mvp/meta-ai-v0/impl/swipe-ui/qa/u5-baseline-capture.mjs"
+    ],
+    "status": "clean"
+  },
+  "mypy": {
+    "touched_files": [
+      "mvp/meta-ai-v0/impl/swipe-ui/qa/u5-fixture-api.py"
+    ],
+    "status": "clean",
+    "command": "PYTHONPATH=mvp/meta-ai-v0 python3 -m mypy --follow-imports=skip impl/swipe-ui/qa/u5-fixture-api.py"
+  },
+  "mutation": {
+    "sample_size": 11,
+    "killed": 11,
+    "fraction": 1.0,
+    "passes_90pct": true,
+    "mutants": [
+      {
+        "id": "RC1",
+        "module": "recommender",
+        "description": "save weight 2.0 -> 0.05",
+        "status": "KILLED"
+      },
+      {
+        "id": "RC2",
+        "module": "recommender",
+        "description": "dislike weight -1.0 -> +1.0",
+        "status": "KILLED"
+      },
+      {
+        "id": "RC3",
+        "module": "recommender",
+        "description": "HybridRanker alpha default 0.7 -> 0.0",
+        "status": "KILLED"
+      },
+      {
+        "id": "RC4",
+        "module": "recommender",
+        "description": "CosineRanker.score negated",
+        "status": "KILLED"
+      },
+      {
+        "id": "RC5",
+        "module": "recommender",
+        "description": "skip early return removed",
+        "status": "KILLED"
+      },
+      {
+        "id": "RC6",
+        "module": "recommender",
+        "description": "blend coefficients swapped",
+        "status": "KILLED"
+      },
+      {
+        "id": "LG1",
+        "module": "license_gate",
+        "description": "Disable ALLOW branch",
+        "status": "KILLED"
+      },
+      {
+        "id": "LG2",
+        "module": "license_gate",
+        "description": "Disable FLAG branch",
+        "status": "KILLED"
+      },
+      {
+        "id": "LG3",
+        "module": "license_gate",
+        "description": "Default BLOCK -> ALLOW",
+        "status": "KILLED"
+      },
+      {
+        "id": "LG4",
+        "module": "license_gate",
+        "description": "FLAG grants all code actions",
+        "status": "KILLED"
+      },
+      {
+        "id": "LG5",
+        "module": "license_gate",
+        "description": "BLOCK grants all code actions",
+        "status": "KILLED"
+      }
+    ]
+  },
+  "unit_json_presence": {
+    "present": [
+      "U2.json",
+      "U2b.1.json",
+      "U2b.2.json",
+      "U2b.3.json",
+      "U3.json",
+      "U3fix.json",
+      "U4.json"
+    ],
+    "gaps": [
+      {
+        "unit": "U1",
+        "expected": "audit/data/U1.json",
+        "note": "U1 ran (receipts READY_FOR_VERDICT); no unit JSON committed"
+      },
+      {
+        "unit": "U2b.5",
+        "expected": "audit/data/U2b.5.json",
+        "note": "parked e4c266a per U5 brief; non-blocking"
+      }
+    ]
+  },
+  "screenshot_set": {
+    "expected_count": 16,
+    "manifest_count": 16,
+    "persona": "p_baseline",
+    "seed": 42,
+    "capture_meta_loading_redo": {
+      "390x844": "Loading more papers…",
+      "1280x800": "Loading more papers…"
+    },
+    "capture_meta_card_license_chip": {
+      "390x844": {
+        "allowChip": true,
+        "copyButton": true
+      },
+      "1280x800": {
+        "allowChip": true,
+        "copyButton": true
+      }
+    },
+    "gaps": [
+      {
+        "state": "card-flag-notice",
+        "note": "FLAG + clean-room notice variant not present on any card in the recorded snapshot fixture; not faked"
+      }
+    ]
+  },
+  "manifest_sha256": "283a45806dc762a5ca35daba4208bbd9ede4b3f4e7eaa8ad526ab7608eb565ee"
+}

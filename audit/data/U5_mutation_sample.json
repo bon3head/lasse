@@ -1,0 +1,74 @@
+{
+  "sample_size": 11,
+  "killed": 11,
+  "fraction": 1.0,
+  "passes_90pct": true,
+  "mutants": [
+    {
+      "id": "RC1",
+      "module": "recommender",
+      "description": "save weight 2.0 -> 0.05",
+      "status": "KILLED"
+    },
+    {
+      "id": "RC2",
+      "module": "recommender",
+      "description": "dislike weight -1.0 -> +1.0",
+      "status": "KILLED"
+    },
+    {
+      "id": "RC3",
+      "module": "recommender",
+      "description": "HybridRanker alpha default 0.7 -> 0.0",
+      "status": "KILLED"
+    },
+    {
+      "id": "RC4",
+      "module": "recommender",
+      "description": "CosineRanker.score negated",
+      "status": "KILLED"
+    },
+    {
+      "id": "RC5",
+      "module": "recommender",
+      "description": "skip early return removed",
+      "status": "KILLED"
+    },
+    {
+      "id": "RC6",
+      "module": "recommender",
+      "description": "blend coefficients swapped",
+      "status": "KILLED"
+    },
+    {
+      "id": "LG1",
+      "module": "license_gate",
+      "description": "Disable ALLOW branch",
+      "status": "KILLED"
+    },
+    {
+      "id": "LG2",
+      "module": "license_gate",
+      "description": "Disable FLAG branch",
+      "status": "KILLED"
+    },
+    {
+      "id": "LG3",
+      "module": "license_gate",
+      "description": "Default BLOCK -> ALLOW",
+      "status": "KILLED"
+    },
+    {
+      "id": "LG4",
+      "module": "license_gate",
+      "description": "FLAG grants all code actions",
+      "status": "KILLED"
+    },
+    {
+      "id": "LG5",
+      "module": "license_gate",
+      "description": "BLOCK grants all code actions",
+      "status": "KILLED"
+    }
+  ]
+}
