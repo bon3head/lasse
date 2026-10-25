@@ -1,0 +1,54 @@
+{
+ "by": "V2 U0 (claude-opus-5-5)",
+ "measured_at": "2026-10-25 ~3:00 PM ET",
+ "kind": "MEASURED_ON_BOX (not a source claim)",
+ "why": "PLAN_V2_AMENDMENT_1: U0 must re-measure with the adapter active",
+ "bench_py": {
+  "host": {
+   "cpu": "x86_64",
+   "nproc": 4,
+   "torch": "2.14.1+cpu",
+   "threads": 4,
+   "python": "3.12.3"
+  },
+  "active_adapters": "Stack[proximity]",
+  "specter2_proximity": {
+   "model": "allenai/specter2_base+allenai/specter2(proximity, active)",
+   "docs": 400,
+   "seconds": 24.17,
+   "tokens_doc0": 193,
+   "vec_sha256": "692cbe32b44e38dfe43a67641e77a4643d6be5a72194886d7a269416d80eec02",
+   "dim": 768
+  },
+  "specter2_proximity_rerun": {
+   "model": "rerun",
+   "docs": 400,
+   "seconds": 21.71,
+   "tokens_doc0": 193,
+   "vec_sha256": "692cbe32b44e38dfe43a67641e77a4643d6be5a72194886d7a269416d80eec02",
+   "dim": 768
+  },
+  "scincl": {
+   "model": "malteos/scincl",
+   "docs": 400,
+   "seconds": 22.04,
+   "tokens_doc0": 193,
+   "vec_sha256": "1801bf2bffc97b4a44bfa39d5fc4bb644ecb5197235e9cfdf18b6af35c7893e5",
+   "dim": 768
+  }
+ },
+ "bench2_py": {
+  "docs": 48,
+  "batch1_seconds": 2.52,
+  "batch1_vs_batch16_max_abs": 2.86102294921875e-06,
+  "batch1_vs_batch16_equal_round5": false,
+  "batch1_vs_batch16_rows_equal_round4": 5,
+  "adapter_on_vs_off_max_abs": 1.1636604070663452,
+  "batch1_rerun_sha_equal": true
+ },
+ "conclusions": [
+  "SPECTER2 base + proximity adapter (active_adapters=Stack[proximity]) embeds 400 synthetic title+abstract docs in 24.2 s (re-run 21.7 s) on 4 vCPU, batch 16, max_length 512.",
+  "Adapter changes outputs (max abs diff 1.16 vs adapter off), so it was in the forward pass.",
+  "Same-batch re-runs are byte-identical; batch 1 vs batch 16 differ by up to 2.9e-6 and break byte equality, so B1 must embed with batch size 1."
+ ]
+}
