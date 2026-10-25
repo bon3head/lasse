@@ -1,0 +1,119 @@
+{
+  "unit": "U2b.2",
+  "run": "new",
+  "order": "Justin, PLAN v1.22b. PR #10 is superseded and was not modified.",
+  "agent_id": "bc-a009915d-e79b-5f91-9757-7ca41fc22216",
+  "model": "grok-4.7-high-fast",
+  "base_sha": "bbf437c35083cd6b14e0c831fb61bb50cad03902",
+  "governing_plan_sha256": "8796ef4f0b48e04e77a2dfdcafc252449f7d40915531cb01f8fff19856aa9fa7",
+  "locked_test_plan_sha256": "e2ad59cf21d978ed94e33a8d09f3942f123ad0e3c51a359051b6f2a4dc4ea0b0",
+  "spec_sha256": "dfa8cc6516c62cf03a58aa81df7d251935fc94fc27dc9044d0b8cef7d8039df5",
+  "snapshot_sha256": "2d1e802ae71a47b45b010e7ef20454eea80330f46c290b0132859889d92aefcb",
+  "personas_sha256": "451598de86b272ae48eade45338572dca95efaa0fc6f3ab532e402d87d21e918",
+  "split_salt": "u2b2-v2-v122b",
+  "split": "sha256(salt||persona_id||paper_id), bottom 20% hold-out, per rated paper",
+  "degeneracy_rule": "either side has 0 positives after exclusion",
+  "sigma_d_definition": "sample standard deviation of d_q over non-degenerate units, divisor n-1",
+  "test_command": "cd mvp/meta-ai-v0 && python3 -m pytest impl/u2b2/tests impl/u2b_headless/tests/test_score_parity.py -q --tb=line",
+  "data_shape": {
+    "papers": 217,
+    "snapshot_now": "2026-10-15T18:00:00+00:00",
+    "published_min": "2026-10-06T14:48:53+00:00",
+    "published_max": "2026-10-09T17:59:56+00:00",
+    "tag_counts": {"cs.AI": 83, "cs.CL": 72, "cs.LG": 72, "cs.IR": 50, "cs.SE": 50},
+    "personas": 7,
+    "query_offsets": [0, 1, 2],
+    "rounds": 15,
+    "positive_signals": ["save", "like", "dwell"],
+    "unit": "(persona, query offset) inside one run seed"
+  },
+  "degeneracy_dry_run": {
+    "before_ndcg": true,
+    "run_seeds": [42, 7, 123, 20261012],
+    "n_units": 84,
+    "n_degenerate": 28,
+    "share": 0.3333333333333333,
+    "percent": 33.33333333333333,
+    "stops": false,
+    "per_seed": {
+      "42": {"n_units": 21, "n_degenerate": 7, "share": 0.3333333333333333},
+      "7": {"n_units": 21, "n_degenerate": 7, "share": 0.3333333333333333},
+      "123": {"n_units": 21, "n_degenerate": 7, "share": 0.3333333333333333},
+      "20261012": {"n_units": 21, "n_degenerate": 7, "share": 0.3333333333333333}
+    }
+  },
+  "sigma_d": {
+    "pooled_4_run_seeds": 0.10317710226402696,
+    "pooled_4_kept_units": 56,
+    "pooled_qa_seeds_42_7_123": 0.10898917676236833,
+    "pooled_qa_kept_units": 42,
+    "per_run_seed": {
+      "42": 0.08412659929800446,
+      "7": 0.06201764936634004,
+      "123": 0.15276310323416903,
+      "20261012": 0.07465823636817238
+    }
+  },
+  "ndcg_at_8_kept_units": {
+    "definition": "mean over non-degenerate units",
+    "all_4_seeds": {
+      "n": 56,
+      "visible": 0.9325453305965056,
+      "holdout": 0.03809605220617945
+    },
+    "qa_seeds_42_7_123": {
+      "n": 42,
+      "visible": 0.9292743640575158,
+      "holdout": 0.047269951620550386
+    },
+    "per_run_seed": {
+      "42": {"visible": 0.9312818458255131, "holdout": 0.04131151705575853},
+      "7": {"visible": 0.9252594005215213, "holdout": 0.009294763095050038},
+      "123": {"visible": 0.9312818458255131, "holdout": 0.0912035747108426},
+      "20261012": {"visible": 0.9423582302134745, "holdout": 0.010574353963066616}
+    }
+  },
+  "visible_ndcg_exactly_1": {
+    "units": 19,
+    "of_units": 84,
+    "non_degenerate_units": 15
+  },
+  "adv_single_topic_holdout_positives": {
+    "per_unit": [3, 2, 2, 2, 1, 2, 2, 1, 1, 2, 4, 3],
+    "min": 1,
+    "max": 4,
+    "units": 12,
+    "degenerate_units": 0
+  },
+  "snapshot_now_future_dated": {
+    "snapshot_now": "2026-10-15T18:00:00+00:00",
+    "wall_now_compared": "2026-10-13T15:18:00+00:00",
+    "split_function_reads_now": false,
+    "split_bit_changes_when_recomputed": false,
+    "cold_start_window_papers_snapshot_now": 154,
+    "cold_start_window_papers_wall_now": 216,
+    "timing_band_papers_snapshot_now": 58,
+    "timing_band_cs_LG_snapshot_now": 7,
+    "timing_band_papers_wall_now": 12,
+    "timing_band_cs_LG_wall_now": 2,
+    "freshness_oldest_2610.08463_snapshot_now": 0.6362487684475394,
+    "freshness_oldest_2610.08463_wall_now": 0.7063992522236804,
+    "rated_split_changed_at_seed_42_offset_0": true
+  },
+  "tests": {
+    "passed": 14,
+    "failed": 0,
+    "elapsed_seconds": 155.66,
+    "ci_output_sha256": "ee629e603f482caf9ed9d7416d152506b5b88869d77dd0e9346952b7aa21560b",
+    "locked_bar_test_sha256": "723389fc922224241049564561b7a64d28a554e7c41cdea0a4fe0620ead11e90",
+    "dq_test_sha256": "504009083e2b42a877c766ef81bc1262bab5b6b0a04ff2d47d38f3739ae69e91",
+    "mutant_test_sha256": "2bf1afc0c34ac29720b5d328d97188b8b4f2463b65584b993e16a24edcbf59ce"
+  },
+  "summary_sha256": {
+    "42": "826e3376c0cd40bd5d54dd77a57ad9290ca14bd61b3d14986b342d15db928654",
+    "7": "a070f355a1e5c359fa37fd4685a070309f5ee2543f2807d1846c2c511cc6fcab",
+    "123": "9b24e05bb5206b2e9cdfb233224d662f4bc7aa0e7d6e84421f04608b82d5e9be",
+    "20261012": "84086b1dfe23284632576aa1f9fd43eb56b784a926b8ae8bb213e092a87ab5c9"
+  },
+  "receipts": []
+}
