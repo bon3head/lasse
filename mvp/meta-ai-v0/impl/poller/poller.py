@@ -19,7 +19,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET  # nosec B405 - Element types only; parsing goes through defusedxml
 from dataclasses import dataclass, field
-from typing import Callable, Dict, List, Mapping, Optional, Sequence, Set
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set
 
 import defusedxml.ElementTree as SafeET
 from defusedxml import DefusedXmlException
@@ -232,6 +232,7 @@ class ArxivPoller:
         fetcher: Optional[Callable[[str], bytes]] = None,
         clock: Callable[[], float] = time.monotonic,
         sleeper: Callable[[float], None] = time.sleep,
+        budget: Optional[Any] = None,
     ) -> None:
         # MISSION-CRITICAL: not hackable - enforce arXiv politeness floor.
         # Even if caller passes 0, we clamp to POLITE_DELAY_SECONDS.
@@ -243,6 +244,9 @@ class ArxivPoller:
         self.clock = clock
         self.sleeper = sleeper
         self.dedup = Deduplicator()
+        # Optional request budget (rate_limits.RequestBudget): ``budget.acquire()`` runs before every
+        # fetcher call, retries included, and raises when the cap would be exceeded.
+        self.budget = budget
         self._last_call_at: Optional[float] = None
 
     # -- politeness ------------------------------------------------------
@@ -267,12 +271,14 @@ class ArxivPoller:
         }
         return ARXIV_API_URL + "?" + urllib.parse.urlencode(params)
 
+    def fetch_entries(self, start: int, max_results: Optional[int] = None) -> List[Paper]:
+        """Fetch one page with delay + retry; returns every parsed entry (no category filter, no dedup)."""
+        return self._fetch(self._request_url(start, max_results or self.page_size))
+
     def fetch_page(self, start: int,
                    max_results: Optional[int] = None) -> List[Paper]:
         """Fetch one page with delay + retry; returns filtered, deduped papers."""
-        max_results = max_results or self.page_size
-        papers = self._fetch(self._request_url(start, max_results))
-        return self.dedup.filter_new(filter_categories(papers))
+        return self.dedup.filter_new(filter_categories(self.fetch_entries(start, max_results)))
 
     def fetch_ids(self, arxiv_ids: Sequence[str]) -> List[Paper]:
         """Fetch specific papers by ``id_list`` (no category filter), deduped, same delay + retry."""
@@ -285,8 +291,12 @@ class ArxivPoller:
     def _fetch(self, url: str) -> List[Paper]:
         last_exc: Optional[Exception] = None
         for attempt in range(1, MAX_RETRIES + 1):
+            if self.budget is not None:
+                self.budget.acquire()
             self._polite_wait()
             try:
+                # Stamp the send time before the call so a failed attempt still spaces the retry.
+                self._last_call_at = self.clock()
                 raw = self.fetcher(url)
                 self._last_call_at = self.clock()
                 papers = parse_atom_feed(raw)

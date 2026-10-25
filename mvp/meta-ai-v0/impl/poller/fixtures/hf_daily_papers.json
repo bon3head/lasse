@@ -1,0 +1,50 @@
+[
+  {
+    "paper": {
+      "id": "2401.00001",
+      "title": "Deep Learning for Tabular Data  (HF listing title)",
+      "summary": "HF listing abstract that must not override the arXiv abstract.",
+      "authors": [{"name": "Alice Smith", "hidden": false}, {"name": "HF Only Author", "hidden": false}],
+      "publishedAt": "2024-01-01T00:00:00.000Z",
+      "githubRepo": "https://github.com/acme/tabnet-plus"
+    }
+  },
+  {
+    "paper": {
+      "id": "2401.00002",
+      "title": "Attention in Neural Machine Translation",
+      "summary": "Attention mechanisms for NMT.",
+      "authors": [{"name": "Carol Danvers", "hidden": false}],
+      "publishedAt": "2024-01-03T00:00:00.000Z",
+      "githubRepo": "acme/nmt-attention.git"
+    }
+  },
+  {
+    "paper": {
+      "id": "2401.00077",
+      "title": "HF Only Paper",
+      "summary": "A paper that HF lists before arXiv ingest sees it.",
+      "authors": [{"name": "Gina Hart", "hidden": false}],
+      "publishedAt": "2024-01-08T00:00:00.000Z"
+    }
+  },
+  {
+    "paper": {
+      "id": "2401.00001",
+      "title": "Deep Learning for Tabular Data (duplicate listing)",
+      "summary": "Same paper listed twice.",
+      "authors": [{"name": "Alice Smith", "hidden": false}],
+      "publishedAt": "2024-01-01T00:00:00.000Z",
+      "githubRepo": "https://github.com/acme/tabnet-plus/tree/main"
+    }
+  },
+  {
+    "paper": {
+      "id": "not-an-arxiv-id",
+      "title": "Skipped: no arXiv id",
+      "summary": "",
+      "authors": [],
+      "publishedAt": "2024-01-08T00:00:00.000Z"
+    }
+  }
+]
