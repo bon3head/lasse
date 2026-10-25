@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C4 paper detail harness</title>
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    // Query: ?api2=<base>&paper=<arxiv id>&fault=500|empty|slow (fault is forwarded as _fault; api_v2 honors it only with LASSE_QA=1).
+    import { mount } from './index.js';
+    const q = new URLSearchParams(location.search);
+    const fault = q.get('fault');
+    const paper = q.get('paper') || '';
+    location.hash = `#/detail/${encodeURIComponent(paper)}`;
+    const withFault = (url, opts) => fetch(fault ? `${url}${url.includes('?') ? '&' : '?'}_fault=${encodeURIComponent(fault)}` : url, opts);
+    window.__c4 = mount(document.getElementById('root'), {
+      api2: q.get('api2') || 'http://127.0.0.1:8001',
+      userId: 'local',
+      navigate: (hash) => { location.hash = hash; },
+      flags: { ui_v2: true },
+      fetch: withFault,
+    });
+  </script>
+</body>
+</html>

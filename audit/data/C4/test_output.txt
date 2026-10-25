@@ -1,0 +1,81 @@
+$ python3 -m pytest impl/backend/tests/test_api_detail.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+impl/backend/tests/test_api_detail.py::test_badge_state_equals_resolve_state[MIT] PASSED [  5%]
+impl/backend/tests/test_api_detail.py::test_badge_state_equals_resolve_state[GPL-3.0] PASSED [ 11%]
+impl/backend/tests/test_api_detail.py::test_badge_state_equals_resolve_state[None] PASSED [ 16%]
+impl/backend/tests/test_api_detail.py::test_badge_state_equals_resolve_state[NOASSERTION] PASSED [ 22%]
+impl/backend/tests/test_api_detail.py::test_expected_states_for_the_four_licenses PASSED [ 27%]
+impl/backend/tests/test_api_detail.py::test_toy_null_spdx_is_unknown_with_no_code_actions PASSED [ 33%]
+impl/backend/tests/test_api_detail.py::test_state_ignores_the_stored_license_state PASSED [ 38%]
+impl/backend/tests/test_api_detail.py::test_code_actions_hidden_for_flag_and_block_present_for_allow PASSED [ 44%]
+impl/backend/tests/test_api_detail.py::test_clean_room_notice_only_for_flag PASSED [ 50%]
+impl/backend/tests/test_api_detail.py::test_provenance_lists_exactly_the_non_null_sources PASSED [ 55%]
+impl/backend/tests/test_api_detail.py::test_unknown_id_gives_404 PASSED  [ 61%]
+impl/backend/tests/test_api_detail.py::test_paper_without_repo_has_empty_repos PASSED [ 66%]
+impl/backend/tests/test_api_detail.py::test_repo_id_missing_from_store_is_skipped PASSED [ 72%]
+impl/backend/tests/test_api_detail.py::test_old_style_id_with_slash_resolves_encoded_or_raw PASSED [ 77%]
+impl/backend/tests/test_api_detail.py::test_flag_off_by_default PASSED   [ 83%]
+impl/backend/tests/test_api_detail.py::test_search_path_is_not_claimed PASSED [ 88%]
+impl/backend/tests/test_api_detail.py::test_module_imports_directly_and_registers PASSED [ 94%]
+impl/backend/tests/test_api_detail.py::test_over_http_with_fault_injection PASSED [100%]
+
+============================== 18 passed in 0.61s ==============================
+
+$ (cd impl/swipe-ui && node --test --test-reporter=spec "tests/v2/c4_*.test.mjs")
+✔ mount(rootEl, ctx) is exported and fills the root (1.705629ms)
+✔ badge text follows the license state for MIT, GPL-3.0, null and NOASSERTION (1.712394ms)
+✔ toy: null spdx shows UNKNOWN and no code action (0.25888ms)
+✔ code actions render only when the repo allows them (0.614948ms)
+✔ a mutated payload that lists actions on a block repo is the only way to see them (0.288705ms)
+✔ only a flag repo shows the clean-room notice (0.430583ms)
+✔ a paper with no repo shows "No code linked" and the empty state (0.804665ms)
+✔ provenance rows are exactly the non-null sources with fetched_at (0.856228ms)
+✔ Generate handoff links to #/handoff/<paper_id> (0.349699ms)
+✔ unknown id renders not-found, not a blank root (0.419526ms)
+✔ a 500 shows the error state with Retry; Retry reloads and recovers (4.363679ms)
+✔ a network failure also shows error with Retry (0.316176ms)
+✔ the paper id comes from the #/detail/<id> hash, including old-style ids (0.141352ms)
+✔ paper text is HTML-escaped (0.164824ms)
+✔ with ui_v2 false in ctx.flags the screen stays off and never fetches (0.1323ms)
+✔ copy clone URL writes the clone URL to the clipboard (0.226231ms)
+✔ destroy removes the click listener (0.208836ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.066071
+
+$ node impl/swipe-ui/tests/run-tests.cjs (v1 suite, tail)
+ok   - all a11yPairs meet WCAG 2.1 AA contrast (>= 4.5:1)
+
+36 passed, 0 failed
+
+$ python3 -m pytest impl/backend/tests/test_api_v2.py impl/backend/tests/test_store_v2.py impl/license_gate -q
+F................................          [100%]
+=================================== FAILURES ===================================
+____________ test_behavior_6_api_v2_health_modules_and_fault_gating ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0de66084a0>
+
+    def test_behavior_6_api_v2_health_modules_and_fault_gating(monkeypatch):
+        store = Store(":memory:")
+        loaded, _routes = _load_routes()
+>       assert loaded == []
+E       AssertionError: assert ['api_detail'] == []
+E         
+E         Left contains one more item: 'api_detail'
+E         Use -v to get more diff
+
+impl/backend/tests/test_api_v2.py:24: AssertionError
+=========================== short test summary info ============================
+FAILED impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating
+1 failed, 32 passed, 30 subtests passed in 0.10s

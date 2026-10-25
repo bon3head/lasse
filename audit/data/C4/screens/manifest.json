@@ -1,0 +1,44 @@
+[
+  {
+    "screen": "detail",
+    "state": "normal",
+    "viewport": "390x844",
+    "file": "detail-normal__390x844.png",
+    "sha256": "40eb2bfe9595ac48ff29ebdb2ea779f48e1c9b4e7b4a6b82c28cdfb5d81239de"
+  },
+  {
+    "screen": "detail",
+    "state": "empty",
+    "viewport": "390x844",
+    "file": "detail-empty__390x844.png",
+    "sha256": "5608f43448d7f2770714fba9ea1245fdf1a163a2b7bb2d81caa8de153fe6b8f1"
+  },
+  {
+    "screen": "detail",
+    "state": "error",
+    "viewport": "390x844",
+    "file": "detail-error__390x844.png",
+    "sha256": "5a19aac405f6cfdc871828d90346a1fe1efed83990e15fdde673450ca80cac55"
+  },
+  {
+    "screen": "detail",
+    "state": "normal",
+    "viewport": "1280x800",
+    "file": "detail-normal__1280x800.png",
+    "sha256": "a7d6424e7e04df8a6b53538fad12d44e63ce6d9f56d8071e2851450d52a236a9"
+  },
+  {
+    "screen": "detail",
+    "state": "empty",
+    "viewport": "1280x800",
+    "file": "detail-empty__1280x800.png",
+    "sha256": "6356f9907160ae41ce908b71eee867e89dd856228afd0378089a281876a5a536"
+  },
+  {
+    "screen": "detail",
+    "state": "error",
+    "viewport": "1280x800",
+    "file": "detail-error__1280x800.png",
+    "sha256": "935d90ee633e0afee4cc20c48d8c48679d82136a628d9d40fdcdc72a4d3bfa19"
+  }
+]
