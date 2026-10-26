@@ -12,6 +12,7 @@ from __future__ import annotations
 import importlib
 import logging
 import math
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, TypedDict
@@ -115,16 +116,59 @@ def _unit(v: np.ndarray) -> np.ndarray:
     return v / norm if norm > 0 else np.zeros_like(v)
 
 
+def _phrase_pattern(topic: str) -> Optional["re.Pattern[str]"]:
+    phrase = " ".join(topic.lower().split())
+    if not phrase:
+        return None
+    return re.compile(r"(?<!\w)" + r"\s+".join(re.escape(w) for w in phrase.split(" ")) + r"(?!\w)")
+
+
 class RecV3:
-    """Per-user rec-v3 model. fit, then score (pure) or feed."""
+    """Per-user rec-v3 model. fit, then score (pure) or feed.
+
+    A paper matches the user's interests when its categories intersect the topics; a paper
+    with no categories matches when a topic occurs as a phrase in its text (title + abstract).
+    With no y=1 TrainEvent (zero seeds, no likes or saves), the centroid u falls back to the
+    interest-matched papers, and with none of those to the mean of every cached vector.
+    """
 
     def __init__(
-        self, embeddings: Any, seed: int, categories: Optional[Mapping[str, Iterable[str]]] = None
+        self,
+        embeddings: Any,
+        seed: int,
+        categories: Optional[Mapping[str, Iterable[str]]] = None,
+        texts: Optional[Mapping[str, str]] = None,
     ) -> None:
         self.embeddings = embeddings
         self.seed = int(seed)
         self._categories = {pid: frozenset(cats) for pid, cats in (categories or {}).items()}
+        self._texts = {pid: " ".join(str(t).lower().split()) for pid, t in (texts or {}).items()}
         self._fitted = False
+
+    def interest_match(self, paper_id: str) -> bool:
+        cats = self._categories.get(paper_id)
+        if cats:
+            return bool(cats & self.topics)
+        text = self._texts.get(paper_id)
+        return text is not None and any(p.search(text) for p in self._topic_patterns)
+
+    def _known_ids(self) -> List[str]:
+        ids = getattr(self.embeddings, "ids", None)
+        if ids is not None:
+            return sorted(ids)
+        return sorted(pid for pid in set(self._categories) | set(self._texts) if pid in self.embeddings)
+
+    def _fallback_centroid(self) -> Optional[np.ndarray]:
+        known = self._known_ids()
+        matched = [pid for pid in known if self.interest_match(pid)]
+        if matched:
+            self.cold_source = "interests"
+            return _unit(self._x(matched).mean(axis=0))
+        if known:
+            self.cold_source = "pool_mean"
+            return _unit(self._x(known).mean(axis=0))
+        self.cold_source = "none"
+        return None
 
     def _x(self, paper_ids: Sequence[str]) -> np.ndarray:
         rows = [_unit(np.asarray(self.embeddings.vector(pid), dtype=np.float64)) for pid in paper_ids]
@@ -153,6 +197,7 @@ class RecV3:
         train = seeds + rest
         self.train_events: List[TrainEvent] = train
         self.topics = frozenset(profile["onboarding"]["topics"])
+        self._topic_patterns = [p for p in (_phrase_pattern(t) for t in sorted(self.topics)) if p is not None]
         self.n = len(rest)
         self.beta = self.n / (self.n + BETA_HALF)
 
@@ -160,7 +205,8 @@ class RecV3:
         y = np.array([t["y"] for t in train], dtype=np.int64)
         w = np.array([t["w"] for t in train], dtype=np.float64)
         positives = x[y == 1]
-        self._u = _unit(positives.mean(axis=0)) if len(positives) else None
+        self.cold_source = "positives"
+        self._u = _unit(positives.mean(axis=0)) if len(positives) else self._fallback_centroid()
         self._model: Optional[LogisticRegression] = None
         if len(set(y.tolist())) == 2:
             self._model = LogisticRegression(
@@ -177,7 +223,7 @@ class RecV3:
         x = self._x(ids)
         # Row at a time so a paper's score does not depend on which other ids share the call.
         cos = np.array([float(np.dot(row, self._u)) if self._u is not None else 0.0 for row in x], dtype=np.float64)
-        bonus = np.array([bool(self._categories.get(pid, frozenset()) & self.topics) for pid in ids], dtype=np.float64)
+        bonus = np.array([self.interest_match(pid) for pid in ids], dtype=np.float64)
         return cos + TOPIC_BONUS * bonus
 
     def score(self, paper_ids: Sequence[str]) -> np.ndarray:
@@ -285,7 +331,12 @@ def feed_for_user(
     emb = embeddings if embeddings is not None else Embeddings.load(DEFAULT_CACHE_DIR)
     swiped = {e["paper_id"] for e in events}
     candidates = [doc["id"] for doc in papers if doc["id"] not in swiped]
-    model = RecV3(emb, seed, categories={doc["id"]: doc["categories"] for doc in papers})
+    model = RecV3(
+        emb,
+        seed,
+        categories={doc["id"]: doc["categories"] for doc in papers},
+        texts={doc["id"]: doc["title"] + " " + doc["abstract"] for doc in papers},
+    )
     model.fit(profile, events, store=store)
     settings = profile["settings"]
     return model.feed(user_id, candidates, settings["feed_size"], settings["exploration_on"], feed_id)

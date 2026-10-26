@@ -435,6 +435,121 @@ def test_bt6_flag_off_never_touches_embeddings(tmp_path, flags_off):
     assert feed_for_user(store, USER, MODEL_SEED, "f", embeddings=Boom(), now=NOW)["rec_version"] == "v1"
 
 
+# --- FAIL-redo 1: zero seeds, missing categories ------------------------------
+
+INTEREST = "enzyme kinetics"
+_FIX1_WORDS = {
+    "x": "lattice spinor gauge boson quark hadron",
+    "y": "protein ligand kinase receptor genome folding",
+    "z": "glacier basalt aquifer sediment tectonic magma",
+}
+
+
+def fix1_texts() -> Dict[str, str]:
+    """Title + abstract per paper; only every third Y paper names the interest phrase."""
+    out = {}
+    for c in CLUSTERS:
+        words = _FIX1_WORDS[c].split()
+        for j, pid in enumerate(cluster_ids(c)):
+            text = " ".join(words[(j + k) % 6] for k in range(10))
+            if c == "y" and j % 3 == 0:
+                text = "Enzyme Kinetics of " + text
+            out[pid] = text
+    return out
+
+
+def zero_seed_profile(topics) -> dict:
+    """Below the schema's 3-seed minimum on purpose: the shape Verdict reported personas arriving in."""
+    return {"user_id": USER, "onboarding": {"topics": list(topics), "seed_paper_ids": []}, "settings": {}}
+
+
+def fit_zero_seed(topics, categories=None, texts=None) -> RecV3:
+    return RecV3(synthetic_embeddings(), MODEL_SEED, categories=categories, texts=texts).fit(
+        zero_seed_profile(topics), [])
+
+
+def ndcg8(feed, relevant) -> float:
+    from impl.recommender.recommender import RankingMetrics
+
+    return RankingMetrics.ndcg_at_k([i["paper_id"] for i in feed["items"]], relevant, k=8)
+
+
+def seeded_random_ndcg8(candidates, relevant, seeds=EXPLORE_SEEDS) -> float:
+    from impl.recommender.recommender import RankingMetrics
+
+    vals = []
+    for s in seeds:
+        order = [candidates[i] for i in np.random.default_rng(s).permutation(len(candidates))]
+        vals.append(RankingMetrics.ndcg_at_k(order, relevant, k=8))
+    return float(np.mean(vals))
+
+
+def test_fix1_zero_seeds_missing_categories_is_not_constant():
+    model = fit_zero_seed([INTEREST], categories={}, texts=fix1_texts())
+    s = model.score(all_ids())
+    assert model.cold_source == "interests"
+    assert len(np.unique(s)) > 1 and np.any(s != 0)
+
+
+def test_fix1_zero_seeds_no_interest_signal_falls_back_to_pool_mean_not_constant():
+    for topics in ([], ["cat.y"], [INTEREST]):
+        model = fit_zero_seed(topics, categories={}, texts=None)
+        s = model.score(all_ids())
+        assert model.cold_source == "pool_mean"
+        assert len(np.unique(s)) > 1 and np.all(np.isfinite(s))
+
+
+def test_fix1_text_stands_in_for_missing_categories_only():
+    texts = fix1_texts()
+    no_cats = fit_zero_seed([INTEREST], categories={}, texts=texts)
+    matched = {pid for pid, t in texts.items() if INTEREST in t.lower()}
+    assert {pid for pid in all_ids() if no_cats.interest_match(pid)} == matched
+    with_cats = fit_zero_seed([INTEREST], categories=categories(), texts=texts)
+    assert not any(with_cats.interest_match(pid) for pid in all_ids())
+
+
+def test_fix1_seeded_scores_unchanged_when_categories_present():
+    ids = all_ids()
+    seeds = cluster_ids("x")[:3]
+    base = RecV3(synthetic_embeddings(), MODEL_SEED, categories=categories()).fit(profile(seeds, ["cat.x"]), WARM)
+    with_text = RecV3(synthetic_embeddings(), MODEL_SEED, categories=categories(), texts=fix1_texts()).fit(
+        profile(seeds, ["cat.x"]), WARM)
+    assert base.cold_source == with_text.cold_source == "positives"
+    assert np.array_equal(base.score(ids), with_text.score(ids))
+
+
+@pytest.mark.parametrize("source", ["text", "categories"])
+def test_fix1_interest_slice_with_zero_seeds_beats_seeded_random(source):
+    ids = all_ids()
+    relevant = cluster_ids("y")
+    if source == "text":
+        model = fit_zero_seed([INTEREST], categories={}, texts=fix1_texts())
+    else:
+        model = fit_zero_seed(["cat.y"], categories=categories(), texts=None)
+    id_order_feed = {"items": [{"paper_id": pid} for pid in ids[:8]]}
+    assert ndcg8(id_order_feed, relevant) == 0.0
+    feed = model.feed(USER, ids, 8, False, "f-fix1")
+    v3 = ndcg8(feed, relevant)
+    rand = seeded_random_ndcg8(ids, relevant)
+    assert v3 > 0 and v3 > rand
+    if source == "text":
+        named = {pid for pid, t in fix1_texts().items() if INTEREST in t.lower()}
+        unnamed = [pid for pid in ids if pid not in named]
+        unnamed_y = [pid for pid in relevant if pid not in named]
+        held = model.feed(USER, unnamed, 8, False, "f-fix1-held")
+        assert ndcg8(held, unnamed_y) > seeded_random_ndcg8(unnamed, unnamed_y)
+        s = dict(zip(ids, model.score(ids)))
+        others = [s[p] for p in ids if p not in relevant]
+        assert np.mean([s[p] for p in unnamed_y]) > np.mean(others)
+
+
+def test_fix1_self_check_counts_skip_as_skip():
+    ok = summarize({"a": "passed", "b": "skipped"})
+    assert ok["pass"] is True and ok["cases_skipped"] == ["b"] and ok["cases_failed"] == []
+    assert summarize({"a": "passed", "b": "failed"})["pass"] is False
+    assert summarize({"a": "skipped"})["pass"] is False
+
+
 # --- self-check writer --------------------------------------------------------
 
 BEHAVIOR_TESTS = {
@@ -482,31 +597,39 @@ def _cold_first_dislike_diagnostic() -> Dict[str, Any]:
     }
 
 
+def summarize(outcomes: Dict[str, str]) -> Dict[str, Any]:
+    """A skip (e.g. torch missing) is reported as a skip, not a failure; any non-pass, non-skip fails."""
+    failed = sorted(k for k, v in outcomes.items() if v not in ("passed", "skipped"))
+    skipped = sorted(k for k, v in outcomes.items() if v == "skipped")
+    passed = sum(v == "passed" for v in outcomes.values())
+    return {"cases_total": len(outcomes), "cases_passed": passed, "cases_skipped": skipped,
+            "cases_failed": failed, "pass": passed > 0 and not failed}
+
+
+FIX1_PREFIX = "test_fix1_"
+
+
 def write_self_check(out: Path) -> int:
     here = Path(__file__).resolve()
     tests_dir = here.parent
     own = _run([str(here)])
     existing = _run([str(tests_dir / name) for name in EXISTING_TESTS])
+    short = {k.split("::", 1)[1]: v for k, v in sorted(own.items())}
     entries = []
     for n, (desc, prefixes) in BEHAVIOR_TESTS.items():
-        cases = {k.split("::", 1)[1]: v for k, v in sorted(own.items())
-                 if any(k.split("::", 1)[1].startswith(p) for p in prefixes)}
-        entries.append({"test": n, "description": desc, "cases": cases,
-                        "pass": bool(cases) and all(v == "passed" for v in cases.values())})
-    entries.append({
-        "test": 7,
-        "description": "existing impl/recommender/tests pass",
-        "cases_total": len(existing),
-        "cases_failed": sorted(k for k, v in existing.items() if v != "passed"),
-        "files": EXISTING_TESTS,
-        "pass": bool(existing) and all(v == "passed" for v in existing.values()),
-    })
-    other = {k.split("::", 1)[1]: v for k, v in sorted(own.items())
-             if not any(k.split("::", 1)[1].startswith(p) for _, ps in BEHAVIOR_TESTS.values() for p in ps)}
+        cases = {k: v for k, v in short.items() if any(k.startswith(p) for p in prefixes)}
+        entries.append({"test": n, "description": desc, "cases": cases, **summarize(cases)})
+    entries.append({"test": 7, "description": "existing impl/recommender/tests pass", "files": EXISTING_TESTS,
+                    **summarize(existing)})
+    fix1 = {k: v for k, v in short.items() if k.startswith(FIX1_PREFIX)}
+    grouped = [p for _, ps in BEHAVIOR_TESTS.values() for p in ps] + [FIX1_PREFIX]
+    other = {k: v for k, v in short.items() if not any(k.startswith(p) for p in grouped)}
     report = {
         "unit": "B2",
         "behavior_tests": entries,
         "all_behavior_tests_pass": all(e["pass"] for e in entries),
+        "fix1_tests": {"description": "zero seeds, missing categories, interest-slice NDCG vs seeded random",
+                       "cases": fix1, **summarize(fix1)},
         "acceptance_flag_off_by_default": other.get("test_flag_rec_v3_is_off_by_default") == "passed",
         "other_tests": other,
         "seeds": {
@@ -520,8 +643,10 @@ def write_self_check(out: Path) -> int:
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False).encode("utf-8") + b"\n")
-    print(json.dumps({"all_behavior_tests_pass": report["all_behavior_tests_pass"]}))
-    return 0 if report["all_behavior_tests_pass"] and report["acceptance_flag_off_by_default"] else 1
+    print(json.dumps({"all_behavior_tests_pass": report["all_behavior_tests_pass"],
+                      "fix1_tests_pass": report["fix1_tests"]["pass"]}))
+    ok = report["all_behavior_tests_pass"] and report["fix1_tests"]["pass"] and report["acceptance_flag_off_by_default"]
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

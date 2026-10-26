@@ -6,6 +6,10 @@
       "cases": {
         "test_bt1_same_inputs_and_seed_give_identical_feed_bytes": "passed"
       },
+      "cases_failed": [],
+      "cases_passed": 1,
+      "cases_skipped": [],
+      "cases_total": 1,
       "description": "same inputs and seed give identical Feed canonical bytes",
       "pass": true,
       "test": 1
@@ -17,6 +21,10 @@
         "test_bt2_cold_start_puts_at_least_6_x_items_in_top_8[True-topics0]": "passed",
         "test_bt2_cold_start_puts_at_least_6_x_items_in_top_8[True-topics1]": "passed"
       },
+      "cases_failed": [],
+      "cases_passed": 4,
+      "cases_skipped": [],
+      "cases_total": 4,
       "description": "cold start with seeds in cluster X puts >= 6 X items in the top 8",
       "pass": true,
       "test": 2
@@ -27,6 +35,10 @@
         "test_bt3_like_on_x_raises_held_aside_x": "passed",
         "test_bt3_w0_extra_changes_no_score": "passed"
       },
+      "cases_failed": [],
+      "cases_passed": 3,
+      "cases_skipped": [],
+      "cases_total": 3,
       "description": "like on X raises held-aside X; dislike on Y lowers held-aside Y; w=0 extra changes no score (<=1e-12)",
       "pass": true,
       "test": 3
@@ -36,6 +48,10 @@
         "test_bt4_skip_after_like_returns_scores_to_pre_like": "passed",
         "test_bt4_skip_on_unrated_paper_changes_no_score": "passed"
       },
+      "cases_failed": [],
+      "cases_passed": 2,
+      "cases_skipped": [],
+      "cases_total": 2,
       "description": "skip on unrated paper changes no score; skip after like returns to pre-like (<=1e-12)",
       "pass": true,
       "test": 4
@@ -45,6 +61,10 @@
         "test_bt5_explore_slots_at_8_and_16_and_none_when_off": "passed",
         "test_bt5_same_seed_same_pick_and_20_seeds_give_at_least_2_picks": "passed"
       },
+      "cases_failed": [],
+      "cases_passed": 2,
+      "cases_skipped": [],
+      "cases_total": 2,
       "description": "K=8 explore at rank 8, K=16 at 8 and 16, off gives 0; same seed same pick; 20 seeds >= 2 picks",
       "pass": true,
       "test": 5
@@ -55,12 +75,18 @@
         "test_bt6_flag_off_order_equals_v1_ranked_slate[cold]": "passed",
         "test_bt6_flag_off_order_equals_v1_ranked_slate[warm]": "passed"
       },
+      "cases_failed": [],
+      "cases_passed": 3,
+      "cases_skipped": [],
+      "cases_total": 3,
       "description": "flag off: order equals v1 ranked_slate on the same fixture",
       "pass": true,
       "test": 6
     },
     {
       "cases_failed": [],
+      "cases_passed": 45,
+      "cases_skipped": [],
       "cases_total": 45,
       "description": "existing impl/recommender/tests pass",
       "files": [
@@ -81,6 +107,23 @@
       "what": "from pure cold start (3 X seeds, no swipes) one dislike on Y; mean score of held-aside Y",
       "why": "first non-seed y=0 event turns on s=(1-b)c+b(2p-1); the 3:1 class ratio puts p>0.5 on Y"
     }
+  },
+  "fix1_tests": {
+    "cases": {
+      "test_fix1_interest_slice_with_zero_seeds_beats_seeded_random[categories]": "passed",
+      "test_fix1_interest_slice_with_zero_seeds_beats_seeded_random[text]": "passed",
+      "test_fix1_seeded_scores_unchanged_when_categories_present": "passed",
+      "test_fix1_self_check_counts_skip_as_skip": "passed",
+      "test_fix1_text_stands_in_for_missing_categories_only": "passed",
+      "test_fix1_zero_seeds_missing_categories_is_not_constant": "passed",
+      "test_fix1_zero_seeds_no_interest_signal_falls_back_to_pool_mean_not_constant": "passed"
+    },
+    "cases_failed": [],
+    "cases_passed": 7,
+    "cases_skipped": [],
+    "cases_total": 7,
+    "description": "zero seeds, missing categories, interest-slice NDCG vs seeded random",
+    "pass": true
   },
   "fixtures": "synthetic only: 3 clusters x 30 papers, 768-d, center + N(0, 1/768) noise; ids 9901.00001-9901.00230",
   "other_tests": {
