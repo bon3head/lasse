@@ -1,0 +1,34 @@
+KILLED   py  put keeps onboarding
+KILLED   py  put stores nothing
+KILLED   py  get returns defaults
+KILLED   py  put without profile is 400
+KILLED   py  float feed_size not coerced
+KILLED   py  stale window 72h
+KILLED   py  stale inverted
+KILLED   py  oldest run wins
+KILLED   py  by_source drops never-run keys
+KILLED   py  invalid lines not counted
+KILLED   py  unknown source accepted
+KILLED   py  log path ignores LASSE_HOME
+KILLED   py  export not canonical
+KILLED   py  export leaks other users' events
+KILLED   py  export drops feeds
+KILLED   py  export drops outcomes
+KILLED   py  delete accepts lowercase
+KILLED   py  delete needs no confirm
+KILLED   py  delete wrong user
+KILLED   py  delete does nothing
+KILLED   js  feed size max 99
+KILLED   js  feed size min 0
+KILLED   js  source toggle ignored
+KILLED   js  settings drop exploration
+KILLED   js  delete accepts lowercase
+KILLED   js  delete skips confirm check
+KILLED   js  save has no busy guard
+KILLED   js  save sends PUT as POST
+KILLED   js  delete never navigates
+KILLED   js  export downloads nothing
+KILLED   js  destroy leaves listeners
+KILLED   js  never-run banner lost
+KILLED   js  retry button lost
+killed 33 of 33, survived 0

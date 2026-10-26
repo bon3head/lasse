@@ -1,0 +1,549 @@
+# LASSE_FLAGS=<unset> LASSE_QA=<unset> LASSE_HOME=/tmp/tmp.M87xCudwMj/lasse (temp dir)
+# node v22.23.4, Python 3.12.3, cwd mvp/meta-ai-v0
+
+$ python3 -m pytest impl/backend/tests/test_api_settings.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collected 104 items
+impl/backend/tests/test_api_settings.py .........ss..................... [ 30%]
+........................................................................ [100%]
+======================== 102 passed, 2 skipped in 4.66s ========================
+
+$ python3 -m pytest impl/backend/tests/test_api_v2.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collected 3 items
+impl/backend/tests/test_api_v2.py ...                                    [100%]
+============================== 3 passed in 0.07s ===============================
+
+$ python3 -m pytest impl/backend
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0
+rootdir: /workspace/mvp/meta-ai-v0
+configfile: pyproject.toml
+collected 259 items
+impl/backend/tests/test_api_detail.py ..................                 [  6%]
+impl/backend/tests/test_api_feed.py .................................... [ 20%]
+......................                                                   [ 29%]
+impl/backend/tests/test_api_profile.py ..............................    [ 40%]
+impl/backend/tests/test_api_settings.py .........ss..................... [ 53%]
+........................................................................ [ 81%]
+                                                                         [ 81%]
+impl/backend/tests/test_api_v2.py ...                                    [ 82%]
+impl/backend/tests/test_license_gate_filter.py .                         [ 82%]
+impl/backend/tests/test_live.py s                                        [ 83%]
+impl/backend/tests/test_rate_limits_v12.py .................             [ 89%]
+impl/backend/tests/test_snapshot.py ................                     [ 95%]
+impl/backend/tests/test_store_v2.py ...........                          [100%]
+======================= 256 passed, 3 skipped in 12.31s ========================
+
+$ python3 -m pytest impl/backend/tests/test_api_settings.py -rs -q
+SKIPPED [1] impl/backend/tests/test_api_settings.py:210: DEFERRED under RULINGS_10: v1 makes no explore items, so 'exploration_on: false gives 0 explore' cannot fail
+SKIPPED [1] impl/backend/tests/test_api_settings.py:215: DEFERRED under RULINGS_10: exploration toy (PLAN_V2_TRACK:229) cannot fail on v1
+102 passed, 2 skipped in 4.74s
+
+$ node --version
+v22.23.4
+
+$ node --test "tests/v2/c5_*.test.mjs"
+TAP version 13
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 1 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.022239
+  type: 'test'
+  ...
+# Subtest: support: the live server refuses to start without a temp LASSE_HOME
+ok 2 - support: the live server refuses to start without a temp LASSE_HOME
+  ---
+  duration_ms: 0.358139
+  type: 'test'
+  ...
+# Subtest: live: every setting persists in SQLite and a fresh Store reads it back
+ok 3 - live: every setting persists in SQLite and a fresh Store reads it back
+  ---
+  duration_ms: 370.531978
+  type: 'test'
+  ...
+# Subtest: live: feed_size takes effect on the first feed after the save, exactly that many
+ok 4 - live: feed_size takes effect on the first feed after the save, exactly that many
+  ---
+  duration_ms: 1076.094824
+  type: 'test'
+  ...
+# Subtest: live: sources_on ["hf"] gives only papers with an hf source on the next feed
+ok 5 - live: sources_on ["hf"] gives only papers with an hf source on the next feed
+  ---
+  duration_ms: 1002.252
+  type: 'test'
+  ...
+# Subtest: live: a rejected save changes nothing in the database
+ok 6 - live: a rejected save changes nothing in the database
+  ---
+  duration_ms: 413.865016
+  type: 'test'
+  ...
+# Subtest: live: ingest status reads the temp run log: 72 h old is stale, 1 h old is not
+ok 7 - live: ingest status reads the temp run log: 72 h old is stale, 1 h old is not
+  ---
+  duration_ms: 537.62927
+  type: 'test'
+  ...
+# Subtest: live: with no run log the screen says "Never run"
+ok 8 - live: with no run log the screen says "Never run"
+  ---
+  duration_ms: 272.948035
+  type: 'test'
+  ...
+# Subtest: live: export downloads canonical bytes with the user rows only
+ok 9 - live: export downloads canonical bytes with the user rows only
+  ---
+  duration_ms: 1153.261608
+  type: 'test'
+  ...
+# Subtest: live: delete removes the user rows, keeps papers and repos, and goes to onboarding
+ok 10 - live: delete removes the user rows, keeps papers and repos, and goes to onboarding
+  ---
+  duration_ms: 1362.570945
+  type: 'test'
+  ...
+# Subtest: live: the QA fault hooks give the error state with Retry
+ok 11 - live: the QA fault hooks give the error state with Retry
+  ---
+  duration_ms: 271.164575
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 12 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.00049
+  type: 'test'
+  ...
+# Subtest: support: the live server refuses to start without a temp LASSE_HOME
+ok 13 - support: the live server refuses to start without a temp LASSE_HOME
+  ---
+  duration_ms: 0.418867
+  type: 'test'
+  ...
+# Subtest: mount(rootEl, ctx) is exported and fills the root; the router maps \#/settings to it
+ok 14 - mount(rootEl, ctx) is exported and fills the root; the router maps \#/settings to it
+  ---
+  duration_ms: 1.120055
+  type: 'test'
+  ...
+# Subtest: the real router mounts the settings screen through its own route table
+ok 15 - the real router mounts the settings screen through its own route table
+  ---
+  duration_ms: 30.613366
+  type: 'test'
+  ...
+# Subtest: normal state shows every current setting
+ok 16 - normal state shows every current setting
+  ---
+  duration_ms: 1.012425
+  type: 'test'
+  ...
+# Subtest: exploration on shows the box checked
+ok 17 - exploration on shows the box checked
+  ---
+  duration_ms: 0.223764
+  type: 'test'
+  ...
+# Subtest: save sends one PUT with the full settings object and confirms
+ok 18 - save sends one PUT with the full settings object and confirms
+  ---
+  duration_ms: 6.610798
+  type: 'test'
+  ...
+# Subtest: changing default agent saves exactly that change and the repainted form keeps it
+ok 19 - changing default agent saves exactly that change and the repainted form keeps it
+  ---
+  duration_ms: 12.308466
+  type: 'test'
+  ...
+# Subtest: changing exploration off saves exactly that change and the repainted form keeps it
+ok 20 - changing exploration off saves exactly that change and the repainted form keeps it
+  ---
+  duration_ms: 11.660695
+  type: 'test'
+  ...
+# Subtest: changing feed size saves exactly that change and the repainted form keeps it
+ok 21 - changing feed size saves exactly that change and the repainted form keeps it
+  ---
+  duration_ms: 11.301008
+  type: 'test'
+  ...
+# Subtest: changing source off saves exactly that change and the repainted form keeps it
+ok 22 - changing source off saves exactly that change and the repainted form keeps it
+  ---
+  duration_ms: 10.374754
+  type: 'test'
+  ...
+# Subtest: changing source on saves exactly that change and the repainted form keeps it
+ok 23 - changing source on saves exactly that change and the repainted form keeps it
+  ---
+  duration_ms: 11.184624
+  type: 'test'
+  ...
+# Subtest: all settings can change in one save; sources keep the canonical order
+ok 24 - all settings can change in one save; sources keep the canonical order
+  ---
+  duration_ms: 5.878592
+  type: 'test'
+  ...
+# Subtest: turning every source off is allowed and warns that the feed will be empty
+ok 25 - turning every source off is allowed and warns that the feed will be empty
+  ---
+  duration_ms: 5.622307
+  type: 'test'
+  ...
+# Subtest: an invalid feed size sends no request and shows an alert
+ok 26 - an invalid feed size sends no request and shows an alert
+  ---
+  duration_ms: 48.777394
+  type: 'test'
+  ...
+# Subtest: feed size bounds 1 and 50 are accepted
+ok 27 - feed size bounds 1 and 50 are accepted
+  ---
+  duration_ms: 10.180845
+  type: 'test'
+  ...
+# Subtest: a 400 from the server shows its message, keeps the draft and allows another save
+ok 28 - a 400 from the server shows its message, keeps the draft and allows another save
+  ---
+  duration_ms: 11.19335
+  type: 'test'
+  ...
+# Subtest: a network failure on save is reported and nothing else changes
+ok 29 - a network failure on save is reported and nothing else changes
+  ---
+  duration_ms: 6.016605
+  type: 'test'
+  ...
+# Subtest: a double click on save sends one request and disables the button while it runs
+ok 30 - a double click on save sends one request and disables the button while it runs
+  ---
+  duration_ms: 11.204976
+  type: 'test'
+  ...
+# Subtest: empty state: no ingest runs shows "Never run" for the screen and for each source
+ok 31 - empty state: no ingest runs shows "Never run" for the screen and for each source
+  ---
+  duration_ms: 0.326728
+  type: 'test'
+  ...
+# Subtest: normal state shows the last run per source with counts, and a fresh banner when not stale
+ok 32 - normal state shows the last run per source with counts, and a fresh banner when not stale
+  ---
+  duration_ms: 0.632273
+  type: 'test'
+  ...
+# Subtest: stale banner shows when the status says stale and some run exists
+ok 33 - stale banner shows when the status says stale and some run exists
+  ---
+  duration_ms: 0.213197
+  type: 'test'
+  ...
+# Subtest: error state: a 500 shows the message and a Retry button that reloads
+ok 34 - error state: a 500 shows the message and a Retry button that reloads
+  ---
+  duration_ms: 10.227056
+  type: 'test'
+  ...
+# Subtest: error state also covers a failing ingest status and an unreachable server
+ok 35 - error state also covers a failing ingest status and an unreachable server
+  ---
+  duration_ms: 0.395852
+  type: 'test'
+  ...
+# Subtest: a 404 from settings shows the no-profile state with a link to onboarding
+ok 36 - a 404 from settings shows the no-profile state with a link to onboarding
+  ---
+  duration_ms: 0.207377
+  type: 'test'
+  ...
+# Subtest: flags.ui_v2 false shows the disabled notice and makes no request
+ok 37 - flags.ui_v2 false shows the disabled notice and makes no request
+  ---
+  duration_ms: 0.118027
+  type: 'test'
+  ...
+# Subtest: loading is shown first, then replaced
+ok 38 - loading is shown first, then replaced
+  ---
+  duration_ms: 0.191881
+  type: 'test'
+  ...
+# Subtest: export downloads the exact bytes the server sent and reports the counts
+ok 39 - export downloads the exact bytes the server sent and reports the counts
+  ---
+  duration_ms: 6.203676
+  type: 'test'
+  ...
+# Subtest: a failed export downloads nothing and says so
+ok 40 - a failed export downloads nothing and says so
+  ---
+  duration_ms: 5.757698
+  type: 'test'
+  ...
+# Subtest: delete without the exact word sends nothing, whatever was typed
+ok 41 - delete without the exact word sends nothing, whatever was typed
+  ---
+  duration_ms: 43.416943
+  type: 'test'
+  ...
+# Subtest: delete with the exact word sends {confirm: "DELETE"} once and goes to onboarding
+ok 42 - delete with the exact word sends {confirm: "DELETE"} once and goes to onboarding
+  ---
+  duration_ms: 5.711047
+  type: 'test'
+  ...
+# Subtest: the typed word survives a repaint, so a save does not lose it
+ok 43 - the typed word survives a repaint, so a save does not lose it
+  ---
+  duration_ms: 10.893628
+  type: 'test'
+  ...
+# Subtest: a failed delete says nothing was changed and does not navigate
+ok 44 - a failed delete says nothing was changed and does not navigate
+  ---
+  duration_ms: 5.830116
+  type: 'test'
+  ...
+# Subtest: destroy removes every listener and a late response does not repaint
+ok 45 - destroy removes every listener and a late response does not repaint
+  ---
+  duration_ms: 0.287718
+  type: 'test'
+  ...
+# Subtest: rendering uses design-token variables and no color literals of its own
+ok 46 - rendering uses design-token variables and no color literals of its own
+  ---
+  duration_ms: 0.262366
+  type: 'test'
+  ...
+# Subtest: controls have accessible names
+ok 47 - controls have accessible names
+  ---
+  duration_ms: 0.184477
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 48 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.158895
+  type: 'test'
+  ...
+# Subtest: support: the live server refuses to start without a temp LASSE_HOME
+ok 49 - support: the live server refuses to start without a temp LASSE_HOME
+  ---
+  duration_ms: 0.497935
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6514.712448
+
+$ node --test "tests/v2/*.test.mjs"
+# Subtest: bounds are 3 and 5
+# Subtest: canFinish is true only for 3 to 5 unique seeds
+# Subtest: toy: 3 seeds lets the user finish, 0 seeds does not, 6 seeds does not
+# Subtest: canFinish rejects duplicates, blanks and non-arrays
+# Subtest: addSeed stops at five and ignores repeats
+# Subtest: removeSeed and toggleSeed walk finish on and off
+# Subtest: state helpers do not mutate their input
+# Subtest: buildPayload matches the POST /api/v2/profile body
+# Subtest: searchPath encodes the query and topics
+# Subtest: finishHint counts what is missing
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+# Subtest: toy: 3 seeds enable Finish and Finish posts the profile then goes to the feed
+# Subtest: toy: with 0, 1 or 2 seeds Finish is disabled and clicking it posts nothing
+# Subtest: toy: with 5 seeds Finish stays enabled, more Add buttons lock, and 6 seeds can never enable Finish
+# Subtest: removing a seed turns Finish off again
+# Subtest: search narrows results and sends the topic filter
+# Subtest: titles are escaped
+# Subtest: empty store shows No papers yet with a Settings link
+# Subtest: API 500 shows a message and Retry, and Retry recovers
+# Subtest: an unreachable server reads as an error, not a blank screen
+# Subtest: a failed save keeps the seeds and offers Retry
+# Subtest: destroy removes the root listeners
+# Subtest: live api_v2: finishing writes a profile that survives a server restart
+# Subtest: live api_v2: 0 seeds is refused by the server too
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+# Subtest: route table lists the six routes with the contract module paths
+# Subtest: route \#/onboarding renders non-blank
+# Subtest: route \#/feed renders non-blank
+# Subtest: route \#/library renders non-blank
+# Subtest: route \#/detail/2401.00001 renders non-blank
+# Subtest: route \#/settings renders non-blank
+# Subtest: route \#/handoff/2401.00001 renders non-blank
+# Subtest: matchRoute passes the id for detail and handoff
+# Subtest: no profile redirects every other route to onboarding
+# Subtest: onboarding itself does not need a profile
+# Subtest: empty hash goes to the feed with a profile and to onboarding without
+# Subtest: unknown hash renders a placeholder, never a blank root
+# Subtest: profile API 500 shows an error with Retry, and Retry recovers
+# Subtest: a network failure on the profile check is an error screen
+# Subtest: modules that are missing, broken or silent still leave something on screen
+# Subtest: mount receives the contract ctx, and the previous screen is destroyed on navigation
+# Subtest: loadFlags reads ui_v2 and falls back to off on any failure
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: v1 exports survive: Feed and SwipeDeck are still the v1 classes
+# Subtest: mount renders the top card, the five buttons, and Undo starts disabled
+# Subtest: the license chip shows, a block repo card is still in the deck, and no-repo says so
+# Subtest: explore label: a fixture card with is_explore true shows it; one without does not
+# Subtest: toy: a like click makes exactly one event POST and the card leaves
+# Subtest: toy: a double-fire (two like clicks in the same tick) makes ONE event POST, not two
+# Subtest: a double-fire across input types (key then button) is also one POST
+# Subtest: like button writes one like event for the top card
+# Subtest: dislike button writes one dislike event for the top card
+# Subtest: save button writes one save event for the top card
+# Subtest: skip button writes one skip event for the top card
+# Subtest: key ArrowRight writes one like event
+# Subtest: key ArrowLeft writes one dislike event
+# Subtest: key ArrowUp writes one save event
+# Subtest: key ArrowDown writes one skip event
+# Subtest: keys outside the deck, and other keys, do nothing
+# Subtest: swiping right writes one like event
+# Subtest: swiping left writes one dislike event
+# Subtest: swiping up writes one save event
+# Subtest: swipe down and a short drag spring back with no POST; a tap opens the detail route
+# Subtest: Enter on the deck opens the detail route with an encoded id and writes nothing
+# Subtest: undo after save posts one undo for the feed and puts the card back on top
+# Subtest: undo with nothing to undo posts nothing, and a double-fired undo posts once
+# Subtest: undo walks back through several actions in reverse order
+# Subtest: an undone card can be acted on again and writes a fresh event
+# Subtest: a failed event POST puts the card back and the retry reuses the same event_id
+# Subtest: a failed undo keeps the card gone and says so
+# Subtest: empty feed: "No more papers right now" with Refresh and Settings, and they work
+# Subtest: error (500): message plus Retry, and Retry reloads the feed
+# Subtest: an unreachable server reads as an error, not a blank screen
+# Subtest: renderFeed escapes paper text
+# Subtest: destroy removes every listener and later events do nothing
+# Subtest: v1 gesture map is untouched: right=like, left=dismiss, up=save, down=null
+# Subtest: v2 maps the v1 dismiss to dislike and leaves the others alone
+# Subtest: swipe right -> like -> exactly one POST
+# Subtest: swipe left -> dislike -> exactly one POST
+# Subtest: swipe up -> save -> exactly one POST
+# Subtest: button like -> like -> exactly one POST
+# Subtest: button dislike -> dislike -> exactly one POST
+# Subtest: button save -> save -> exactly one POST
+# Subtest: button skip -> skip -> exactly one POST
+# Subtest: button undo -> undo -> exactly one POST
+# Subtest: key ArrowRight -> like -> exactly one POST
+# Subtest: key ArrowLeft -> dislike -> exactly one POST
+# Subtest: key ArrowUp -> save -> exactly one POST
+# Subtest: key ArrowDown -> skip -> exactly one POST
+# Subtest: key u -> undo -> exactly one POST
+# Subtest: key U -> undo -> exactly one POST
+# Subtest: {"type":"swipe","value":"down"} makes no POST
+# Subtest: {"type":"tap"} makes no POST
+# Subtest: {"type":"key","value":"Enter"} makes no POST
+# Subtest: {"type":"key","value":" "} makes no POST
+# Subtest: {"type":"key","value":"Escape"} makes no POST
+# Subtest: {"type":"button","value":"dismiss"} makes no POST
+# Subtest: {"type":"button","value":"nope"} makes no POST
+# Subtest: {"type":"swipe","value":"diagonal"} makes no POST
+# Subtest: {} makes no POST
+# Subtest: an event body carries the card, the action, the feed and a client event_id
+# Subtest: every v2 action and every key action is covered by the table above
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: live: the toy. one like writes one event; a double-fire still writes one
+# Subtest: live: save then undo leaves the paper unsaved; like then undo writes skip
+# Subtest: live: swipes and keys each write one event, in order
+# Subtest: live: a block-repo paper is in the deck and its chip shows
+# Subtest: live: the same event_id posted twice writes one event and one meta row
+# Subtest: live: GET /api/v2/feed with a non-integer seed is 400 and an integer seed is 200
+# Subtest: live: LASSE_QA 500 gives the error screen with Retry; an emptied store reads as a 404 error, not a blank page
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: mount(rootEl, ctx) is exported and fills the root
+# Subtest: badge text follows the license state for MIT, GPL-3.0, null and NOASSERTION
+# Subtest: toy: null spdx shows UNKNOWN and no code action
+# Subtest: code actions render only when the repo allows them
+# Subtest: a mutated payload that lists actions on a block repo is the only way to see them
+# Subtest: only a flag repo shows the clean-room notice
+# Subtest: a paper with no repo shows "No code linked" and the empty state
+# Subtest: provenance rows are exactly the non-null sources with fetched_at
+# Subtest: Generate handoff links to \#/handoff/<paper_id>
+# Subtest: unknown id renders not-found, not a blank root
+# Subtest: a 500 shows the error state with Retry; Retry reloads and recovers
+# Subtest: a network failure also shows error with Retry
+# Subtest: the paper id comes from the \#/detail/<id> hash, including old-style ids
+# Subtest: paper text is HTML-escaped
+# Subtest: with ui_v2 false in ctx.flags the screen stays off and never fetches
+# Subtest: copy clone URL writes the clone URL to the clipboard
+# Subtest: destroy removes the click listener
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: support: the live server refuses to start without a temp LASSE_HOME
+# Subtest: live: every setting persists in SQLite and a fresh Store reads it back
+# Subtest: live: feed_size takes effect on the first feed after the save, exactly that many
+# Subtest: live: sources_on ["hf"] gives only papers with an hf source on the next feed
+# Subtest: live: a rejected save changes nothing in the database
+# Subtest: live: ingest status reads the temp run log: 72 h old is stale, 1 h old is not
+# Subtest: live: with no run log the screen says "Never run"
+# Subtest: live: export downloads canonical bytes with the user rows only
+# Subtest: live: delete removes the user rows, keeps papers and repos, and goes to onboarding
+# Subtest: live: the QA fault hooks give the error state with Retry
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: support: the live server refuses to start without a temp LASSE_HOME
+# Subtest: mount(rootEl, ctx) is exported and fills the root; the router maps \#/settings to it
+# Subtest: the real router mounts the settings screen through its own route table
+# Subtest: normal state shows every current setting
+# Subtest: exploration on shows the box checked
+# Subtest: save sends one PUT with the full settings object and confirms
+# Subtest: changing default agent saves exactly that change and the repainted form keeps it
+# Subtest: changing exploration off saves exactly that change and the repainted form keeps it
+# Subtest: changing feed size saves exactly that change and the repainted form keeps it
+# Subtest: changing source off saves exactly that change and the repainted form keeps it
+# Subtest: changing source on saves exactly that change and the repainted form keeps it
+# Subtest: all settings can change in one save; sources keep the canonical order
+# Subtest: turning every source off is allowed and warns that the feed will be empty
+# Subtest: an invalid feed size sends no request and shows an alert
+# Subtest: feed size bounds 1 and 50 are accepted
+# Subtest: a 400 from the server shows its message, keeps the draft and allows another save
+# Subtest: a network failure on save is reported and nothing else changes
+# Subtest: a double click on save sends one request and disables the button while it runs
+# Subtest: empty state: no ingest runs shows "Never run" for the screen and for each source
+# Subtest: normal state shows the last run per source with counts, and a fresh banner when not stale
+# Subtest: stale banner shows when the status says stale and some run exists
+# Subtest: error state: a 500 shows the message and a Retry button that reloads
+# Subtest: error state also covers a failing ingest status and an unreachable server
+# Subtest: a 404 from settings shows the no-profile state with a link to onboarding
+# Subtest: flags.ui_v2 false shows the disabled notice and makes no request
+# Subtest: loading is shown first, then replaced
+# Subtest: export downloads the exact bytes the server sent and reports the counts
+# Subtest: a failed export downloads nothing and says so
+# Subtest: delete without the exact word sends nothing, whatever was typed
+# Subtest: delete with the exact word sends {confirm: "DELETE"} once and goes to onboarding
+# Subtest: the typed word survives a repaint, so a save does not lose it
+# Subtest: a failed delete says nothing was changed and does not navigate
+# Subtest: destroy removes every listener and a late response does not repaint
+# Subtest: rendering uses design-token variables and no color literals of its own
+# Subtest: controls have accessible names
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: support: the live server refuses to start without a temp LASSE_HOME
+# tests 178
+# suites 0
+# pass 178
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7265.360946
+
+$ node tests/run-tests.cjs
+ok   - all a11yPairs meet WCAG 2.1 AA contrast (>= 4.5:1)
+
+36 passed, 0 failed

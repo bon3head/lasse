@@ -8,6 +8,7 @@
 + a C1 entry (PR #35, head af9e5c93, base e89abcb3), whose manifest is read from tests/fixtures/inputs-c1-e89abcb3
 + a C2 entry (PR #36, head 15b2c3a0, base ac2bb64b), whose manifest is read from tests/fixtures/inputs-c2-c406dfd2
 + a C3 entry (PR #37, head 4bedee8e, base 4f349f96), whose manifest is read from tests/fixtures/inputs-c3-4d7b680f
++ a C5 entry (PR #38, head 67d54efa, base aade7dbc), whose manifest is read from tests/fixtures/inputs-c5-4d7b680f
 + the top-level code_root_prefixes setting that drives brief file-list path resolution.
 
 Screen hashes are read from the manifest file, never typed. HO and RUL6 are the values main records
@@ -361,6 +362,85 @@ U['C3'] = {
                        hc('finding.head_new', C3R, "const loc = { hash: '#/handoff/2401.00001' };"),
                        hc('finding.toy', C3TOY, '# pass 17\n# fail 1'),
                        bc('finding.body_brief_change', "per Plan Auditor's 10:32 AM ET brief change")]},
+    ],
+}
+# ---------------- C5 (PR #38, head 67d54efa): write list from /workspace/c5/C5_LAUNCH_PROMPT.md (11782361) = spec/briefs/C5.md
+# (cbfcee1c) Files line. Stacked on the C3 entry; C3 (PR #37) merges first. RULINGS_10 (8b5f72c2): exploration test and toy DEFERRED
+# (skipped, never PASS); item 5 delete-leaves-meta-rows test pinned.
+bc, hc, bac, mf, rc = mk('C5')
+C5D = 'audit/data/C5/'
+C5T = C5D + 'test_output.txt'
+C5MUT = C5D + 'mutation_output.txt'
+C5MAN = C5D + 'screens/manifest.json'
+C5PT = R + 'impl/backend/tests/test_api_settings.py'
+C5SUP = R + 'impl/swipe-ui/tests/v2/c5_support.test.mjs'
+_c5m = open(os.path.join(HERE, '..', '..', 'tests', 'fixtures', 'inputs-c5-4d7b680f', 'C5', 'head', *C5MAN.split('/')), 'rb').read()
+need(hashlib.sha1(b'blob %d\0' % len(_c5m) + _c5m).hexdigest().startswith('2bccfee4'), 'C5 manifest blob is not 2bccfee4')
+C5SHOTS = {e['file']: e['sha256'] for e in json.loads(_c5m)}; need(len(C5SHOTS) == 6, 'C5 manifest does not list 6 screens')
+C5_C3_FILES = ['audit/data/C3/capture.mjs', 'audit/data/C3/mutation_run.py', 'audit/data/C3/screens/SHA256SUMS', 'audit/data/C3/screens/library-empty__1280x800.png', 'audit/data/C3/screens/library-empty__1280x800.png.b64', 'audit/data/C3/screens/library-empty__390x844.png', 'audit/data/C3/screens/library-empty__390x844.png.b64', 'audit/data/C3/screens/library-error__1280x800.png', 'audit/data/C3/screens/library-error__1280x800.png.b64', 'audit/data/C3/screens/library-error__390x844.png', 'audit/data/C3/screens/library-error__390x844.png.b64', 'audit/data/C3/screens/library-normal__1280x800.png', 'audit/data/C3/screens/library-normal__1280x800.png.b64', 'audit/data/C3/screens/library-normal__390x844.png', 'audit/data/C3/screens/library-normal__390x844.png.b64', 'audit/data/C3/screens/manifest.json', 'audit/data/C3/seed_fixture.py', 'audit/data/C3/test_output.txt', 'audit/data/C3/toy_c1_retry.txt', 'mvp/meta-ai-v0/impl/backend/api_library.py', 'mvp/meta-ai-v0/impl/backend/tests/test_api_library.py', 'mvp/meta-ai-v0/impl/swipe-ui/src/library/harness.html', 'mvp/meta-ai-v0/impl/swipe-ui/src/library/index.js', 'mvp/meta-ai-v0/impl/swipe-ui/src/library/model.js', 'mvp/meta-ai-v0/impl/swipe-ui/src/library/render.js', 'mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_router.test.mjs', 'mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c3_library.test.mjs', 'mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c3_live.test.mjs', 'mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c3_support.test.mjs']  # PR #37 head 4bedee8e, 29 files
+C5FORBIDDEN = [R + p for p in ('impl/recommender/rec_v3.py', 'impl/recommender/tests/test_rec_v3.py', 'impl/recommender/recommender.py',
+                               'impl/swipe-ui/src/app.js', 'impl/swipe-ui/index.html', 'impl/backend/api_v2.py', 'impl/backend/tests/test_api_v2.py',
+                               'impl/swipe-ui/src/library/', 'impl/swipe-ui/tests/v2/c1_router.test.mjs')] + \
+              ['audit/receipts.log', 'audit/data/U5/', 'audit/data/C4/', 'audit/data/B2/', 'audit/data/C1/', 'audit/data/C2/', 'audit/data/C3/']
+U['C5'] = {
+    'track': 'v2', 'pr': 38, 'head': '67d54efa25f8a822a067947bd6dddbc8292c9b0a', 'branch': 'cursor/v2-c5-settings',
+    'base': 'aade7dbc8abe87dc9842be97a7b19632242fe936', 'agent': 'bc-b6841a86-c32b-5e37-a073-c6e2b2215279',
+    'brief': 'spec/briefs/C5.md', 'brief8': 'cbfcee1c', 'brief_attested_by': 'launch', 'prompt8': '11782361',
+    'prompt': {'sha256': '11782361a144d10f14e2a4b942cc7487a34de65ecd23eb0e5ca31255af1dfacc',
+               'git_blob': '3547b163fe7a8578780f1878d549640c048188a1', 'manifest': 'audit/phase2/c5/SHA256SUMS'},
+    # no binary_manifests (screens/ also holds SHA256SUMS and the .png.b64 copies)
+    'n_files': 30, 'adds_dels': [3164, 0], 'minutes': [26, 45], 'model': 'claude-sonnet-5-5',
+    # GATE-REVISE 387, GATE-PASS 390, launch 391, and any later RESULT / phase=result. Not 318/319 (blind).
+    'pick': r'\| GATE-[A-Z]+ \| C5 \||\| unit=C5 \| phase=launch \||\| RESULT \| C5 \||\| unit=C5 \| phase=result \|',
+    'verified': {
+        'model_and_tier': {'fields': {'model': 'claude-sonnet-5-5', 'tier': 'B', 'budget': 45},
+                           'checks': [rc('launch.tier', 'launch', 'tier=B '), rc('launch.budget', 'launch', 'budget=45 agent-min'),
+                                      rc('launch.rulings8', 'launch', 'rulings8=9f09a059'), rc('launch.rulings9', 'launch', 'rulings9=fe71d9de'),
+                                      rc('launch.rulings10', 'launch', 'rulings10=8b5f72c2'), rc('gate.base', 'gate', 'base aade7dbc'),
+                                      mf('rulings8.sha256', 'audit/phase1/U0_GATE_RULINGS_8.md', '9f09a059'),
+                                      mf('rulings9.sha256', 'audit/phase1/U0_GATE_RULINGS_9.md', 'fe71d9de'),
+                                      mf('rulings10.sha256', 'audit/phase1/U0_GATE_RULINGS_10.md', '8b5f72c2'),
+                                      bc('body.minutes', 'about 26 of 45 agent-min'), bc('body.model', 'B, claude-sonnet-5-5')]},
+        'self_tests': {'fields': {'source': 'audit/data/C5/test_output.txt (builder-written); self-test, not a Verdict score'},
+                       'checks': [hc('test_output.pytest_102', C5T, '102 passed, 2 skipped in 4.66s'), hc('test_output.api_v2_3', C5T, '3 passed in 0.07s'),
+                                  hc('test_output.backend_256', C5T, '256 passed, 3 skipped in 12.31s'),
+                                  hc('test_output.node_c5_49', C5T, '# tests 49\n'), hc('test_output.node_c5_pass49', C5T, '# pass 49\n'),
+                                  hc('test_output.node_v2_178', C5T, '# tests 178\n'), hc('test_output.node_v2_pass178', C5T, '# pass 178\n'),
+                                  hc('test_output.node_fail0', C5T, '# fail 0'), hc('test_output.v1_36', C5T, '36 passed, 0 failed'),
+                                  hc('mutation.33_of_33', C5MUT, 'killed 33 of 33, survived 0')]},
+        'exploration_deferred': {'fields': {'ruling': 'RULINGS_10 (8b5f72c2)', 'status': 'DEFERRED (pytest skip), not PASS',
+                                            'tests': ['test_exploration_off_gives_zero_explore_items_in_the_next_feed', 'test_toy_exploration_off_means_zero_explore_items']},
+                                 'checks': [hc('test.explore_skip', C5PT, '@pytest.mark.skip(reason="DEFERRED under RULINGS_10: v1 makes no explore items, so \'exploration_on: false gives 0 explore\' cannot fail")\ndef test_exploration_off_gives_zero_explore_items_in_the_next_feed():'),
+                                            hc('test.toy_skip', C5PT, '@pytest.mark.skip(reason="DEFERRED under RULINGS_10: exploration toy (PLAN_V2_TRACK:229) cannot fail on v1")\ndef test_toy_exploration_off_means_zero_explore_items():'),
+                                            hc('test_output.explore_skipped', C5T, 'SKIPPED [1] impl/backend/tests/test_api_settings.py:210: DEFERRED under RULINGS_10'),
+                                            hc('test_output.toy_skipped', C5T, 'SKIPPED [1] impl/backend/tests/test_api_settings.py:215: DEFERRED under RULINGS_10'),
+                                            {'id': 'C5.test_output.no_explore_pass', 'kind': 'head_regex_absent', 'path': C5T, 'text': r'(test_exploration_off_gives_zero|test_toy_exploration_off)\S*\s+PASS'},
+                                            bc('body.explore_deferred', '| `exploration_on: false` gives 0 explore | **DEFERRED under RULINGS_10** (skipped test, not a pass) |')]},
+        'delete_leaves_meta_rows': {'fields': {'ruling': 'RULINGS_10 item 5', 'test': 'test_delete_leaves_the_c2_meta_rows_event_id_and_undone'},
+                                    'checks': [hc('test.delete_meta', C5PT, 'def test_delete_leaves_the_c2_meta_rows_event_id_and_undone(store):\n    """RULINGS_10 item 5')]},
+        'real_home_guard': {'fields': {'disclosure': 'a mutant once wrote a fixture run log into the builder VM ~/.lasse (deleted by the builder); no committed path is under a home directory'},
+                            'checks': [hc('guard.write_log', C5PT, 'assert home == Path(os.environ["LASSE_HOME"]), "refusing to write a fixture outside the temp LASSE_HOME"'),
+                                       hc('guard.node_support', C5SUP, "if (!lasseHome) throw new Error('tests must pass a temp LASSE_HOME, never the real ~/.lasse');"),
+                                       hc('guard.mutation_home', C5D + 'mutation_run.py', 'env = dict(os.environ, HOME=fake_home'),
+                                       bc('body.real_home', '**Real home touched, and cleaned up.**')]},
+        'other_units_untouched': {'fields': {'paths': C5FORBIDDEN, 'c3_pr37_files': len(C5_C3_FILES)},
+                                  'checks': [{'id': 'C5.prfiles.none_forbidden', 'kind': 'pr_files_none_on_list', 'paths': C5FORBIDDEN},
+                                             {'id': 'C5.prfiles.no_overlap_pr37', 'kind': 'pr_files_none_on_list', 'paths': C5_C3_FILES},
+                                             {'id': 'C5.tree.receipts_recommender_unchanged', 'kind': 'blob_unchanged',
+                                              'paths': ['audit/receipts.log', R + 'impl/recommender/recommender.py', R + 'impl/recommender/rec_v3.py',
+                                                        R + 'impl/swipe-ui/src/app.js', R + 'impl/backend/api_v2.py', R + 'impl/backend/tests/test_api_v2.py']}]},
+        'screens_manifest': {'fields': {'path': C5MAN, 'entries': 6, 'sha256_by_file': C5SHOTS, 'png_bytes_hashed_here': False,
+                                        'note': 'each committed .png.b64 was decoded off-generator and matched this manifest, SHA256SUMS and the committed PNG git blob'},
+                             'checks': [hc('manifest.%s' % f.replace('.png', ''), C5MAN, '"file": "%s",\n    "sha256": "%s"' % (f, h)) for f, h in C5SHOTS.items()]},
+    },
+    'findings': [
+        {'text': "delete my data leaves C2's meta rows (event_id:<uuid>, undone:<feed_id>:<index>); Store has no public meta delete. A re-onboarded user can match a stale undone: marker (deterministic v1 feed_ids). Fix needs an A1 meta delete or a C2 key change under its own gate",
+         'label': 'open', 'kind': 'cross_unit_data_residue', 'source': 'test file + PR body (RULINGS_10 item 5)',
+         'backed_by': [hc('finding.meta_test', C5PT, 'def test_delete_leaves_the_c2_meta_rows_event_id_and_undone(store):'),
+                       bc('finding.meta_body', 'Because v1 feed_ids are deterministic, a re-onboarded user can match a stale `undone:` marker.')]},
+        {'text': "builder disclosure: a mutant ('log path ignores LASSE_HOME') wrote a fixture ingest_runs.jsonl into the build VM's real ~/.lasse; builder deleted it and added guards (write_log assert, throwaway HOME per mutant). Nothing under a home path is in the PR",
+         'backed_by': [bc('finding.home_body', 'the mutant "log path ignores LASSE_HOME" made my own test helper write a fixture `ingest_runs.jsonl` into the real `~/.lasse` of this VM'),
+                       hc('finding.home_guard', C5PT, 'refusing to write a fixture outside the temp LASSE_HOME')]},
     ],
 }
 # v4: brief file-list entries starting with one of these prefixes resolve under that code root
