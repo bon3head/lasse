@@ -6,6 +6,7 @@
 <title>Lassë</title>
 <style>
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--color-page); color: var(--color-text); font: var(--font-body)/1.45 system-ui, sans-serif; }
   main { display: grid; justify-items: center; gap: var(--space-md); padding: var(--space-lg) var(--space-md); }
   h1 { margin: 0; font-size: var(--font-title); }
@@ -35,6 +36,9 @@
   .actions { display: flex; gap: var(--space-sm); }
   .actions button { padding: var(--space-sm) var(--space-md); border: 0; border-radius: var(--chip-radius);
     background: var(--color-accent); color: var(--color-onAccent); font: inherit; cursor: pointer; }
+  .v2-placeholder { max-width: var(--card-width); margin: var(--space-lg) auto; padding: var(--space-lg); background: var(--color-surface); border-radius: var(--card-radius); text-align: center; }
+  .v2-placeholder h1 { margin: 0 0 var(--space-sm); }
+  .v2-placeholder button { padding: var(--space-sm) var(--space-md); min-height: 44px; border: 0; border-radius: var(--chip-radius); background: var(--color-accent); color: var(--color-onAccent); font: inherit; cursor: pointer; }
   .sr-only { position: absolute; width: var(--space-line); height: var(--space-line); overflow: hidden; clip-path: inset(50%); }
 </style>
 </head>
@@ -51,6 +55,7 @@
   </div>
   <div class="sr-only" id="live" aria-live="polite"></div>
 </main>
+<div id="v2-root" hidden></div>
 <script type="module" src="src/app.js"></script>
 </body>
 </html>
