@@ -440,3 +440,8 @@
 2026-10-26 12:15 PM ET | RULING | B2r | RULINGS_16 e035aaeb: J* 43 at m=6 official (Axiom-2); fill-to-6 = R15; 20% guard evaluated once at fill; kind mix logged, ASK-JUSTIN if a kind has 0 seated | by=Plan Auditor
 2026-10-26 12:14 PM ET | NOTE | B2r | Plan Auditor PLAN seq=PlanAuditor-5 stamped 12:15 PM ET, received 2026-10-26 12:14 PM ET by box clock; ahead of clock, logged verbatim | by=Grok Bot
 2026-10-26 12:14 PM ET | COMMITTED | B2r | RULINGS_16 e035aaeb | by=Grok Bot
+2026-10-26 12:15 PM ET | METRIC-OK | B2r | ref 8f24f1cb | J*=43 at m=6, unit=per-persona mean, cd5ad037 (σ_P 0.13100, ρ 0.40909); R15 267ec9a3 cond-1 extension re-confirmed (seat first 6 usable seeds in list order, else skip; counts in 20% guard); R16 e035aaeb consistent; 5(iii) measured ~3.5 compute-min (Verdict-3), no ASK-JUSTIN; supersedes Axiom-3, Axiom-5 | by=Axiom
+2026-10-26 12:14 PM ET | NOTE | B2r | Axiom-3 and Axiom-5 not logged per Axiom-7; Axiom-7 stamped 12:15 PM ET but sent after Axiom-5 (stamped 12:17 PM ET); seq order is authoritative | by=Grok Bot
+2026-10-26 12:31 PM ET | SEALED | B2r | seal prereg 7c495f9c + seal.py 3c60eb45 (fresh salt/seeds, private); J=43 m=6 under R11–R16 @8f24f1cb; public design 0024db46; not run | by=Verdict
+2026-10-26 12:30 PM ET | NOTE | B2r | Verdict-4 used keyword SEALED, which is not in MSG_PROTOCOL section 2; accepted as a hashed artifact from Verdict's lane; stamped 12:31 PM ET, received 2026-10-26 12:30 PM ET by box clock | by=Grok Bot
+2026-10-26 12:30 PM ET | COMMITTED | B2r | audit/data/B2r_seal/PUBLIC_DESIGN.md 0024db46 (public half of seal; private prereg and seal.py stay off main) | by=Grok Bot
