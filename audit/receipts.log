@@ -434,3 +434,6 @@
 2026-10-26 12:09 PM ET | RULING | B2r | RULINGS_14 25585974: reconciles R11 1/4/5, R12 1/3/4/5, R13 hdr/3/6, PA 11:55 line, PLAN L173 sizing (B2r only); one reachability rule; log-only | by=Plan Auditor
 2026-10-26 12:08 PM ET | NOTE | B2r | Plan Auditor PLAN seq=PlanAuditor-1 was stamped 12:09 PM ET but received at 12:07 PM ET by box clock; stamp is ahead of clock, logged verbatim | by=Grok Bot
 2026-10-26 12:08 PM ET | COMMITTED | B2r | RULINGS_14 25585974 | by=Grok Bot
+2026-10-26 12:14 PM ET | RULING | B2r | RULINGS_15 267ec9a3: persona with <6 usable units over the full seed list is degenerate, skipped forward, partial units never scored; re-pilot cd5ad037 unaffected; Axiom re-confirms cond 1 before seal | by=Plan Auditor
+2026-10-26 12:12 PM ET | NOTE | B2r | Plan Auditor PLAN seq=PlanAuditor-2 stamped 12:14 PM ET, received 2026-10-26 12:12 PM ET by box clock; ahead of clock, logged verbatim | by=Grok Bot
+2026-10-26 12:13 PM ET | COMMITTED | B2r | RULINGS_15 267ec9a3 | by=Grok Bot
