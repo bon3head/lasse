@@ -6,6 +6,7 @@
   phase=result receipt (main line 358) in the pick, minutes [7, 60] from that result line
 + a D2 entry (PR #33, head 1acfde87) and an A1fix entry (PR #34, head 7200dd66), added for the official wave-3 packets
 + a C1 entry (PR #35, head af9e5c93, base e89abcb3), whose manifest is read from tests/fixtures/inputs-c1-e89abcb3
++ a C2 entry (PR #36, head 15b2c3a0, base ac2bb64b), whose manifest is read from tests/fixtures/inputs-c2-c406dfd2
 + the top-level code_root_prefixes setting that drives brief file-list path resolution.
 
 Screen hashes are read from the manifest file, never typed. HO and RUL6 are the values main records
@@ -245,6 +246,48 @@ U['C1'] = {
                                   'checks': [{'id': 'C1.prfiles.none_forbidden', 'kind': 'pr_files_none_on_list', 'paths': C1FORBIDDEN},
                                              {'id': 'C1.tree.receipts_recommender_unchanged', 'kind': 'blob_unchanged',
                                               'paths': ['audit/receipts.log', R + 'impl/recommender/recommender.py']}]},
+    },
+    'findings': [],
+}
+# ---------------- C2 (PR #36, head 15b2c3a0): write list from /workspace/c2/C2_LAUNCH_PROMPT.md (57f60487) = spec/briefs/C2.md
+# (0d449399) Files line; v1 cold-start path under RULINGS_9 (fe71d9de, receipts line 381) and RULINGS_8 (9f09a059).
+bc, hc, bac, mf, rc = mk('C2')
+C2D = 'audit/data/C2/'
+C2T = C2D + 'test_output.txt'
+C2MAN = C2D + 'screens/manifest.json'
+_c2m = open(os.path.join(HERE, '..', '..', 'tests', 'fixtures', 'inputs-c2-c406dfd2', 'C2', 'head', *C2MAN.split('/')), 'rb').read()
+need(hashlib.sha1(b'blob %d\0' % len(_c2m) + _c2m).hexdigest().startswith('a7a643c7'), 'C2 manifest blob is not a7a643c7')
+C2SHOTS = {e['file']: e['sha256'] for e in json.loads(_c2m)}; need(len(C2SHOTS) == 6, 'C2 manifest does not list 6 screens')
+C2FORBIDDEN = [R + p for p in ('impl/recommender/rec_v3.py', 'impl/recommender/tests/test_rec_v3.py', 'impl/recommender/recommender.py')] + \
+              ['audit/receipts.log', 'audit/data/U5/', 'audit/data/C4/', 'audit/data/B2/', 'audit/data/C1/']
+U['C2'] = {
+    'track': 'v2', 'pr': 36, 'head': '15b2c3a0e3bf8dbd686174d2df55ff3e2ab9fa5d', 'branch': 'cursor/v2-c2-feed-swipes',
+    'base': 'ac2bb64be3c2f4d59a49b85ca78220731ba14092', 'agent': 'bc-9aa8ef22-291c-538c-93a7-be451b9c2465',
+    'brief': 'spec/briefs/C2.md', 'brief8': '0d449399', 'brief_attested_by': 'launch', 'prompt8': '57f60487',
+    'prompt': {'sha256': '57f60487476541d180b4d048e3015ab7a0276d19f456efec61d8ff4f48af549e',
+               'git_blob': '91ba20519028d89b76a635c54c68e5e4d707eafc', 'manifest': 'audit/phase2/c2/SHA256SUMS'},
+    # no binary_manifests (same reason as C1: screens/ also holds SHA256SUMS and the six .png.b64 copies)
+    'n_files': 30, 'adds_dels': [2534, 6], 'minutes': [15, 60], 'model': 'claude-sonnet-5-5',
+    # GATE-REVISE 381 (RULINGS_9), GATE-PASS 382, canonical launch 383, and any later RESULT / phase=result. Not 318/319 (blind).
+    'pick': r'\| GATE-[A-Z]+ \| C2 \||\| unit=C2 \| phase=launch \||\| RESULT \| C2 \||\| unit=C2 \| phase=result \|',
+    'verified': {
+        'model_and_tier': {'fields': {'model': 'claude-sonnet-5-5', 'tier': 'B', 'budget': 60},
+                           'checks': [rc('launch.tier', 'launch', 'tier=B '), rc('launch.budget', 'launch', 'budget=60 agent-min'),
+                                      rc('launch.rulings8', 'launch', 'rulings8=9f09a059'), rc('launch.rulings9', 'launch', 'rulings9=fe71d9de'),
+                                      mf('rulings8.sha256', 'audit/phase1/U0_GATE_RULINGS_8.md', '9f09a059'),
+                                      mf('rulings9.sha256', 'audit/phase1/U0_GATE_RULINGS_9.md', 'fe71d9de'),
+                                      bc('body.minutes', 'About 15 of 60 agent-min'), bc('body.model', 'Model: claude-sonnet-5-5')]},
+        'self_tests': {'fields': {'source': 'audit/data/C2/test_output.txt (builder-written); self-test, not a Verdict score'},
+                       'checks': [hc('test_output.pytest_58', C2T, '58 passed in 1.47s'), hc('test_output.backend_154', C2T, '154 passed, 1 skipped in 6.98s'),
+                                  hc('test_output.node_69', C2T, '# pass 69'), hc('test_output.node_fail0', C2T, '# fail 0'),
+                                  hc('test_output.v1_36', C2T, '36 passed, 0 failed')]},
+        'screens_manifest': {'fields': {'path': C2MAN, 'entries': 6, 'sha256_by_file': C2SHOTS, 'png_bytes_hashed_here': False,
+                                        'note': 'PNG bytes come back lossy over the connector; each committed .png.b64 was decoded off-generator and matched this manifest, SHA256SUMS and the PNG git blob'},
+                             'checks': [hc('manifest.%s' % f.replace('.png', ''), C2MAN, '"file": "%s",\n    "sha256": "%s"' % (f, h)) for f, h in C2SHOTS.items()]},
+        'other_units_untouched': {'fields': {'paths': C2FORBIDDEN},
+                                  'checks': [{'id': 'C2.prfiles.none_forbidden', 'kind': 'pr_files_none_on_list', 'paths': C2FORBIDDEN},
+                                             {'id': 'C2.tree.receipts_recommender_unchanged', 'kind': 'blob_unchanged',
+                                              'paths': ['audit/receipts.log', R + 'impl/recommender/recommender.py', R + 'impl/recommender/rec_v3.py']}]},
     },
     'findings': [],
 }

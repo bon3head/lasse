@@ -1,0 +1,44 @@
+[
+  {
+    "screen": "feed",
+    "state": "normal",
+    "viewport": "390x844",
+    "file": "feed-normal__390x844.png",
+    "sha256": "afbb540a56308f81d6e6eed6a52afb73de24e636d69e1bd0ac7391ea0b300c26"
+  },
+  {
+    "screen": "feed",
+    "state": "empty",
+    "viewport": "390x844",
+    "file": "feed-empty__390x844.png",
+    "sha256": "b60c75cddfbca88b0cf060f49203a77ce0f6c2d2bbf9cf6c487e3da9381cc15b"
+  },
+  {
+    "screen": "feed",
+    "state": "error",
+    "viewport": "390x844",
+    "file": "feed-error__390x844.png",
+    "sha256": "e825831ec1fc509591076170d675c77e02ee892b56d7f83c02d55ae5cd7150a9"
+  },
+  {
+    "screen": "feed",
+    "state": "normal",
+    "viewport": "1280x800",
+    "file": "feed-normal__1280x800.png",
+    "sha256": "ec971539787375fcda8fa4bae233f7f936ca8d894eaf8d0762b0ba9b3e5a53ee"
+  },
+  {
+    "screen": "feed",
+    "state": "empty",
+    "viewport": "1280x800",
+    "file": "feed-empty__1280x800.png",
+    "sha256": "2df8ff53f601d5c02956f6b57c3d32af8649f8d15b527abc87b4d29da6d7d04b"
+  },
+  {
+    "screen": "feed",
+    "state": "error",
+    "viewport": "1280x800",
+    "file": "feed-error__1280x800.png",
+    "sha256": "2ce90ce3a853acbf1032e761b87be762c8c53f4c61b4ccb510e8aa136a75117d"
+  }
+]

@@ -16,8 +16,15 @@ const noop = () => {};
 export class SwipeDeck {
   static REJECTS_NESTED_SWIPEABLES = true;
 
-  constructor({ cards = [], config = {}, effects = {}, announcer, onSwipe, onCardLeftScreen, onExpand, onNeedMore } = {}) {
-    this.config = { animation: 'smooth', swipeThresholdPx: SWIPE_THRESHOLD_PX, now: Date.now, ...config };
+  // v2 options: actionForDirection (default: the v1 map), actionLabels, and config.canAct
+  // (return false to refuse every commit, e.g. while a request is in flight).
+  constructor({
+    cards = [], config = {}, effects = {}, announcer, onSwipe, onCardLeftScreen, onExpand, onNeedMore,
+    actionForDirection = getActionForDirection, actionLabels = ACTION_LABELS,
+  } = {}) {
+    this.config = { animation: 'smooth', swipeThresholdPx: SWIPE_THRESHOLD_PX, now: Date.now, canAct: () => true, ...config };
+    this.actionForDirection = actionForDirection;
+    this.actionLabels = actionLabels;
     this.effects = { ...NO_EFFECTS, ...effects };
     this._announcer = announcer || createLiveAnnouncer();
     this.onSwipe = onSwipe || noop;
@@ -84,7 +91,7 @@ export class SwipeDeck {
     const dx = x - this.drag.x;
     const dy = y - this.drag.y;
     const preview = classifyGesture(dx, dy, Infinity, this.config.swipeThresholdPx);
-    const overlay = preview.kind === 'swipe' ? getActionForDirection(preview.direction) : null;
+    const overlay = preview.kind === 'swipe' ? this.actionForDirection(preview.direction) : null;
     this.effects.applyDragTransform(this.drag.id, dx, dy, dragRotation(dx), overlay);
   }
 
@@ -120,14 +127,19 @@ export class SwipeDeck {
   }
 
   commitSwipe(direction, card = this.getTopCard()) {
-    const action = getActionForDirection(direction);
+    return this.commitAction(this.actionForDirection(direction), direction, card);
+  }
+
+  // Commits `action` on the top card, flying it off toward `direction`. Used by swipes and buttons.
+  commitAction(action, direction, card = this.getTopCard()) {
     const top = this.getTopCard();
     if (!action || !card || this.state !== 'idle' || this.settled.has(card.id) || card.id !== top.id) return false;
+    if (this.config.canAct() === false) return false;
     this.settled.add(card.id);
     this.state = 'animating';
     this.expanded = null;
-    this.onSwipe(direction, card);
-    this._announcer.announce(`${ACTION_LABELS[action]}: ${card.title}`);
+    this.onSwipe(direction, card, action);
+    this._announcer.announce(`${this.actionLabels[action] ?? action}: ${card.title}`);
     const flight = this.effects.flyOff(card.id, direction);
     const finish = () => {
       this.store.shift();
@@ -139,6 +151,17 @@ export class SwipeDeck {
     };
     if (this.config.animation === 'instant') finish();
     else Promise.resolve(flight).then(finish);
+    return true;
+  }
+
+  // Undo: put a card that already left back on top and let it be acted on again.
+  restoreCard(card) {
+    if (!card || this.state !== 'idle' || this.store.cards.some((c) => c.id === card.id)) return false;
+    this.store.cards.unshift(card);
+    this.store.lastNotified = null;
+    this.settled.delete(card.id);
+    this.expanded = null;
+    this.effects.reconcile(this.getWindow());
     return true;
   }
 }

@@ -41,3 +41,46 @@ export function gestureSemanticsTable() {
     { gesture: 'swipe down or short drag', action: 'spring back, no action' },
   ];
 }
+
+// v2 (feed screen). The v1 map above stays frozen; v2 reads it and renames dismiss to dislike.
+const V2_ACTION_ALIASES = Object.freeze({ dismiss: 'dislike' });
+
+export const V2_ACTIONS = Object.freeze(['like', 'dislike', 'save', 'skip', 'undo']);
+
+// Skip and undo have no swipe direction; they live on buttons and keys.
+export const V2_KEY_ACTIONS = Object.freeze({
+  ArrowRight: 'like',
+  ArrowLeft: 'dislike',
+  ArrowUp: 'save',
+  ArrowDown: 'skip',
+  u: 'undo',
+  U: 'undo',
+  Enter: 'expand',
+  ' ': 'expand',
+});
+
+export function v2ActionForDirection(direction) {
+  const action = getActionForDirection(direction);
+  return action === null ? null : (V2_ACTION_ALIASES[action] ?? action);
+}
+
+// One input -> one action (or null). Input: {type: 'swipe'|'button'|'key'|'tap', value}.
+export function v2ActionForInput({ type, value } = {}) {
+  if (type === 'swipe') return v2ActionForDirection(value);
+  if (type === 'button') return V2_ACTIONS.includes(value) ? value : null;
+  if (type === 'key') return Object.hasOwn(V2_KEY_ACTIONS, value) ? V2_KEY_ACTIONS[value] : null;
+  if (type === 'tap') return 'expand';
+  return null;
+}
+
+export function v2GestureSemanticsTable() {
+  return [
+    { gesture: 'swipe right, button or ArrowRight', action: 'like' },
+    { gesture: 'swipe left, button or ArrowLeft', action: 'dislike' },
+    { gesture: 'swipe up, button or ArrowUp', action: 'save' },
+    { gesture: 'button or ArrowDown', action: 'skip' },
+    { gesture: 'button or U', action: 'undo' },
+    { gesture: 'tap, Enter or Space', action: 'open details' },
+    { gesture: 'swipe down or short drag', action: 'spring back, no action' },
+  ];
+}
