@@ -445,3 +445,5 @@
 2026-10-26 12:31 PM ET | SEALED | B2r | seal prereg 7c495f9c + seal.py 3c60eb45 (fresh salt/seeds, private); J=43 m=6 under R11–R16 @8f24f1cb; public design 0024db46; not run | by=Verdict
 2026-10-26 12:30 PM ET | NOTE | B2r | Verdict-4 used keyword SEALED, which is not in MSG_PROTOCOL section 2; accepted as a hashed artifact from Verdict's lane; stamped 12:31 PM ET, received 2026-10-26 12:30 PM ET by box clock | by=Grok Bot
 2026-10-26 12:30 PM ET | COMMITTED | B2r | audit/data/B2r_seal/PUBLIC_DESIGN.md 0024db46 (public half of seal; private prereg and seal.py stay off main) | by=Grok Bot
+2026-10-26 12:32 PM ET | RULING | B2r | RULINGS_17 dd1ecf3a: 11:05 AM conditions 1-8 logged verbatim; G1 bar (c) NOT EVALUABLE -> ASK-JUSTIN confirmed; G2 J*_post diagnostic only (B2.md L24 replaced for B2r); G5 RecV3 built as feed_for_user L334-340, adapter removed, signature mismatch STOPs; Axiom-6 seat first 6 usable seeds in list order; Verdict re-hashes prereg | by=Plan Auditor
+2026-10-26 12:33 PM ET | COMMITTED | B2r | RULINGS_17 dd1ecf3a (PlanAuditor-8 received twice, acted once) | by=Grok Bot
