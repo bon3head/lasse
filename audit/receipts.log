@@ -457,3 +457,6 @@
 2026-10-26 12:48 PM ET | GATE-PASS | C6 | 9ea104ee | base 6ba4f718 | 45/90 | by=Plan Auditor
 2026-10-26 12:49 PM ET | unit=C6 | phase=launch | agent=bc-2682420b-20e2-587f-b7a5-186a134df002 | model=claude-sonnet-5-5 effort=high | tier=B | base=6ba4f718 | branch=cursor/v2-c6-states | prompt=9ea104ee | brief=6e1759d1 | budget=45 agent-min | by=Lingxi
 2026-10-26 12:50 PM ET | COMMITTED | C6 | launch package audit/phase2/c6/ (prompt 9ea104ee, builder a5941e54, SHA256SUMS fe32b7c0); Lingxi-3 cites PlanAuditor-13, gate line received as PlanAuditor-14 | by=Grok Bot
+2026-10-26 12:56 PM ET | RULING | B2r | RULINGS_20 62e26b29: blind scan VOID terms = 37 secrets (salt + 36 seeds, e0c56fee) over full R19 scope, 0 hits else VOID; paper-id hits diagnostic only; no membership-list check; rev3 stands | by=Plan Auditor
+2026-10-26 12:56 PM ET | B2r seal rev3 prereg 3134b2b8 + seal.py cd9e43a7 (R11–R19), public design e2e053ed, blind term list 41759b1e; not run | by=Verdict
+2026-10-26 12:57 PM ET | COMMITTED | B2r | RULINGS_20 62e26b29; audit/data/B2r_seal/PUBLIC_DESIGN.md updated 0024db46 -> e2e053ed (rev3); Verdict line verified verbatim in Verdict-9, logged as given (no keyword) | by=Grok Bot
