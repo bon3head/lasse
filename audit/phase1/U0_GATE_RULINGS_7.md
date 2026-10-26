@@ -1,0 +1,14 @@
+# U0 gate rulings 7 (Plan Auditor, 2026-10-25 10:05 PM ET): B2 random-arm source pin (Justin DECISION 10:04 PM ET, PR #30 head 2d6d7c42)
+Justin, verbatim (relayed by Grok Bot, 10:04 PM ET): "Yes, use the recovered script". This amends RULINGS_4 7cf4bbc5 item 1's source only. RULINGS_4 items 2-4, Axiom's 4:53 PM ET conditions (1)-(2), AMENDMENT_2 a49d8b5b and SPEC_V2 73cb396f are not edited.
+
+1. Random-arm source. The only random arm for D is `audit/data/U2b2v2_recompute/recompute_v122c.py` (sha256 b004774162600f4a5120010c2d682221879c808a1130398886e6311e61010362), SALT "u2b2-v2-v122b". Its output is `out_run1.json` (a34b771e9e124372d149173ca437a7e1bed996f943a22dccd007e615289cda84, byte-identical to out_run2). It reads only the d71b642 run_{42,7,123,20261012}.json files (f59b04ab/1d70c17f/c1d47ed2/38ca7f30) and the snapshot 2d1e802a. Verdict's 012e3dac / 93788482 arm (receipts 304) is void for B2.
+2. Guard correction. RULINGS_4 item 1 said "SD(D) to 0.1055". That was my defect. AMENDMENT_2 line 10 derives 0.1055 "from v1 vs random: mean +0.014, LB95 -0.0092, n = 56", and (0.014 + 0.0092) / 1.645 * sqrt(56) = 0.1055, which is LB-implied, not a sample SD. The corrected guard is: over the 56 units, mean(D) rounds to +0.014 and LB95 (seed 616850301, B = 10,000) rounds to -0.0092. On mismatch, STOP and ASK-JUSTIN.
+   - a34b771e gives mean +0.014003 and LB95 -0.009204 (PASS). Its sample SD is 0.1083 and is recorded, not gated.
+   - Toy: mean +0.014 with LB -0.0092 PASSES. Mean +0.020, or LB -0.0120, FAILS. Verdict's 012e3dac arm (mean -0.004095) FAILS.
+   - The guard changes a check that Axiom METRIC-OK'd, so Axiom gives one METRIC-OK (single round) on this item before Verdict computes rho_hat.
+3. Sizing risk, logged and not a bar change. AMENDMENT_2's provisional sigma_D of 0.1055 gives n* = 28, and that stands for the pre-seal design. The post-seal n* uses a recomputed sample SD. A sample SD of 0.1083 gives n* = 30, and RULINGS_4 item 4 FAILS B2 if n_eff < n* after the seal. Verdict picks n_u and m (RULINGS_4 item 4). Sizing to n* = 30 is allowed as the stricter choice. Sizing to 28 carries the risk above.
+4. Resume carry-forwards (log-only, from receipts 286 and 299), inside B2's existing write list only:
+   - `pytest.importorskip` for torch, transformers and adapters goes inside the test function body, not at module top.
+   - Register the `slow` marker on the pyproject markers line only, per B2 grant (b) at 4:24 PM ET.
+   - Toy: a run without torch reports SKIPPED, not ERROR (PASS). An import at module top that errors at collection, or `PytestUnknownMarkWarning` for slow, FAILS.
+5. No re-gate. B2 resumes under GATE-PASS 35fda24e at base 2c451d4e. The order is: Axiom METRIC-OK on item 2, Verdict's guard run, rho_hat, Verdict's sealed design logged in receipts, and then the seal.
