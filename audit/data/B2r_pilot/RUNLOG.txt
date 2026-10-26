@@ -1,0 +1,4 @@
+2026-10-26 11:23 AM ET PILOT_PREREG + pilot.py hashed, set 400; toys-only OK
+2026-10-26 11:23 AM ET PILOT RUN #1 start
+exit 0
+2026-10-26 11:24 AM ET PILOT_OUTPUT.json sha256 9b7dbe8cd869ee9a9cd7cd60e9e16cd91fb57c4ab4d5a5d3ae814578f9fe20fa; selection 31 examined / 1 degenerate replaced (= seal); no plumbing fixes; agent-minutes 4; locking 400/500

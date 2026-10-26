@@ -1,0 +1,51 @@
+{
+ "NOT_A_B2_SCORE": "sizing data only (RULINGS_11 item 3); no bar computed",
+ "aggregates": {
+  "J": 5,
+  "J_star_formula": "ceil((2.4866*sigma_P/0.05)^2)",
+  "J_star_reference": 75,
+  "icc1_rho_floored": 0.8021467067170054,
+  "icc1_rho_raw": 0.8021467067170054,
+  "k0": 6.0,
+  "m": 6,
+  "n_units": 30,
+  "sigma_P_ddof1": 0.17370040505095555,
+  "sigma_unit_ddof1": 0.17644264416013405
+ },
+ "code_revision": "d17082f3f70b7f57a9cf2f3d80d88fa8e601dc98",
+ "finished": "2026-10-26T11:24:00-04:00",
+ "inputs_sha256": {
+  "B1/index.json": "b3aae6ee8a9f059b8674d47e75a50bdd554b996650b46ac3efde867b8c750145",
+  "B1/vectors.f32": "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42",
+  "embeddings.py": "33a3ed4cfc17f42028563c48a371a1fc9f1a703ace38066a80b2256ce9e7c95d",
+  "harness.py": "d9f34835e0ee9ad4b6948e3a7d433526cbabd072a4fa4854913228d83cb75e9a",
+  "personas": "451598de86b272ae48eade45338572dca95efaa0fc6f3ab532e402d87d21e918",
+  "rec_v3.py": "f8506d3888dcb01a0581cc6384ee69d7758d8e0f6f57c4feb9207ab66cf15aec",
+  "recommender.py": "5038aec8eaefce9782f8e1e2c4eb7cfd84acc27a05a7bc0eda8f79e6947519b5",
+  "scoring_loop.py": "6e9fc9a8379155136cf6d7a370996493a2940d090cc232a5cd105838c21a5b80",
+  "seal_emb/index.json": "fad2bd19d0bd2af3d106cca78e0005952d48b3d363bc3e939ffd67982b397036",
+  "seal_emb/vectors.f32": "a8ea6e466353cb20ba90f2299f567556507dedc01eaf060dcc84664611b1c8fb",
+  "snapshot": "2d1e802ae71a47b45b010e7ef20454eea80330f46c290b0132859889d92aefcb",
+  "swipe_event.schema.json": "a5f41aad2fdefba904f76610caa7c1db546f6e839c6a3d897fd7994d6116c66c"
+ },
+ "pilot.py_sha256": "3a62c0f6becfc348f1aa60155ab01d4cd739b96de384655d865a0be4fd224499",
+ "repo_modules_blob_verified": 15,
+ "schema": "lasse/B2r-sizing-pilot/1",
+ "seal_prereg_sha256": "88a24f425bbc0f2a02c5578f90285efc482acb3b5a59f928e91733d0b64e8750",
+ "selection": {
+  "degenerate_replaced": 1,
+  "examined_units": 31,
+  "scored_units": 30
+ },
+ "started": "2026-10-26T11:23:34-04:00",
+ "toys": {
+  "icc_unequal_0_112": [
+   0.6666666666666666,
+   1.5
+  ],
+  "jstar_040_050": [
+   4,
+   7
+  ]
+ }
+}
