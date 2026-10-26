@@ -9,6 +9,7 @@
 + a C2 entry (PR #36, head 15b2c3a0, base ac2bb64b), whose manifest is read from tests/fixtures/inputs-c2-c406dfd2
 + a C3 entry (PR #37, head 4bedee8e, base 4f349f96), whose manifest is read from tests/fixtures/inputs-c3-4d7b680f
 + a C5 entry (PR #38, head 67d54efa, base aade7dbc), whose manifest is read from tests/fixtures/inputs-c5-4d7b680f
++ a B2r-gen entry (PR #39, head 41c64393, base b6adf920), whose manifest is read from tests/fixtures/inputs-b2rgen-5eed2430
 + the top-level code_root_prefixes setting that drives brief file-list path resolution.
 
 Screen hashes are read from the manifest file, never typed. HO and RUL6 are the values main records
@@ -441,6 +442,50 @@ U['C5'] = {
         {'text': "builder disclosure: a mutant ('log path ignores LASSE_HOME') wrote a fixture ingest_runs.jsonl into the build VM's real ~/.lasse; builder deleted it and added guards (write_log assert, throwaway HOME per mutant). Nothing under a home path is in the PR",
          'backed_by': [bc('finding.home_body', 'the mutant "log path ignores LASSE_HOME" made my own test helper write a fixture `ingest_runs.jsonl` into the real `~/.lasse` of this VM'),
                        hc('finding.home_guard', C5PT, 'refusing to write a fixture outside the temp LASSE_HOME')]},
+    ],
+}
+# ---------------- B2r-gen (PR #39, head 41c64393): brief = RULINGS_12 (c9362168, launch line brief=c9362168); prompt b6dfd89e
+# (audit/phase2/b2r-gen). Write list = the prompt's "## Write list" (3 files under audit/data/B2r_gen/). Non-code unit.
+bc, hc, bac, mf, rc = mk('B2r-gen')
+B2D = 'audit/data/B2r_gen/'
+B2ST = B2D + 'SELFTEST.txt'
+B2FORBIDDEN = ['audit/receipts.log', 'audit/phase2/b2/', 'audit/data/B2r_pilot/', 'audit/data/B2/',
+               'audit/phase1/U2B2_PERSONAS_v2.json', 'audit/phase1/U2B2_SNAPSHOT_v2.u2b2-only.json']
+U['B2r-gen'] = {
+    'track': 'v2', 'pr': 39, 'head': '41c643935227dd8e1497e4ec437780fbdf1ddc65', 'branch': 'cursor/v2-b2r-persona-gen',
+    'base': 'b6adf920a870f613e876daa55233577fc0209c57', 'agent': 'bc-fedd10c9-aad5-5984-93e6-b4ee2c337699',
+    'brief': 'audit/phase1/U0_GATE_RULINGS_12.md', 'brief8': 'c9362168', 'brief_attested_by': 'launch', 'prompt8': 'b6dfd89e',
+    'prompt': {'sha256': 'b6dfd89e600687eb38153dccdf535862e19a4b1f69b8df9b9eaaadb97b8590f4',
+               'git_blob': '2563f3a5d7027067d8b2eaae8117a185a7bb56dc', 'manifest': 'audit/phase2/b2r-gen/SHA256SUMS'},
+    'n_files': 3, 'adds_dels': [240, 0], 'minutes': [3, 10], 'model': 'claude-sonnet-5-5',
+    # GATE-PASS 419/424, canonical launch 422, and any later RESULT / phase=result. Not 318/319 (blind).
+    'pick': r'\| GATE-[A-Z]+ \| B2r-gen \||\| unit=B2r-gen \| phase=launch \||\| RESULT \| B2r-gen \||\| unit=B2r-gen \| phase=result \|',
+    'verified': {
+        'model_and_tier': {'fields': {'model': 'claude-sonnet-5-5', 'tier': 'B', 'budget': 10},
+                           'checks': [rc('launch.tier', 'launch', 'tier=B '), rc('launch.budget', 'launch', 'budget=10 agent-min'),
+                                      rc('launch.rulings12', 'launch', 'rulings12=c9362168'), rc('gate.base', 'gate', 'base b6adf920'),
+                                      mf('rulings12.sha256', 'audit/phase1/U0_GATE_RULINGS_12.md', 'c9362168'),
+                                      bc('body.minutes', 'about 3 of 10 agent-min'), bc('body.model', 'claude-sonnet-5-5 (high)')]},
+        'catalog_output': {'fields': {'path': B2D + 'B2R_PERSONAS.json', 'sha256': '7ef352fb04a97e112ba80e28a231a651716706c91108c9e872c0a6bce6327abf',
+                                      'local_reproduction': 'two runs off-generator, byte-identical to head; not a seal or a pilot'},
+                           'checks': [bc('body.catalog_sha', '7ef352fb04a97e112ba80e28a231a651716706c91108c9e872c0a6bce6327abf'),
+                                      hc('selftest.catalog_sha', B2ST, '7ef352fb04a97e112ba80e28a231a651716706c91108c9e872c0a6bce6327abf')]},
+        'self_tests': {'fields': {'source': B2ST + ' (builder-written); self-test, not a Verdict score'},
+                       'checks': [bc('body.selftest', 'expected PASS 3/3, expected FAIL 5/5')]},
+        'copied_fields': {'fields': {'gate_q6': 'copied-field list must be empty', 'builder': 'EMPTY',
+                                     'top_level_notes': 'dropped; RULINGS_12 item 2 lists schema, rounds_per_persona, collapse_share_threshold, query_seed_offsets, snapshot'},
+                          'checks': [bc('body.q6_empty', 'Copied-field list: EMPTY')]},
+        'other_units_untouched': {'fields': {'paths': B2FORBIDDEN},
+                                  'checks': [{'id': 'B2r-gen.prfiles.none_forbidden', 'kind': 'pr_files_none_on_list', 'paths': B2FORBIDDEN},
+                                             {'id': 'B2r-gen.tree.receipts_inputs_unchanged', 'kind': 'blob_unchanged',
+                                              'paths': ['audit/receipts.log', 'audit/phase1/U2B2_PERSONAS_v2.json', 'audit/phase1/U2B2_SNAPSHOT_v2.u2b2-only.json',
+                                                        'audit/phase1/U0_GATE_RULINGS_12.md']}]},
+    },
+    'findings': [
+        {'text': "builder RESULT table swaps the git blobs of gen_personas.py (actual bc3c6024) and SELFTEST.txt (actual 2ff5e2f2); all three sha256 values match",
+         'backed_by': [bc('finding.blob_table_selftest', '2ff5e2f2')]},
+        {'text': "the top-level notes field of 451598de is not in B2R_PERSONAS.json; RULINGS_12 item 2 keeps only schema, rounds_per_persona, collapse_share_threshold, query_seed_offsets, snapshot (plus variant)",
+         'backed_by': [{'id': 'B2r-gen.finding.notes_absent', 'kind': 'head_regex_absent', 'path': B2D + 'B2R_PERSONAS.json', 'text': r'"notes"'}]},
     ],
 }
 # v4: brief file-list entries starting with one of these prefixes resolve under that code root
