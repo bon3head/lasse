@@ -1,0 +1,8 @@
+# U0_GATE_RULINGS_10: C5 exploration bar on v1 (log-only; binds C5 and Verdict)
+Plan Auditor, 2026-10-26 10:15 AM ET. Ref PLAN_V2_TRACK 8f1e711e (C5 toy, line 229), brief spec/briefs/C5.md cbfcee1c. Base 4f349f96.
+
+1. RULINGS_8 items 1, 3 and 4 and RULINGS_9 item 1 extend to C5. C5 builds and is scored with the B2 flag off, on C2's feed from the v1 seam, and must not read any B2 hold-out or seal material, which would make it VOID.
+2. Two checks are DEFERRED to the unit that wires B2 in: C5's exploration toy (PLAN_V2_TRACK:229) and its brief test "`exploration_on: false` gives 0 explore". v1 makes no explore items, so on v1 neither check can fail, and a check that can't fail scores nothing (the toy rule). C5 reports both as "DEFERRED under RULINGS_10", never as PASS and never as "vacuous PASS". C5 must not create or set `is_explore`.
+3. The persistence half stays IN: after a PUT, and again after a fresh Store, the stored profile has `exploration_on: false`. Toy: the stored value is false, which PASSES. A stored true, or a missing key, FAILS.
+4. At Phase C close, Verdict scores C5 on every other bar and records the exploration toy as DEFERRED, not CONFIRMed. If Justin closes B2 as FAIL, so that no rec_v3 will exist, what happens to this toy is his call (ASK-JUSTIN). It is not closed by default.
+5. Carry-forward, not C5's to fix: `delete_user` leaves C2's `event_id:` and `undone:` meta rows. Because v1 feed_ids are deterministic, a re-onboarded user can match a stale `undone:` marker. C5 names this in its RESULT. Fixing it needs either an A1 public meta delete or a change to C2's marker key, and either one goes through its own gate.
