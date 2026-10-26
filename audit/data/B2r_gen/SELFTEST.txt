@@ -1,0 +1,16 @@
+input personas sha256 451598de86b272ae48eade45338572dca95efaa0fc6f3ab532e402d87d21e918
+input snapshot sha256 2d1e802ae71a47b45b010e7ef20454eea80330f46c290b0132859889d92aefcb
+E = ['cs.AI', 'cs.CL', 'cs.IR', 'cs.LG', 'cs.SE'] counts [83, 72, 50, 72, 50]
+variant = B2R_PERSONAS v1 (RULINGS_12)
+preference_seed redraws = 0
+T1 determinism, same seed string: expected PASS, got PASS -> ok (7ef352fb04a97e112ba80e28a231a651716706c91108c9e872c0a6bce6327abf vs 7ef352fb04a97e112ba80e28a231a651716706c91108c9e872c0a6bce6327abf)
+T1 equality claim with seed string lasse-b2r-personas-v2: expected FAIL, got FAIL -> ok (7ef352fb04a97e112ba80e28a231a651716706c91108c9e872c0a6bce6327abf vs 63acff077e02cfc6a450e8dfc713b30b4facfac5a698cfd77ee14ffc828db502)
+T2 generated catalog validates: expected PASS, got PASS -> ok
+T2 duplicate persona_id: expected FAIL, got FAIL -> ok (duplicate persona_id)
+T2 tag outside E: expected FAIL, got FAIL -> ok (tag outside E: cs.CV in g006)
+T2 entry 2 altered: expected FAIL, got FAIL -> ok (entry 2 differs from 451598de)
+T3 150 entries and kind counts: expected PASS, got PASS -> ok
+T3 149 entries: expected FAIL, got FAIL -> ok (entry count 149 != 150; kind counts {'synthetic': 60, 'all_save': 30, 'single_topic': 30, 'timing_extreme': 29})
+expected PASS 3/3, expected FAIL 5/5
+catalog entries 150, kind counts {'synthetic': 60, 'all_save': 30, 'single_topic': 30, 'timing_extreme': 30}
+B2R_PERSONAS.json sha256 7ef352fb04a97e112ba80e28a231a651716706c91108c9e872c0a6bce6327abf
