@@ -1,0 +1,147 @@
+## head cdd20ae code; run from mvp/meta-ai-v0; 2026-10-26T12:41:31Z
+
+$ node --version
+v22.23.4
+
+$ LASSE_FLAGS unset: python3 -m pytest impl/backend/tests/test_api_profile.py
+
+impl/backend/tests/test_api_profile.py ..............................    [100%]
+
+============================== 30 passed in 1.38s ==============================
+$ LASSE_FLAGS=rec_v3,ui_v2: python3 -m pytest impl/backend/tests/test_api_profile.py
+
+impl/backend/tests/test_api_profile.py ..............................    [100%]
+
+============================== 30 passed in 1.28s ==============================
+$ python3 -m pytest impl/backend/tests/test_api_v2.py
+
+impl/backend/tests/test_api_v2.py ...                                    [100%]
+
+============================== 3 passed in 0.08s ===============================
+$ python3 -m pytest impl/backend
+impl/backend/tests/test_snapshot.py ................                     [ 88%]
+impl/backend/tests/test_store_v2.py ...........                          [100%]
+
+======================== 96 passed, 1 skipped in 5.30s =========================
+
+$ node --test tests/v2/   (Node 22 rejects a directory argument: MODULE_NOT_FOUND)
+TAP version 13
+# node:internal/modules/cjs/loader:1433
+#   throw err;
+#   ^
+# Error: Cannot find module '/workspace/mvp/meta-ai-v0/impl/swipe-ui/tests/v2'
+
+$ node --test --test-reporter=spec "tests/v2/c1_*.test.mjs"
+✔ bounds are 3 and 5 (0.614884ms)
+✔ canFinish is true only for 3 to 5 unique seeds (0.64372ms)
+✔ toy: 3 seeds lets the user finish, 0 seeds does not, 6 seeds does not (0.173825ms)
+✔ canFinish rejects duplicates, blanks and non-arrays (0.095356ms)
+✔ addSeed stops at five and ignores repeats (0.174426ms)
+✔ removeSeed and toggleSeed walk finish on and off (0.138818ms)
+✔ state helpers do not mutate their input (0.167156ms)
+✔ buildPayload matches the POST /api/v2/profile body (0.162834ms)
+✔ searchPath encodes the query and topics (0.248134ms)
+✔ finishHint counts what is missing (0.357685ms)
+✔ support: button lookup reads action, key and disabled from rendered HTML (1.139987ms)
+✔ toy: 3 seeds enable Finish and Finish posts the profile then goes to the feed (14.343576ms)
+✔ toy: with 0, 1 or 2 seeds Finish is disabled and clicking it posts nothing (1.3963ms)
+✔ toy: with 5 seeds Finish stays enabled, more Add buttons lock, and 6 seeds can never enable Finish (1.020444ms)
+✔ removing a seed turns Finish off again (0.895788ms)
+✔ search narrows results and sends the topic filter (15.562145ms)
+✔ titles are escaped (0.738975ms)
+✔ empty store shows No papers yet with a Settings link (0.280853ms)
+✔ API 500 shows a message and Retry, and Retry recovers (11.416024ms)
+✔ an unreachable server reads as an error, not a blank screen (0.611999ms)
+✔ a failed save keeps the seeds and offers Retry (11.721932ms)
+✔ destroy removes the root listeners (0.423633ms)
+✔ live api_v2: finishing writes a profile that survives a server restart (1890.66348ms)
+✔ live api_v2: 0 seeds is refused by the server too (1003.717787ms)
+✔ support: button lookup reads action, key and disabled from rendered HTML (1.283664ms)
+✔ route table lists the six routes with the contract module paths (0.59773ms)
+✔ route #/onboarding renders non-blank (31.485155ms)
+✔ route #/feed renders non-blank (0.42253ms)
+✔ route #/library renders non-blank (0.57385ms)
+✔ route #/detail/2401.00001 renders non-blank (5.127488ms)
+✔ route #/settings renders non-blank (0.465584ms)
+✔ route #/handoff/2401.00001 renders non-blank (0.311587ms)
+✔ matchRoute passes the id for detail and handoff (0.266347ms)
+✔ no profile redirects every other route to onboarding (11.312308ms)
+✔ onboarding itself does not need a profile (1.232548ms)
+✔ empty hash goes to the feed with a profile and to onboarding without (1.636587ms)
+✔ unknown hash renders a placeholder, never a blank root (0.160845ms)
+✔ profile API 500 shows an error with Retry, and Retry recovers (20.009043ms)
+✔ a network failure on the profile check is an error screen (0.236962ms)
+✔ modules that are missing, broken or silent still leave something on screen (0.321876ms)
+✔ mount receives the contract ctx, and the previous screen is destroyed on navigation (0.2942ms)
+✔ loadFlags reads ui_v2 and falls back to off on any failure (0.293211ms)
+✔ support: button lookup reads action, key and disabled from rendered HTML (0.893165ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3005.769303
+
+$ node tests/run-tests.cjs
+
+[gestures] MP-Q6: documented gesture semantics
+
+[virtualization] MP-Q1: max 30 cards in DOM, infinite scroll
+
+[deck] MP-Q2 single action per card; MP-Q6 callback ordering
+
+[accessibility] MP-Q4: WCAG 2.1 AA
+
+[tokens] MP-B5: cards/chips/sheets/toasts; contrast AA
+ok   - GESTURE_ACTION_MAP: right=like, left=dismiss, up=save, down=null
+ok   - getActionForDirection mirrors the documented map
+ok   - classifyGesture: right/left/up/down by dominant axis
+ok   - classifyGesture: small quick press is a tap (expand)
+ok   - classifyGesture: short slow drag is not a swipe (spring back)
+ok   - classifyGesture: fast flick commits below the distance threshold
+ok   - dragRotation is clamped for 60fps-safe transforms
+ok   - gestureSemanticsTable documents all five outcomes
+ok   - 500-card feed mounts at most 30 nodes
+ok   - small feed mounts exactly its size
+ok   - shift() removes the head and tracks recycled ids for node reuse
+ok   - append() grows the feed without growing the DOM window
+ok   - onNeedMore fires once per level at the low watermark (infinite scroll)
+ok   - swipe right commits like: onSwipe -> onCardLeftScreen, in order
+ok   - swipe left commits dismiss; swipe up commits save
+ok   - swipe down springs back: no callbacks, card stays on top
+ok   - tap expands: onExpand fires, no swipe callbacks
+ok   - one swipe action per card: settled card cannot swipe again
+ok   - pointerDown on a non-top card is rejected (one gesture at a time)
+ok   - keyboard: arrows swipe, Enter/Space expand (WCAG operability)
+ok   - swipeProgrammatically uses the same commit path as gestures
+ok   - MP-Q2: exactly one swipe affordance per card; nested swipeables rejected
+ok   - announcer records the committed action for screen readers
+ok   - infinite scroll: deck forwards onNeedMore when the feed runs low
+ok   - ANTI-GAMING: deck config cannot raise the DOM cap above 30
+ok   - ANTI-GAMING: frozen gesture map resists mutation
+ok   - commitSwipe rejects undocumented directions with zero callbacks
+       300 swipes over 500-card feed in 1ms (0.00ms/swipe controller overhead)
+ok   - STRESS: 300 rapid swipes keep every invariant (throughput evidence)
+ok   - ACTION_LABELS names all four actions
+ok   - KEYBOARD_DIRECTION_MAP covers the full gesture map
+ok   - describeCardPosition is screen-reader friendly
+ok   - prefersReducedMotion is safe without a DOM (defaults to false)
+ok   - createLiveAnnouncer records messages without a DOM
+ok   - designTokens covers cards, chips, sheets, toasts
+ok   - chip license states cover allow / flag / block
+       text on surface: 17.13:1
+       muted text on surface: 9.30:1
+       text on page: 15.19:1
+       muted text on page: 8.24:1
+       accent link on surface: 6.39:1
+       button label on accent: 6.39:1
+       license allow chip: 6.34:1
+       license flag chip: 6.35:1
+       license block chip: 6.68:1
+       no-code flag: 8.68:1
+       toast: 11.72:1
+ok   - all a11yPairs meet WCAG 2.1 AA contrast (>= 4.5:1)
+
+36 passed, 0 failed
