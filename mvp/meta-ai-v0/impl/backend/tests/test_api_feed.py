@@ -26,7 +26,7 @@ SEEDS = ["2401.00001", "2401.00002", "2401.00003"]
 ALL_SOURCES = ["arxiv", "hf", "openalex", "s2", "github"]
 
 
-def make_paper(pid, title="Fixture paper", categories=("cs.LG",), repo_ids=(), sources=None):
+def make_paper(pid, title="Fixture paper", categories=("cs.LG",), repo_ids=(), sources=None, listed_at=TS):
     body = {
         "id": pid,
         "version": 1,
@@ -34,7 +34,7 @@ def make_paper(pid, title="Fixture paper", categories=("cs.LG",), repo_ids=(), s
         "authors": ["Ada Lovelace"],
         "abstract": "An abstract for " + title,
         "categories": list(categories),
-        "listed_at": TS,
+        "listed_at": listed_at,
         "sources": sources
         or {"arxiv": {"url": "https://arxiv.org/abs/" + pid, "fetched_at": TS}, "hf": None, "openalex": None, "s2": None},
         "repo_ids": list(repo_ids),
@@ -62,8 +62,8 @@ def make_repo(rid, spdx, stars=10):
 HF_ONLY = {"arxiv": None, "hf": {"url": "https://huggingface.co/papers/2401.00012", "fetched_at": TS}, "openalex": None, "s2": None}
 
 
-def seeded_store():
-    store = Store(":memory:")
+def seeded_store(path=":memory:", listed_at=TS):
+    store = Store(path)
     for repo in (
         make_repo("org/mit", "MIT", 300),
         make_repo("org/gpl", "GPL-3.0", 200),
@@ -72,14 +72,14 @@ def seeded_store():
     ):
         store.put("repo", repo)
     for pid in SEEDS:
-        store.put("paper", make_paper(pid, "Seed " + pid))
-    store.put("paper", make_paper("2401.00004", "Allow Paper", repo_ids=("org/mit",)))
-    store.put("paper", make_paper("2401.00005", "Flag Paper", repo_ids=("org/gpl",)))
-    store.put("paper", make_paper("2401.00006", "Block Paper", repo_ids=("org/unknown",)))
-    store.put("paper", make_paper("2401.00007", "Noassertion Paper", repo_ids=("org/noassert",)))
-    store.put("paper", make_paper("2401.00008", "Plain Paper A"))
-    store.put("paper", make_paper("2401.00009", "Plain Paper B"))
-    store.put("paper", make_paper("2401.00012", "Hugging Face Only Paper", sources=HF_ONLY))
+        store.put("paper", make_paper(pid, "Seed " + pid, listed_at=listed_at))
+    store.put("paper", make_paper("2401.00004", "Allow Paper", repo_ids=("org/mit",), listed_at=listed_at))
+    store.put("paper", make_paper("2401.00005", "Flag Paper", repo_ids=("org/gpl",), listed_at=listed_at))
+    store.put("paper", make_paper("2401.00006", "Block Paper", repo_ids=("org/unknown",), listed_at=listed_at))
+    store.put("paper", make_paper("2401.00007", "Noassertion Paper", repo_ids=("org/noassert",), listed_at=listed_at))
+    store.put("paper", make_paper("2401.00008", "Plain Paper A", listed_at=listed_at))
+    store.put("paper", make_paper("2401.00009", "Plain Paper B", listed_at=listed_at))
+    store.put("paper", make_paper("2401.00012", "Hugging Face Only Paper", sources=HF_ONLY, listed_at=listed_at))
     return store
 
 
