@@ -281,6 +281,9 @@ def committed_weights_revision():
 
 @pytest.mark.slow
 def test_real_model_two_loads_give_identical_row_hashes(tmp_path, flag_on):
+    pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    pytest.importorskip("adapters")
     papers = [
         {"id": c["arxiv_id"], "title": c["title"], "abstract": c["abstract"]}
         for c in json.loads((B1_DIR / "pool.json").read_text(encoding="utf-8"))["cards"][:3]
