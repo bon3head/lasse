@@ -36,6 +36,7 @@ const STYLE = `
 .c5-settings .msg.bad { color: var(--chip-block-fg); background: var(--chip-block-bg); }
 .c5-settings .msg.never { color: var(--chip-nocode-fg); background: var(--chip-nocode-bg); font-weight: bold; }
 .c5-settings table { border-collapse: collapse; width: 100%; font-size: var(--font-small); }
+.c5-settings th { overflow-wrap: normal; }
 .c5-settings th, .c5-settings td { text-align: left; padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; vertical-align: top; }
 .c5-settings .row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
 .c5-settings .state-msg { text-align: center; padding: var(--space-lg); }

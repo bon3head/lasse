@@ -9,6 +9,7 @@ from __future__ import annotations
 import ast
 import importlib
 import json
+import os
 import threading
 import urllib.error
 import urllib.request
@@ -128,6 +129,7 @@ def iso(moment):
 
 def write_log(lines, raw=None):
     home = Path(api_settings.lasse_home())
+    assert home == Path(os.environ["LASSE_HOME"]), "refusing to write a fixture outside the temp LASSE_HOME"
     home.mkdir(parents=True, exist_ok=True)
     path = home / "ingest_runs.jsonl"
     path.write_bytes(raw if raw is not None else b"".join(json.dumps(l).encode() + b"\n" for l in lines))
