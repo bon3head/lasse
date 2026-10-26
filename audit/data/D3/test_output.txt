@@ -1,0 +1,283 @@
+# D3 test output. LASSE_FLAGS unset (tests set their own); LASSE_HOME=temp dir; run from mvp/meta-ai-v0 and impl/swipe-ui
+$ node --version
+v22.23.4
+
+$ python3 -m pytest impl/backend/tests/test_api_handoff.py
+============================== 38 passed in 1.68s ==============================
+
+$ python3 -m pytest impl/backend/tests/test_api_v2.py
+============================== 3 passed in 0.58s ===============================
+
+$ python3 -m pytest impl/handoff
+============================= 207 passed in 2.67s ==============================
+
+$ python3 -m pytest impl/backend
+======================= 350 passed, 3 skipped in 15.01s ========================
+
+$ node --test "tests/v2/d3_*.test.mjs"
+TAP version 13
+# Subtest: every file in src/handoff/ holds only the allowed deep link and CLI strings
+ok 1 - every file in src/handoff/ holds only the allowed deep link and CLI strings
+  ---
+  duration_ms: 2.071446
+  type: 'test'
+  ...
+# Subtest: each allowed string is present exactly once, so the scan is checking real code
+ok 2 - each allowed string is present exactly once, so the scan is checking real code
+  ---
+  duration_ms: 1.336393
+  type: 'test'
+  ...
+# Subtest: toy: planted deep links and CLI strings in a temp copy FAIL the scan, the clean copy PASSES
+ok 3 - toy: planted deep links and CLI strings in a temp copy FAIL the scan, the clean copy PASSES
+  ---
+  duration_ms: 6.552278
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+ok 4 - support: button lookup reads action, key and disabled from rendered HTML
+  ---
+  duration_ms: 1.119646
+  type: 'test'
+  ...
+# Subtest: support: stub fetch routes by method and path and logs bodies
+ok 5 - support: stub fetch routes by method and path and logs bodies
+  ---
+  duration_ms: 0.996717
+  type: 'test'
+  ...
+# Subtest: flag handoff off: the screen is non-blank, says Handoff is off, and makes no fetch
+ok 6 - flag handoff off: the screen is non-blank, says Handoff is off, and makes no fetch
+  ---
+  duration_ms: 1.542923
+  type: 'test'
+  ...
+# Subtest: the shell renders synchronously in mount, before any fetch resolves
+ok 7 - the shell renders synchronously in mount, before any fetch resolves
+  ---
+  duration_ms: 1.485547
+  type: 'test'
+  ...
+# Subtest: steps run Generate, Target, Preview, Export and each step names itself
+ok 8 - steps run Generate, Target, Preview, Export and each step names itself
+  ---
+  duration_ms: 21.035707
+  type: 'test'
+  ...
+# Subtest: route id with a slash is URI-decoded by the router and sent as the paper id
+ok 9 - route id with a slash is URI-decoded by the router and sent as the paper id
+  ---
+  duration_ms: 11.478354
+  type: 'test'
+  ...
+# Subtest: the real module through the router with only ui_v2 on shows the off state and fetches nothing
+ok 10 - the real module through the router with only ui_v2 on shows the off state and fetches nothing
+  ---
+  duration_ms: 0.575985
+  type: 'test'
+  ...
+# Subtest: copy: the clipboard gets the rendered prompt byte for byte, and its sha256 equals text_sha256
+ok 11 - copy: the clipboard gets the rendered prompt byte for byte, and its sha256 equals text_sha256
+  ---
+  duration_ms: 31.493877
+  type: 'test'
+  ...
+# Subtest: copy toy: a truncated copy FAILS the hash check, a whole copy PASSES it
+ok 12 - copy toy: a truncated copy FAILS the hash check, a whole copy PASSES it
+  ---
+  duration_ms: 31.822401
+  type: 'test'
+  ...
+# Subtest: a clipboard error is shown, Download stays available, and Mark outcome stays hidden
+ok 13 - a clipboard error is shown, Download stays available, and Mark outcome stays hidden
+  ---
+  duration_ms: 31.92765
+  type: 'test'
+  ...
+# Subtest: download .json: file name, bytes, and sha256 equal to package_sha256 PASS; a body with the hash embedded FAILS
+ok 14 - download .json: file name, bytes, and sha256 equal to package_sha256 PASS; a body with the hash embedded FAILS
+  ---
+  duration_ms: 62.261943
+  type: 'test'
+  ...
+# Subtest: download .md: bytes equal the rendered prompt, file name uses the first 8 of package_sha256 and the agent
+ok 15 - download .md: bytes equal the rendered prompt, file name uses the first 8 of package_sha256 and the agent
+  ---
+  duration_ms: 32.682368
+  type: 'test'
+  ...
+# Subtest: a truncated .md download is refused, not saved
+ok 16 - a truncated .md download is refused, not saved
+  ---
+  duration_ms: 31.427268
+  type: 'test'
+  ...
+# Subtest: file names match the brief exactly
+ok 17 - file names match the brief exactly
+  ---
+  duration_ms: 0.152419
+  type: 'test'
+  ...
+# Subtest: launch strings: only the brief forms, per agent
+ok 18 - launch strings: only the brief forms, per agent
+  ---
+  duration_ms: 0.19858
+  type: 'test'
+  ...
+# Subtest: cursor link: at most 8,000 characters is a link, longer says Too long for a link, use Copy
+ok 19 - cursor link: at most 8,000 characters is a link, longer says Too long for a link, use Copy
+  ---
+  duration_ms: 0.116394
+  type: 'test'
+  ...
+# Subtest: the export screen shows the launch strings for the chosen agent and nothing for generic
+ok 20 - the export screen shows the launch strings for the chosen agent and nothing for generic
+  ---
+  duration_ms: 103.765668
+  type: 'test'
+  ...
+# Subtest: the default agent follows settings on each mount
+ok 21 - the default agent follows settings on each mount
+  ---
+  duration_ms: 41.172958
+  type: 'test'
+  ...
+# Subtest: default agent falls back to generic when settings fail, 404, are missing or are not an agent
+ok 22 - default agent falls back to generic when settings fail, 404, are missing or are not an agent
+  ---
+  duration_ms: 0.20096
+  type: 'test'
+  ...
+# Subtest: default agent: settings 404, 500 and network failure all preselect generic; a manual pick is kept
+ok 23 - default agent: settings 404, 500 and network failure all preselect generic; a manual pick is kept
+  ---
+  duration_ms: 73.381383
+  type: 'test'
+  ...
+# Subtest: package failure shows an error with Retry, and Retry recovers
+ok 24 - package failure shows an error with Retry, and Retry recovers
+  ---
+  duration_ms: 20.232526
+  type: 'test'
+  ...
+# Subtest: a network failure on Generate is an error screen with Retry
+ok 25 - a network failure on Generate is an error screen with Retry
+  ---
+  duration_ms: 10.881378
+  type: 'test'
+  ...
+# Subtest: a 400 for a bad repo path stays on Target and shows the server message
+ok 26 - a 400 for a bad repo path stays on Target and shows the server message
+  ---
+  duration_ms: 21.401823
+  type: 'test'
+  ...
+# Subtest: a prompt whose text does not match its text_sha256 is refused
+ok 27 - a prompt whose text does not match its text_sha256 is refused
+  ---
+  duration_ms: 20.73186
+  type: 'test'
+  ...
+# Subtest: Mark outcome shows only after an export, shows a placeholder while outcome.js fails, and mounts it once it exists
+ok 28 - Mark outcome shows only after an export, shows a placeholder while outcome.js fails, and mounts it once it exists
+  ---
+  duration_ms: 81.98977
+  type: 'test'
+  ...
+# Subtest: destroy removes every listener and later clicks do nothing
+ok 29 - destroy removes every listener and later clicks do nothing
+  ---
+  duration_ms: 0.420463
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+ok 30 - support: button lookup reads action, key and disabled from rendered HTML
+  ---
+  duration_ms: 1.096802
+  type: 'test'
+  ...
+# Subtest: support: stub fetch routes by method and path and logs bodies
+ok 31 - support: stub fetch routes by method and path and logs bodies
+  ---
+  duration_ms: 0.753721
+  type: 'test'
+  ...
+# Subtest: live: copy, .md and .json all agree with the server, byte for byte and hash for hash
+ok 32 - live: copy, .md and .json all agree with the server, byte for byte and hash for hash
+  ---
+  duration_ms: 269.111266
+  type: 'test'
+  ...
+# Subtest: live: the default agent comes from stored settings, and a different stored value wins on the next mount
+ok 33 - live: the default agent comes from stored settings, and a different stored value wins on the next mount
+  ---
+  duration_ms: 368.854543
+  type: 'test'
+  ...
+# Subtest: live: no profile yet (settings 404) preselects generic
+ok 34 - live: no profile yet (settings 404) preselects generic
+  ---
+  duration_ms: 163.503872
+  type: 'test'
+  ...
+# Subtest: live: a second Generate for the same paper and version does not call the fetchers again
+ok 35 - live: a second Generate for the same paper and version does not call the fetchers again
+  ---
+  duration_ms: 184.624113
+  type: 'test'
+  ...
+# Subtest: live: a bad repo path is a 400 on Target naming the path, and nothing is rendered
+ok 36 - live: a bad repo path is a 400 on Target naming the path, and nothing is rendered
+  ---
+  duration_ms: 504.081819
+  type: 'test'
+  ...
+# Subtest: live: with the server flag handoff off, Generate is an error that says so and nothing is built
+ok 37 - live: with the server flag handoff off, Generate is an error that says so and nothing is built
+  ---
+  duration_ms: 124.806572
+  type: 'test'
+  ...
+# Subtest: live: an unknown paper id is an error screen with Retry
+ok 38 - live: an unknown paper id is an error screen with Retry
+  ---
+  duration_ms: 126.127203
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+ok 39 - support: button lookup reads action, key and disabled from rendered HTML
+  ---
+  duration_ms: 0.917265
+  type: 'test'
+  ...
+# Subtest: support: stub fetch routes by method and path and logs bodies
+ok 40 - support: stub fetch routes by method and path and logs bodies
+  ---
+  duration_ms: 0.742253
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1803.113629
+
+$ node --test "tests/v2/*.test.mjs"  (summary lines)
+# tests 252
+# suites 0
+# pass 252
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10661.919885
+
+$ node tests/run-tests.cjs  (last lines)
+       toast: 11.72:1
+ok   - all a11yPairs meet WCAG 2.1 AA contrast (>= 4.5:1)
+
+36 passed, 0 failed

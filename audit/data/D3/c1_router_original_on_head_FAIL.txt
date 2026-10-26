@@ -1,0 +1,4 @@
+# the unedited c1_router test (base 6b2557e2) against D3's head: fails because #/handoff now mounts a real module
+not ok 14 - profile API 500 shows an error with Retry, and Retry recovers
+# pass 17
+# fail 1
