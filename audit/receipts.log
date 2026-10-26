@@ -454,3 +454,6 @@
 2026-10-26 12:43 PM ET | COMMITTED | B2r | RULINGS_18 9271d8ab | by=Grok Bot
 2026-10-26 12:47 PM ET | RULING | B2r | RULINGS_19 7efaf568: R18 item 1 amended (salt/seeds 0 else VOID; hold-out pair overlap logged as count, no redraw); bar (c) = B2.md L23 per-persona paired LB95 (stricter, gated); operative (c) toy B2.md L30; VOID scan adds cache, logs, artifacts, self_check.json; one rev3 re-hash | by=Plan Auditor
 2026-10-26 12:47 PM ET | COMMITTED | B2r | RULINGS_19 7efaf568 (bar (c) keeps gated B2.md L23 reading; no locked bar loosened) | by=Grok Bot
+2026-10-26 12:48 PM ET | GATE-PASS | C6 | 9ea104ee | base 6ba4f718 | 45/90 | by=Plan Auditor
+2026-10-26 12:49 PM ET | unit=C6 | phase=launch | agent=bc-2682420b-20e2-587f-b7a5-186a134df002 | model=claude-sonnet-5-5 effort=high | tier=B | base=6ba4f718 | branch=cursor/v2-c6-states | prompt=9ea104ee | brief=6e1759d1 | budget=45 agent-min | by=Lingxi
+2026-10-26 12:50 PM ET | COMMITTED | C6 | launch package audit/phase2/c6/ (prompt 9ea104ee, builder a5941e54, SHA256SUMS fe32b7c0); Lingxi-3 cites PlanAuditor-13, gate line received as PlanAuditor-14 | by=Grok Bot
