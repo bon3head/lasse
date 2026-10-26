@@ -1,0 +1,26 @@
+killed    B1 no event_id dedupe
+killed    B2 event_id written into the SwipeEvent doc
+killed    B3 undo of save writes skip, not unsave
+killed    B4 undo of skip writes a skip
+killed    B5 sources_on ignored
+killed    B6 ranks not renumbered after the filter
+killed    B7 stale feed_id after the filter
+killed    B8 requested seed written into the stored feed
+killed    B9 undo ignores the ledger (always the last event)
+killed    B10 set_meta before put
+killed    B11 github counted without repo_ids
+killed    B12 block repo papers hidden
+killed    B13 meta value stored as bytes
+killed    B14 any seed accepted
+killed    B15 feed_size ignored
+killed    F1 double-fire guard removed (canAct)
+killed    F2 left swipe maps to the v1 name dismiss
+killed    F3 save posts twice
+killed    F4 undo does not put the card back
+killed    F5 failed event gets a new event_id on retry
+killed    F6 explore label dropped
+killed    F7 undo posts with an empty history
+killed    F8 skip key removed
+killed    F9 tap does not open the detail route
+baseline pytest: pass | baseline node: pass
+survivors: 0

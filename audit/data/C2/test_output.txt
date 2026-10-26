@@ -1,0 +1,243 @@
+# LASSE_FLAGS=<unset> LASSE_QA=<unset>
+# node v22.23.4, Python 3.12.3
+
+$ python3 -m pytest impl/backend/tests/test_api_feed.py
+......................                                                   [100%]
+
+============================== 58 passed in 1.47s ==============================
+
+$ python3 -m pytest impl/backend/tests/test_api_v2.py
+impl/backend/tests/test_api_v2.py ...                                    [100%]
+
+============================== 3 passed in 0.57s ===============================
+
+$ python3 -m pytest impl/backend
+impl/backend/tests/test_store_v2.py ...........                          [100%]
+
+======================== 154 passed, 1 skipped in 6.98s ========================
+
+$ node --version
+v22.23.4
+
+$ node --test "tests/v2/c2_*.test.mjs"
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: v1 exports survive: Feed and SwipeDeck are still the v1 classes
+# Subtest: mount renders the top card, the five buttons, and Undo starts disabled
+# Subtest: the license chip shows, a block repo card is still in the deck, and no-repo says so
+# Subtest: explore label: a fixture card with is_explore true shows it; one without does not
+# Subtest: toy: a like click makes exactly one event POST and the card leaves
+# Subtest: toy: a double-fire (two like clicks in the same tick) makes ONE event POST, not two
+# Subtest: a double-fire across input types (key then button) is also one POST
+# Subtest: like button writes one like event for the top card
+# Subtest: dislike button writes one dislike event for the top card
+# Subtest: save button writes one save event for the top card
+# Subtest: skip button writes one skip event for the top card
+# Subtest: key ArrowRight writes one like event
+# Subtest: key ArrowLeft writes one dislike event
+# Subtest: key ArrowUp writes one save event
+# Subtest: key ArrowDown writes one skip event
+# Subtest: keys outside the deck, and other keys, do nothing
+# Subtest: swiping right writes one like event
+# Subtest: swiping left writes one dislike event
+# Subtest: swiping up writes one save event
+# Subtest: swipe down and a short drag spring back with no POST; a tap opens the detail route
+# Subtest: Enter on the deck opens the detail route with an encoded id and writes nothing
+# Subtest: undo after save posts one undo for the feed and puts the card back on top
+# Subtest: undo with nothing to undo posts nothing, and a double-fired undo posts once
+# Subtest: undo walks back through several actions in reverse order
+# Subtest: an undone card can be acted on again and writes a fresh event
+# Subtest: a failed event POST puts the card back and the retry reuses the same event_id
+# Subtest: a failed undo keeps the card gone and says so
+# Subtest: empty feed: "No more papers right now" with Refresh and Settings, and they work
+# Subtest: error (500): message plus Retry, and Retry reloads the feed
+# Subtest: an unreachable server reads as an error, not a blank screen
+# Subtest: renderFeed escapes paper text
+# Subtest: destroy removes every listener and later events do nothing
+# Subtest: v1 gesture map is untouched: right=like, left=dismiss, up=save, down=null
+# Subtest: v2 maps the v1 dismiss to dislike and leaves the others alone
+# Subtest: swipe right -> like -> exactly one POST
+# Subtest: swipe left -> dislike -> exactly one POST
+# Subtest: swipe up -> save -> exactly one POST
+# Subtest: button like -> like -> exactly one POST
+# Subtest: button dislike -> dislike -> exactly one POST
+# Subtest: button save -> save -> exactly one POST
+# Subtest: button skip -> skip -> exactly one POST
+# Subtest: button undo -> undo -> exactly one POST
+# Subtest: key ArrowRight -> like -> exactly one POST
+# Subtest: key ArrowLeft -> dislike -> exactly one POST
+# Subtest: key ArrowUp -> save -> exactly one POST
+# Subtest: key ArrowDown -> skip -> exactly one POST
+# Subtest: key u -> undo -> exactly one POST
+# Subtest: key U -> undo -> exactly one POST
+# Subtest: {"type":"swipe","value":"down"} makes no POST
+# Subtest: {"type":"tap"} makes no POST
+# Subtest: {"type":"key","value":"Enter"} makes no POST
+# Subtest: {"type":"key","value":" "} makes no POST
+# Subtest: {"type":"key","value":"Escape"} makes no POST
+# Subtest: {"type":"button","value":"dismiss"} makes no POST
+# Subtest: {"type":"button","value":"nope"} makes no POST
+# Subtest: {"type":"swipe","value":"diagonal"} makes no POST
+# Subtest: {} makes no POST
+# Subtest: an event body carries the card, the action, the feed and a client event_id
+# Subtest: every v2 action and every key action is covered by the table above
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: live: the toy. one like writes one event; a double-fire still writes one
+# Subtest: live: save then undo leaves the paper unsaved; like then undo writes skip
+# Subtest: live: swipes and keys each write one event, in order
+# Subtest: live: a block-repo paper is in the deck and its chip shows
+# Subtest: live: the same event_id posted twice writes one event and one meta row
+# Subtest: live: GET /api/v2/feed with a non-integer seed is 400 and an integer seed is 200
+# Subtest: live: LASSE_QA 500 gives the error screen with Retry; an emptied store reads as a 404 error, not a blank page
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6914.380271
+
+$ node --test "tests/v2/*.test.mjs"
+# Subtest: bounds are 3 and 5
+# Subtest: canFinish is true only for 3 to 5 unique seeds
+# Subtest: toy: 3 seeds lets the user finish, 0 seeds does not, 6 seeds does not
+# Subtest: canFinish rejects duplicates, blanks and non-arrays
+# Subtest: addSeed stops at five and ignores repeats
+# Subtest: removeSeed and toggleSeed walk finish on and off
+# Subtest: state helpers do not mutate their input
+# Subtest: buildPayload matches the POST /api/v2/profile body
+# Subtest: searchPath encodes the query and topics
+# Subtest: finishHint counts what is missing
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+# Subtest: toy: 3 seeds enable Finish and Finish posts the profile then goes to the feed
+# Subtest: toy: with 0, 1 or 2 seeds Finish is disabled and clicking it posts nothing
+# Subtest: toy: with 5 seeds Finish stays enabled, more Add buttons lock, and 6 seeds can never enable Finish
+# Subtest: removing a seed turns Finish off again
+# Subtest: search narrows results and sends the topic filter
+# Subtest: titles are escaped
+# Subtest: empty store shows No papers yet with a Settings link
+# Subtest: API 500 shows a message and Retry, and Retry recovers
+# Subtest: an unreachable server reads as an error, not a blank screen
+# Subtest: a failed save keeps the seeds and offers Retry
+# Subtest: destroy removes the root listeners
+# Subtest: live api_v2: finishing writes a profile that survives a server restart
+# Subtest: live api_v2: 0 seeds is refused by the server too
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+# Subtest: route table lists the six routes with the contract module paths
+# Subtest: route \#/onboarding renders non-blank
+# Subtest: route \#/feed renders non-blank
+# Subtest: route \#/library renders non-blank
+# Subtest: route \#/detail/2401.00001 renders non-blank
+# Subtest: route \#/settings renders non-blank
+# Subtest: route \#/handoff/2401.00001 renders non-blank
+# Subtest: matchRoute passes the id for detail and handoff
+# Subtest: no profile redirects every other route to onboarding
+# Subtest: onboarding itself does not need a profile
+# Subtest: empty hash goes to the feed with a profile and to onboarding without
+# Subtest: unknown hash renders a placeholder, never a blank root
+# Subtest: profile API 500 shows an error with Retry, and Retry recovers
+# Subtest: a network failure on the profile check is an error screen
+# Subtest: modules that are missing, broken or silent still leave something on screen
+# Subtest: mount receives the contract ctx, and the previous screen is destroyed on navigation
+# Subtest: loadFlags reads ui_v2 and falls back to off on any failure
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: v1 exports survive: Feed and SwipeDeck are still the v1 classes
+# Subtest: mount renders the top card, the five buttons, and Undo starts disabled
+# Subtest: the license chip shows, a block repo card is still in the deck, and no-repo says so
+# Subtest: explore label: a fixture card with is_explore true shows it; one without does not
+# Subtest: toy: a like click makes exactly one event POST and the card leaves
+# Subtest: toy: a double-fire (two like clicks in the same tick) makes ONE event POST, not two
+# Subtest: a double-fire across input types (key then button) is also one POST
+# Subtest: like button writes one like event for the top card
+# Subtest: dislike button writes one dislike event for the top card
+# Subtest: save button writes one save event for the top card
+# Subtest: skip button writes one skip event for the top card
+# Subtest: key ArrowRight writes one like event
+# Subtest: key ArrowLeft writes one dislike event
+# Subtest: key ArrowUp writes one save event
+# Subtest: key ArrowDown writes one skip event
+# Subtest: keys outside the deck, and other keys, do nothing
+# Subtest: swiping right writes one like event
+# Subtest: swiping left writes one dislike event
+# Subtest: swiping up writes one save event
+# Subtest: swipe down and a short drag spring back with no POST; a tap opens the detail route
+# Subtest: Enter on the deck opens the detail route with an encoded id and writes nothing
+# Subtest: undo after save posts one undo for the feed and puts the card back on top
+# Subtest: undo with nothing to undo posts nothing, and a double-fired undo posts once
+# Subtest: undo walks back through several actions in reverse order
+# Subtest: an undone card can be acted on again and writes a fresh event
+# Subtest: a failed event POST puts the card back and the retry reuses the same event_id
+# Subtest: a failed undo keeps the card gone and says so
+# Subtest: empty feed: "No more papers right now" with Refresh and Settings, and they work
+# Subtest: error (500): message plus Retry, and Retry reloads the feed
+# Subtest: an unreachable server reads as an error, not a blank screen
+# Subtest: renderFeed escapes paper text
+# Subtest: destroy removes every listener and later events do nothing
+# Subtest: v1 gesture map is untouched: right=like, left=dismiss, up=save, down=null
+# Subtest: v2 maps the v1 dismiss to dislike and leaves the others alone
+# Subtest: swipe right -> like -> exactly one POST
+# Subtest: swipe left -> dislike -> exactly one POST
+# Subtest: swipe up -> save -> exactly one POST
+# Subtest: button like -> like -> exactly one POST
+# Subtest: button dislike -> dislike -> exactly one POST
+# Subtest: button save -> save -> exactly one POST
+# Subtest: button skip -> skip -> exactly one POST
+# Subtest: button undo -> undo -> exactly one POST
+# Subtest: key ArrowRight -> like -> exactly one POST
+# Subtest: key ArrowLeft -> dislike -> exactly one POST
+# Subtest: key ArrowUp -> save -> exactly one POST
+# Subtest: key ArrowDown -> skip -> exactly one POST
+# Subtest: key u -> undo -> exactly one POST
+# Subtest: key U -> undo -> exactly one POST
+# Subtest: {"type":"swipe","value":"down"} makes no POST
+# Subtest: {"type":"tap"} makes no POST
+# Subtest: {"type":"key","value":"Enter"} makes no POST
+# Subtest: {"type":"key","value":" "} makes no POST
+# Subtest: {"type":"key","value":"Escape"} makes no POST
+# Subtest: {"type":"button","value":"dismiss"} makes no POST
+# Subtest: {"type":"button","value":"nope"} makes no POST
+# Subtest: {"type":"swipe","value":"diagonal"} makes no POST
+# Subtest: {} makes no POST
+# Subtest: an event body carries the card, the action, the feed and a client event_id
+# Subtest: every v2 action and every key action is covered by the table above
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: live: the toy. one like writes one event; a double-fire still writes one
+# Subtest: live: save then undo leaves the paper unsaved; like then undo writes skip
+# Subtest: live: swipes and keys each write one event, in order
+# Subtest: live: a block-repo paper is in the deck and its chip shows
+# Subtest: live: the same event_id posted twice writes one event and one meta row
+# Subtest: live: GET /api/v2/feed with a non-integer seed is 400 and an integer seed is 200
+# Subtest: live: LASSE_QA 500 gives the error screen with Retry; an emptied store reads as a 404 error, not a blank page
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+# Subtest: mount(rootEl, ctx) is exported and fills the root
+# Subtest: badge text follows the license state for MIT, GPL-3.0, null and NOASSERTION
+# Subtest: toy: null spdx shows UNKNOWN and no code action
+# Subtest: code actions render only when the repo allows them
+# Subtest: a mutated payload that lists actions on a block repo is the only way to see them
+# Subtest: only a flag repo shows the clean-room notice
+# Subtest: a paper with no repo shows "No code linked" and the empty state
+# Subtest: provenance rows are exactly the non-null sources with fetched_at
+# Subtest: Generate handoff links to \#/handoff/<paper_id>
+# Subtest: unknown id renders not-found, not a blank root
+# Subtest: a 500 shows the error state with Retry; Retry reloads and recovers
+# Subtest: a network failure also shows error with Retry
+# Subtest: the paper id comes from the \#/detail/<id> hash, including old-style ids
+# Subtest: paper text is HTML-escaped
+# Subtest: with ui_v2 false in ctx.flags the screen stays off and never fetches
+# Subtest: copy clone URL writes the clone URL to the clipboard
+# Subtest: destroy removes the click listener
+# tests 129
+# suites 0
+# pass 129
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7018.286465
+
+$ node tests/run-tests.cjs
+ok   - all a11yPairs meet WCAG 2.1 AA contrast (>= 4.5:1)
+
+36 passed, 0 failed

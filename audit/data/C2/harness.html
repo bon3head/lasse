@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C2 feed harness</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--color-page); color: var(--color-text); font: var(--font-body)/1.45 system-ui, sans-serif; }
+    a { color: var(--color-accent); }
+  </style>
+</head>
+<body>
+  <div id="v2-root"></div>
+  <script type="module">
+    // Mounts the real feed.js against a real api_v2. Query: ?api2=<base>. Error and empty faults come from capture.mjs (_fault).
+    import { mount } from '../../../mvp/meta-ai-v0/impl/swipe-ui/src/feed.js';
+    import { cssVariables } from '../../../mvp/meta-ai-v0/impl/swipe-ui/src/designTokens.js';
+    for (const [name, value] of Object.entries(cssVariables())) document.documentElement.style.setProperty(name, value);
+    const q = new URLSearchParams(location.search);
+    window.__c2 = mount(document.getElementById('v2-root'), {
+      api2: q.get('api2') || 'http://127.0.0.1:8001',
+      userId: 'local',
+      navigate: (hash) => { location.hash = hash; },
+      flags: { ui_v2: true },
+    });
+  </script>
+</body>
+</html>
