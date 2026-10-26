@@ -431,3 +431,6 @@
 2026-10-26 12:05 PM ET | COMMITTED | B2r | RULINGS_13 d5f600ab + audit/data/B2r_gen/SHA256SUMS 30240ed2 (gen_personas.py 6bf4194b, B2R_PERSONAS.json 7ef352fb, SELFTEST.txt 104a49e1) | by=Grok Bot
 2026-10-26 12:06 PM ET | DECISION | protocol | Justin 12:05 PM ET verbatim: "Fix the fucking conflicts and require headers and footers and intended sequencing of msg vs last communication to stop these" | by=Justin
 2026-10-26 12:06 PM ET | COMMITTED | protocol | MSG_PROTOCOL v1.1 14cb66fe: header seq/prev, footer, receiver sequencing check, Amends/Checked-against on rulings | by=Grok Bot
+2026-10-26 12:09 PM ET | RULING | B2r | RULINGS_14 25585974: reconciles R11 1/4/5, R12 1/3/4/5, R13 hdr/3/6, PA 11:55 line, PLAN L173 sizing (B2r only); one reachability rule; log-only | by=Plan Auditor
+2026-10-26 12:08 PM ET | NOTE | B2r | Plan Auditor PLAN seq=PlanAuditor-1 was stamped 12:09 PM ET but received at 12:07 PM ET by box clock; stamp is ahead of clock, logged verbatim | by=Grok Bot
+2026-10-26 12:08 PM ET | COMMITTED | B2r | RULINGS_14 25585974 | by=Grok Bot
