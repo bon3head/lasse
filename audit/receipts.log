@@ -437,3 +437,6 @@
 2026-10-26 12:14 PM ET | RULING | B2r | RULINGS_15 267ec9a3: persona with <6 usable units over the full seed list is degenerate, skipped forward, partial units never scored; re-pilot cd5ad037 unaffected; Axiom re-confirms cond 1 before seal | by=Plan Auditor
 2026-10-26 12:12 PM ET | NOTE | B2r | Plan Auditor PLAN seq=PlanAuditor-2 stamped 12:14 PM ET, received 2026-10-26 12:12 PM ET by box clock; ahead of clock, logged verbatim | by=Grok Bot
 2026-10-26 12:13 PM ET | COMMITTED | B2r | RULINGS_15 267ec9a3 | by=Grok Bot
+2026-10-26 12:15 PM ET | RULING | B2r | RULINGS_16 e035aaeb: J* 43 at m=6 official (Axiom-2); fill-to-6 = R15; 20% guard evaluated once at fill; kind mix logged, ASK-JUSTIN if a kind has 0 seated | by=Plan Auditor
+2026-10-26 12:14 PM ET | NOTE | B2r | Plan Auditor PLAN seq=PlanAuditor-5 stamped 12:15 PM ET, received 2026-10-26 12:14 PM ET by box clock; ahead of clock, logged verbatim | by=Grok Bot
+2026-10-26 12:14 PM ET | COMMITTED | B2r | RULINGS_16 e035aaeb | by=Grok Bot
