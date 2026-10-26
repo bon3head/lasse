@@ -1,0 +1,24 @@
+# C3 toy for the c1_router.test.mjs edit (line 118: '#/library' -> '#/handoff/2401.00001')
+# date: 2026-10-26T14:32:11Z  node: v22.23.4
+# Mutant: a temporary copy of impl/swipe-ui in /tmp where app.js Retry does not re-fetch. Not committed; the repo's app.js is unchanged.
+# Mutant diff (app.js):
+#   209c209
+#   <     if (target && target.dataset.routerAction === 'retry') render({ force: true });
+#   ---
+#   >     if (target && target.dataset.routerAction === 'retry') return;
+
+$ (mutant copy) node --test tests/v2/c1_router.test.mjs
+not ok 14 - profile API 500 shows an error with Retry, and Retry recovers
+    The input did not match the regular expression /Coming soon/. Input:
+  name: 'AssertionError'
+  expected:
+  actual: '<div class="v2-placeholder" data-state="error" role="alert"><h1>Something went wrong</h1><p>The server answered 500.</p><button type="button" data-router-action="retry">Retry</button></div>'
+# tests 18
+# pass 17
+# fail 1
+
+$ (head) node --test tests/v2/c1_router.test.mjs
+ok 14 - profile API 500 shows an error with Retry, and Retry recovers
+# tests 18
+# pass 18
+# fail 0

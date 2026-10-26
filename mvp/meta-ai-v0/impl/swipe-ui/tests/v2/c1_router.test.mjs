@@ -115,7 +115,7 @@ test('unknown hash renders a placeholder, never a blank root', async () => {
 test('profile API 500 shows an error with Retry, and Retry recovers', async () => {
   const root = stubRoot();
   let status = 500;
-  const loc = { hash: '#/library' };
+  const loc = { hash: '#/handoff/2401.00001' };
   const router = createRouter({
     rootEl: root, api2: 'http://api.test', getHash: () => loc.hash, setHash: (h) => { loc.hash = h; },
     fetch: async () => jsonResponse(status, { user_id: 'local' }),
