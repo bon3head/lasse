@@ -5,6 +5,7 @@
   59449452 into the 8d29f866 branch head), updated_base 59449452 (base stays the launch base 375c27fd), the
   phase=result receipt (main line 358) in the pick, minutes [7, 60] from that result line
 + a D2 entry (PR #33, head 1acfde87) and an A1fix entry (PR #34, head 7200dd66), added for the official wave-3 packets
++ a C1 entry (PR #35, head af9e5c93, base e89abcb3), whose manifest is read from tests/fixtures/inputs-c1-e89abcb3
 + the top-level code_root_prefixes setting that drives brief file-list path resolution.
 
 Screen hashes are read from the manifest file, never typed. HO and RUL6 are the values main records
@@ -201,6 +202,49 @@ U['A1fix'] = {
                                   hc('head.expected', R + 'impl/backend/tests/test_api_v2.py', '    assert loaded == expected\n'),
                                   hc('head.modules_expected', R + 'impl/backend/tests/test_api_v2.py', '        assert body["modules"] == expected\n'),
                                   hc('head.test_6b', R + 'impl/backend/tests/test_api_v2.py', 'def test_behavior_6b_skip_and_list(monkeypatch):')]},
+    },
+    'findings': [],
+}
+# ---------------- C1 (PR #35, head af9e5c93): write list from /workspace/c1/C1_LAUNCH_PROMPT.md (4d2b4075) = spec/briefs/C1.md
+# (ea70ceae) Files line; scored with the B2 flag off against v1 under RULINGS_8 (9f09a059, receipts line 376).
+bc, hc, bac, mf, rc = mk('C1')
+C1D = 'audit/data/C1/'
+C1T = C1D + 'test_output.txt'
+C1MAN = C1D + 'screens/manifest.json'
+_c1m = open(os.path.join(HERE, '..', '..', 'tests', 'fixtures', 'inputs-c1-e89abcb3', 'C1', 'head', *C1MAN.split('/')), 'rb').read()
+need(hashlib.sha1(b'blob %d\0' % len(_c1m) + _c1m).hexdigest().startswith('fb055143'), 'C1 manifest blob is not fb055143')
+C1SHOTS = {e['file']: e['sha256'] for e in json.loads(_c1m)}; need(len(C1SHOTS) == 7, 'C1 manifest does not list 7 screens')
+C1FORBIDDEN = [R + p for p in ('impl/recommender/rec_v3.py', 'impl/recommender/tests/test_rec_v3.py', 'impl/recommender/recommender.py')] + \
+              ['audit/receipts.log', 'audit/data/U5/', 'audit/data/C4/', 'audit/data/B2/']
+U['C1'] = {
+    'track': 'v2', 'pr': 35, 'head': 'af9e5c939597869d2e0447a8ad4bcc7d9aec1503', 'branch': 'cursor/v2-c1-onboarding',
+    'base': 'e89abcb33ed877ffc8232dd038a391abf3fa3e8f', 'agent': 'bc-4965beb7-7bc8-5e51-bd02-8c0623a64c7a',
+    'brief': 'spec/briefs/C1.md', 'brief8': 'ea70ceae', 'brief_attested_by': 'launch', 'prompt8': '4d2b4075',
+    'prompt': {'sha256': '4d2b4075a27a0b61375d6d1a049ab5ce4409a343eb66add30a793164619956cb',
+               'git_blob': '4e8ac4b57da320d4468064573aee279203336200', 'manifest': 'audit/phase2/c1/SHA256SUMS'},
+    # no binary_manifests: v4.1 requires the manifest to list every other PR file in its directory, and screens/ also holds
+    # SHA256SUMS and the seven .png.b64 copies; the PNG sha256 values are carried by verified.screens_manifest instead
+    'n_files': 30, 'adds_dels': [2143, 104], 'minutes': [15, 60], 'model': 'claude-sonnet-5-5',
+    # C1 launch-prompt gate (GATE-PASS | C1 | 4d2b4075, not yet on main), RULINGS_8 log ruling 376, canonical launch, RESULT,
+    # phase=result. Not 318/319 (blind). The 376 line is "| GATE-PASS | C1 ruling |", matched only by its own alternative.
+    'pick': r'\| GATE-[A-Z]+ \| C1 \||\| GATE-PASS \| C1 ruling \| RULINGS_8 9f09a059 \||\| unit=C1 \| phase=launch \||\| RESULT \| C1 \||\| unit=C1 \| phase=result \|',
+    'verified': {
+        'model_and_tier': {'fields': {'model': 'claude-sonnet-5-5', 'tier': 'B', 'budget': 60},
+                           'checks': [rc('launch.tier', 'launch', 'tier=B '), rc('launch.budget', 'launch', 'budget=60 agent-min'),
+                                      rc('launch.rulings8', 'launch', 'rulings8=9f09a059'),
+                                      mf('rulings8.sha256', 'audit/phase1/U0_GATE_RULINGS_8.md', '9f09a059'),
+                                      bc('body.minutes', 'About 15 of 60 agent-min'), bc('body.model', 'Model: claude-sonnet-5-5')]},
+        'self_tests': {'fields': {'source': 'audit/data/C1/test_output.txt (builder-written); self-test, not a Verdict score'},
+                       'checks': [hc('test_output.pytest_30', C1T, '30 passed in 1.38s'), hc('test_output.backend_96', C1T, '96 passed, 1 skipped in 5.30s'),
+                                  hc('test_output.node_43', C1T, 'ℹ pass 43'), hc('test_output.node_fail0', C1T, 'ℹ fail 0'),
+                                  hc('test_output.v1_36', C1T, '36 passed, 0 failed')]},
+        'screens_manifest': {'fields': {'path': C1MAN, 'entries': 7, 'sha256_by_file': C1SHOTS, 'png_bytes_hashed_here': False,
+                                        'note': 'PNG bytes come back lossy over the connector; each committed .png.b64 was decoded off-generator and matched this manifest, SHA256SUMS and the PNG git blob'},
+                             'checks': [hc('manifest.%s' % f.replace('.png', ''), C1MAN, '"file": "%s",\n    "sha256": "%s"' % (f, h)) for f, h in C1SHOTS.items()]},
+        'other_units_untouched': {'fields': {'paths': C1FORBIDDEN},
+                                  'checks': [{'id': 'C1.prfiles.none_forbidden', 'kind': 'pr_files_none_on_list', 'paths': C1FORBIDDEN},
+                                             {'id': 'C1.tree.receipts_recommender_unchanged', 'kind': 'blob_unchanged',
+                                              'paths': ['audit/receipts.log', R + 'impl/recommender/recommender.py']}]},
     },
     'findings': [],
 }
