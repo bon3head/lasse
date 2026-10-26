@@ -119,6 +119,7 @@ test('profile API 500 shows an error with Retry, and Retry recovers', async () =
   const router = createRouter({
     rootEl: root, api2: 'http://api.test', getHash: () => loc.hash, setHash: (h) => { loc.hash = h; },
     fetch: async () => jsonResponse(status, { user_id: 'local' }),
+    importModule: async () => { throw new Error('not built'); },
   });
   await router.render();
   assert.match(root.innerHTML, /Something went wrong/);

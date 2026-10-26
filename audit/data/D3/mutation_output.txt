@@ -1,0 +1,125 @@
+# D3 toys and mutants; mutants run on scratch copies, never committed
+
+## M1 retry does not re-fetch (app.js:209 render({ force: true }) -> undefined) | mutant | FAIL
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test tests/v2/c1_router.test.mjs)
+exit 1 -> FAIL
+ok 10 - no profile redirects every other route to onboarding
+ok 11 - onboarding itself does not need a profile
+ok 12 - empty hash goes to the feed with a profile and to onboarding without
+ok 13 - unknown hash renders a placeholder, never a blank root
+not ok 14 - profile API 500 shows an error with Retry, and Retry recovers
+ok 15 - a network failure on the profile check is an error screen
+ok 16 - modules that are missing, broken or silent still leave something on screen
+ok 17 - mount receives the contract ctx, and the previous screen is destroyed on navigation
+ok 18 - loadFlags reads ui_v2 and falls back to off on any failure
+# tests 18
+# pass 17
+# fail 1
+
+## M1 retry does not re-fetch (app.js:209 render({ force: true }) -> undefined) | head | PASS
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test tests/v2/c1_router.test.mjs)
+exit 0 -> PASS
+ok 10 - no profile redirects every other route to onboarding
+ok 11 - onboarding itself does not need a profile
+ok 12 - empty hash goes to the feed with a profile and to onboarding without
+ok 13 - unknown hash renders a placeholder, never a blank root
+ok 14 - profile API 500 shows an error with Retry, and Retry recovers
+ok 15 - a network failure on the profile check is an error screen
+ok 16 - modules that are missing, broken or silent still leave something on screen
+ok 17 - mount receives the contract ctx, and the previous screen is destroyed on navigation
+ok 18 - loadFlags reads ui_v2 and falls back to off on any failure
+# tests 18
+# pass 18
+# fail 0
+
+## M2 truncated copy (writeText(text) -> writeText(text.slice(0, -1))) | mutant | FAIL
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+exit 1 -> FAIL
+ok 18 - the default agent follows settings on each mount
+ok 19 - default agent falls back to generic when settings fail, 404, are missing or are not an agent
+ok 20 - default agent: settings 404, 500 and network failure all preselect generic; a manual pick is kept
+ok 21 - package failure shows an error with Retry, and Retry recovers
+ok 22 - a network failure on Generate is an error screen with Retry
+ok 23 - a 400 for a bad repo path stays on Target and shows the server message
+ok 24 - a prompt whose text does not match its text_sha256 is refused
+ok 25 - Mark outcome shows only after an export, shows a placeholder while outcome.js fails, and mounts it once it exists
+ok 26 - destroy removes every listener and later clicks do nothing
+# tests 26
+# pass 24
+# fail 2
+
+## M2 truncated copy (writeText(text) -> writeText(text.slice(0, -1))) | head | PASS
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+exit 0 -> PASS
+ok 18 - the default agent follows settings on each mount
+ok 19 - default agent falls back to generic when settings fail, 404, are missing or are not an agent
+ok 20 - default agent: settings 404, 500 and network failure all preselect generic; a manual pick is kept
+ok 21 - package failure shows an error with Retry, and Retry recovers
+ok 22 - a network failure on Generate is an error screen with Retry
+ok 23 - a 400 for a bad repo path stays on Target and shows the server message
+ok 24 - a prompt whose text does not match its text_sha256 is refused
+ok 25 - Mark outcome shows only after an export, shows a placeholder while outcome.js fails, and mounts it once it exists
+ok 26 - destroy removes every listener and later clicks do nothing
+# tests 26
+# pass 26
+# fail 0
+
+## M3 .json download embeds package_sha256 (serves the stored doc as is) | mutant | FAIL
+$ (cd mvp/meta-ai-v0 && python3 -m pytest impl/backend/tests/test_api_handoff.py -q)
+exit 1 -> FAIL
+=================================== FAILURES ===================================
+=========================== short test summary info ============================
+FAILED impl/backend/tests/test_api_handoff.py::test_download_json_is_the_hash_body_and_its_sha256_equals_package_sha256
+FAILED impl/backend/tests/test_api_handoff.py::test_download_with_package_sha256_embedded_cannot_hash_to_package_sha256
+FAILED impl/backend/tests/test_api_handoff.py::test_end_to_end_over_http - as...
+3 failed, 35 passed in 2.20s
+
+## M3 .json download embeds package_sha256 (serves the stored doc as is) | head | PASS
+$ (cd mvp/meta-ai-v0 && python3 -m pytest impl/backend/tests/test_api_handoff.py -q)
+exit 0 -> PASS
+38 passed in 1.47s
+
+## M4 package cache removed (every POST refetches) | mutant | FAIL
+$ (cd mvp/meta-ai-v0 && python3 -m pytest impl/backend/tests/test_api_handoff.py -q)
+exit 1 -> FAIL
+=================================== FAILURES ===================================
+=========================== short test summary info ============================
+FAILED impl/backend/tests/test_api_handoff.py::test_second_post_for_the_same_id_and_version_does_not_refetch
+FAILED impl/backend/tests/test_api_handoff.py::test_a_new_paper_version_builds_a_new_package
+2 failed, 36 passed in 1.33s
+
+## M4 package cache removed (every POST refetches) | head | PASS
+$ (cd mvp/meta-ai-v0 && python3 -m pytest impl/backend/tests/test_api_handoff.py -q)
+exit 0 -> PASS
+38 passed in 1.79s
+
+## M5 flag gate removed from POST /package | mutant | FAIL
+$ (cd mvp/meta-ai-v0 && python3 -m pytest impl/backend/tests/test_api_handoff.py -q)
+exit 1 -> FAIL
+=================================== FAILURES ===================================
+=========================== short test summary info ============================
+FAILED impl/backend/tests/test_api_handoff.py::test_every_route_is_403_when_the_flag_is_off_and_calls_nothing_in_handoff
+FAILED impl/backend/tests/test_api_handoff.py::test_flag_off_over_http_is_403_for_all_four_routes
+2 failed, 36 passed in 1.52s
+
+## M5 flag gate removed from POST /package | head | PASS
+$ (cd mvp/meta-ai-v0 && python3 -m pytest impl/backend/tests/test_api_handoff.py -q)
+exit 0 -> PASS
+38 passed in 0.89s
+
+## .md download truncated by one byte | mutant | FAIL
+$ (cd mvp/meta-ai-v0 && python3 -m pytest impl/backend/tests/test_api_handoff.py -q)
+exit 1 -> FAIL
+=================================== FAILURES ===================================
+=========================== short test summary info ============================
+FAILED impl/backend/tests/test_api_handoff.py::test_download_md_is_the_rendered_text_bytes[cursor]
+FAILED impl/backend/tests/test_api_handoff.py::test_download_md_is_the_rendered_text_bytes[claude_code]
+FAILED impl/backend/tests/test_api_handoff.py::test_download_md_is_the_rendered_text_bytes[codex]
+FAILED impl/backend/tests/test_api_handoff.py::test_download_md_is_the_rendered_text_bytes[generic]
+FAILED impl/backend/tests/test_api_handoff.py::test_end_to_end_over_http - As...
+5 failed, 33 passed in 1.53s
+
+## .md download truncated by one byte | head | PASS
+$ (cd mvp/meta-ai-v0 && python3 -m pytest impl/backend/tests/test_api_handoff.py -q)
+exit 0 -> PASS
+38 passed in 1.98s

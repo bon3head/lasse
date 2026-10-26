@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D3 handoff harness</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-page); color: var(--color-text); font: var(--font-body)/1.45 system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="v2-root"></div>
+  <script type="module">
+    // Mounts the real handoff/index.js against a real api_v2. Query: ?api2=<base>&do=<comma list of steps>.
+    // A step is a data-action to click (generate, preview, to-export, ...), agent:<value> or repo:<path>.
+    // Error and empty faults come from capture.mjs, which adds _fault to every /api/v2 request.
+    import { mount } from '../../../mvp/meta-ai-v0/impl/swipe-ui/src/handoff/index.js';
+    import { cssVariables } from '../../../mvp/meta-ai-v0/impl/swipe-ui/src/designTokens.js';
+    for (const [name, value] of Object.entries(cssVariables())) document.documentElement.style.setProperty(name, value);
+    const q = new URLSearchParams(location.search);
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const root = document.getElementById('v2-root');
+    const handle = mount(root, {
+      api2: q.get('api2'),
+      userId: 'local',
+      navigate: (hash) => { location.hash = hash; },
+      flags: { ui_v2: true, handoff: true },
+      params: { id: q.get('paper') || '2401.00001' },
+    });
+    window.__d3 = handle;
+    await handle.ready;
+    for (const step of (q.get('do') || '').split(',').filter(Boolean)) {
+      if (step.startsWith('agent:')) {
+        const el = root.querySelector('[data-field="agent"]');
+        el.value = step.slice(6);
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      } else if (step.startsWith('repo:')) {
+        const el = root.querySelector('[data-field="repo_path"]');
+        el.value = step.slice(5);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      } else {
+        for (let i = 0; i < 100 && !root.querySelector(`[data-action="${step}"]`); i += 1) await sleep(50);
+        root.querySelector(`[data-action="${step}"]`).click();
+        await sleep(80);
+        for (let i = 0; i < 100 && root.querySelector('[data-state="loading"]'); i += 1) await sleep(50);
+      }
+    }
+  </script>
+</body>
+</html>

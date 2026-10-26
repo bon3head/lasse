@@ -1,0 +1,47 @@
+# head: app.js unchanged
+v22.23.4
+TAP version 13
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+ok 1 - support: button lookup reads action, key and disabled from rendered HTML
+# Subtest: route table lists the six routes with the contract module paths
+ok 2 - route table lists the six routes with the contract module paths
+# Subtest: route \#/onboarding renders non-blank
+ok 3 - route \#/onboarding renders non-blank
+# Subtest: route \#/feed renders non-blank
+ok 4 - route \#/feed renders non-blank
+# Subtest: route \#/library renders non-blank
+ok 5 - route \#/library renders non-blank
+# Subtest: route \#/detail/2401.00001 renders non-blank
+ok 6 - route \#/detail/2401.00001 renders non-blank
+# Subtest: route \#/settings renders non-blank
+ok 7 - route \#/settings renders non-blank
+# Subtest: route \#/handoff/2401.00001 renders non-blank
+ok 8 - route \#/handoff/2401.00001 renders non-blank
+# Subtest: matchRoute passes the id for detail and handoff
+ok 9 - matchRoute passes the id for detail and handoff
+# Subtest: no profile redirects every other route to onboarding
+ok 10 - no profile redirects every other route to onboarding
+# Subtest: onboarding itself does not need a profile
+ok 11 - onboarding itself does not need a profile
+# Subtest: empty hash goes to the feed with a profile and to onboarding without
+ok 12 - empty hash goes to the feed with a profile and to onboarding without
+# Subtest: unknown hash renders a placeholder, never a blank root
+ok 13 - unknown hash renders a placeholder, never a blank root
+# Subtest: profile API 500 shows an error with Retry, and Retry recovers
+ok 14 - profile API 500 shows an error with Retry, and Retry recovers
+# Subtest: a network failure on the profile check is an error screen
+ok 15 - a network failure on the profile check is an error screen
+# Subtest: modules that are missing, broken or silent still leave something on screen
+ok 16 - modules that are missing, broken or silent still leave something on screen
+# Subtest: mount receives the contract ctx, and the previous screen is destroyed on navigation
+ok 17 - mount receives the contract ctx, and the previous screen is destroyed on navigation
+# Subtest: loadFlags reads ui_v2 and falls back to off on any failure
+ok 18 - loadFlags reads ui_v2 and falls back to off on any failure
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
