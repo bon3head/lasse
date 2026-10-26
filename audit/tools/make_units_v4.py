@@ -7,6 +7,7 @@
 + a D2 entry (PR #33, head 1acfde87) and an A1fix entry (PR #34, head 7200dd66), added for the official wave-3 packets
 + a C1 entry (PR #35, head af9e5c93, base e89abcb3), whose manifest is read from tests/fixtures/inputs-c1-e89abcb3
 + a C2 entry (PR #36, head 15b2c3a0, base ac2bb64b), whose manifest is read from tests/fixtures/inputs-c2-c406dfd2
++ a C3 entry (PR #37, head 4bedee8e, base 4f349f96), whose manifest is read from tests/fixtures/inputs-c3-4d7b680f
 + the top-level code_root_prefixes setting that drives brief file-list path resolution.
 
 Screen hashes are read from the manifest file, never typed. HO and RUL6 are the values main records
@@ -290,6 +291,77 @@ U['C2'] = {
                                               'paths': ['audit/receipts.log', R + 'impl/recommender/recommender.py', R + 'impl/recommender/rec_v3.py']}]},
     },
     'findings': [],
+}
+# ---------------- C3 (PR #37, head 4bedee8e): write list from /workspace/c3/C3_LAUNCH_PROMPT.md (1a33e92d) = spec/briefs/C3.md
+# (a399efec) Files line. Plan Auditor's 10:32 AM ET brief change (no new gate) adds c1_router.test.mjs, line 118 only. It is not
+# an 'allowance': v4.1 needs allowance phrases on the gate line, and the change is on no main receipt line at 4d7b680f. The
+# generator therefore lists that file as an off-brief discrepancy; verified.c1_router_edit and the finding below back the
+# one-line edit (base line 118 old text, head line 118 new text, old text gone at head) and the toy.
+bc, hc, bac, mf, rc = mk('C3')
+C3D = 'audit/data/C3/'
+C3T = C3D + 'test_output.txt'
+C3TOY = C3D + 'toy_c1_retry.txt'
+C3MAN = C3D + 'screens/manifest.json'
+C3R = R + 'impl/swipe-ui/tests/v2/c1_router.test.mjs'
+_c3m = open(os.path.join(HERE, '..', '..', 'tests', 'fixtures', 'inputs-c3-4d7b680f', 'C3', 'head', *C3MAN.split('/')), 'rb').read()
+need(hashlib.sha1(b'blob %d\0' % len(_c3m) + _c3m).hexdigest().startswith('4d0d05d8'), 'C3 manifest blob is not 4d0d05d8')
+C3SHOTS = {e['file']: e['sha256'] for e in json.loads(_c3m)}; need(len(C3SHOTS) == 6, 'C3 manifest does not list 6 screens')
+C3FORBIDDEN = [R + p for p in ('impl/recommender/rec_v3.py', 'impl/recommender/tests/test_rec_v3.py', 'impl/recommender/recommender.py',
+                               'impl/swipe-ui/src/app.js', 'impl/swipe-ui/index.html', 'impl/backend/api_v2.py', 'impl/backend/tests/test_api_v2.py')] + \
+              ['audit/receipts.log', 'audit/data/U5/', 'audit/data/C4/', 'audit/data/B2/', 'audit/data/C1/', 'audit/data/C2/']
+U['C3'] = {
+    'track': 'v2', 'pr': 37, 'head': '4bedee8e9c0dd1f57ab1e68bd860741a79d2fc72', 'branch': 'cursor/v2-c3-saved-library',
+    'base': '4f349f96595ac2c4b042592a09eb778160d8c5aa', 'agent': 'bc-d31bc680-6473-59bb-9ff2-d626e63ae878',
+    'brief': 'spec/briefs/C3.md', 'brief8': 'a399efec', 'brief_attested_by': 'launch', 'prompt8': '1a33e92d',
+    'prompt': {'sha256': '1a33e92d63c089290b4e29526c3268cc57f2bf88b924031c3f6b32aa827765ec',
+               'git_blob': '3a4ca35e88e872cc6efebe366b1ab5ae3b89bbda', 'manifest': 'audit/phase2/c3/SHA256SUMS'},
+    # no binary_manifests (same reason as C1/C2: screens/ also holds SHA256SUMS and the six .png.b64 copies)
+    'n_files': 29, 'adds_dels': [1961, 1], 'minutes': [15, 45], 'model': 'claude-sonnet-5-5',
+    # GATE-PASS 388, canonical launch 389, and any later RESULT / phase=result. Not 318/319 (blind).
+    'pick': r'\| GATE-[A-Z]+ \| C3 \||\| unit=C3 \| phase=launch \||\| RESULT \| C3 \||\| unit=C3 \| phase=result \|',
+    'verified': {
+        'model_and_tier': {'fields': {'model': 'claude-sonnet-5-5', 'tier': 'B', 'budget': 45},
+                           'checks': [rc('launch.tier', 'launch', 'tier=B '), rc('launch.budget', 'launch', 'budget=45 agent-min'),
+                                      rc('launch.rulings9', 'launch', 'rulings9=fe71d9de'), rc('gate.base', 'gate', 'base 4f349f96'),
+                                      mf('rulings9.sha256', 'audit/phase1/U0_GATE_RULINGS_9.md', 'fe71d9de'),
+                                      bc('body.minutes', 'about 15 of 45 agent-min'), bc('body.model', 'model claude-sonnet-5-5 (Tier B)')]},
+        'self_tests': {'fields': {'source': 'audit/data/C3/test_output.txt (builder-written); self-test, not a Verdict score'},
+                       'checks': [hc('test_output.pytest_56', C3T, '56 passed in 1.85s'), hc('test_output.api_v2_3', C3T, '3 passed in 0.57s'),
+                                  hc('test_output.backend_210', C3T, '210 passed, 1 skipped in 8.22s'),
+                                  hc('test_output.node_c3_34', C3T, '# tests 34\n'), hc('test_output.node_v2_163', C3T, '# tests 163\n'),
+                                  hc('test_output.node_v2_pass163', C3T, '# pass 163\n'), hc('test_output.node_fail0', C3T, '# fail 0'),
+                                  hc('test_output.v1_36', C3T, '36 passed, 0 failed'), bc('body.v2_163', '`# tests 163`, `# pass 163`, `# fail 0`')]},
+        'screens_manifest': {'fields': {'path': C3MAN, 'entries': 6, 'sha256_by_file': C3SHOTS, 'png_bytes_hashed_here': False,
+                                        'note': 'PNG bytes come back lossy over the connector; each committed .png.b64 was decoded off-generator and matched this manifest, SHA256SUMS and the PNG git blob'},
+                             'checks': [hc('manifest.%s' % f.replace('.png', ''), C3MAN, '"file": "%s",\n    "sha256": "%s"' % (f, h)) for f, h in C3SHOTS.items()]},
+        'c1_router_edit': {'fields': {'path': C3R, 'line': 118, 'base_git_blob': 'd6bdb1303a63934fcc39e7e2d27bdfcab2133e07',
+                                      'base_sha256': '4354037ad893139259ea8aeebd4f6783c8e9b126efffa963c8b98ff7bae73272',
+                                      'head_git_blob': 'b6fe8b44f1e53b03826e91363deffdd6885c1f2b',
+                                      'head_sha256': '1d43853007ce958191a01448cbedb867b4479c6f668f3a15276242f752aed0b9',
+                                      'granted_by': "Plan Auditor brief change 10:32 AM ET (no new gate; not on a main receipt line at 4d7b680f)",
+                                      'toy': C3TOY},
+                           'checks': [bac('c1_router.base_old', C3R, "  let status = 500;\n  const loc = { hash: '#/library' };\n  const router = createRouter({"),
+                                      hc('c1_router.head_new', C3R, "  let status = 500;\n  const loc = { hash: '#/handoff/2401.00001' };\n  const router = createRouter({"),
+                                      {'id': 'C3.c1_router.head_old_absent', 'kind': 'head_regex_absent', 'path': C3R, 'text': r"hash: '#/library' \}"},
+                                      hc('toy.mutant_fails', C3TOY, 'not ok 14 - profile API 500 shows an error with Retry, and Retry recovers'),
+                                      hc('toy.head_passes', C3TOY, 'ok 14 - profile API 500 shows an error with Retry, and Retry recovers\n# tests 18\n# pass 18\n# fail 0'),
+                                      bc('body.c1_edit', "-  const loc = { hash: '#/library' };\n+  const loc = { hash: '#/handoff/2401.00001' };")]},
+        'other_units_untouched': {'fields': {'paths': C3FORBIDDEN},
+                                  'checks': [{'id': 'C3.prfiles.none_forbidden', 'kind': 'pr_files_none_on_list', 'paths': C3FORBIDDEN},
+                                             {'id': 'C3.tree.receipts_recommender_unchanged', 'kind': 'blob_unchanged',
+                                              'paths': ['audit/receipts.log', R + 'impl/recommender/recommender.py', R + 'impl/recommender/rec_v3.py',
+                                                        R + 'impl/swipe-ui/src/app.js', R + 'impl/backend/api_v2.py']}]},
+    },
+    'findings': [
+        {'text': "c1_router.test.mjs is outside the brief/prompt write list; Plan Auditor's 10:32 AM ET brief change (no new gate) allows line 118 only. "
+                 "At head the file differs from base 4f349f96 on line 118 alone ('#/library' -> '#/handoff/2401.00001'); the toy shows the edited test fails against a no-refetch Retry mutant and passes at head. "
+                 "The change is not on any main receipt line at 4d7b680f, so the generator cannot record it as an allowance and lists the file as off-brief",
+         'label': 'open', 'kind': 'brief_change_not_on_receipts', 'source': 'base and head file bytes + toy + PR body',
+         'backed_by': [bac('finding.base_old', C3R, "const loc = { hash: '#/library' };"),
+                       hc('finding.head_new', C3R, "const loc = { hash: '#/handoff/2401.00001' };"),
+                       hc('finding.toy', C3TOY, '# pass 17\n# fail 1'),
+                       bc('finding.body_brief_change', "per Plan Auditor's 10:32 AM ET brief change")]},
+    ],
 }
 # v4: brief file-list entries starting with one of these prefixes resolve under that code root
 # (impl/ -> mvp/meta-ai-v0/ is the v3 rule; some briefs write the code directories under impl/ without it)
