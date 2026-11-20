@@ -1,0 +1,366 @@
+{
+ "cold_start_parity": {
+  "all_identical": true,
+  "comparisons": 30,
+  "identical_order_score_slot": 30,
+  "now": "2026-10-13T15:14:53.132175+00:00",
+  "personas": [
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5"
+  ],
+  "pool_cards": 356,
+  "seeds": [
+   42,
+   7,
+   123,
+   1,
+   2,
+   3
+  ]
+ },
+ "command": "cd mvp/meta-ai-v0 && python3 ../../audit/data/U7r3/self_check.py",
+ "design_search_disclosure": "Committed design: additive centroid shift, minmax-normalised, weight 0.5 (first design written). After it failed seed 7 X-up, these were tried on the same gate seeds and none passed all three: update weights 0.1-4.0; max/top3/mean kNN similarity; difference-of-centroids direction; positive-weighted vs negative-weighted ratios 0-1; LinearSVC and logistic-regression decision shifts; z-score and rank normalisation. Seed 7 held-aside X moved down under every variant. Topic rule and swipe plan were not changed after the first run.",
+ "mp_d1": {
+  "all_v2_ge_v1": true,
+  "label": "no_regression_only",
+  "note": "cannot fail under cold-start parity and likes-only parity; not a gate",
+  "per_seed": [
+   {
+    "precision@k_v1": 1.0,
+    "precision@k_v2": 1.0,
+    "seed": 42,
+    "v2_ge_v1": true
+   },
+   {
+    "precision@k_v1": 1.0,
+    "precision@k_v2": 1.0,
+    "seed": 7,
+    "v2_ge_v1": true
+   },
+   {
+    "precision@k_v1": 1.0,
+    "precision@k_v2": 1.0,
+    "seed": 123,
+    "v2_ge_v1": true
+   }
+  ]
+ },
+ "pool_sha256": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+ "swipe_response": {
+  "all_seeds_pass": false,
+  "criterion": "versus v1 after v1 applies the same swipes via UserProfile.record; strict inequalities; X up = mean rank number of held-aside X cards smaller under v2; Y down = larger under v2",
+  "negative_control": {
+   "fails_on_every_seed": true,
+   "per_seed": [
+    {
+     "mean_rank_x_v1": 71.33333333333333,
+     "mean_rank_x_v2": 71.33333333333333,
+     "mean_rank_y_v1": 308.3333333333333,
+     "mean_rank_y_v2": 308.3333333333333,
+     "n_candidates": 340,
+     "pass": false,
+     "seed": 42,
+     "topic_x": "agent",
+     "topic_y": "video",
+     "x_held_aside": [
+      "2610.12453",
+      "2610.06406",
+      "2610.09633",
+      "2610.10355",
+      "2610.06361",
+      "2610.02480"
+     ],
+     "x_swiped": [
+      "2610.13947",
+      "2610.08048",
+      "2610.04137",
+      "2610.12341",
+      "2610.12299",
+      "2610.11169",
+      "2610.02396",
+      "2610.10549"
+     ],
+     "x_up": false,
+     "y_down": false,
+     "y_held_aside": [
+      "2610.03543",
+      "2610.06293",
+      "2609.37950",
+      "2610.05416",
+      "2610.10524",
+      "2610.05739"
+     ],
+     "y_swiped": [
+      "2610.05324",
+      "2610.10512",
+      "2610.05608",
+      "2609.38748",
+      "2610.08779",
+      "2610.04318",
+      "2609.38562",
+      "2610.06847"
+     ]
+    },
+    {
+     "mean_rank_x_v1": 30.333333333333332,
+     "mean_rank_x_v2": 30.333333333333332,
+     "mean_rank_y_v1": 330.3333333333333,
+     "mean_rank_y_v2": 330.3333333333333,
+     "n_candidates": 340,
+     "pass": false,
+     "seed": 7,
+     "topic_x": "agent",
+     "topic_y": "video",
+     "x_held_aside": [
+      "2610.12611",
+      "2610.09633",
+      "2610.08902",
+      "2610.07588",
+      "2605.22949",
+      "2610.12341"
+     ],
+     "x_swiped": [
+      "2610.07510",
+      "2610.07641",
+      "2609.39306",
+      "2610.12984",
+      "2610.11169",
+      "2610.12299",
+      "2610.08699",
+      "2609.34227"
+     ],
+     "x_up": false,
+     "y_down": false,
+     "y_held_aside": [
+      "2610.05416",
+      "2610.10512",
+      "2610.08777",
+      "2610.10429",
+      "2610.03120",
+      "2610.10893"
+     ],
+     "y_swiped": [
+      "2610.05324",
+      "2610.12442",
+      "2609.38562",
+      "2610.06293",
+      "2609.37950",
+      "2609.38748",
+      "2610.11361",
+      "2610.10524"
+     ]
+    },
+    {
+     "mean_rank_x_v1": 107.66666666666667,
+     "mean_rank_x_v2": 107.66666666666667,
+     "mean_rank_y_v1": 297.0,
+     "mean_rank_y_v2": 297.0,
+     "n_candidates": 340,
+     "pass": false,
+     "seed": 123,
+     "topic_x": "agent",
+     "topic_y": "video",
+     "x_held_aside": [
+      "2610.06406",
+      "2610.02480",
+      "2610.12984",
+      "2609.30541",
+      "2610.07862",
+      "2605.22949"
+     ],
+     "x_swiped": [
+      "2609.32423",
+      "2610.13947",
+      "2610.08902",
+      "2610.04137",
+      "2610.12611",
+      "2610.07250",
+      "2609.39306",
+      "2610.12299"
+     ],
+     "x_up": false,
+     "y_down": false,
+     "y_held_aside": [
+      "2610.10429",
+      "2610.05324",
+      "2610.10524",
+      "2609.37950",
+      "2610.03120",
+      "2610.11993"
+     ],
+     "y_swiped": [
+      "2610.10512",
+      "2610.08779",
+      "2610.11361",
+      "2610.10893",
+      "2609.38748",
+      "2610.05416",
+      "2610.05739",
+      "2610.12459"
+     ]
+    }
+   ],
+   "v2_update_weight": 0.0
+  },
+  "per_seed": [
+   {
+    "mean_rank_x_v1": 71.33333333333333,
+    "mean_rank_x_v2": 59.5,
+    "mean_rank_y_v1": 308.3333333333333,
+    "mean_rank_y_v2": 314.1666666666667,
+    "n_candidates": 340,
+    "pass": true,
+    "seed": 42,
+    "topic_x": "agent",
+    "topic_y": "video",
+    "x_held_aside": [
+     "2610.12453",
+     "2610.06406",
+     "2610.09633",
+     "2610.10355",
+     "2610.06361",
+     "2610.02480"
+    ],
+    "x_swiped": [
+     "2610.13947",
+     "2610.08048",
+     "2610.04137",
+     "2610.12341",
+     "2610.12299",
+     "2610.11169",
+     "2610.02396",
+     "2610.10549"
+    ],
+    "x_up": true,
+    "y_down": true,
+    "y_held_aside": [
+     "2610.03543",
+     "2610.06293",
+     "2609.37950",
+     "2610.05416",
+     "2610.10524",
+     "2610.05739"
+    ],
+    "y_swiped": [
+     "2610.05324",
+     "2610.10512",
+     "2610.05608",
+     "2609.38748",
+     "2610.08779",
+     "2610.04318",
+     "2609.38562",
+     "2610.06847"
+    ]
+   },
+   {
+    "mean_rank_x_v1": 30.333333333333332,
+    "mean_rank_x_v2": 33.333333333333336,
+    "mean_rank_y_v1": 330.3333333333333,
+    "mean_rank_y_v2": 333.5,
+    "n_candidates": 340,
+    "pass": false,
+    "seed": 7,
+    "topic_x": "agent",
+    "topic_y": "video",
+    "x_held_aside": [
+     "2610.12611",
+     "2610.09633",
+     "2610.08902",
+     "2610.07588",
+     "2605.22949",
+     "2610.12341"
+    ],
+    "x_swiped": [
+     "2610.07510",
+     "2610.07641",
+     "2609.39306",
+     "2610.12984",
+     "2610.11169",
+     "2610.12299",
+     "2610.08699",
+     "2609.34227"
+    ],
+    "x_up": false,
+    "y_down": true,
+    "y_held_aside": [
+     "2610.05416",
+     "2610.10512",
+     "2610.08777",
+     "2610.10429",
+     "2610.03120",
+     "2610.10893"
+    ],
+    "y_swiped": [
+     "2610.05324",
+     "2610.12442",
+     "2609.38562",
+     "2610.06293",
+     "2609.37950",
+     "2609.38748",
+     "2610.11361",
+     "2610.10524"
+    ]
+   },
+   {
+    "mean_rank_x_v1": 107.66666666666667,
+    "mean_rank_x_v2": 82.5,
+    "mean_rank_y_v1": 297.0,
+    "mean_rank_y_v2": 303.0,
+    "n_candidates": 340,
+    "pass": true,
+    "seed": 123,
+    "topic_x": "agent",
+    "topic_y": "video",
+    "x_held_aside": [
+     "2610.06406",
+     "2610.02480",
+     "2610.12984",
+     "2609.30541",
+     "2610.07862",
+     "2605.22949"
+    ],
+    "x_swiped": [
+     "2609.32423",
+     "2610.13947",
+     "2610.08902",
+     "2610.04137",
+     "2610.12611",
+     "2610.07250",
+     "2609.39306",
+     "2610.12299"
+    ],
+    "x_up": true,
+    "y_down": true,
+    "y_held_aside": [
+     "2610.10429",
+     "2610.05324",
+     "2610.10524",
+     "2609.37950",
+     "2610.03120",
+     "2610.11993"
+    ],
+    "y_swiped": [
+     "2610.10512",
+     "2610.08779",
+     "2610.11361",
+     "2610.10893",
+     "2609.38748",
+     "2610.05416",
+     "2610.05739",
+     "2610.12459"
+    ]
+   }
+  ],
+  "swipes": {
+   "held_aside_per_topic": 6,
+   "x_like": 6,
+   "x_save": 2,
+   "y_dislike": 8
+  },
+  "v2_update_weight": 0.5
+ },
+ "unit": "U7r3"
+}

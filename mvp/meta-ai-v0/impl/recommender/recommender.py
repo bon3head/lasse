@@ -447,23 +447,46 @@ class SlateBuilder:
         return slate
 
 
-def ranked_slate(
+# Recommender v2 (flag `v2=True`, default off). With no non-zero feedback v2 is
+# exactly v1 (velocity cold start). After feedback it adds a deterministic
+# preference shift to v1's blend b before freshness:
+#     b' = b + V2_UPDATE_WEIGHT * (minmax(cos(c, liked)) - minmax(cos(c, disliked)))
+# where liked / disliked are the |weight|-weighted centroids of the user's
+# positive / negative swipes. No MMR, no specificity reweighting.
+V2_UPDATE_WEIGHT = 0.5
+
+
+def _weighted_centroid(profile: UserProfile, positive: bool) -> np.ndarray | None:
+    rows = [(p, w) for p, w in profile.rated.values() if (w > 0 if positive else w < 0)]
+    if not rows:
+        return None
+    mat = profile.vectorizer.transform([p for p, _ in rows])
+    weights = np.array([abs(w) for _, w in rows], dtype=float)
+    return np.asarray(mat.T @ weights).ravel() / weights.sum()
+
+
+def _v2_shift(profile: UserProfile, candidate_matrix: csr_matrix) -> np.ndarray:
+    shift = np.zeros(candidate_matrix.shape[0])
+    liked = _weighted_centroid(profile, positive=True)
+    disliked = _weighted_centroid(profile, positive=False)
+    if liked is not None:
+        shift += HybridRanker._minmax(CosineRanker.score(liked, candidate_matrix))
+    if disliked is not None:
+        shift -= HybridRanker._minmax(CosineRanker.score(disliked, candidate_matrix))
+    return V2_UPDATE_WEIGHT * shift
+
+
+def rank_candidates(
     profile: UserProfile,
     candidates: Sequence[Paper],
-    seed: int,
     now: datetime | None = None,
-) -> List[Tuple[Paper, float, str]]:
-    """Ranked slate of (paper, score, "exploit" | "explore") for one user.
-
-    Z = 0 routes to velocity cold start inside the profile's categories
-    (RECSYS_SPEC 6). Otherwise exploit score r = b * fresh, where b is the
-    HybridRanker blend (RECSYS_SPEC 5). Candidates must already have passed
-    the license gate, which is a filter before scoring, not a multiplier.
-    """
+    v2: bool = False,
+) -> List[Tuple[Paper, float]]:
+    """Full exploit ranking of (paper, score), best first, before slate assembly."""
     now = now or datetime.now(timezone.utc)
     if profile.vector is None:
         in_categories = [p for p in candidates if not profile.categories or profile.categories & set(p.tags)]
-        return SlateBuilder.assemble(cold_start_rank(in_categories, now=now), seed)
+        return cold_start_rank(in_categories, now=now)
     if profile.vectorizer is None:
         raise RuntimeError("ranked_slate needs a profile built with a fitted vectorizer.")
 
@@ -473,10 +496,32 @@ def ranked_slate(
         rated,
         {pid: w for pid, (_, w) in profile.rated.items()},
     )
-    blended = HybridRanker(svm_ranker=svm).rank(profile.vector, candidates, profile.vectorizer.transform(candidates))
+    candidate_matrix = profile.vectorizer.transform(candidates)
+    blended = HybridRanker(svm_ranker=svm).rank(profile.vector, candidates, candidate_matrix)
+    if v2:
+        shift = dict(zip((p.paper_id for p in candidates), _v2_shift(profile, candidate_matrix)))
+        blended = [(p, b + shift[p.paper_id]) for p, b in blended]
     scored = [(p, b * SlateBuilder.freshness(p, now)) for p, b in blended]
     scored.sort(key=lambda t: -t[1])
-    return SlateBuilder.assemble(scored, seed)
+    return scored
+
+
+def ranked_slate(
+    profile: UserProfile,
+    candidates: Sequence[Paper],
+    seed: int,
+    now: datetime | None = None,
+    v2: bool = False,
+) -> List[Tuple[Paper, float, str]]:
+    """Ranked slate of (paper, score, "exploit" | "explore") for one user.
+
+    Z = 0 routes to velocity cold start inside the profile's categories
+    (RECSYS_SPEC 6). Otherwise exploit score r = b * fresh, where b is the
+    HybridRanker blend (RECSYS_SPEC 5). Candidates must already have passed
+    the license gate, which is a filter before scoring, not a multiplier.
+    `v2` selects recommender v2 (see V2_UPDATE_WEIGHT); the default is v1.
+    """
+    return SlateBuilder.assemble(rank_candidates(profile, candidates, now=now, v2=v2), seed)
 
 
 # ---------------------------------------------------------------------------
