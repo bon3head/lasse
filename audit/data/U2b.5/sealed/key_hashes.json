@@ -1,0 +1,17 @@
+{
+ "gold_key_sha256": "da856f0377aa86e32ebda2c67fcb286b713caad9ca6ecab642815ee8befe8e23",
+ "canary_key_sha256": "337f52edc10c1808e954e08436d847a84e8db718c427a9451aaa29a22f1f80e8",
+ "mindsets_sha256": "51a797052e814082d122e8049072a8d01f836bc92ca13ad21e5e04b895c82b3f",
+ "pass1_cards_sha256": "9f3624e341ace66a26dfcb3422ce144e91f727116d1817e08bb423ca8c657b13",
+ "phase_a_cards_sha256": "63bbdbae11183202db50d8d19ec1e990169edfc6501ef8adbdd883f6cdbeda27",
+ "phase_a_units": 71,
+ "phase_a_labels_when_five_mindsets": 355,
+ "gold_items": 25,
+ "canary_items": 10,
+ "gold_grade_counts": {
+  "0": 4,
+  "1": 10,
+  "2": 1,
+  "3": 10
+ }
+}

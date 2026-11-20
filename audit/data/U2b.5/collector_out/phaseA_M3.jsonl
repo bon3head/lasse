@@ -1,0 +1,71 @@
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2412.15115","grade":1,"reason":"2412.15115 Qwen2.5 has a boilerplate abstract and is a general LM release, so a reasoning newcomer gets nothing usable from the card."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10053","grade":0,"reason":"2401.10053 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10027","grade":0,"reason":"2401.10027 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10043","grade":0,"reason":"2401.10043 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10051","grade":0,"reason":"2401.10051 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10041","grade":0,"reason":"2401.10041 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10016","grade":0,"reason":"2401.10016 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10012","grade":0,"reason":"2401.10012 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2412.16720","grade":1,"reason":"2412.16720 is a system card whose abstract gives a reasoning newcomer no usable content, so it is too far from the interest to use."}
+{"mindset":"M3","persona_id":"P1","arxiv_id":"2401.10059","grade":0,"reason":"2401.10059 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10017","grade":0,"reason":"2401.10017 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10004","grade":0,"reason":"2401.10004 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10028","grade":0,"reason":"2401.10028 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2412.19437","grade":1,"reason":"2412.19437 DeepSeek-V3 gives an efficiency newcomer no stated technique on the card, so it is too far from the interest to use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10022","grade":0,"reason":"2401.10022 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10052","grade":0,"reason":"2401.10052 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10037","grade":0,"reason":"2401.10037 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2310.06770","grade":1,"reason":"2310.06770 SWE-bench is a benchmark with no efficiency content, so an efficiency newcomer could not use it."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10057","grade":0,"reason":"2401.10057 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10018","grade":0,"reason":"2401.10018 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10030","grade":0,"reason":"2401.10030 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P2","arxiv_id":"2401.10014","grade":0,"reason":"2401.10014 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10009","grade":0,"reason":"2401.10009 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10020","grade":0,"reason":"2401.10020 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10028","grade":0,"reason":"2401.10028 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10023","grade":0,"reason":"2401.10023 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2405.07987","grade":1,"reason":"2405.07987 has a boilerplate abstract on representation convergence, too far from ranking for a retrieval newcomer to use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10022","grade":0,"reason":"2401.10022 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10025","grade":0,"reason":"2401.10025 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10043","grade":0,"reason":"2401.10043 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10006","grade":0,"reason":"2401.10006 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P3","arxiv_id":"2401.10002","grade":0,"reason":"2401.10002 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10036","grade":0,"reason":"2401.10036 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10013","grade":0,"reason":"2401.10013 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2407.08608","grade":1,"reason":"2407.08608 FlashAttention-3 is a kernel paper with no agent content, too far from the interest for an agent newcomer."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10023","grade":0,"reason":"2401.10023 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10045","grade":0,"reason":"2401.10045 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10001","grade":0,"reason":"2401.10001 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10050","grade":0,"reason":"2401.10050 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2412.19437","grade":1,"reason":"2412.19437 DeepSeek-V3 states no agent or eval-loop content, so an agent newcomer could not use the card."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10056","grade":0,"reason":"2401.10056 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P4","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10017","grade":0,"reason":"2401.10017 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10018","grade":0,"reason":"2401.10018 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10039","grade":0,"reason":"2401.10039 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10059","grade":0,"reason":"2401.10059 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10030","grade":0,"reason":"2401.10030 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10008","grade":0,"reason":"2401.10008 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10041","grade":0,"reason":"2401.10041 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10016","grade":0,"reason":"2401.10016 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 is empty placeholder text a newcomer cannot use."}
+{"mindset":"M3","persona_id":"P5","arxiv_id":"2401.10042","grade":0,"reason":"2401.10042 is empty placeholder text a newcomer cannot use."}

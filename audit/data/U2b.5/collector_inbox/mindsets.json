@@ -1,0 +1,46 @@
+{
+  "unit": "U2b.5",
+  "kind": "mindset_spec",
+  "plan": "v1.20",
+  "scale": {
+    "0": "Irrelevant. Nothing in the card serves this user's stated interest.",
+    "1": "Marginal. Neighboring topic, or the kind of paper the interest says this user skips. Not something they would save.",
+    "2": "Relevant. Useful to this user, and not a central example of the interest.",
+    "3": "Highly relevant. A central example of what this user saves."
+  },
+  "grade_is": "Relevance of this card to this user, integer 0-3. The lens changes what the reason attends to. It does not replace the scale.",
+  "card_fields": ["paper_id", "title", "abstract", "tags", "code_url", "license"],
+  "hidden": ["scores", "rankings", "citation_velocity", "star_velocity", "recommender source", "other mindsets' labels"],
+  "mindsets": [
+    {
+      "id": "M1",
+      "lens": "ML ranking/IR researcher",
+      "question": "Is this paper good for this user?",
+      "attend_to": "Match between the card and the user's stated interest. A central match is 3. A useful but non-central match is 2. A paper the interest says to skip, or a mere neighbor, is 1. An unrelated card is 0."
+    },
+    {
+      "id": "M2",
+      "lens": "domain specialist",
+      "question": "Is it technically significant for this user's field?",
+      "attend_to": "Whether the card states a real technical contribution in the user's field. Significance still maps onto the same 0-3 relevance scale for this user. A landmark contribution the user would save is 3. A solid but ordinary contribution in-field is 2. A technically real paper outside the field they save, or in the class they skip, is 1. No technical content, or an unrelated field, is 0."
+    },
+    {
+      "id": "M3",
+      "lens": "newcomer / cold-start reader",
+      "question": "Is it approachable and useful?",
+      "attend_to": "Whether a newcomer with this user's interest could use the card. Approachable and central to the interest is 3. Useful but heavy or only partly on the interest is 2. In the skip class, or too far from the interest to use, is 1. Unrelated or empty of usable content is 0."
+    },
+    {
+      "id": "M4",
+      "lens": "skeptical reviewer",
+      "question": "Hype or substance? Reproducible? Code or NO_CODE?",
+      "attend_to": "Whether the card supports a substantive claim. If code_url is present, the card shows code. If code_url is an empty string and license is NOASSERTION, the card asserts no code. If those fields are absent, the card says nothing about code; do not treat absence as NO_CODE. A card with no claim at all is 0. Unsupported hype on an otherwise central match is 2, not 0."
+    },
+    {
+      "id": "M5",
+      "lens": "serendipity critic",
+      "question": "Is it a useful surprise outside the user's lane?",
+      "attend_to": "A central in-lane paper is still 3: it is what this user saves, even though it is not a surprise. A useful surprise from outside the lane, one the user could apply, is 2. A neighbor they would not save is 1. An unrelated field with no use for the stated interest is 0."
+    }
+  ]
+}

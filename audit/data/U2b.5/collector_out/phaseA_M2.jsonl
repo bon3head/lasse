@@ -1,0 +1,71 @@
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2412.15115","grade":1,"reason":"2412.15115 Qwen2.5 names a real model with code, but the card states no reasoning contribution and sits in the general-LM class this user skips."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10053","grade":0,"reason":"2401.10053 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10027","grade":0,"reason":"2401.10027 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10043","grade":0,"reason":"2401.10043 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10051","grade":0,"reason":"2401.10051 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10041","grade":0,"reason":"2401.10041 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10016","grade":0,"reason":"2401.10016 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10012","grade":0,"reason":"2401.10012 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2412.16720","grade":1,"reason":"2412.16720 is a named model system card with code, but the abstract states no reasoning method or result to judge."}
+{"mindset":"M2","persona_id":"P1","arxiv_id":"2401.10059","grade":0,"reason":"2401.10059 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10017","grade":0,"reason":"2401.10017 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10004","grade":0,"reason":"2401.10004 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10028","grade":0,"reason":"2401.10028 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10000","grade":0,"reason":"2401.10000 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2412.19437","grade":1,"reason":"2412.19437 DeepSeek-V3 is a named large-scale model with code, but the card states no efficiency technique or gain."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10022","grade":0,"reason":"2401.10022 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10052","grade":0,"reason":"2401.10052 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10037","grade":0,"reason":"2401.10037 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2310.06770","grade":1,"reason":"2310.06770 SWE-bench is a named benchmark with code but lies outside the efficiency field this user saves."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10057","grade":0,"reason":"2401.10057 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10018","grade":0,"reason":"2401.10018 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10030","grade":0,"reason":"2401.10030 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P2","arxiv_id":"2401.10014","grade":0,"reason":"2401.10014 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10009","grade":0,"reason":"2401.10009 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10020","grade":0,"reason":"2401.10020 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10028","grade":0,"reason":"2401.10028 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10023","grade":0,"reason":"2401.10023 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2405.07987","grade":1,"reason":"2405.07987 names a representation-convergence hypothesis with code, a real topic but outside the ranking field this user saves."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10022","grade":0,"reason":"2401.10022 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10025","grade":0,"reason":"2401.10025 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10043","grade":0,"reason":"2401.10043 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10006","grade":0,"reason":"2401.10006 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P3","arxiv_id":"2401.10002","grade":0,"reason":"2401.10002 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10036","grade":0,"reason":"2401.10036 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10013","grade":0,"reason":"2401.10013 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2407.08608","grade":1,"reason":"2407.08608 FlashAttention-3 is a named kernel work with code, real but outside the agent field this user saves."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10049","grade":0,"reason":"2401.10049 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10023","grade":0,"reason":"2401.10023 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10045","grade":0,"reason":"2401.10045 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10001","grade":0,"reason":"2401.10001 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10050","grade":0,"reason":"2401.10050 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2412.19437","grade":1,"reason":"2412.19437 DeepSeek-V3 is a named model with code but states no agent or eval-loop contribution."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10056","grade":0,"reason":"2401.10056 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P4","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10017","grade":0,"reason":"2401.10017 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10018","grade":0,"reason":"2401.10018 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10024","grade":0,"reason":"2401.10024 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10039","grade":0,"reason":"2401.10039 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10007","grade":0,"reason":"2401.10007 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10054","grade":0,"reason":"2401.10054 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10038","grade":0,"reason":"2401.10038 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10059","grade":0,"reason":"2401.10059 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10030","grade":0,"reason":"2401.10030 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10008","grade":0,"reason":"2401.10008 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10041","grade":0,"reason":"2401.10041 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10016","grade":0,"reason":"2401.10016 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10048","grade":0,"reason":"2401.10048 contains only placeholder tokens, so no technical contribution is stated."}
+{"mindset":"M2","persona_id":"P5","arxiv_id":"2401.10042","grade":0,"reason":"2401.10042 contains only placeholder tokens, so no technical contribution is stated."}

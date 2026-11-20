@@ -1,0 +1,22 @@
+[
+ {
+  "id": "P1",
+  "interest": "LLM reasoning: chain-of-thought, process supervision, RL for reasoning, search over thoughts. Saves papers that improve multi-step reasoning or train it with RL/verifiers. Skips general LM scaling and fine-tuning tricks."
+ },
+ {
+  "id": "P2",
+  "interest": "Fast and memory-efficient training/inference: attention kernels, serving, state-space alternatives, decoding speedups. Saves papers with wall-clock or memory gains. Skips architecture/theory papers with no efficiency result."
+ },
+ {
+  "id": "P3",
+  "interest": "Retrieval and recommendation: dense/late-interaction retrieval, RAG, sequential recommenders, LLM relevance labeling. Saves papers about ranking items for users or queries. Skips general NLP pretraining."
+ },
+ {
+  "id": "P4",
+  "interest": "LLM agents that act: SWE benchmarks, agent-computer interfaces, tool use, reflection loops, code-eval. Saves papers about agents doing tasks end to end. Skips code models with no agent or eval loop."
+ },
+ {
+  "id": "P5",
+  "interest": "Visual/multimodal representation learning: contrastive and masked self-supervision, ViTs, image-text alignment, representation convergence. Saves papers about learned features. Skips generative image synthesis."
+ }
+]

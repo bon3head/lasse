@@ -1,0 +1,240 @@
+{
+ "unit": "U2b.5",
+ "phase": "A",
+ "plan_version": "v1.20",
+ "plan_sha256": "5f9c53514585797e07a21af01bafbf763ba9d3fc20f3c249286543a3ece61c85",
+ "plan_sha256_prefix": "5f9c5351",
+ "research_sha256": "2e47b8912b7c3e99badc45b884bbd6ec960c0d0a4eeb553c4d77ea5395a10f83",
+ "phase_b": "BLOCKED until Verdict confirms U2b.2 sigma_d (U2B2_DQ_SPEC). Not started. No hold-out split. No Krippendorff alpha.",
+ "data_shape": {
+  "grain": "One label is one mindset grade of one (persona, paper) card.",
+  "grade": "integer 0-3",
+  "reason": "one line that contains the arXiv id",
+  "arxiv_id": "Phase A labels cite a paper_id from the frozen snapshot. Pass-1 cards cite a live arXiv id.",
+  "persona": "P1-P5 interest text only. Seeds and near-misses are not on the card.",
+  "card_fields_snapshot": [
+   "paper_id",
+   "title",
+   "abstract",
+   "tags",
+   "code_url",
+   "license"
+  ],
+  "card_fields_live": [
+   "paper_id",
+   "title",
+   "abstract",
+   "tags"
+  ],
+  "hidden_from_collectors": [
+   "citation_velocity",
+   "star_velocity",
+   "scenarios",
+   "feedback",
+   "scores",
+   "rankings",
+   "recommender source",
+   "gold key",
+   "canary key",
+   "other mindsets' labels"
+  ],
+  "snapshot": {
+   "path": "mvp/meta-ai-v0/impl/u2b_headless/fixtures/frozen_snapshot.json",
+   "papers": 70,
+   "real_titled": 10,
+   "synthetic_titled": 60,
+   "personas": 5,
+   "cartesian_pairs": 350
+  },
+  "phase_a_count": "71 (persona, paper) units x 5 mindsets = 355 labels. P1 has 15 units and P2-P5 have 14, chosen by sha256(U2b.5-phaseA-v1|persona|paper_id).",
+  "why_not_350": "v1.20 asks for the first 355 labels. 5 personas x 70 papers is 350 pairs, so the label grain is the mindset judgment: 71 units, five grades each.",
+  "pass_1": "35 cards (25 gold + 10 canary), judged before the 355. Known grades were not in the collector inbox.",
+  "output_file": "audit/data/u2b5_labels.json holds the 355 only."
+ },
+ "agents": {
+  "cap": 2,
+  "cap_source": "This run's brief: at most 2 agents total, orchestrator plus at most 1, collectors included. Plan v1.20 allows 5. The tighter cap governs. Five mindsets are isolated passes inside the one collector, not five agents.",
+  "count": 2,
+  "ids": [
+   "bc-64ef7df6-4c73-5415-98c9-4cb999eac9af",
+   "bc-1cc8a278-e1cf-59ae-ae3b-04a91170caad"
+  ],
+  "orchestrator": {
+   "id": "bc-64ef7df6-4c73-5415-98c9-4cb999eac9af",
+   "model": "grok-4.7-high-fast",
+   "role": "setup, grading, receipts. Did not label."
+  },
+  "collector": {
+   "id": "bc-1cc8a278-e1cf-59ae-ae3b-04a91170caad",
+   "model": "claude-sonnet-5-5-high",
+   "mindsets": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5"
+   ],
+   "passes": [
+    "pass1 canary+gold",
+    "phase A 355"
+   ]
+  }
+ },
+ "model_choice": {
+  "collector_model": "claude-sonnet-5-5-high",
+  "reason": "LOAD_BALANCE assigns U2b.5 the mid tier claude-sonnet-5-5 high when a mid model is needed. Sonnet is a different family from U2 and U2b.3 (claude-opus) and from this orchestrator (grok)."
+ },
+ "locks_before_labeling": {
+  "committed_in": "5e402f0",
+  "mindsets_sha256": "51a797052e814082d122e8049072a8d01f836bc92ca13ad21e5e04b895c82b3f",
+  "gold_key_sha256": "da856f0377aa86e32ebda2c67fcb286b713caad9ca6ecab642815ee8befe8e23",
+  "canary_key_sha256": "337f52edc10c1808e954e08436d847a84e8db718c427a9451aaa29a22f1f80e8",
+  "pass1_cards_sha256": "9f3624e341ace66a26dfcb3422ce144e91f727116d1817e08bb423ca8c657b13",
+  "phase_a_cards_sha256": "63bbdbae11183202db50d8d19ec1e990169edfc6501ef8adbdd883f6cdbeda27",
+  "keys_location_during_labeling": "/tmp/u2b5_sealed, not in the collector inbox. Copied into sealed/ after both labeling passes."
+ },
+ "qa_2b5": {
+  "status": "ran_before_355",
+  "gold_accuracy": "exact grade match",
+  "exclude_if_below": 0.7,
+  "stop_if_excluded_gt": 1,
+  "by_mindset": {
+   "M1": {
+    "correct": 24,
+    "n": 25,
+    "accuracy": 0.96,
+    "excluded": false
+   },
+   "M2": {
+    "correct": 22,
+    "n": 25,
+    "accuracy": 0.88,
+    "excluded": false
+   },
+   "M3": {
+    "correct": 21,
+    "n": 25,
+    "accuracy": 0.84,
+    "excluded": false
+   },
+   "M4": {
+    "correct": 21,
+    "n": 25,
+    "accuracy": 0.84,
+    "excluded": false
+   },
+   "M5": {
+    "correct": 23,
+    "n": 25,
+    "accuracy": 0.92,
+    "excluded": false
+   }
+  },
+  "excluded": [],
+  "excluded_count": 0,
+  "stopped": false,
+  "canary": {
+   "papers": 10,
+   "rule": "score 1 or less from at least 4 of 5 mindsets",
+   "failed_papers": [],
+   "each_paper_mindsets_at_or_below_1": 5
+  }
+ },
+ "labels_355": {
+  "status": "written",
+  "file": "audit/data/u2b5_labels.json",
+  "sha256": "972a29fcdd792a8f00b4a8851343a6aa065cf1793adb5c2e9c8be48ee1afbe45",
+  "count": 355,
+  "units": 71,
+  "grade_counts": {
+   "0": 320,
+   "1": 33,
+   "2": 2,
+   "3": 0
+  },
+  "synthetic_units": 64,
+  "real_titled_units": 7,
+  "nonzero_on_synthetic": 0
+ },
+ "ci_output_sha256": "30149a22ab8f05620f492bf9d087e5320d1b0fcfd41b78fec177684ecb0e5384",
+ "collector_output_sha256": {
+  "M1.jsonl": "9940b79def0e57fcd8253043fbeed81c000a77a66a4cddb7e8adc1b5c2641508",
+  "M2.jsonl": "016d499ab39e7bfada22749c25fce86a0120223336bdd14de853f1cd545f2232",
+  "M3.jsonl": "d0f956cb0d672074aca9d0cf15bd87ca93ca2290f830421c4d4f4954d511e88e",
+  "M4.jsonl": "b7495f2000b794b178834f2e941ec5486d54f115d9e1009716ae1e8ebe5f4a34",
+  "M5.jsonl": "b0487a6d426b5e26bc91f490666786f5d8ea649201901c4004b71ccf8d973652",
+  "phaseA_M1.jsonl": "5cfb29f7794927aab6fa7e930c7b09cfd693de170c9129f850aa94027ad5277e",
+  "phaseA_M2.jsonl": "6ae49c3bd363c47411be20863f7ca9ffc2489c71af176ae91462a1934b6f889c",
+  "phaseA_M3.jsonl": "5c769fc869baa61540a3cd267089502cd9d4b6af599e618fe5b9aeec749950b3",
+  "phaseA_M4.jsonl": "24ea89186b5f2f5b516401c67d9a0dcfed9eaf8d7d68849caa84a0ca304286fc",
+  "phaseA_M5.jsonl": "e12c2d5a262712a82703a7e33ea2c01e689c3413078613d564913c4a0d063332"
+ },
+ "findings": [
+  "QA-2b5 excluded 0 mindsets. Gold accuracies are 0.96, 0.88, 0.84, 0.84, 0.92. Every miss is off by one grade.",
+  "Canary: all 10 physics papers scored 0 from all 5 mindsets.",
+  "Of the 71 phase-A units, 64 are synthetic snapshot cards. All 320 judgments on those cards are grade 0. The 7 real-titled units carry the 35 non-zero grades (33 ones and 2 twos). No phase-A grade is 3.",
+  "Phase B is not started. sigma_d is not confirmed here, so there is no top-up, no hold-out split, and no alpha.",
+  "Redo prep is locked and unlabeled. 81 live arXiv cards (P1 15, P2 15, P3 18, P4 15, P5 18), 405 labels if five collectors each grade every card, floor 355. Collection has not started."
+ ],
+ "limitations": [
+  "Five mindsets ran as sequential passes of one collector (bc-1cc8a278). Isolation is the instruction not to open another mindset's file, not a separate session per mindset. The run cap is 2 agents.",
+  "Pass-1 cards are live arXiv records. Phase-A cards are the frozen snapshot, whose 10 real titles have templated abstracts.",
+  "The gold key was outside the inbox during labeling and matches the pre-label sha256 da856f03. This file does not confirm the unit.",
+  "Collectors are not launched. Five separate agents are required, one packet each. This file does not confirm the unit. Phase B is still blocked."
+ ],
+ "receipts": [
+  "2026-10-13T14:39:02Z | unit=U2b.5 | phase=A | pre-label-lock | agent=bc-64ef7df6-4c73-5415-98c9-4cb999eac9af | model=grok-4.7-high-fast | plan_sha256=5f9c53514585797e07a21af01bafbf763ba9d3fc20f3c249286543a3ece61c85 | mindsets_sha256=51a797052e814082d122e8049072a8d01f836bc92ca13ad21e5e04b895c82b3f | gold_key_sha256=da856f0377aa86e32ebda2c67fcb286b713caad9ca6ecab642815ee8befe8e23 | canary_key_sha256=337f52edc10c1808e954e08436d847a84e8db718c427a9451aaa29a22f1f80e8 | pass1_cards_sha256=9f3624e341ace66a26dfcb3422ce144e91f727116d1817e08bb423ca8c657b13 | phase_a_cards_sha256=63bbdbae11183202db50d8d19ec1e990169edfc6501ef8adbdd883f6cdbeda27 | agents=1 | collector=pending | phase_b=BLOCKED | receipts.log=untouched",
+  "2026-10-13T14:48:49Z | unit=U2b.5 | phase=A | QA-2b5 | collector=bc-1cc8a278-e1cf-59ae-ae3b-04a91170caad | model=claude-sonnet-5-5-high | gold=M1:24/25,M2:22/25,M3:21/25,M4:21/25,M5:23/25 | excluded=0 | canary=10/10 each 5/5 at grade 0 | stop=no | agents=2 | ids=bc-64ef7df6-4c73-5415-98c9-4cb999eac9af,bc-1cc8a278-e1cf-59ae-ae3b-04a91170caad",
+  "2026-10-13T14:48:49Z | unit=U2b.5 | phase=A | labels | file=audit/data/u2b5_labels.json | sha256=972a29fcdd792a8f00b4a8851343a6aa065cf1793adb5c2e9c8be48ee1afbe45 | count=355 | units=71 | grades=0:320,1:33,2:2,3:0 | hold_out=none | alpha=none | ci_output_sha256=30149a22ab8f05620f492bf9d087e5320d1b0fcfd41b78fec177684ecb0e5384 | receipts.log=untouched",
+  "2026-10-25 11:45 AM ET | unit=U2b.5 | phase=A-redo-pre-label-lock | agent=bc-64ef7df6-4c73-5415-98c9-4cb999eac9af | model=grok-4.7-high-fast | plan_sha256=5f9c53514585797e07a21af01bafbf763ba9d3fc20f3c249286543a3ece61c85 | lock_manifest=audit/data/U2b.5/redo/lock_manifest.json:a285a4e924ef1dfe728b631a2283e110170dbe27426ad9b4ba8e1f79e8264f21 | cards=81 | cards_per_persona=P1:15,P2:15,P3:18,P4:15,P5:18 | on_topic=P1:11,P2:11,P3:14,P4:11,P5:14 | labels_if_collected=405 | floor=355 | packets=M1:c3bf960d4b83d071174c92a9900069e31ce90fd0313691c366a5f945af6bf6f7,M2:5e92f36373cc06d40a9816e6beb21c59abee24e5c06119d9492d84b90a83c864,M3:69ac5b54a9cada5763ee4af1701fd0a2b4cf8813cf61779f7d7992d821ecb01c,M4:828326ddaa3eebf5140646ad88b1e8c877a7f78af8dbb7c6f398c5ee72c7f511,M5:dbcbcd03f521296a715a976423704e4a7cea32bf4aac8936ae4b41405963348b | ci_output=audit/data/U2b.5/redo/ci_output.txt:c4032d2b41dc72bc31ddda020cd72fc35f8f1442268aa58538123829b41375c9 | collection=not_started | collectors=not_launched | cap=5 concurrent (3 running) | phase_b=BLOCKED | receipts.log=untouched | note=append this line to main receipts.log before any collector starts"
+ ],
+ "redo_prep": {
+  "status": "prep_only",
+  "collection": "not_started",
+  "collectors_launched": false,
+  "prior_verdict": "FAIL-redo on PR #11. M1-M5 were passes of one agent. Synthetic cards were grade 0. Pre-label lock was not on main receipts.log.",
+  "cards": 81,
+  "cards_per_persona": {
+   "P1": 15,
+   "P2": 15,
+   "P3": 18,
+   "P4": 15,
+   "P5": 18
+  },
+  "on_topic_per_persona": {
+   "P1": 11,
+   "P2": 11,
+   "P3": 14,
+   "P4": 11,
+   "P5": 14
+  },
+  "labels_if_each_collector_grades_every_card": 405,
+  "label_floor": 355,
+  "text_source": "Live https://arxiv.org/abs citation_title and citation_abstract. OpenAlex supplied candidate ids only.",
+  "lock_manifest": "audit/data/U2b.5/redo/lock_manifest.json",
+  "lock_manifest_sha256": "a285a4e924ef1dfe728b631a2283e110170dbe27426ad9b4ba8e1f79e8264f21",
+  "packets": {
+   "audit/data/U2b.5/redo/packets/M1.json": "c3bf960d4b83d071174c92a9900069e31ce90fd0313691c366a5f945af6bf6f7",
+   "audit/data/U2b.5/redo/packets/M2.json": "5e92f36373cc06d40a9816e6beb21c59abee24e5c06119d9492d84b90a83c864",
+   "audit/data/U2b.5/redo/packets/M3.json": "69ac5b54a9cada5763ee4af1701fd0a2b4cf8813cf61779f7d7992d821ecb01c",
+   "audit/data/U2b.5/redo/packets/M4.json": "828326ddaa3eebf5140646ad88b1e8c877a7f78af8dbb7c6f398c5ee72c7f511",
+   "audit/data/U2b.5/redo/packets/M5.json": "dbcbcd03f521296a715a976423704e4a7cea32bf4aac8936ae4b41405963348b"
+  },
+  "ci_output": "audit/data/U2b.5/redo/ci_output.txt",
+  "ci_output_sha256": "c4032d2b41dc72bc31ddda020cd72fc35f8f1442268aa58538123829b41375c9",
+  "receipt_for_main": "2026-10-25 11:45 AM ET | unit=U2b.5 | phase=A-redo-pre-label-lock | agent=bc-64ef7df6-4c73-5415-98c9-4cb999eac9af | model=grok-4.7-high-fast | plan_sha256=5f9c53514585797e07a21af01bafbf763ba9d3fc20f3c249286543a3ece61c85 | lock_manifest=audit/data/U2b.5/redo/lock_manifest.json:a285a4e924ef1dfe728b631a2283e110170dbe27426ad9b4ba8e1f79e8264f21 | cards=81 | cards_per_persona=P1:15,P2:15,P3:18,P4:15,P5:18 | on_topic=P1:11,P2:11,P3:14,P4:11,P5:14 | labels_if_collected=405 | floor=355 | packets=M1:c3bf960d4b83d071174c92a9900069e31ce90fd0313691c366a5f945af6bf6f7,M2:5e92f36373cc06d40a9816e6beb21c59abee24e5c06119d9492d84b90a83c864,M3:69ac5b54a9cada5763ee4af1701fd0a2b4cf8813cf61779f7d7992d821ecb01c,M4:828326ddaa3eebf5140646ad88b1e8c877a7f78af8dbb7c6f398c5ee72c7f511,M5:dbcbcd03f521296a715a976423704e4a7cea32bf4aac8936ae4b41405963348b | ci_output=audit/data/U2b.5/redo/ci_output.txt:c4032d2b41dc72bc31ddda020cd72fc35f8f1442268aa58538123829b41375c9 | collection=not_started | collectors=not_launched | cap=5 concurrent (3 running) | phase_b=BLOCKED | receipts.log=untouched | note=append this line to main receipts.log before any collector starts",
+  "launcher": "Each collector receives only its own packet file. This prep agent does not label.",
+  "agents": {
+   "count": 1,
+   "cap": "5 concurrent (3 running). Five collector agents are not launched here.",
+   "ids": [
+    "bc-64ef7df6-4c73-5415-98c9-4cb999eac9af"
+   ],
+   "orchestrator": {
+    "id": "bc-64ef7df6-4c73-5415-98c9-4cb999eac9af",
+    "model": "grok-4.7-high-fast",
+    "role": "redo prep only. Did not label. Did not launch collectors."
+   }
+  }
+ }
+}

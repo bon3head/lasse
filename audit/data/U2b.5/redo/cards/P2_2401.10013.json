@@ -1,0 +1,10 @@
+{
+ "abstract": "The gravitational interaction of (classical and quantum) spinning bodies is currently the focus of many works using a variety of approaches. This note is a comment on a short paper by Jean-Marie Souriau, now reprinted in the GRG Golden Oldies collection. Souriau's short 1970 note was a pioneering contribution to a symplectic description of the dynamics of spinning particles in general relativity which remained somewhat unnoticed. We explain the specificity of Souriau's approach and emphasize its potential interest within the current flurry of activity on the gravitational interaction of spinning particles.",
+ "interest": "Fast and memory-efficient training/inference: attention kernels, serving, state-space alternatives, decoding speedups. Saves papers with wall-clock or memory gains. Skips architecture/theory papers with no efficiency result.",
+ "paper_id": "2401.10013",
+ "persona_id": "P2",
+ "tags": [
+  "gr-qc"
+ ],
+ "title": "Editorial note to Jean-Marie Souriau's \" On the motion of spinning particles in general relativity\""
+}

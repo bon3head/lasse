@@ -1,0 +1,8 @@
+manifest_sha256 a285a4e924ef1dfe728b631a2283e110170dbe27426ad9b4ba8e1f79e8264f21
+cards 81 per_persona {"P1": 15, "P2": 15, "P3": 18, "P4": 15, "P5": 18}
+on_topic {"P1": 11, "P2": 11, "P3": 14, "P4": 11, "P5": 14}
+labels_if_collected 405 floor 355
+locked_files 90 card_files 81 packets 5
+collection not_started
+problems 0
+prep check passed

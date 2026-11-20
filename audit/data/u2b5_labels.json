@@ -1,0 +1,2495 @@
+{
+ "unit": "U2b.5",
+ "phase": "A",
+ "shape": "One label is one mindset grade of one (persona, paper) card. 71 units x 5 mindsets.",
+ "count": 355,
+ "hold_out": null,
+ "alpha": null,
+ "labels": [
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2412.15115",
+   "grade": 1,
+   "reason": "2412.15115 Qwen2.5 is a general LM release with a vague abstract, the general-scaling class this reasoning user skips."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10053",
+   "grade": 0,
+   "reason": "2401.10053 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10000",
+   "grade": 0,
+   "reason": "2401.10000 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10027",
+   "grade": 0,
+   "reason": "2401.10027 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10043",
+   "grade": 0,
+   "reason": "2401.10043 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10051",
+   "grade": 0,
+   "reason": "2401.10051 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10041",
+   "grade": 0,
+   "reason": "2401.10041 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10016",
+   "grade": 0,
+   "reason": "2401.10016 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10012",
+   "grade": 0,
+   "reason": "2401.10012 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2412.16720",
+   "grade": 2,
+   "reason": "2412.16720 is titled as the o1 system card, which suggests a reasoning model, but the abstract is generic so it is only a useful non-central match."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10059",
+   "grade": 0,
+   "reason": "2401.10059 is placeholder token text with nothing matching LLM reasoning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10017",
+   "grade": 0,
+   "reason": "2401.10017 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10004",
+   "grade": 0,
+   "reason": "2401.10004 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10028",
+   "grade": 0,
+   "reason": "2401.10028 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10000",
+   "grade": 0,
+   "reason": "2401.10000 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2412.19437",
+   "grade": 1,
+   "reason": "2412.19437 DeepSeek-V3 mentions large-scale training but states no efficiency result on the card, so it is only a neighbor."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10022",
+   "grade": 0,
+   "reason": "2401.10022 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10052",
+   "grade": 0,
+   "reason": "2401.10052 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10037",
+   "grade": 0,
+   "reason": "2401.10037 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2310.06770",
+   "grade": 1,
+   "reason": "2310.06770 SWE-bench is a software-engineering benchmark with no efficiency result, a mere neighbor for this user."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10057",
+   "grade": 0,
+   "reason": "2401.10057 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10018",
+   "grade": 0,
+   "reason": "2401.10018 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10030",
+   "grade": 0,
+   "reason": "2401.10030 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10014",
+   "grade": 0,
+   "reason": "2401.10014 is placeholder token text with nothing matching efficient training or inference."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10009",
+   "grade": 0,
+   "reason": "2401.10009 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10020",
+   "grade": 0,
+   "reason": "2401.10020 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10028",
+   "grade": 0,
+   "reason": "2401.10028 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10023",
+   "grade": 0,
+   "reason": "2401.10023 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2405.07987",
+   "grade": 1,
+   "reason": "2405.07987 Platonic Representation Hypothesis is about representation convergence, a neighbor of embedding-based retrieval but not about ranking."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10022",
+   "grade": 0,
+   "reason": "2401.10022 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10025",
+   "grade": 0,
+   "reason": "2401.10025 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10043",
+   "grade": 0,
+   "reason": "2401.10043 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10006",
+   "grade": 0,
+   "reason": "2401.10006 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10002",
+   "grade": 0,
+   "reason": "2401.10002 is placeholder token text with nothing matching retrieval or recommendation."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10036",
+   "grade": 0,
+   "reason": "2401.10036 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10013",
+   "grade": 0,
+   "reason": "2401.10013 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2407.08608",
+   "grade": 1,
+   "reason": "2407.08608 FlashAttention-3 is an attention-kernel efficiency paper with no agent or eval loop, a mere neighbor for this agent user."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10023",
+   "grade": 0,
+   "reason": "2401.10023 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10045",
+   "grade": 0,
+   "reason": "2401.10045 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10001",
+   "grade": 0,
+   "reason": "2401.10001 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10050",
+   "grade": 0,
+   "reason": "2401.10050 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2412.19437",
+   "grade": 1,
+   "reason": "2412.19437 DeepSeek-V3 is a general model release with no agent or eval loop on the card, a mere neighbor."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10056",
+   "grade": 0,
+   "reason": "2401.10056 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 is placeholder token text with nothing matching LLM agents."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10017",
+   "grade": 0,
+   "reason": "2401.10017 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10018",
+   "grade": 0,
+   "reason": "2401.10018 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10039",
+   "grade": 0,
+   "reason": "2401.10039 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10059",
+   "grade": 0,
+   "reason": "2401.10059 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10030",
+   "grade": 0,
+   "reason": "2401.10030 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10008",
+   "grade": 0,
+   "reason": "2401.10008 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10041",
+   "grade": 0,
+   "reason": "2401.10041 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10016",
+   "grade": 0,
+   "reason": "2401.10016 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M1",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10042",
+   "grade": 0,
+   "reason": "2401.10042 is placeholder token text with nothing matching visual representation learning."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2412.15115",
+   "grade": 1,
+   "reason": "2412.15115 Qwen2.5 names a real model with code, but the card states no reasoning contribution and sits in the general-LM class this user skips."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10053",
+   "grade": 0,
+   "reason": "2401.10053 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10000",
+   "grade": 0,
+   "reason": "2401.10000 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10027",
+   "grade": 0,
+   "reason": "2401.10027 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10043",
+   "grade": 0,
+   "reason": "2401.10043 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10051",
+   "grade": 0,
+   "reason": "2401.10051 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10041",
+   "grade": 0,
+   "reason": "2401.10041 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10016",
+   "grade": 0,
+   "reason": "2401.10016 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10012",
+   "grade": 0,
+   "reason": "2401.10012 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2412.16720",
+   "grade": 1,
+   "reason": "2412.16720 is a named model system card with code, but the abstract states no reasoning method or result to judge."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10059",
+   "grade": 0,
+   "reason": "2401.10059 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10017",
+   "grade": 0,
+   "reason": "2401.10017 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10004",
+   "grade": 0,
+   "reason": "2401.10004 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10028",
+   "grade": 0,
+   "reason": "2401.10028 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10000",
+   "grade": 0,
+   "reason": "2401.10000 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2412.19437",
+   "grade": 1,
+   "reason": "2412.19437 DeepSeek-V3 is a named large-scale model with code, but the card states no efficiency technique or gain."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10022",
+   "grade": 0,
+   "reason": "2401.10022 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10052",
+   "grade": 0,
+   "reason": "2401.10052 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10037",
+   "grade": 0,
+   "reason": "2401.10037 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2310.06770",
+   "grade": 1,
+   "reason": "2310.06770 SWE-bench is a named benchmark with code but lies outside the efficiency field this user saves."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10057",
+   "grade": 0,
+   "reason": "2401.10057 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10018",
+   "grade": 0,
+   "reason": "2401.10018 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10030",
+   "grade": 0,
+   "reason": "2401.10030 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10014",
+   "grade": 0,
+   "reason": "2401.10014 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10009",
+   "grade": 0,
+   "reason": "2401.10009 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10020",
+   "grade": 0,
+   "reason": "2401.10020 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10028",
+   "grade": 0,
+   "reason": "2401.10028 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10023",
+   "grade": 0,
+   "reason": "2401.10023 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2405.07987",
+   "grade": 1,
+   "reason": "2405.07987 names a representation-convergence hypothesis with code, a real topic but outside the ranking field this user saves."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10022",
+   "grade": 0,
+   "reason": "2401.10022 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10025",
+   "grade": 0,
+   "reason": "2401.10025 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10043",
+   "grade": 0,
+   "reason": "2401.10043 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10006",
+   "grade": 0,
+   "reason": "2401.10006 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10002",
+   "grade": 0,
+   "reason": "2401.10002 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10036",
+   "grade": 0,
+   "reason": "2401.10036 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10013",
+   "grade": 0,
+   "reason": "2401.10013 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2407.08608",
+   "grade": 1,
+   "reason": "2407.08608 FlashAttention-3 is a named kernel work with code, real but outside the agent field this user saves."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10023",
+   "grade": 0,
+   "reason": "2401.10023 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10045",
+   "grade": 0,
+   "reason": "2401.10045 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10001",
+   "grade": 0,
+   "reason": "2401.10001 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10050",
+   "grade": 0,
+   "reason": "2401.10050 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2412.19437",
+   "grade": 1,
+   "reason": "2412.19437 DeepSeek-V3 is a named model with code but states no agent or eval-loop contribution."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10056",
+   "grade": 0,
+   "reason": "2401.10056 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10017",
+   "grade": 0,
+   "reason": "2401.10017 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10018",
+   "grade": 0,
+   "reason": "2401.10018 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10039",
+   "grade": 0,
+   "reason": "2401.10039 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10059",
+   "grade": 0,
+   "reason": "2401.10059 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10030",
+   "grade": 0,
+   "reason": "2401.10030 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10008",
+   "grade": 0,
+   "reason": "2401.10008 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10041",
+   "grade": 0,
+   "reason": "2401.10041 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10016",
+   "grade": 0,
+   "reason": "2401.10016 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M2",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10042",
+   "grade": 0,
+   "reason": "2401.10042 contains only placeholder tokens, so no technical contribution is stated."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2412.15115",
+   "grade": 1,
+   "reason": "2412.15115 Qwen2.5 has a boilerplate abstract and is a general LM release, so a reasoning newcomer gets nothing usable from the card."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10053",
+   "grade": 0,
+   "reason": "2401.10053 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10000",
+   "grade": 0,
+   "reason": "2401.10000 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10027",
+   "grade": 0,
+   "reason": "2401.10027 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10043",
+   "grade": 0,
+   "reason": "2401.10043 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10051",
+   "grade": 0,
+   "reason": "2401.10051 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10041",
+   "grade": 0,
+   "reason": "2401.10041 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10016",
+   "grade": 0,
+   "reason": "2401.10016 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10012",
+   "grade": 0,
+   "reason": "2401.10012 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2412.16720",
+   "grade": 1,
+   "reason": "2412.16720 is a system card whose abstract gives a reasoning newcomer no usable content, so it is too far from the interest to use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10059",
+   "grade": 0,
+   "reason": "2401.10059 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10017",
+   "grade": 0,
+   "reason": "2401.10017 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10004",
+   "grade": 0,
+   "reason": "2401.10004 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10028",
+   "grade": 0,
+   "reason": "2401.10028 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10000",
+   "grade": 0,
+   "reason": "2401.10000 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2412.19437",
+   "grade": 1,
+   "reason": "2412.19437 DeepSeek-V3 gives an efficiency newcomer no stated technique on the card, so it is too far from the interest to use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10022",
+   "grade": 0,
+   "reason": "2401.10022 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10052",
+   "grade": 0,
+   "reason": "2401.10052 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10037",
+   "grade": 0,
+   "reason": "2401.10037 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2310.06770",
+   "grade": 1,
+   "reason": "2310.06770 SWE-bench is a benchmark with no efficiency content, so an efficiency newcomer could not use it."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10057",
+   "grade": 0,
+   "reason": "2401.10057 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10018",
+   "grade": 0,
+   "reason": "2401.10018 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10030",
+   "grade": 0,
+   "reason": "2401.10030 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10014",
+   "grade": 0,
+   "reason": "2401.10014 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10009",
+   "grade": 0,
+   "reason": "2401.10009 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10020",
+   "grade": 0,
+   "reason": "2401.10020 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10028",
+   "grade": 0,
+   "reason": "2401.10028 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10023",
+   "grade": 0,
+   "reason": "2401.10023 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2405.07987",
+   "grade": 1,
+   "reason": "2405.07987 has a boilerplate abstract on representation convergence, too far from ranking for a retrieval newcomer to use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10022",
+   "grade": 0,
+   "reason": "2401.10022 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10025",
+   "grade": 0,
+   "reason": "2401.10025 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10043",
+   "grade": 0,
+   "reason": "2401.10043 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10006",
+   "grade": 0,
+   "reason": "2401.10006 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10002",
+   "grade": 0,
+   "reason": "2401.10002 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10036",
+   "grade": 0,
+   "reason": "2401.10036 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10013",
+   "grade": 0,
+   "reason": "2401.10013 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2407.08608",
+   "grade": 1,
+   "reason": "2407.08608 FlashAttention-3 is a kernel paper with no agent content, too far from the interest for an agent newcomer."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10023",
+   "grade": 0,
+   "reason": "2401.10023 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10045",
+   "grade": 0,
+   "reason": "2401.10045 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10001",
+   "grade": 0,
+   "reason": "2401.10001 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10050",
+   "grade": 0,
+   "reason": "2401.10050 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2412.19437",
+   "grade": 1,
+   "reason": "2412.19437 DeepSeek-V3 states no agent or eval-loop content, so an agent newcomer could not use the card."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10056",
+   "grade": 0,
+   "reason": "2401.10056 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10017",
+   "grade": 0,
+   "reason": "2401.10017 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10018",
+   "grade": 0,
+   "reason": "2401.10018 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10039",
+   "grade": 0,
+   "reason": "2401.10039 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10059",
+   "grade": 0,
+   "reason": "2401.10059 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10030",
+   "grade": 0,
+   "reason": "2401.10030 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10008",
+   "grade": 0,
+   "reason": "2401.10008 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10041",
+   "grade": 0,
+   "reason": "2401.10041 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10016",
+   "grade": 0,
+   "reason": "2401.10016 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M3",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10042",
+   "grade": 0,
+   "reason": "2401.10042 is empty placeholder text a newcomer cannot use."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2412.15115",
+   "grade": 1,
+   "reason": "2412.15115 shows a code link and MIT license, but the abstract is boilerplate with no substantive claim and the model is in the general-LM class this user skips."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10053",
+   "grade": 0,
+   "reason": "2401.10053 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10000",
+   "grade": 0,
+   "reason": "2401.10000 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10027",
+   "grade": 0,
+   "reason": "2401.10027 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10043",
+   "grade": 0,
+   "reason": "2401.10043 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10051",
+   "grade": 0,
+   "reason": "2401.10051 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10041",
+   "grade": 0,
+   "reason": "2401.10041 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10016",
+   "grade": 0,
+   "reason": "2401.10016 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10012",
+   "grade": 0,
+   "reason": "2401.10012 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2412.16720",
+   "grade": 1,
+   "reason": "2412.16720 shows a code link and MIT license but the abstract states no reasoning claim, so there is nothing substantive to check."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10059",
+   "grade": 0,
+   "reason": "2401.10059 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10017",
+   "grade": 0,
+   "reason": "2401.10017 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10004",
+   "grade": 0,
+   "reason": "2401.10004 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10028",
+   "grade": 0,
+   "reason": "2401.10028 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10000",
+   "grade": 0,
+   "reason": "2401.10000 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2412.19437",
+   "grade": 1,
+   "reason": "2412.19437 shows a code link, but the abstract is boilerplate with no wall-clock or memory claim to check."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10022",
+   "grade": 0,
+   "reason": "2401.10022 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10052",
+   "grade": 0,
+   "reason": "2401.10052 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10037",
+   "grade": 0,
+   "reason": "2401.10037 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2310.06770",
+   "grade": 1,
+   "reason": "2310.06770 shows a code link, but the abstract is boilerplate and carries no efficiency claim to check."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10057",
+   "grade": 0,
+   "reason": "2401.10057 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10018",
+   "grade": 0,
+   "reason": "2401.10018 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10030",
+   "grade": 0,
+   "reason": "2401.10030 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10014",
+   "grade": 0,
+   "reason": "2401.10014 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10009",
+   "grade": 0,
+   "reason": "2401.10009 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10020",
+   "grade": 0,
+   "reason": "2401.10020 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10028",
+   "grade": 0,
+   "reason": "2401.10028 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10023",
+   "grade": 0,
+   "reason": "2401.10023 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2405.07987",
+   "grade": 1,
+   "reason": "2405.07987 shows a code link, but the abstract is boilerplate with no ranking claim to check."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10022",
+   "grade": 0,
+   "reason": "2401.10022 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10025",
+   "grade": 0,
+   "reason": "2401.10025 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10043",
+   "grade": 0,
+   "reason": "2401.10043 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10006",
+   "grade": 0,
+   "reason": "2401.10006 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10002",
+   "grade": 0,
+   "reason": "2401.10002 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10036",
+   "grade": 0,
+   "reason": "2401.10036 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10013",
+   "grade": 0,
+   "reason": "2401.10013 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2407.08608",
+   "grade": 1,
+   "reason": "2407.08608 shows a code link, but the abstract is boilerplate and the topic is a kernel, not an agent loop."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10023",
+   "grade": 0,
+   "reason": "2401.10023 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10045",
+   "grade": 0,
+   "reason": "2401.10045 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10001",
+   "grade": 0,
+   "reason": "2401.10001 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10050",
+   "grade": 0,
+   "reason": "2401.10050 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2412.19437",
+   "grade": 1,
+   "reason": "2412.19437 shows a code link, but the abstract is boilerplate with no agent or eval claim to check."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10056",
+   "grade": 0,
+   "reason": "2401.10056 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10017",
+   "grade": 0,
+   "reason": "2401.10017 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10018",
+   "grade": 0,
+   "reason": "2401.10018 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10039",
+   "grade": 0,
+   "reason": "2401.10039 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10059",
+   "grade": 0,
+   "reason": "2401.10059 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10030",
+   "grade": 0,
+   "reason": "2401.10030 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10008",
+   "grade": 0,
+   "reason": "2401.10008 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10041",
+   "grade": 0,
+   "reason": "2401.10041 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10016",
+   "grade": 0,
+   "reason": "2401.10016 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M4",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10042",
+   "grade": 0,
+   "reason": "2401.10042 makes no claim, and its empty code_url with NOASSERTION license asserts no code."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2412.15115",
+   "grade": 1,
+   "reason": "2412.15115 Qwen2.5 is a neighboring general-LM paper that this reasoning user would not save."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10053",
+   "grade": 0,
+   "reason": "2401.10053 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10000",
+   "grade": 0,
+   "reason": "2401.10000 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10027",
+   "grade": 0,
+   "reason": "2401.10027 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10043",
+   "grade": 0,
+   "reason": "2401.10043 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10051",
+   "grade": 0,
+   "reason": "2401.10051 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10041",
+   "grade": 0,
+   "reason": "2401.10041 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10016",
+   "grade": 0,
+   "reason": "2401.10016 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10012",
+   "grade": 0,
+   "reason": "2401.10012 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2412.16720",
+   "grade": 1,
+   "reason": "2412.16720 is a system card whose abstract gives no applicable reasoning idea, so it is only a neighbor."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P1",
+   "arxiv_id": "2401.10059",
+   "grade": 0,
+   "reason": "2401.10059 is placeholder text with no content to apply to LLM reasoning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10017",
+   "grade": 0,
+   "reason": "2401.10017 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10004",
+   "grade": 0,
+   "reason": "2401.10004 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10028",
+   "grade": 0,
+   "reason": "2401.10028 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10000",
+   "grade": 0,
+   "reason": "2401.10000 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2412.19437",
+   "grade": 1,
+   "reason": "2412.19437 DeepSeek-V3 is a neighboring large-model paper with no stated efficiency result, one this user would not save."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10022",
+   "grade": 0,
+   "reason": "2401.10022 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10052",
+   "grade": 0,
+   "reason": "2401.10052 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10037",
+   "grade": 0,
+   "reason": "2401.10037 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2310.06770",
+   "grade": 1,
+   "reason": "2310.06770 SWE-bench is a neighboring benchmark paper this efficiency user would not save."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10057",
+   "grade": 0,
+   "reason": "2401.10057 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10018",
+   "grade": 0,
+   "reason": "2401.10018 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10030",
+   "grade": 0,
+   "reason": "2401.10030 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P2",
+   "arxiv_id": "2401.10014",
+   "grade": 0,
+   "reason": "2401.10014 is placeholder text with no content to apply to efficient training or inference."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10009",
+   "grade": 0,
+   "reason": "2401.10009 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10020",
+   "grade": 0,
+   "reason": "2401.10020 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10028",
+   "grade": 0,
+   "reason": "2401.10028 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10023",
+   "grade": 0,
+   "reason": "2401.10023 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2405.07987",
+   "grade": 2,
+   "reason": "2405.07987 on representation convergence is outside the ranking lane but could inform embedding choices for retrieval, a possible useful surprise."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10022",
+   "grade": 0,
+   "reason": "2401.10022 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10025",
+   "grade": 0,
+   "reason": "2401.10025 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10043",
+   "grade": 0,
+   "reason": "2401.10043 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10006",
+   "grade": 0,
+   "reason": "2401.10006 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P3",
+   "arxiv_id": "2401.10002",
+   "grade": 0,
+   "reason": "2401.10002 is placeholder text with no content to apply to retrieval or recommendation."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10036",
+   "grade": 0,
+   "reason": "2401.10036 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10013",
+   "grade": 0,
+   "reason": "2401.10013 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2407.08608",
+   "grade": 1,
+   "reason": "2407.08608 FlashAttention-3 is a neighboring kernel paper with no agent use stated, one this user would not save."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10049",
+   "grade": 0,
+   "reason": "2401.10049 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10023",
+   "grade": 0,
+   "reason": "2401.10023 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10045",
+   "grade": 0,
+   "reason": "2401.10045 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10001",
+   "grade": 0,
+   "reason": "2401.10001 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10050",
+   "grade": 0,
+   "reason": "2401.10050 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2412.19437",
+   "grade": 1,
+   "reason": "2412.19437 DeepSeek-V3 is a neighboring general-model paper with no agent use stated, one this user would not save."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10056",
+   "grade": 0,
+   "reason": "2401.10056 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P4",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 is placeholder text with no content to apply to LLM agents."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10017",
+   "grade": 0,
+   "reason": "2401.10017 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10018",
+   "grade": 0,
+   "reason": "2401.10018 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10024",
+   "grade": 0,
+   "reason": "2401.10024 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10039",
+   "grade": 0,
+   "reason": "2401.10039 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10007",
+   "grade": 0,
+   "reason": "2401.10007 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10054",
+   "grade": 0,
+   "reason": "2401.10054 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10038",
+   "grade": 0,
+   "reason": "2401.10038 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10059",
+   "grade": 0,
+   "reason": "2401.10059 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10030",
+   "grade": 0,
+   "reason": "2401.10030 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10008",
+   "grade": 0,
+   "reason": "2401.10008 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10041",
+   "grade": 0,
+   "reason": "2401.10041 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10016",
+   "grade": 0,
+   "reason": "2401.10016 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10048",
+   "grade": 0,
+   "reason": "2401.10048 is placeholder text with no content to apply to visual representation learning."
+  },
+  {
+   "mindset": "M5",
+   "persona_id": "P5",
+   "arxiv_id": "2401.10042",
+   "grade": 0,
+   "reason": "2401.10042 is placeholder text with no content to apply to visual representation learning."
+  }
+ ]
+}
