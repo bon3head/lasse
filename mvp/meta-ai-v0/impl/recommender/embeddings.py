@@ -3,7 +3,8 @@
 Layout of a cache directory:
   vectors.f32  row-major little-endian float32, N x 768, rows in ascending paper id order
   index.json   {model, adapter, active_adapters, dim, ids, row_sha256, file_sha256,
-                torch_version, threads, device, pool_sha256}
+                torch_version, threads, device, pool_sha256, license,
+                base_revision, adapter_revision, base_weights_revision}
 
 row_sha256[i] is the sha256 of row i's bytes and is the Paper's embedding_ref.
 Serving (load/vector) is CPU-only and never imports torch. Mutation (ensure,
@@ -16,6 +17,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
@@ -36,6 +38,14 @@ SPECTER2_BASE = "allenai/specter2_base"
 SPECTER2_ADAPTER = "allenai/specter2"
 SPECTER2_ADAPTER_NAME = "proximity"
 SCINCL = "malteos/scincl"
+
+SPECTER2_BASE_REVISION = "3447645e1def9117997203454fa4495937bfbd83"
+SPECTER2_ADAPTER_REVISION = "2081559630a80fc5851d8f798a05ba81e9468089"
+SPECTER2_LICENSE = "Apache-2.0"
+SCINCL_LICENSE = "MIT"
+
+_SNAPSHOT_RE = re.compile(r"loading (?:file|weights file|configuration file) (\S+) from cache at (\S+)")
+_SNAPSHOT_DIR_RE = re.compile(r"/snapshots/([0-9a-f]{40})/")
 
 _ROW_DTYPE = np.dtype("<f4")
 
@@ -112,6 +122,10 @@ class Specter2Encoder:
             "torch_version": torch.__version__,
             "threads": THREADS,
             "device": device,
+            "license": self.license,
+            "base_revision": self.base_revision,
+            "adapter_revision": self.adapter_revision,
+            "base_weights_revision": self.base_weights_revision,
         }
         if self.fallback_reason is not None:
             self.meta["fallback_reason"] = self.fallback_reason
@@ -120,13 +134,29 @@ class Specter2Encoder:
         from adapters import AutoAdapterModel
         from transformers import AutoTokenizer
 
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoAdapterModel.from_pretrained(model_name)
-        self.model.load_adapter(SPECTER2_ADAPTER, source="hf", load_as=SPECTER2_ADAPTER_NAME, set_active=True)
+        with _ResolvedFiles() as resolved:
+            self.tokenizer = AutoTokenizer.from_pretrained(model_name, revision=SPECTER2_BASE_REVISION)
+            self.model = AutoAdapterModel.from_pretrained(model_name, revision=SPECTER2_BASE_REVISION)
+        self.model.load_adapter(
+            SPECTER2_ADAPTER,
+            source="hf",
+            load_as=SPECTER2_ADAPTER_NAME,
+            set_active=True,
+            revision=SPECTER2_ADAPTER_REVISION,
+        )
         self.model_name = model_name
         self.adapter = SPECTER2_ADAPTER
         active = self.model.active_adapters
         self.active_adapters = sorted(active.flatten()) if hasattr(active, "flatten") else sorted(active or [])
+        self.resolved_files = {model_name + "/" + name: path for name, path in resolved.files.items()}
+        self.resolved_files.update(_adapter_files(SPECTER2_ADAPTER, SPECTER2_ADAPTER_REVISION))
+        for name, path in sorted(self.resolved_files.items()):
+            LOG.info("resolved %s from snapshot %s (%s)", name, _snapshot_of(path), path)
+        weights = [p for n, p in resolved.files.items() if n in ("model.safetensors", "pytorch_model.bin")]
+        self.license = SPECTER2_LICENSE
+        self.base_revision = SPECTER2_BASE_REVISION
+        self.adapter_revision = SPECTER2_ADAPTER_REVISION
+        self.base_weights_revision = _snapshot_of(weights[0]) if len(weights) == 1 else None
 
     def _load_scincl(self) -> None:
         from transformers import AutoModel, AutoTokenizer
@@ -136,6 +166,11 @@ class Specter2Encoder:
         self.model_name = SCINCL
         self.adapter = None
         self.active_adapters = []
+        self.resolved_files = {}
+        self.license = SCINCL_LICENSE
+        self.base_revision = None
+        self.adapter_revision = None
+        self.base_weights_revision = None
 
     def encode(self, title: str, abstract: str) -> np.ndarray:
         text = (title or "") + self.tokenizer.sep_token + (abstract or "")
@@ -151,6 +186,50 @@ class Specter2Encoder:
             out = self.model(**inputs)
         vec = out.last_hidden_state[:, 0, :][0].to("cpu").numpy().astype(_ROW_DTYPE)
         return vec
+
+
+class _ResolvedFiles(logging.Handler):
+    """Collects transformers' "loading ... from cache at <path>" records while loading a model."""
+
+    def __init__(self) -> None:
+        super().__init__(logging.INFO)
+        self.files: Dict[str, str] = {}
+        self._logger = logging.getLogger("transformers")
+
+    def emit(self, record: logging.LogRecord) -> None:
+        m = _SNAPSHOT_RE.search(record.getMessage())
+        if m and m.group(2) != "None":
+            self.files[m.group(1)] = m.group(2)
+
+    def __enter__(self) -> "_ResolvedFiles":
+        self._saved = (self._logger.level, [(h, h.level) for h in self._logger.handlers])
+        for h, level in self._saved[1]:
+            h.setLevel(max(level, logging.WARNING))
+        self._logger.setLevel(logging.INFO)
+        self._logger.addHandler(self)
+        return self
+
+    def __exit__(self, *exc: Any) -> None:
+        self._logger.removeHandler(self)
+        self._logger.setLevel(self._saved[0])
+        for h, level in self._saved[1]:
+            h.setLevel(level)
+
+
+def _snapshot_of(path: str) -> Optional[str]:
+    m = _SNAPSHOT_DIR_RE.search(str(path).replace(os.sep, "/"))
+    return m.group(1) if m else None
+
+
+def _adapter_files(repo: str, revision: str) -> Dict[str, str]:
+    from huggingface_hub import try_to_load_from_cache
+
+    out: Dict[str, str] = {}
+    for name in ("adapter_config.json", "pytorch_adapter.bin"):
+        path = try_to_load_from_cache(repo, name, revision=revision)
+        if isinstance(path, str):
+            out[repo + "/" + name] = path
+    return out
 
 
 class Embeddings:
@@ -200,8 +279,8 @@ class Embeddings:
             raise CacheError("ids and row_sha256 differ in length")
         if list(index["ids"]) != sorted(index["ids"]) or len(set(index["ids"])) != len(index["ids"]):
             raise CacheError("ids must be unique and ascending")
-        if index["model"] != SCINCL:
-            assert index["active_adapters"], "index.active_adapters is empty: SPECTER2 adapter not active"
+        if index["model"] != SCINCL and not index["active_adapters"]:
+            raise CacheError("index.active_adapters is empty: SPECTER2 adapter not active")
 
     @classmethod
     def empty(cls, directory: Any, encoder: Encoder, pool_sha256: Optional[str] = None) -> "Embeddings":
@@ -301,6 +380,10 @@ def _index_for(
         "threads": meta.get("threads"),
         "device": meta.get("device"),
         "pool_sha256": pool_sha256,
+        "license": meta.get("license"),
+        "base_revision": meta.get("base_revision"),
+        "adapter_revision": meta.get("adapter_revision"),
+        "base_weights_revision": meta.get("base_weights_revision"),
     }
 
 
@@ -338,6 +421,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--out", required=True)
     parser.add_argument("--pool-sha256", required=True)
     args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(name)s %(levelname)s %(message)s")
     cache = build_pool_cache(Path(args.pool), Path(args.out), args.pool_sha256)
     print("rows={} file_sha256={}".format(len(cache), cache.index["file_sha256"]))
     return 0

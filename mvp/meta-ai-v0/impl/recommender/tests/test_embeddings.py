@@ -21,6 +21,11 @@ from fixtures import paper as fixture_paper  # noqa: E402
 from impl.backend.store import Store  # noqa: E402
 from impl.recommender.embeddings import (  # noqa: E402
     DIM,
+    SCINCL,
+    SPECTER2_ADAPTER,
+    SPECTER2_ADAPTER_REVISION,
+    SPECTER2_BASE,
+    SPECTER2_BASE_REVISION,
     CacheError,
     Embeddings,
     FlagOff,
@@ -115,6 +120,7 @@ def test_files_are_sorted_little_endian_f32_with_matching_hashes(cache):
     assert set(index) == {
         "model", "adapter", "active_adapters", "dim", "ids", "row_sha256",
         "file_sha256", "torch_version", "threads", "device", "pool_sha256",
+        "license", "base_revision", "adapter_revision", "base_weights_revision",
     }
 
 
@@ -126,11 +132,38 @@ def test_ensure_is_gated_by_rec_v3(tmp_path, monkeypatch):
     assert not (tmp_path / "c").exists()
 
 
-def test_load_asserts_active_adapters_non_empty(tmp_path, flag_on):
+def test_load_rejects_empty_active_adapters(tmp_path, flag_on):
     emb = Embeddings.empty(tmp_path / "c", FakeEncoder(active_adapters=()))
     emb.ensure(_papers("2401.00001"))
-    with pytest.raises(AssertionError):
+    with pytest.raises(CacheError):
         Embeddings.load(tmp_path / "c")
+
+
+def _specter2_index(**overrides):
+    index = json.loads((B1_DIR / "index.json").read_text(encoding="utf-8"))
+    index.update(overrides)
+    return index
+
+
+def test_specter2_index_with_empty_active_adapters_raises_cache_error():
+    with pytest.raises(CacheError):
+        Embeddings._check_index(_specter2_index(active_adapters=[]))
+    Embeddings._check_index(_specter2_index())
+    Embeddings._check_index(_specter2_index(model=SCINCL, adapter=None, active_adapters=[], license="MIT"))
+
+
+def test_empty_active_adapters_check_holds_under_python_O(tmp_path):
+    bad = tmp_path / "index.json"
+    bad.write_text(json.dumps(_specter2_index(active_adapters=[])), encoding="utf-8")
+    code = (
+        "import json, sys; sys.path.insert(0, {root!r});"
+        "from impl.recommender.embeddings import CacheError, Embeddings;"
+        "idx = json.load(open({p!r}));"
+        "\ntry:\n    Embeddings._check_index(idx)\nexcept CacheError:\n    print('CacheError')"
+    ).format(root=str(_CODE_ROOT), p=str(bad))
+    out = subprocess.run([sys.executable, "-O", "-c", code], capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.strip() == "CacheError"
 
 
 def test_load_rejects_tampered_vectors(cache):
@@ -205,6 +238,27 @@ def test_committed_cache_coverage_adapter_and_hashes():
     assert hashlib.sha256((B1_DIR / "vectors.f32").read_bytes()).hexdigest() == index["file_sha256"]
 
 
+def test_committed_index_pins_revisions_and_license():
+    index = json.loads((B1_DIR / "index.json").read_text(encoding="utf-8"))
+    assert index["model"] == SPECTER2_BASE and index["adapter"] == SPECTER2_ADAPTER
+    assert index["license"] == "Apache-2.0"
+    assert index["base_revision"] == SPECTER2_BASE_REVISION == "3447645e1def9117997203454fa4495937bfbd83"
+    assert index["adapter_revision"] == SPECTER2_ADAPTER_REVISION == "2081559630a80fc5851d8f798a05ba81e9468089"
+    assert index["base_weights_revision"] == "3447645e1def9117997203454fa4495937bfbd83"
+    assert index["file_sha256"] == "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42"
+
+
+def test_index_license_and_revisions_come_from_encoder_meta(cache):
+    emb, enc = cache
+    enc.meta.update(license="Apache-2.0", base_revision="b" * 40, adapter_revision="a" * 40,
+                    base_weights_revision="c" * 40)
+    emb.ensure(_papers("2401.00001"))
+    index = json.loads((emb.directory / "index.json").read_text(encoding="utf-8"))
+    assert (index["license"], index["base_revision"], index["adapter_revision"], index["base_weights_revision"]) == (
+        "Apache-2.0", "b" * 40, "a" * 40, "c" * 40)
+    assert Embeddings.load(emb.directory).index == index
+
+
 def test_cpu_serve_with_cuda_hidden():
     code = (
         "import sys; sys.path.insert(0, {root!r});"
@@ -221,8 +275,15 @@ def test_cpu_serve_with_cuda_hidden():
     assert out.stdout.strip() == "ok 356"
 
 
+def committed_weights_revision():
+    return json.loads((B1_DIR / "index.json").read_text(encoding="utf-8"))["base_weights_revision"]
+
+
 @pytest.mark.slow
 def test_real_model_two_loads_give_identical_row_hashes(tmp_path, flag_on):
+    pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    pytest.importorskip("adapters")
     papers = [
         {"id": c["arxiv_id"], "title": c["title"], "abstract": c["abstract"]}
         for c in json.loads((B1_DIR / "pool.json").read_text(encoding="utf-8"))["cards"][:3]
@@ -232,6 +293,10 @@ def test_real_model_two_loads_give_identical_row_hashes(tmp_path, flag_on):
         enc = Specter2Encoder()
         assert enc.meta["active_adapters"]
         assert enc.fallback_reason is None
+        assert enc.meta["base_revision"] == SPECTER2_BASE_REVISION
+        assert enc.meta["adapter_revision"] == SPECTER2_ADAPTER_REVISION
+        assert enc.meta["base_weights_revision"] == committed_weights_revision()
+        assert enc.meta["license"] == "Apache-2.0"
         emb = Embeddings.empty(tmp_path / run, enc)
         emb.ensure(copy.deepcopy(papers))
         assert emb.index["active_adapters"]
