@@ -1,0 +1,27 @@
+.F.                                                                      [100%]
+=================================== FAILURES ===================================
+________________________ test_behavior_6b_skip_and_list ________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa63e5dda70>
+
+    def test_behavior_6b_skip_and_list(monkeypatch):
+        fake_modules = ("api_lasse_fake_present", "api_lasse_fake_missing")
+        monkeypatch.setattr(
+            "impl.backend.api_v2.MODULES",
+            fake_modules,
+        )
+        stub = type(sys)("impl.backend.api_lasse_fake_present")
+        stub.ROUTES = []
+        monkeypatch.setitem(sys.modules, "impl.backend.api_lasse_fake_present", stub)
+        loaded, _routes = _load_routes()
+>       assert loaded == ["api_lasse_fake_present"]
+E       AssertionError: assert [] == ['api_lasse_fake_present']
+E         
+E         Right contains one more item: 'api_lasse_fake_present'
+E         Use -v to get more diff
+
+impl/backend/tests/test_api_v2.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED impl/backend/tests/test_api_v2.py::test_behavior_6b_skip_and_list - As...
+1 failed, 2 passed in 0.58s
+exit=1

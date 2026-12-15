@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.1.1, pluggy-1.7.0 -- /workspace/.venvs/pytest/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/handoff-gen-v4
+collecting ... collected 27 items
+
+tests/test_gen_handoff.py::test_missing_blind_list_fails PASSED          [  3%]
+tests/test_gen_handoff.py::test_empty_blind_list_fails PASSED            [  7%]
+tests/test_gen_handoff.py::test_claim_whose_evidence_fails_is_rejected PASSED [ 11%]
+tests/test_gen_handoff.py::test_claim_with_no_evidence_entry_is_rejected PASSED [ 14%]
+tests/test_gen_handoff.py::test_reference_must_match_registered_evidence PASSED [ 18%]
+tests/test_gen_handoff.py::test_valid_run_is_deterministic_and_every_claim_is_backed PASSED [ 22%]
+tests/test_gen_handoff.py::test_settings_change_alters_only_the_units_file PASSED [ 25%]
+tests/test_gen_handoff.py::test_units_file_missing_or_not_canonical_fails PASSED [ 29%]
+tests/test_gen_handoff.py::test_refuses_under_dash_O PASSED              [ 33%]
+tests/test_gen_handoff.py::test_b2_allowance_markers_only PASSED         [ 37%]
+tests/test_gen_handoff.py::test_b2_markers_only_rejects_a_non_markers_line PASSED [ 40%]
+tests/test_gen_handoff.py::test_b2_markers_only_rejects_a_removed_line PASSED [ 44%]
+tests/test_gen_handoff.py::test_b2_path_off_allowance_is_reported PASSED [ 48%]
+tests/test_gen_handoff.py::test_b2_prompt_checked_by_sha_without_its_path PASSED [ 51%]
+tests/test_gen_handoff.py::test_main_tip_snapshot_missing_fails PASSED   [ 55%]
+tests/test_gen_handoff.py::test_main_input_not_the_tip_fails PASSED      [ 59%]
+tests/test_gen_handoff.py::test_main_tip_check_is_backed_when_current PASSED [ 62%]
+tests/test_gen_handoff.py::test_stale_main_needs_the_override_and_records_it PASSED [ 66%]
+tests/test_gen_handoff.py::test_v4_minutes_known_forms_parse_and_units_are_the_source PASSED [ 70%]
+tests/test_gen_handoff.py::test_v4_minutes_unparsable_or_mismatched_exits_3_without_a_traceback PASSED [ 74%]
+tests/test_gen_handoff.py::test_v4_png_is_blob_only_and_manifest_sha256_is_a_backed_claim PASSED [ 77%]
+tests/test_gen_handoff.py::test_v4_non_utf8_file_returned_lossy_is_blob_only PASSED [ 81%]
+tests/test_gen_handoff.py::test_v4_brief_entries_resolve_under_code_root_prefixes_from_the_units_file PASSED [ 85%]
+tests/test_gen_handoff.py::test_v4_missing_launch_line_exits_2 PASSED    [ 88%]
+tests/test_gen_handoff.py::test_v4_units_file_is_repo_relative_unless_overridden PASSED [ 92%]
+tests/test_gen_handoff.py::test_v4_no_control_flow_asserts_and_no_clock_reads PASSED [ 96%]
+tests/test_gen_handoff.py::test_v4_missing_input_file_is_a_clean_exit_2 PASSED [100%]
+
+============================== 27 passed in 2.61s ==============================

@@ -1,0 +1,20 @@
+import sys, json, copy, importlib.util, hashlib
+R = sys.argv[1]
+spec = importlib.util.spec_from_file_location("g", R + "/audit/data/B2r_gen/gen_personas.py"); g = importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
+src = json.load(open(R + "/audit/phase1/U2B2_PERSONAS_v2.json")); snp = json.load(open(R + "/audit/phase1/U2B2_SNAPSHOT_v2.u2b2-only.json"))
+E = g.compute_e(snp); cat, _ = g.generate(g.SEED_STRING, src, snp)
+print("base validate:", g.validate(cat, src, E), "mix:", g.check_mix(cat))
+d = copy.deepcopy(cat); d["personas"][10]["persona_id"] = d["personas"][9]["persona_id"]
+print("dup (g006->g005):", d["personas"][10]["persona_id"], g.validate(d, src, E))
+d = copy.deepcopy(cat); d["personas"][10]["categories"] = ["cs.CV"]; print("cs.CV in E?", "cs.CV" in E, "| outside-E:", g.validate(d, src, E))
+d = copy.deepcopy(cat); print("entry2 id/seed:", d["personas"][1]["persona_id"], "has seed", "preference_seed" in d["personas"][1]); d["personas"][1]["preference_seed"] += 1; print("entry2 altered:", g.validate(d, src, E))
+d = copy.deepcopy(cat); d["personas"].pop(); print("149:", g.check_mix(d), "| validate still clean:", g.validate(d, src, E))
+alt, _ = g.generate(g.ALT_SEED_STRING, src, snp); print("alt sha:", hashlib.sha256(g.canon(alt)).hexdigest()[:8], "differs:", g.canon(alt) != g.canon(cat))
+# extra probes (not in SELFTEST)
+d = copy.deepcopy(cat); d["personas"][0]["categories"] = ["cs.AI"]; print("probe entry1 altered:", g.validate(d, src, E))
+d = copy.deepcopy(cat); d["personas"][8]["topic_tag"] = "cs.RO"; print("probe topic_tag outside E:", g.validate(d, src, E))
+d = copy.deepcopy(cat); d["personas"][7]["kind"] = "synthetic"; print("probe kind mix 61/29:", g.check_mix(d))
+d = copy.deepcopy(cat); d["rounds_per_persona"] = 14; print("probe top-level changed:", g.validate(d, src, E))
+d = copy.deepcopy(cat); d["personas"][0] = dict(reversed(list(d["personas"][0].items()))); print("probe key-order only (should pass):", g.validate(d, src, E))
+print("snapshot.now catalog vs snapshot file:", src["snapshot"]["now"], snp.get("now"))
+print("timing else-branch (paper w/o E tag) count:", sum(1 for p in snp["papers"] if not any(t in E for t in p["tags"])))

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="0.592" timestamp="2026-10-25T18:43:42.183101-04:00" hostname="grok-bot-vm-318507959"><testcase classname="impl.backend.tests.test_api_v2" name="test_behavior_6_api_v2_health_modules_and_fault_gating" time="0.516"><failure message="AssertionError: assert [] == ['api_detail']&#10;  &#10;  Right contains one more item: 'api_detail'&#10;  Use -v to get more diff">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fce440ef6f0&gt;
+
+    def test_behavior_6_api_v2_health_modules_and_fault_gating(monkeypatch):
+        store = Store(":memory:")
+        expected = [
+            m for m in MODULES if importlib.util.find_spec("impl.backend." + m) is not None
+        ]
+        loaded, _routes = _load_routes()
+        assert loaded == expected
+        server = ApiV2.server(store, "127.0.0.1", 0)
+        port = server.server_port
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            status, body = _request(port, "/api/v2/health")
+            assert status == 200
+            assert body["ok"] is True
+&gt;           assert body["modules"] == expected
+E           AssertionError: assert [] == ['api_detail']
+E             
+E             Right contains one more item: 'api_detail'
+E             Use -v to get more diff
+
+impl/backend/tests/test_api_v2.py:38: AssertionError</failure></testcase><testcase classname="impl.backend.tests.test_api_v2" name="test_behavior_6b_skip_and_list" time="0.000" /><testcase classname="impl.backend.tests.test_api_v2" name="test_modules_tuple_matches_spec" time="0.000" /></testsuite></testsuites>

@@ -1,0 +1,34 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_behavior_6_api_v2_health_modules_and_fault_gating ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fce440ef6f0>
+
+    def test_behavior_6_api_v2_health_modules_and_fault_gating(monkeypatch):
+        store = Store(":memory:")
+        expected = [
+            m for m in MODULES if importlib.util.find_spec("impl.backend." + m) is not None
+        ]
+        loaded, _routes = _load_routes()
+        assert loaded == expected
+        server = ApiV2.server(store, "127.0.0.1", 0)
+        port = server.server_port
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            status, body = _request(port, "/api/v2/health")
+            assert status == 200
+            assert body["ok"] is True
+>           assert body["modules"] == expected
+E           AssertionError: assert [] == ['api_detail']
+E             
+E             Right contains one more item: 'api_detail'
+E             Use -v to get more diff
+
+impl/backend/tests/test_api_v2.py:38: AssertionError
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [25/Oct/2026 18:43:42] "GET /api/v2/health HTTP/1.1" 200 -
+=========================== short test summary info ============================
+FAILED impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating
+1 failed, 2 passed in 0.59s
+exit=1

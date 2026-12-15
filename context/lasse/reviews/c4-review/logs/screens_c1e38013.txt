@@ -1,0 +1,14 @@
+commit c1e38013f236dab0448b8e8bc7a5eee3928a861d parents ['9f6e58e337122d73195a76657489e6ea4aef561b'] nfiles 6 stats {'total': 4805, 'additions': 4805, 'deletions': 0}
+   added audit/data/C4/screens/detail-empty__1280x800.png.b64 88237e16
+   added audit/data/C4/screens/detail-empty__390x844.png.b64 166ef87f
+   added audit/data/C4/screens/detail-error__1280x800.png.b64 55f1724a
+   added audit/data/C4/screens/detail-error__390x844.png.b64 4308428c
+   added audit/data/C4/screens/detail-normal__1280x800.png.b64 3a5ce9a1
+   added audit/data/C4/screens/detail-normal__390x844.png.b64 4cee826b
+PASS detail-normal__390x844.png b64blob=4cee826b ascii=True alphabet=True w76=True lines=1086 | blob 01873f76:True size 61791 | sha256:True | png:True 390x844:True | ==bfc5b3a4 decode:True
+PASS detail-empty__390x844.png b64blob=166ef87f ascii=True alphabet=True w76=True lines=914 | blob 5facbd51:True size 52006 | sha256:True | png:True 390x844:True | ==bfc5b3a4 decode:True
+PASS detail-error__390x844.png b64blob=4308428c ascii=True alphabet=True w76=True lines=201 | blob fa93d36c:True size 11387 | sha256:True | png:True 390x844:True | ==bfc5b3a4 decode:True
+PASS detail-normal__1280x800.png b64blob=3a5ce9a1 ascii=True alphabet=True w76=True lines=1385 | blob 00b93e9d:True size 78881 | sha256:True | png:True 1280x800:True | ==bfc5b3a4 decode:True
+PASS detail-empty__1280x800.png b64blob=88237e16 ascii=True alphabet=True w76=True lines=989 | blob f3167968:True size 56294 | sha256:True | png:True 1280x800:True | ==bfc5b3a4 decode:True
+PASS detail-error__1280x800.png b64blob=55f1724a ascii=True alphabet=True w76=True lines=236 | blob af2742e7:True size 13346 | sha256:True | png:True 1280x800:True | ==bfc5b3a4 decode:True
+C1E38013 SIBLINGS PASS

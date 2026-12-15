@@ -1,0 +1,48 @@
+ROOT=/workspace/d3-review/head HOME=/tmp/d3home.f3f3
+v22.23.4
+Python 3.13.5
+numpy 2.5.4 scipy 1.18.1 sklearn 1.9.1
+== pytest impl/backend/tests/test_api_handoff.py
+
+impl/backend/tests/test_api_handoff.py:339: AssertionError
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [26/Oct/2026 12:10:53] "GET /api/v2/health HTTP/1.1" 200 -
+127.0.0.1 - - [26/Oct/2026 12:10:53] "POST /api/v2/handoff/package HTTP/1.1" 500 -
+25 failed, 13 passed in 1.03s
+== pytest impl/backend/tests/test_api_v2.py
+...                                                                      [100%]
+3 passed in 0.61s
+== pytest impl/handoff
+    def extract_pages(pdf_bytes: bytes) -> List[str]:
+>       from pypdf import PdfReader
+E       ModuleNotFoundError: No module named 'pypdf'
+
+impl/handoff/package.py:81: ModuleNotFoundError
+25 failed, 97 passed, 85 errors in 2.76s
+== pytest impl/backend
+127.0.0.1 - - [26/Oct/2026 12:11:00] "POST /api/v2/handoff/package HTTP/1.1" 500 -
+=========================== short test summary info ============================
+SKIPPED [1] impl/backend/tests/test_api_settings.py:210: DEFERRED under RULINGS_10: v1 makes no explore items, so 'exploration_on: false gives 0 explore' cannot fail
+SKIPPED [1] impl/backend/tests/test_api_settings.py:215: DEFERRED under RULINGS_10: exploration toy (PLAN_V2_TRACK:229) cannot fail on v1
+SKIPPED [1] impl/backend/tests/test_live.py:18: live: set LASSE_LIVE=1 to hit arXiv, HF Papers and GitHub
+25 failed, 325 passed, 3 skipped in 13.95s
+== node d3
+# tests 40
+# pass 35
+# fail 5
+# skipped 0
+== node v2
+not ok 244 - live: copy, .md and .json all agree with the server, byte for byte and hash for hash
+not ok 245 - live: the default agent comes from stored settings, and a different stored value wins on the next mount
+not ok 246 - live: no profile yet (settings 404) preselects generic
+not ok 247 - live: a second Generate for the same paper and version does not call the fetchers again
+not ok 248 - live: a bad repo path is a 400 on Target naming the path, and nothing is rendered
+# tests 252
+# pass 247
+# fail 5
+# skipped 0
+== v1
+36 passed, 0 failed
+.
+..
+ls: cannot access '/home/box/.lasse': No such file or directory

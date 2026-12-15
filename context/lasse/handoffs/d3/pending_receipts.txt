@@ -1,0 +1,2 @@
+2026-10-26 11:29 AM ET | GATE-PASS | D3 | prompt a1979d08 | base 6b2557e2 | 45/90 | by=Plan Auditor
+2026-10-26 11:29 AM ET | BRIEF-CHANGE | D3 | prompt a1979d08 | write list + impl/swipe-ui/tests/v2/c1_router.test.mjs (1d438530, blob b6fe8b44) L115-130 only: add throwing stub importModule to createRouter options, keep L118 hash, fetch stub and every assertion incl. L129 /Coming soon/; Verdict conditions: diff limited to L115-130, full v2 suite green, toy FAILs on app.js:209 no-refetch mutant and PASSes on head; closes C3 carry (PA 10:32) | by=Plan Auditor

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/handoff-gen/audit/tools/gen_handoff.py", line 351, in <module>
+    mins = re.search(r'about (\d+) of (?:the )?(\d+)', body); assert (int(mins.group(1)), budget) == C['minutes']
+                                                                          ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'

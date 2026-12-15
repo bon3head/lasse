@@ -1,0 +1,166 @@
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+__________ test_v4_minutes_known_forms_parse_and_units_are_the_source __________
+
+    def test_v4_minutes_known_forms_parse_and_units_are_the_source():
+        """Change 1: "about N of M", "about N ... against the M-minute budget" and "N of M agent-min" all parse;
+        the minutes come from the units entry and are cross-checked (body N, body M, launch budget)."""
+        forms = {'about N of M': B2_MIN,
+                 'about N ... against the M-minute budget': 'about 15 wall-clock (20:01 to 20:16 UTC) against the 90-minute budget',
+                 'N of M agent-min': 'used 15 of 90 agent-min'}
+        with tempfile.TemporaryDirectory() as t:
+            for i, (form, text) in enumerate(forms.items()):
+                inp = os.path.join(t, 'in%d' % i); shutil.copytree(B2_INPUTS, inp)
+                if text != B2_MIN: _set_pr_body(inp, 'B2', B2_MIN, text)
+                out = os.path.join(t, 'out%d' % i); r = run('B2', out, inputs=inp)
+                assert r.returncode == 0, (form, r.stderr)
+>               pkt = _pkt(out, 'B2'); v = pkt['verified']['agent_minutes']
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               KeyError: 'agent_minutes'
+
+tests/test_gen_handoff.py:316: KeyError
+_____ test_v4_minutes_unparsable_or_mismatched_exits_3_without_a_traceback _____
+
+    def test_v4_minutes_unparsable_or_mismatched_exits_3_without_a_traceback():
+        with tempfile.TemporaryDirectory() as t:
+            inp = os.path.join(t, 'none'); shutil.copytree(B2_INPUTS, inp); _set_pr_body(inp, 'B2', B2_MIN, 'a quarter hour of the budget')
+            r = run('B2', os.path.join(t, 'o1'), inputs=inp)
+>           assert r.returncode == 3 and 'none of the known forms' in r.stderr and 'units entry says 15 of 90' in r.stderr, r
+E           AssertionError: CompletedProcess(args=['/workspace/.venvs/pytest/bin/python', '/workspace/handoff-gen/audit/tools/gen_handoff.py', 'B2...                                         ^^^^^^^^^^
+E             AttributeError: \'NoneType\' object has no attribute \'group\'
+E             ')
+E           assert (1 == 3)
+E            +  where 1 = CompletedProcess(args=['/workspace/.venvs/pytest/bin/python', '/workspace/handoff-gen/audit/tools/gen_handoff.py', 'B2...                                         ^^^^^^^^^^\nAttributeError: \'NoneType\' object has no attribute \'group\'\n').returncode
+
+tests/test_gen_handoff.py:329: AssertionError
+________ test_v4_png_is_blob_only_and_manifest_sha256_is_a_backed_claim ________
+
+    def test_v4_png_is_blob_only_and_manifest_sha256_is_a_backed_claim():
+        """Change 2: PNGs are not hashed; the git blob is checked against the head tree and the manifest sha256 is
+        recorded with sha256_source "manifest", backed by the blob check and the manifest bytes."""
+        man = json.load(open(os.path.join(C4_INPUTS, 'C4', 'head', *C4_MAN.split('/'))))
+        want = {'audit/data/C4/screens/' + e['file']: e['sha256'] for e in man}
+        tree = {e['path']: e['sha'] for e in json.load(open(os.path.join(C4_INPUTS, 'C4', 'headtree.json')))['tree']}
+        with tempfile.TemporaryDirectory() as t:
+            r = run('C4', os.path.join(t, 'out'), inputs=C4_INPUTS)
+>           assert r.returncode == 0, r.stderr
+E           AssertionError: Traceback (most recent call last):
+E               File "/workspace/handoff-gen/audit/tools/gen_handoff.py", line 351, in <module>
+E                 mins = re.search(r'about (\d+) of (?:the )?(\d+)', body); assert (int(mins.group(1)), budget) == C['minutes']
+E                                                                                       ^^^^^^^^^^
+E             AttributeError: 'NoneType' object has no attribute 'group'
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['/workspace/.venvs/pytest/bin/python', '/workspace/handoff-gen/audit/tools/gen_handoff.py', 'C4...                                         ^^^^^^^^^^\nAttributeError: \'NoneType\' object has no attribute \'group\'\n').returncode
+
+tests/test_gen_handoff.py:348: AssertionError
+______________ test_v4_non_utf8_file_returned_lossy_is_blob_only _______________
+
+    def test_v4_non_utf8_file_returned_lossy_is_blob_only():
+        """Change 2: a text-extension file whose bytes came back lossy (U+FFFD, blob mismatch) is blob-only, not a crash."""
+        p = 'audit/data/C4/seed_fixture.py'
+        with tempfile.TemporaryDirectory() as t:
+            inp = os.path.join(t, 'in'); shutil.copytree(C4_INPUTS, inp)
+            f = os.path.join(inp, 'C4', 'head', *p.split('/')); open(f, 'ab').write('\ufffd'.encode())
+            r = run('C4', os.path.join(t, 'out'), inputs=inp)
+>           assert r.returncode == 0, r.stderr
+E           AssertionError: Traceback (most recent call last):
+E               File "/workspace/handoff-gen/audit/tools/gen_handoff.py", line 351, in <module>
+E                 mins = re.search(r'about (\d+) of (?:the )?(\d+)', body); assert (int(mins.group(1)), budget) == C['minutes']
+E                                                                                       ^^^^^^^^^^
+E             AttributeError: 'NoneType' object has no attribute 'group'
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['/workspace/.venvs/pytest/bin/python', '/workspace/handoff-gen/audit/tools/gen_handoff.py', 'C4...                                         ^^^^^^^^^^\nAttributeError: \'NoneType\' object has no attribute \'group\'\n').returncode
+
+tests/test_gen_handoff.py:371: AssertionError
+__ test_v4_brief_entries_resolve_under_code_root_prefixes_from_the_units_file __
+
+    def test_v4_brief_entries_resolve_under_code_root_prefixes_from_the_units_file():
+        """Change 3: C4's brief lists swipe-ui/... entries; code_root_prefixes in the units file puts them under
+        mvp/meta-ai-v0/impl/. Remove swipe-ui/ from the setting and they are reported off the brief list."""
+        with tempfile.TemporaryDirectory() as t:
+            r = run('C4', os.path.join(t, 'ok'), inputs=C4_INPUTS)
+>           assert r.returncode == 0, r.stderr
+E           AssertionError: Traceback (most recent call last):
+E               File "/workspace/handoff-gen/audit/tools/gen_handoff.py", line 351, in <module>
+E                 mins = re.search(r'about (\d+) of (?:the )?(\d+)', body); assert (int(mins.group(1)), budget) == C['minutes']
+E                                                                                       ^^^^^^^^^^
+E             AttributeError: 'NoneType' object has no attribute 'group'
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['/workspace/.venvs/pytest/bin/python', '/workspace/handoff-gen/audit/tools/gen_handoff.py', 'C4...                                         ^^^^^^^^^^\nAttributeError: \'NoneType\' object has no attribute \'group\'\n').returncode
+
+tests/test_gen_handoff.py:385: AssertionError
+_____________________ test_v4_missing_launch_line_exits_2 ______________________
+
+    def test_v4_missing_launch_line_exits_2():
+        """Change 4: no launch receipt line among the picked lines -> clean exit 2 (v3: IndexError)."""
+        with tempfile.TemporaryDirectory() as t:
+            u = json.load(open(UNITS)); u['B2']['pick'] = r'\| GATE-[A-Z]+ \| B2 \||\| B2 launch package '
+            r = run('B2', os.path.join(t, 'out'), inputs=B2_INPUTS, units=_units_at_checkout_path(t, u))
+>           assert r.returncode == 2 and 'no launch receipt line' in r.stderr and 'Traceback' not in r.stderr, r
+E           AssertionError: CompletedProcess(args=['/workspace/.venvs/pytest/bin/python', '/workspace/handoff-gen/audit/tools/gen_handoff.py', 'B2...; LL = L(launch)
+E                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+E             IndexError: list index out of range
+E             ')
+E           assert (1 == 2)
+E            +  where 1 = CompletedProcess(args=['/workspace/.venvs/pytest/bin/python', '/workspace/handoff-gen/audit/tools/gen_handoff.py', 'B2...; LL = L(launch)\n             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^\nIndexError: list index out of range\n').returncode
+
+tests/test_gen_handoff.py:402: AssertionError
+____________ test_v4_units_file_is_repo_relative_unless_overridden _____________
+
+    def test_v4_units_file_is_repo_relative_unless_overridden():
+        """Change 5: the checkout units file is recorded as audit/tools/handoff_units.json (v3 recorded the box path
+        whenever $HANDOFF_UNITS was set). Another path needs --units-path-override, which is recorded with a note."""
+        with tempfile.TemporaryDirectory() as t:
+            r = run('B2', os.path.join(t, 'repo'), inputs=B2_INPUTS)
+            assert r.returncode == 0, r.stderr
+            pkt = _pkt(os.path.join(t, 'repo'), 'B2')
+>           assert pkt['units_file'] == REPO_UNITS and 'units_file_override' not in pkt and pkt['units_sha256'] == sha_file(UNITS)
+E           AssertionError: assert ('/tmp/v3x/aud...ff_units.json' == 'audit/tools/...ff_units.json'
+E             
+E             - audit/tools/handoff_units.json
+E             + /tmp/v3x/audit/tools/handoff_units.json
+E             ? +++++++++)
+
+tests/test_gen_handoff.py:413: AssertionError
+______________ test_v4_no_control_flow_asserts_and_no_clock_reads ______________
+
+    def test_v4_no_control_flow_asserts_and_no_clock_reads():
+        """Change 7: the generator has no assert statements (they vanish under -O); it never reads the clock."""
+        src = open(GEN).read()
+>       assert [n.lineno for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Assert)] == []
+E       assert [206, 224, 23...265, 269, ...] == []
+E         
+E         Left contains 32 more items, first extra item: 206
+E         Use -v to get more diff
+
+tests/test_gen_handoff.py:427: AssertionError
+_________________ test_v4_missing_input_file_is_a_clean_exit_2 _________________
+
+    def test_v4_missing_input_file_is_a_clean_exit_2():
+        """Change 7: a missing input is an explicit check with exit 2, not a traceback."""
+        with tempfile.TemporaryDirectory() as t:
+            inp = os.path.join(t, 'in'); shutil.copytree(C4_INPUTS, inp)
+            os.remove(os.path.join(inp, 'C4', 'head', 'audit', 'data', 'C4', 'test_output.txt'))
+            r = run('C4', os.path.join(t, 'out'), inputs=inp)
+>           assert r.returncode == 2 and 'input missing' in r.stderr and 'Traceback' not in r.stderr, r
+E           AssertionError: CompletedProcess(args=['/workspace/.venvs/pytest/bin/python', '/workspace/handoff-gen/audit/tools/gen_handoff.py', 'C4...                                         ^^^^^^^^^^
+E             AttributeError: \'NoneType\' object has no attribute \'group\'
+E             ')
+E           assert (1 == 2)
+E            +  where 1 = CompletedProcess(args=['/workspace/.venvs/pytest/bin/python', '/workspace/handoff-gen/audit/tools/gen_handoff.py', 'C4...                                         ^^^^^^^^^^\nAttributeError: \'NoneType\' object has no attribute \'group\'\n').returncode
+
+tests/test_gen_handoff.py:437: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gen_handoff.py::test_v4_minutes_known_forms_parse_and_units_are_the_source
+FAILED tests/test_gen_handoff.py::test_v4_minutes_unparsable_or_mismatched_exits_3_without_a_traceback
+FAILED tests/test_gen_handoff.py::test_v4_png_is_blob_only_and_manifest_sha256_is_a_backed_claim
+FAILED tests/test_gen_handoff.py::test_v4_non_utf8_file_returned_lossy_is_blob_only
+FAILED tests/test_gen_handoff.py::test_v4_brief_entries_resolve_under_code_root_prefixes_from_the_units_file
+FAILED tests/test_gen_handoff.py::test_v4_missing_launch_line_exits_2 - Asser...
+FAILED tests/test_gen_handoff.py::test_v4_units_file_is_repo_relative_unless_overridden
+FAILED tests/test_gen_handoff.py::test_v4_no_control_flow_asserts_and_no_clock_reads
+FAILED tests/test_gen_handoff.py::test_v4_missing_input_file_is_a_clean_exit_2
+9 failed, 18 deselected in 0.55s

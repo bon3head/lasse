@@ -1,0 +1,1468 @@
+{
+ "agent_id": "bc-74c7a887-5577-52d2-b518-0820281a77c3",
+ "agent_minutes": {
+  "budget": 60,
+  "self_reported": 12,
+  "source": "PR body (self-reported); budget from launch receipt"
+ },
+ "base_sha": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+ "branch": "cursor/v2-a2b-repo-links",
+ "brief_file_list": [
+  "mvp/meta-ai-v0/impl/poller/enrichment.py",
+  "mvp/meta-ai-v0/impl/poller/links.py",
+  "mvp/meta-ai-v0/impl/poller/openalex.py",
+  "mvp/meta-ai-v0/impl/poller/fixtures/a2b_*.json",
+  "mvp/meta-ai-v0/impl/poller/tests/test_a2b_links.py",
+  "audit/data/A2b/"
+ ],
+ "brief_path": "spec/briefs/A2b.md",
+ "brief_sha256": "42b6ab6dea7ef5c10efac52c151285d1faaaafde222d1bc291bda23a3e9f2426",
+ "changed_files": [
+  {
+   "additions": 83,
+   "deletions": 0,
+   "git_blob": "a25cfcf1a824739882391bcd6886bf840d495657",
+   "on_brief_file_list": true,
+   "path": "audit/data/A2b/live_run.py",
+   "sha256": "eb0521c091edc63855ef65e29afb61ce34b602c244c3be55ad76414c1359309a",
+   "size": 3365,
+   "status": "added"
+  },
+  {
+   "additions": 15,
+   "deletions": 0,
+   "git_blob": "89c0b8bfad6bac098f54f5b3a97286ab6aeda4b2",
+   "on_brief_file_list": true,
+   "path": "audit/data/A2b/live_summary.json",
+   "sha256": "cdf69984388e75185f3f12b7fd536ea57a2570bdd44e64ec2be3932a9ac8a7db",
+   "size": 285,
+   "status": "added"
+  },
+  {
+   "additions": 54,
+   "deletions": 0,
+   "git_blob": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "on_brief_file_list": true,
+   "path": "audit/data/A2b/manifest.json",
+   "sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "size": 3865,
+   "status": "added"
+  },
+  {
+   "additions": 4,
+   "deletions": 0,
+   "git_blob": "39c5eeefe7329928b5cfda9c3f0be13c08d9c797",
+   "on_brief_file_list": true,
+   "path": "audit/data/A2b/run_log_sample.jsonl",
+   "sha256": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+   "size": 2797,
+   "status": "added"
+  },
+  {
+   "additions": 115,
+   "deletions": 0,
+   "git_blob": "9b71b35465d775ea0a0c3789e55d1ccb0a7fbbc3",
+   "on_brief_file_list": true,
+   "path": "audit/data/A2b/store_after.json",
+   "sha256": "fc686cccbcd8decfb6025707ba04b5ed531dbc9540c0ba530c5646e43c5119fc",
+   "size": 5400,
+   "status": "added"
+  },
+  {
+   "additions": 9,
+   "deletions": 0,
+   "git_blob": "3695f160484cf382b790a501ca46b90b8243f62a",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/poller/enrichment.py",
+   "sha256": "d2fff13fc181bbe2d2cfecfea9d47214de355090cbe7a0233801c07a4cef85cc",
+   "size": 6621,
+   "status": "modified"
+  },
+  {
+   "additions": 85,
+   "deletions": 0,
+   "git_blob": "079584f2abb11d9cc0c04a84fb2877e0a0eb7507",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/poller/fixtures/a2b_github_repos.json",
+   "sha256": "1a6b5c25ca61d6ba378705b2a1c43425126c8a077640b918fbf5b58c46bbaaff",
+   "size": 2382,
+   "status": "added"
+  },
+  {
+   "additions": 14,
+   "deletions": 0,
+   "git_blob": "6c8ade1cb4f08e7ab6c7be5c3e391e205d4c0907",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/poller/fixtures/a2b_hf.json",
+   "sha256": "cbd95083d92b741e0eb7a7e3fddf0bc6672a449990e42887d7fd7a3be7679fb7",
+   "size": 408,
+   "status": "added"
+  },
+  {
+   "additions": 59,
+   "deletions": 0,
+   "git_blob": "2c01e4433f2d4a496a94e724423ddd7371e7a2a5",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/poller/fixtures/a2b_openalex.json",
+   "sha256": "b942bc1ca0bb32212c6cfd6329372deaec16906bc401378ddf3d61ed71e24bc7",
+   "size": 1364,
+   "status": "added"
+  },
+  {
+   "additions": 147,
+   "deletions": 0,
+   "git_blob": "7c3babb3e0345aa2dcac40a84eb8d8ad8a4357a0",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/poller/fixtures/a2b_papers.json",
+   "sha256": "8865d7cf25ea8a0ed0f937257f730e8d2394a469411eaa1b45b217e25a1c175e",
+   "size": 3644,
+   "status": "added"
+  },
+  {
+   "additions": 21,
+   "deletions": 0,
+   "git_blob": "8aa220375385736f2597a296e92633d301c6ecec",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/poller/fixtures/a2b_s2.json",
+   "sha256": "4f1617d39fc3886016b24257d05891e03cb4bebe1574eeb36197394462897f6a",
+   "size": 590,
+   "status": "added"
+  },
+  {
+   "additions": 620,
+   "deletions": 0,
+   "git_blob": "ef713ac27e380ba6f6e4c888a934224b8c977f9c",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/poller/links.py",
+   "sha256": "260f5273dacdaec6dee77aef38d712547ba36755da39c83e5fdd8574fe6f1b3a",
+   "size": 25001,
+   "status": "added"
+  },
+  {
+   "additions": 152,
+   "deletions": 0,
+   "git_blob": "3de7bcf4a8d3361589730595c495a400b8b65d86",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/poller/openalex.py",
+   "sha256": "d1b68a3a8295edc5650d2fab8bf7d981b8998374b81f31bfe1b9e65a9baf8b92",
+   "size": 5405,
+   "status": "added"
+  },
+  {
+   "additions": 535,
+   "deletions": 0,
+   "git_blob": "e56f32676dd93f9e8baaa0d2c44ca420033a6644",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/poller/tests/test_a2b_links.py",
+   "sha256": "e6e0ab0c827fd1d8cd2abdc33c18291eff45492921a1dcd6c061f2fd8da1ec74",
+   "size": 22792,
+   "status": "added"
+  }
+ ],
+ "ci_output_note": "no CI output file or check run on the PR; test output is self-reported in the PR body",
+ "ci_output_sha256": null,
+ "cross_check": {
+  "backed_by": [
+   {
+    "actual": [
+     "audit/data/A2a/manifest.json",
+     "audit/data/A2a/run_log_sample.jsonl",
+     "mvp/meta-ai-v0/impl/poller/fixtures/hf_daily_papers.json",
+     "mvp/meta-ai-v0/impl/poller/hf_papers.py",
+     "mvp/meta-ai-v0/impl/poller/ingest_v2.py",
+     "mvp/meta-ai-v0/impl/poller/poller.py",
+     "mvp/meta-ai-v0/impl/poller/rate_limits.py",
+     "mvp/meta-ai-v0/impl/poller/tests/test_a2a_ingest.py"
+    ],
+    "check": "disjoint_from",
+    "expected": [
+     "audit/data/A2b/live_run.py",
+     "audit/data/A2b/live_summary.json",
+     "audit/data/A2b/manifest.json",
+     "audit/data/A2b/run_log_sample.jsonl",
+     "audit/data/A2b/store_after.json",
+     "mvp/meta-ai-v0/impl/poller/enrichment.py",
+     "mvp/meta-ai-v0/impl/poller/fixtures/a2b_github_repos.json",
+     "mvp/meta-ai-v0/impl/poller/fixtures/a2b_hf.json",
+     "mvp/meta-ai-v0/impl/poller/fixtures/a2b_openalex.json",
+     "mvp/meta-ai-v0/impl/poller/fixtures/a2b_papers.json",
+     "mvp/meta-ai-v0/impl/poller/fixtures/a2b_s2.json",
+     "mvp/meta-ai-v0/impl/poller/links.py",
+     "mvp/meta-ai-v0/impl/poller/openalex.py",
+     "mvp/meta-ai-v0/impl/poller/tests/test_a2b_links.py"
+    ],
+    "field": "[].filename vs A2b/prfiles.json [].filename",
+    "id": "cross.A2b_vs_A2a.changed_file_overlap",
+    "input_blob_sha1": "52dbdfb6ec459640329452f0d5e3c197e15ef4e8",
+    "input_kind": "GitHub API response",
+    "input_path": "A2a/prfiles.json",
+    "input_sha256": "b301d3dd464df63b1749722ff246259328f17710a6cc727f6bb10a1345d0b329",
+    "ok": true
+   },
+   {
+    "actual": "40ce0ccb167b5eb64e4bd6c0300fcc7f92547feb",
+    "check": "equals",
+    "expected": "40ce0ccb167b5eb64e4bd6c0300fcc7f92547feb",
+    "field": "head.sha",
+    "id": "cross.A2a.pr_head",
+    "input_blob_sha1": "7a3350c03afc98b27c7036d7e24f5522fa6bb306",
+    "input_kind": "GitHub API response",
+    "input_path": "A2a/pr.json",
+    "input_sha256": "4e1eb821ed0bae6d8d7bdfb3d47f7faf2d4455e8201c0679054eff087fd446aa",
+    "ok": true
+   },
+   {
+    "actual": "class BudgetExhausted",
+    "at_line_of_field": 41,
+    "check": "regex",
+    "expected": "^(class|def) BudgetExhausted\\b|^BudgetExhausted\\s*[:=]",
+    "field": "top-level definition",
+    "id": "cross.same_name.BudgetExhausted.A2b",
+    "input_blob_sha1": "3de7bcf4a8d3361589730595c495a400b8b65d86",
+    "input_kind": "git blob, checked against a tree input",
+    "input_path": "A2b/head/mvp/meta-ai-v0/impl/poller/openalex.py",
+    "input_sha256": "d1b68a3a8295edc5650d2fab8bf7d981b8998374b81f31bfe1b9e65a9baf8b92",
+    "ok": true
+   },
+   {
+    "actual": "class BudgetExhausted",
+    "at_line_of_field": 149,
+    "check": "regex",
+    "expected": "^(class|def) BudgetExhausted\\b|^BudgetExhausted\\s*[:=]",
+    "field": "top-level definition",
+    "id": "cross.same_name.BudgetExhausted.A2a",
+    "input_blob_sha1": "097cd6f5f3df8cc5d53cfe3e9ff85916b7006c76",
+    "input_kind": "git blob, checked against a tree input",
+    "input_path": "A2a/head/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+    "input_sha256": "72177b8370afa459c1fc38d9de11f06c3a7010a4124847cc3269a65cf4804974",
+    "ok": true
+   },
+   {
+    "actual": null,
+    "check": "regex_absent",
+    "expected": "^(class|def) BudgetExhausted\\b|^BudgetExhausted\\s*[:=]",
+    "field": "top-level definition",
+    "id": "cross.same_name.BudgetExhausted.not_at_base",
+    "input_blob_sha1": "9c99d84488a505cd16fb6be63982640fd28aa326",
+    "input_kind": "git blob, checked against a tree input",
+    "input_path": "A2a/base/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+    "input_sha256": "5915b6ba8622b04f7cab33391e74b62987a29190bf52c13a607f48b7d5a52eb8",
+    "ok": true
+   },
+   {
+    "actual": "class RequestBudget",
+    "at_line_of_field": 45,
+    "check": "regex",
+    "expected": "^(class|def) RequestBudget\\b|^RequestBudget\\s*[:=]",
+    "field": "top-level definition",
+    "id": "cross.same_name.RequestBudget.A2b",
+    "input_blob_sha1": "3de7bcf4a8d3361589730595c495a400b8b65d86",
+    "input_kind": "git blob, checked against a tree input",
+    "input_path": "A2b/head/mvp/meta-ai-v0/impl/poller/openalex.py",
+    "input_sha256": "d1b68a3a8295edc5650d2fab8bf7d981b8998374b81f31bfe1b9e65a9baf8b92",
+    "ok": true
+   },
+   {
+    "actual": "class RequestBudget",
+    "at_line_of_field": 153,
+    "check": "regex",
+    "expected": "^(class|def) RequestBudget\\b|^RequestBudget\\s*[:=]",
+    "field": "top-level definition",
+    "id": "cross.same_name.RequestBudget.A2a",
+    "input_blob_sha1": "097cd6f5f3df8cc5d53cfe3e9ff85916b7006c76",
+    "input_kind": "git blob, checked against a tree input",
+    "input_path": "A2a/head/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+    "input_sha256": "72177b8370afa459c1fc38d9de11f06c3a7010a4124847cc3269a65cf4804974",
+    "ok": true
+   },
+   {
+    "actual": null,
+    "check": "regex_absent",
+    "expected": "^(class|def) RequestBudget\\b|^RequestBudget\\s*[:=]",
+    "field": "top-level definition",
+    "id": "cross.same_name.RequestBudget.not_at_base",
+    "input_blob_sha1": "9c99d84488a505cd16fb6be63982640fd28aa326",
+    "input_kind": "git blob, checked against a tree input",
+    "input_path": "A2a/base/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+    "input_sha256": "5915b6ba8622b04f7cab33391e74b62987a29190bf52c13a607f48b7d5a52eb8",
+    "ok": true
+   }
+  ],
+  "changed_file_overlap": [],
+  "note": "separate modules, so no file overlap; a later merge keeps both definitions",
+  "other_head": "40ce0ccb167b5eb64e4bd6c0300fcc7f92547feb",
+  "other_pr": 28,
+  "other_unit": "A2a",
+  "same_name_defined_by_both": [
+   {
+    "A2a_module": "mvp/meta-ai-v0/impl/poller/rate_limits.py",
+    "A2b_module": "mvp/meta-ai-v0/impl/poller/openalex.py",
+    "name": "BudgetExhausted"
+   },
+   {
+    "A2a_module": "mvp/meta-ai-v0/impl/poller/rate_limits.py",
+    "A2b_module": "mvp/meta-ai-v0/impl/poller/openalex.py",
+    "name": "RequestBudget"
+   }
+  ],
+  "source": "PR files API for both PRs"
+ },
+ "direction": "outbound",
+ "discrepancies": [
+  {
+   "backed_by": [
+    {
+     "actual": [
+      "GITHUB_AUTH_CORE_PER_HOUR",
+      "GITHUB_UNAUTH_CORE_PER_HOUR",
+      "GithubRateLimits",
+      "RateLimiter"
+     ],
+     "check": "not_subset_of",
+     "expected": [
+      "GithubRateLimits",
+      "RateLimiter",
+      "WindowLimiter"
+     ],
+     "field": "`impl/poller/rate_limits.py` (import only: ...) list (expected) vs names A2b imports (actual)",
+     "id": "A2b.brief.import_only_list",
+     "input_blob_sha1": "17bb6da073dd9ecc43757fc5190c47e7489664bf",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "main/files/spec/briefs/A2b.md",
+     "input_sha256": "42b6ab6dea7ef5c10efac52c151285d1faaaafde222d1bc291bda23a3e9f2426",
+     "ok": true
+    },
+    {
+     "actual": "    GITHUB_AUTH_CORE_PER_HOUR,",
+     "at_line_of_field": 49,
+     "check": "regex",
+     "expected": "from impl\\.poller\\.rate_limits import [^\\n]*\\bGITHUB_AUTH_CORE_PER_HOUR\\b|^\\s+GITHUB_AUTH_CORE_PER_HOUR,?$",
+     "field": "import statement",
+     "id": "A2b.imports.GITHUB_AUTH_CORE_PER_HOUR",
+     "input_blob_sha1": "ef713ac27e380ba6f6e4c888a934224b8c977f9c",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/mvp/meta-ai-v0/impl/poller/links.py",
+     "input_sha256": "260f5273dacdaec6dee77aef38d712547ba36755da39c83e5fdd8574fe6f1b3a",
+     "ok": true
+    },
+    {
+     "actual": "    GITHUB_UNAUTH_CORE_PER_HOUR,",
+     "at_line_of_field": 50,
+     "check": "regex",
+     "expected": "from impl\\.poller\\.rate_limits import [^\\n]*\\bGITHUB_UNAUTH_CORE_PER_HOUR\\b|^\\s+GITHUB_UNAUTH_CORE_PER_HOUR,?$",
+     "field": "import statement",
+     "id": "A2b.imports.GITHUB_UNAUTH_CORE_PER_HOUR",
+     "input_blob_sha1": "ef713ac27e380ba6f6e4c888a934224b8c977f9c",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/mvp/meta-ai-v0/impl/poller/links.py",
+     "input_sha256": "260f5273dacdaec6dee77aef38d712547ba36755da39c83e5fdd8574fe6f1b3a",
+     "ok": true
+    }
+   ],
+   "brief_list": [
+    "GithubRateLimits",
+    "RateLimiter",
+    "WindowLimiter"
+   ],
+   "impact": "none on A2a: each name exists at 17a25fc6 and at A2a head",
+   "names": [
+    "GITHUB_AUTH_CORE_PER_HOUR",
+    "GITHUB_UNAUTH_CORE_PER_HOUR"
+   ],
+   "source": "git + brief",
+   "what": "links.py imports rate_limits names beyond the brief's 'import only' list"
+  }
+ ],
+ "evidence": [
+  {
+   "actual": "fail collection here (`scipy` not installed)",
+   "at_line_of_field": 105,
+   "check": "contains",
+   "expected": "fail collection here (`scipy` not installed)",
+   "field": "body",
+   "id": "A2b.body.scipy_missing",
+   "input_blob_sha1": "c1f210c4ae73dc31e34e45c077f61edb7875fde9",
+   "input_kind": "GitHub API response",
+   "input_path": "A2b/pr.json",
+   "input_sha256": "e50e08404465a31b32751c5208c6637e9ddeb6d6c00bf64e1edd8bd291b6d8ec",
+   "ok": true
+  },
+  {
+   "actual": [
+    "GITHUB_AUTH_CORE_PER_HOUR",
+    "GITHUB_UNAUTH_CORE_PER_HOUR",
+    "GithubRateLimits",
+    "RateLimiter"
+   ],
+   "check": "not_subset_of",
+   "expected": [
+    "GithubRateLimits",
+    "RateLimiter",
+    "WindowLimiter"
+   ],
+   "field": "`impl/poller/rate_limits.py` (import only: ...) list (expected) vs names A2b imports (actual)",
+   "id": "A2b.brief.import_only_list",
+   "input_blob_sha1": "17bb6da073dd9ecc43757fc5190c47e7489664bf",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "main/files/spec/briefs/A2b.md",
+   "input_sha256": "42b6ab6dea7ef5c10efac52c151285d1faaaafde222d1bc291bda23a3e9f2426",
+   "ok": true
+  },
+  {
+   "actual": "    GITHUB_AUTH_CORE_PER_HOUR,",
+   "at_line_of_field": 49,
+   "check": "regex",
+   "expected": "from impl\\.poller\\.rate_limits import [^\\n]*\\bGITHUB_AUTH_CORE_PER_HOUR\\b|^\\s+GITHUB_AUTH_CORE_PER_HOUR,?$",
+   "field": "import statement",
+   "id": "A2b.imports.GITHUB_AUTH_CORE_PER_HOUR",
+   "input_blob_sha1": "ef713ac27e380ba6f6e4c888a934224b8c977f9c",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/mvp/meta-ai-v0/impl/poller/links.py",
+   "input_sha256": "260f5273dacdaec6dee77aef38d712547ba36755da39c83e5fdd8574fe6f1b3a",
+   "ok": true
+  },
+  {
+   "actual": "    GITHUB_UNAUTH_CORE_PER_HOUR,",
+   "at_line_of_field": 50,
+   "check": "regex",
+   "expected": "from impl\\.poller\\.rate_limits import [^\\n]*\\bGITHUB_UNAUTH_CORE_PER_HOUR\\b|^\\s+GITHUB_UNAUTH_CORE_PER_HOUR,?$",
+   "field": "import statement",
+   "id": "A2b.imports.GITHUB_UNAUTH_CORE_PER_HOUR",
+   "input_blob_sha1": "ef713ac27e380ba6f6e4c888a934224b8c977f9c",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/mvp/meta-ai-v0/impl/poller/links.py",
+   "input_sha256": "260f5273dacdaec6dee77aef38d712547ba36755da39c83e5fdd8574fe6f1b3a",
+   "ok": true
+  },
+  {
+   "actual": [
+    "ArxivPoller",
+    "Https"
+   ],
+   "check": "equals",
+   "expected": [
+    "ArxivPoller",
+    "Https"
+   ],
+   "field": "expected = poller names A2b imports; actual = those of them public at A2a head",
+   "id": "A2b.imports.poller_exist_at_A2a_head",
+   "input_blob_sha1": "9ddbd10a2460a64cfdd979d30f82f50721df389c",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2a/head/mvp/meta-ai-v0/impl/poller/poller.py",
+   "input_sha256": "77fade08b52b2a998785326a0bd6cc96cb260a4fb2a8c09e541a61da35cfff06",
+   "ok": true
+  },
+  {
+   "actual": [
+    "GITHUB_AUTH_CORE_PER_HOUR",
+    "GITHUB_UNAUTH_CORE_PER_HOUR",
+    "GithubRateLimits",
+    "RateLimiter"
+   ],
+   "check": "equals",
+   "expected": [
+    "GITHUB_AUTH_CORE_PER_HOUR",
+    "GITHUB_UNAUTH_CORE_PER_HOUR",
+    "GithubRateLimits",
+    "RateLimiter"
+   ],
+   "field": "expected = rate_limits names A2b imports; actual = those of them public at A2a head",
+   "id": "A2b.imports.rate_limits_exist_at_A2a_head",
+   "input_blob_sha1": "097cd6f5f3df8cc5d53cfe3e9ff85916b7006c76",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2a/head/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+   "input_sha256": "72177b8370afa459c1fc38d9de11f06c3a7010a4124847cc3269a65cf4804974",
+   "ok": true
+  },
+  {
+   "actual": [
+    "GITHUB_AUTH_CORE_PER_HOUR",
+    "GITHUB_UNAUTH_CORE_PER_HOUR",
+    "GithubRateLimits",
+    "RateLimiter"
+   ],
+   "check": "equals",
+   "expected": [
+    "GITHUB_AUTH_CORE_PER_HOUR",
+    "GITHUB_UNAUTH_CORE_PER_HOUR",
+    "GithubRateLimits",
+    "RateLimiter"
+   ],
+   "field": "expected = rate_limits names A2b imports; actual = those of them public at 17a25fc6",
+   "id": "A2b.imports.rate_limits_exist_at_base",
+   "input_blob_sha1": "9c99d84488a505cd16fb6be63982640fd28aa326",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2a/base/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+   "input_sha256": "5915b6ba8622b04f7cab33391e74b62987a29190bf52c13a607f48b7d5a52eb8",
+   "ok": true
+  },
+  {
+   "actual": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+   "check": "equals",
+   "expected": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+   "field": "base_sha",
+   "id": "A2b.manifest.base_sha",
+   "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/manifest.json",
+   "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "ok": true
+  },
+  {
+   "actual": "42b6ab6dea7ef5c10efac52c151285d1faaaafde222d1bc291bda23a3e9f2426",
+   "check": "equals",
+   "expected": "42b6ab6dea7ef5c10efac52c151285d1faaaafde222d1bc291bda23a3e9f2426",
+   "field": "brief.sha256; expected = sha256 of spec/briefs/A2b.md at main",
+   "id": "A2b.manifest.brief_sha256",
+   "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/manifest.json",
+   "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "ok": true
+  },
+  {
+   "actual": "18bf5c3759aaf1fcccea9682fe1028a13c83f400",
+   "check": "startswith",
+   "expected": "18bf5c3",
+   "field": "[0].sha; expected prefix = audit/data/A2b/manifest.json code_commit",
+   "id": "A2b.manifest.code_commit",
+   "input_blob_sha1": "bfc2dab60b48cd0f3f131c2e20368dea19624a0e",
+   "input_kind": "GitHub API response",
+   "input_path": "A2b/prcommits.json",
+   "input_sha256": "096380a92eac2cda941abaa154e3389be04296c4f911f49cd23499cbdd6949e6",
+   "ok": true
+  },
+  {
+   "actual": 3365,
+   "check": "equals",
+   "expected": 3365,
+   "field": "tree entry audit/data/A2b/live_run.py size; expected = audit/data/A2b/manifest.json files[live_run.py].bytes",
+   "id": "A2b.manifest.files.live_run.py.bytes",
+   "input_blob_sha1": "6fef2c1e0ba1e365bfe10b22ac464db9e470affb",
+   "input_kind": "GitHub API response",
+   "input_path": "A2b/headtree.json",
+   "input_sha256": "11b58fcf26b85feaf8bcc3ff1a4774c6c63392ce4c6081b57be75d495ce5ae82",
+   "ok": true
+  },
+  {
+   "actual": "eb0521c091edc63855ef65e29afb61ce34b602c244c3be55ad76414c1359309a",
+   "check": "equals",
+   "expected": "eb0521c091edc63855ef65e29afb61ce34b602c244c3be55ad76414c1359309a",
+   "field": "sha256 of file bytes; expected = audit/data/A2b/manifest.json files[live_run.py].sha256",
+   "id": "A2b.manifest.files.live_run.py.sha256",
+   "input_blob_sha1": "a25cfcf1a824739882391bcd6886bf840d495657",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/live_run.py",
+   "input_sha256": "eb0521c091edc63855ef65e29afb61ce34b602c244c3be55ad76414c1359309a",
+   "ok": true
+  },
+  {
+   "actual": 285,
+   "check": "equals",
+   "expected": 285,
+   "field": "tree entry audit/data/A2b/live_summary.json size; expected = audit/data/A2b/manifest.json files[live_summary.json].bytes",
+   "id": "A2b.manifest.files.live_summary.json.bytes",
+   "input_blob_sha1": "6fef2c1e0ba1e365bfe10b22ac464db9e470affb",
+   "input_kind": "GitHub API response",
+   "input_path": "A2b/headtree.json",
+   "input_sha256": "11b58fcf26b85feaf8bcc3ff1a4774c6c63392ce4c6081b57be75d495ce5ae82",
+   "ok": true
+  },
+  {
+   "actual": "cdf69984388e75185f3f12b7fd536ea57a2570bdd44e64ec2be3932a9ac8a7db",
+   "check": "equals",
+   "expected": "cdf69984388e75185f3f12b7fd536ea57a2570bdd44e64ec2be3932a9ac8a7db",
+   "field": "sha256 of file bytes; expected = audit/data/A2b/manifest.json files[live_summary.json].sha256",
+   "id": "A2b.manifest.files.live_summary.json.sha256",
+   "input_blob_sha1": "89c0b8bfad6bac098f54f5b3a97286ab6aeda4b2",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/live_summary.json",
+   "input_sha256": "cdf69984388e75185f3f12b7fd536ea57a2570bdd44e64ec2be3932a9ac8a7db",
+   "ok": true
+  },
+  {
+   "actual": 2797,
+   "check": "equals",
+   "expected": 2797,
+   "field": "tree entry audit/data/A2b/run_log_sample.jsonl size; expected = audit/data/A2b/manifest.json files[run_log_sample.jsonl].bytes",
+   "id": "A2b.manifest.files.run_log_sample.jsonl.bytes",
+   "input_blob_sha1": "6fef2c1e0ba1e365bfe10b22ac464db9e470affb",
+   "input_kind": "GitHub API response",
+   "input_path": "A2b/headtree.json",
+   "input_sha256": "11b58fcf26b85feaf8bcc3ff1a4774c6c63392ce4c6081b57be75d495ce5ae82",
+   "ok": true
+  },
+  {
+   "actual": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+   "check": "equals",
+   "expected": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+   "field": "sha256 of file bytes; expected = audit/data/A2b/manifest.json files[run_log_sample.jsonl].sha256",
+   "id": "A2b.manifest.files.run_log_sample.jsonl.sha256",
+   "input_blob_sha1": "39c5eeefe7329928b5cfda9c3f0be13c08d9c797",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/run_log_sample.jsonl",
+   "input_sha256": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+   "ok": true
+  },
+  {
+   "actual": 5400,
+   "check": "equals",
+   "expected": 5400,
+   "field": "tree entry audit/data/A2b/store_after.json size; expected = audit/data/A2b/manifest.json files[store_after.json].bytes",
+   "id": "A2b.manifest.files.store_after.json.bytes",
+   "input_blob_sha1": "6fef2c1e0ba1e365bfe10b22ac464db9e470affb",
+   "input_kind": "GitHub API response",
+   "input_path": "A2b/headtree.json",
+   "input_sha256": "11b58fcf26b85feaf8bcc3ff1a4774c6c63392ce4c6081b57be75d495ce5ae82",
+   "ok": true
+  },
+  {
+   "actual": "fc686cccbcd8decfb6025707ba04b5ed531dbc9540c0ba530c5646e43c5119fc",
+   "check": "equals",
+   "expected": "fc686cccbcd8decfb6025707ba04b5ed531dbc9540c0ba530c5646e43c5119fc",
+   "field": "sha256 of file bytes; expected = audit/data/A2b/manifest.json files[store_after.json].sha256",
+   "id": "A2b.manifest.files.store_after.json.sha256",
+   "input_blob_sha1": "9b71b35465d775ea0a0c3789e55d1ccb0a7fbbc3",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/store_after.json",
+   "input_sha256": "fc686cccbcd8decfb6025707ba04b5ed531dbc9540c0ba530c5646e43c5119fc",
+   "ok": true
+  },
+  {
+   "actual": "answered 429",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "answered 429",
+   "field": "gaps[0]",
+   "id": "A2b.manifest.gaps[0].answered_429",
+   "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/manifest.json",
+   "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "ok": true
+  },
+  {
+   "actual": "301 rename path is covered only by the offline test",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "301 rename path is covered only by the offline test",
+   "field": "gaps[1]",
+   "id": "A2b.manifest.gaps[1].301_rename_path_is_covered_only_by_the_o",
+   "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/manifest.json",
+   "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "ok": true
+  },
+  {
+   "actual": "HF Papers limits are UNVERIFIED",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "HF Papers limits are UNVERIFIED",
+   "field": "gaps[3]",
+   "id": "A2b.manifest.gaps[3].HF_Papers_limits_are_UNVERIFIED",
+   "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/manifest.json",
+   "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "ok": true
+  },
+  {
+   "actual": "not a V0-verified source",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "not a V0-verified source",
+   "field": "gaps[3]",
+   "id": "A2b.manifest.gaps[3].not_a_V0_verified_source",
+   "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/manifest.json",
+   "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "ok": true
+  },
+  {
+   "actual": "OpenAlex keyless daily budget is UNVERIFIED",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "OpenAlex keyless daily budget is UNVERIFIED",
+   "field": "gaps[4]",
+   "id": "A2b.manifest.gaps[4].OpenAlex_keyless_daily_budget_is_UNVERIF",
+   "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/manifest.json",
+   "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "ok": true
+  },
+  {
+   "actual": "dead link costs one GitHub request on every run",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "dead link costs one GitHub request on every run",
+   "field": "gaps[7]",
+   "id": "A2b.manifest.gaps[7].dead_link_costs_one_GitHub_request_on_ev",
+   "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/manifest.json",
+   "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "ok": true
+  },
+  {
+   "actual": "not exercised together with A2a code",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "not exercised together with A2a code",
+   "field": "gaps[8]",
+   "id": "A2b.manifest.gaps[8].not_exercised_together_with_A2a_code",
+   "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/manifest.json",
+   "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "ok": true
+  },
+  {
+   "actual": "A2b",
+   "check": "equals",
+   "expected": "A2b",
+   "field": "unit",
+   "id": "A2b.manifest.unit",
+   "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/manifest.json",
+   "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+   "ok": true
+  },
+  {
+   "actual": "9c99d84488a505cd16fb6be63982640fd28aa326",
+   "check": "equals",
+   "expected": "9c99d84488a505cd16fb6be63982640fd28aa326",
+   "field": "tree entry mvp/meta-ai-v0/impl/poller/rate_limits.py sha; expected = base_tree_17a25fc6.json entry",
+   "id": "A2b.rate_limits.head_blob_eq_base",
+   "input_blob_sha1": "6fef2c1e0ba1e365bfe10b22ac464db9e470affb",
+   "input_kind": "GitHub API response",
+   "input_path": "A2b/headtree.json",
+   "input_sha256": "11b58fcf26b85feaf8bcc3ff1a4774c6c63392ce4c6081b57be75d495ce5ae82",
+   "ok": true
+  },
+  {
+   "actual": false,
+   "check": "equals",
+   "expected": false,
+   "field": "[].filename contains mvp/meta-ai-v0/impl/poller/rate_limits.py",
+   "id": "A2b.rate_limits.not_in_pr_files",
+   "input_blob_sha1": "5ff0eb8798c7147bbd65947bfd81d6efce8cb49e",
+   "input_kind": "GitHub API response",
+   "input_path": "A2b/prfiles.json",
+   "input_sha256": "2250134264c5dab6ec8b2e185956e8c376821c5d452219f27a2ae67ced078418",
+   "ok": true
+  },
+  {
+   "actual": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+   "check": "equals",
+   "expected": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+   "field": "sha256 of file bytes; expected = audit/data/A2b/manifest.json files[\"run_log_sample.jsonl\"].sha256",
+   "id": "A2b.run_log_sample.sha256_vs_manifest",
+   "input_blob_sha1": "39c5eeefe7329928b5cfda9c3f0be13c08d9c797",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/audit/data/A2b/run_log_sample.jsonl",
+   "input_sha256": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+   "ok": true
+  },
+  {
+   "actual": "40ce0ccb167b5eb64e4bd6c0300fcc7f92547feb",
+   "check": "equals",
+   "expected": "40ce0ccb167b5eb64e4bd6c0300fcc7f92547feb",
+   "field": "head.sha",
+   "id": "cross.A2a.pr_head",
+   "input_blob_sha1": "7a3350c03afc98b27c7036d7e24f5522fa6bb306",
+   "input_kind": "GitHub API response",
+   "input_path": "A2a/pr.json",
+   "input_sha256": "4e1eb821ed0bae6d8d7bdfb3d47f7faf2d4455e8201c0679054eff087fd446aa",
+   "ok": true
+  },
+  {
+   "actual": [
+    "audit/data/A2a/manifest.json",
+    "audit/data/A2a/run_log_sample.jsonl",
+    "mvp/meta-ai-v0/impl/poller/fixtures/hf_daily_papers.json",
+    "mvp/meta-ai-v0/impl/poller/hf_papers.py",
+    "mvp/meta-ai-v0/impl/poller/ingest_v2.py",
+    "mvp/meta-ai-v0/impl/poller/poller.py",
+    "mvp/meta-ai-v0/impl/poller/rate_limits.py",
+    "mvp/meta-ai-v0/impl/poller/tests/test_a2a_ingest.py"
+   ],
+   "check": "disjoint_from",
+   "expected": [
+    "audit/data/A2b/live_run.py",
+    "audit/data/A2b/live_summary.json",
+    "audit/data/A2b/manifest.json",
+    "audit/data/A2b/run_log_sample.jsonl",
+    "audit/data/A2b/store_after.json",
+    "mvp/meta-ai-v0/impl/poller/enrichment.py",
+    "mvp/meta-ai-v0/impl/poller/fixtures/a2b_github_repos.json",
+    "mvp/meta-ai-v0/impl/poller/fixtures/a2b_hf.json",
+    "mvp/meta-ai-v0/impl/poller/fixtures/a2b_openalex.json",
+    "mvp/meta-ai-v0/impl/poller/fixtures/a2b_papers.json",
+    "mvp/meta-ai-v0/impl/poller/fixtures/a2b_s2.json",
+    "mvp/meta-ai-v0/impl/poller/links.py",
+    "mvp/meta-ai-v0/impl/poller/openalex.py",
+    "mvp/meta-ai-v0/impl/poller/tests/test_a2b_links.py"
+   ],
+   "field": "[].filename vs A2b/prfiles.json [].filename",
+   "id": "cross.A2b_vs_A2a.changed_file_overlap",
+   "input_blob_sha1": "52dbdfb6ec459640329452f0d5e3c197e15ef4e8",
+   "input_kind": "GitHub API response",
+   "input_path": "A2a/prfiles.json",
+   "input_sha256": "b301d3dd464df63b1749722ff246259328f17710a6cc727f6bb10a1345d0b329",
+   "ok": true
+  },
+  {
+   "actual": "class BudgetExhausted",
+   "at_line_of_field": 149,
+   "check": "regex",
+   "expected": "^(class|def) BudgetExhausted\\b|^BudgetExhausted\\s*[:=]",
+   "field": "top-level definition",
+   "id": "cross.same_name.BudgetExhausted.A2a",
+   "input_blob_sha1": "097cd6f5f3df8cc5d53cfe3e9ff85916b7006c76",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2a/head/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+   "input_sha256": "72177b8370afa459c1fc38d9de11f06c3a7010a4124847cc3269a65cf4804974",
+   "ok": true
+  },
+  {
+   "actual": "class BudgetExhausted",
+   "at_line_of_field": 41,
+   "check": "regex",
+   "expected": "^(class|def) BudgetExhausted\\b|^BudgetExhausted\\s*[:=]",
+   "field": "top-level definition",
+   "id": "cross.same_name.BudgetExhausted.A2b",
+   "input_blob_sha1": "3de7bcf4a8d3361589730595c495a400b8b65d86",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/mvp/meta-ai-v0/impl/poller/openalex.py",
+   "input_sha256": "d1b68a3a8295edc5650d2fab8bf7d981b8998374b81f31bfe1b9e65a9baf8b92",
+   "ok": true
+  },
+  {
+   "actual": null,
+   "check": "regex_absent",
+   "expected": "^(class|def) BudgetExhausted\\b|^BudgetExhausted\\s*[:=]",
+   "field": "top-level definition",
+   "id": "cross.same_name.BudgetExhausted.not_at_base",
+   "input_blob_sha1": "9c99d84488a505cd16fb6be63982640fd28aa326",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2a/base/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+   "input_sha256": "5915b6ba8622b04f7cab33391e74b62987a29190bf52c13a607f48b7d5a52eb8",
+   "ok": true
+  },
+  {
+   "actual": "class RequestBudget",
+   "at_line_of_field": 153,
+   "check": "regex",
+   "expected": "^(class|def) RequestBudget\\b|^RequestBudget\\s*[:=]",
+   "field": "top-level definition",
+   "id": "cross.same_name.RequestBudget.A2a",
+   "input_blob_sha1": "097cd6f5f3df8cc5d53cfe3e9ff85916b7006c76",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2a/head/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+   "input_sha256": "72177b8370afa459c1fc38d9de11f06c3a7010a4124847cc3269a65cf4804974",
+   "ok": true
+  },
+  {
+   "actual": "class RequestBudget",
+   "at_line_of_field": 45,
+   "check": "regex",
+   "expected": "^(class|def) RequestBudget\\b|^RequestBudget\\s*[:=]",
+   "field": "top-level definition",
+   "id": "cross.same_name.RequestBudget.A2b",
+   "input_blob_sha1": "3de7bcf4a8d3361589730595c495a400b8b65d86",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2b/head/mvp/meta-ai-v0/impl/poller/openalex.py",
+   "input_sha256": "d1b68a3a8295edc5650d2fab8bf7d981b8998374b81f31bfe1b9e65a9baf8b92",
+   "ok": true
+  },
+  {
+   "actual": null,
+   "check": "regex_absent",
+   "expected": "^(class|def) RequestBudget\\b|^RequestBudget\\s*[:=]",
+   "field": "top-level definition",
+   "id": "cross.same_name.RequestBudget.not_at_base",
+   "input_blob_sha1": "9c99d84488a505cd16fb6be63982640fd28aa326",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "A2a/base/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+   "input_sha256": "5915b6ba8622b04f7cab33391e74b62987a29190bf52c13a607f48b7d5a52eb8",
+   "ok": true
+  }
+ ],
+ "evidence_check": {
+  "all_claims_backed": true,
+  "claims": 13,
+  "evidence_entries": 37,
+  "rule": "each claim (open_findings[], discrepancies[], verified.*, cross_check) cites >=1 passing evidence[] entry in backed_by[]"
+ },
+ "file_list_check": {
+  "brief_entries_untouched": [],
+  "count": 14,
+  "expected": 14,
+  "off_brief_list": [],
+  "pr_files_equal_compare_from_base": true
+ },
+ "gate_receipt_line": 270,
+ "generated_at": "2026-10-25T19:53:13Z",
+ "generated_by": "audit/tools/gen_handoff.py",
+ "generator_args": [
+  "A2b",
+  "2026-10-25T19:53:13Z"
+ ],
+ "generator_sha256": "507b36d84d41e4e7432f84642ff11f9127a5c67f3edae7f0a5533dc93b13c21b",
+ "head_sha": "ab023a2a40185ecfa886f8b48ee68bf9951b52ca",
+ "launch_receipt_line": 273,
+ "main_commit": {
+  "committer_date": "2026-10-25T19:46:42Z",
+  "sha": "ac0f515d2ee78381e56a923f8f911641abab7bbf",
+  "subject": "receipts: U5 handoff FAIL"
+ },
+ "model": "claude-sonnet-5-5 (Tier B)",
+ "open_findings": [
+  {
+   "also_in": "audit/data/A2b/manifest.json gaps[0]",
+   "backed_by": [
+    {
+     "actual": "answered 429",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "answered 429",
+     "field": "gaps[0]",
+     "id": "A2b.manifest.gaps[0].answered_429",
+     "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/manifest.json",
+     "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+     "ok": true
+    }
+   ],
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #29 body (head ab023a2a)",
+   "text": "keyless S2 returned 429, so there is no S2 data in the live log"
+  },
+  {
+   "also_in": "audit/data/A2b/manifest.json gaps[1]",
+   "backed_by": [
+    {
+     "actual": "301 rename path is covered only by the offline test",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "301 rename path is covered only by the offline test",
+     "field": "gaps[1]",
+     "id": "A2b.manifest.gaps[1].301_rename_path_is_covered_only_by_the_o",
+     "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/manifest.json",
+     "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+     "ok": true
+    }
+   ],
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #29 body (head ab023a2a)",
+   "text": "the 301 rename path is tested offline only"
+  },
+  {
+   "also_in": "audit/data/A2b/manifest.json gaps[3]",
+   "backed_by": [
+    {
+     "actual": "not a V0-verified source",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "not a V0-verified source",
+     "field": "gaps[3]",
+     "id": "A2b.manifest.gaps[3].not_a_V0_verified_source",
+     "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/manifest.json",
+     "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+     "ok": true
+    }
+   ],
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #29 body (head ab023a2a)",
+   "text": "the HF per-paper endpoint is not verified in V0"
+  },
+  {
+   "also_in": [
+    "audit/data/A2b/manifest.json gaps[3]",
+    "audit/data/A2b/manifest.json gaps[4]"
+   ],
+   "backed_by": [
+    {
+     "actual": "HF Papers limits are UNVERIFIED",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "HF Papers limits are UNVERIFIED",
+     "field": "gaps[3]",
+     "id": "A2b.manifest.gaps[3].HF_Papers_limits_are_UNVERIFIED",
+     "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/manifest.json",
+     "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+     "ok": true
+    },
+    {
+     "actual": "OpenAlex keyless daily budget is UNVERIFIED",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "OpenAlex keyless daily budget is UNVERIFIED",
+     "field": "gaps[4]",
+     "id": "A2b.manifest.gaps[4].OpenAlex_keyless_daily_budget_is_UNVERIF",
+     "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/manifest.json",
+     "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+     "ok": true
+    }
+   ],
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #29 body (head ab023a2a)",
+   "text": "the HF, OpenAlex and S2 caps are ASSUMPTIONs"
+  },
+  {
+   "also_in": "audit/data/A2b/manifest.json gaps[7]",
+   "backed_by": [
+    {
+     "actual": "dead link costs one GitHub request on every run",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "dead link costs one GitHub request on every run",
+     "field": "gaps[7]",
+     "id": "A2b.manifest.gaps[7].dead_link_costs_one_GitHub_request_on_ev",
+     "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/manifest.json",
+     "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+     "ok": true
+    }
+   ],
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #29 body (head ab023a2a)",
+   "text": "dead GitHub links are re-fetched every run"
+  },
+  {
+   "also_in": "audit/data/A2b/manifest.json gaps[8]",
+   "backed_by": [
+    {
+     "actual": "not exercised together with A2a code",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "not exercised together with A2a code",
+     "field": "gaps[8]",
+     "id": "A2b.manifest.gaps[8].not_exercised_together_with_A2a_code",
+     "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/manifest.json",
+     "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+     "ok": true
+    }
+   ],
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #29 body (head ab023a2a)",
+   "text": "the A2a run-log shape is quoted from the A2a brief but was never run against A2a code"
+  },
+  {
+   "backed_by": [
+    {
+     "actual": "fail collection here (`scipy` not installed)",
+     "at_line_of_field": 105,
+     "check": "contains",
+     "expected": "fail collection here (`scipy` not installed)",
+     "field": "body",
+     "id": "A2b.body.scipy_missing",
+     "input_blob_sha1": "c1f210c4ae73dc31e34e45c077f61edb7875fde9",
+     "input_kind": "GitHub API response",
+     "input_path": "A2b/pr.json",
+     "input_sha256": "e50e08404465a31b32751c5208c6637e9ddeb6d6c00bf64e1edd8bd291b6d8ec",
+     "ok": true
+    }
+   ],
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #29 body (head ab023a2a)",
+   "text": "3 backend test files were not collected because scipy is missing"
+  }
+ ],
+ "plan_format_ref": "audit/phase1/PLAN.md line 65",
+ "plan_path": "audit/phase1/PLAN_V2_TRACK.md",
+ "plan_receipt_line": 225,
+ "plan_sha": "8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4",
+ "pr": {
+  "additions": 1913,
+  "ahead_by": 2,
+  "base_ref": "main",
+  "behind_by": 0,
+  "body_sha256": "04724bf2d55e97fe7b469f358acca993b594a722cafd7df88dc090a18f8b9dc0",
+  "changed_files": 14,
+  "commits": [
+   {
+    "committer_date": "2026-10-25T19:44:09Z",
+    "sha": "18bf5c3759aaf1fcccea9682fe1028a13c83f400",
+    "subject": "A2b: repo links, license state, OpenAlex and S2 metadata behind ingest_v2"
+   },
+   {
+    "committer_date": "2026-10-25T19:45:22Z",
+    "sha": "ab023a2a40185ecfa886f8b48ee68bf9951b52ca",
+    "subject": "A2b: live Phase A run log sample (caps of 2 per source) and manifest"
+   }
+  ],
+  "deletions": 0,
+  "draft": true,
+  "merge_base": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+  "number": 29,
+  "state": "open",
+  "title": "A2b: ingest repo links and metadata"
+ },
+ "prompt_sha256_at_launch": "dd047c079f3d65817ec0ba14eefd264fcce4cd730bf8b221ab4a71f6fee77329",
+ "receipts": [
+  {
+   "line": 225,
+   "sha256": "2b612110199520d4e4649cb96e025d12d971a73f1f32d73d92fd930230981a3c",
+   "text": "2026-10-25 2:34 PM ET PLAN_V2_TRACK.md v2.3 FROZEN sha256=8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4 supersedes e7daaeb3/2513867b/7b40cdd9/7b9a0994 (never committed) | end-to-end units V0,X0,U0,A1-A2b,B1-B3,C1-C6,D1-D4,E; lanes+tiers+file ownership; load table peak 4/5; MSG_PROTOCOL v1.0 e92d0b57 adopted; merge rule conditional on Justin DECISION; budget 1080 agent-min PROPOSED, only V0+X0 may run | source=Justin 2:24-2:29 PM ET relayed by Grok Bot | written_by=Plan Auditor | gate=PASS gate_hash=8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4 by=Plan Auditor"
+  },
+  {
+   "line": 269,
+   "sha256": "1a3ec7b3b71ba3179122fd2f1d96156140dd9c75641fc812f11f35c4e1d8bcb4",
+   "text": "2026-10-25 3:34 PM ET | GATE-REVISE | A2b | d200c2fc | add the set_meta str carry-forward | by=Plan Auditor"
+  },
+  {
+   "line": 270,
+   "sha256": "bc3ff9547c4f9b2ca28801003ffe0dcb46334ec494aa1b3e3e11f790781bba8a",
+   "text": "2026-10-25 3:35 PM ET | GATE-PASS | A2b | dd047c07 | launch prompt, brief 42b6ab6d, main 17a25fc6, set_meta str carry-forward | by=Plan Auditor"
+  },
+  {
+   "line": 273,
+   "sha256": "3bd0505d45f0ed482311fc8f22eb4f334274591aac23f06041b204d76312ef00",
+   "text": "2026-10-25 3:35 PM ET | unit=A2b | phase=launch | agent=bc-74c7a887-5577-52d2-b518-0820281a77c3 | model=claude-sonnet-5-5 (Tier B) | base=17a25fc6 | branch=cursor/v2-a2b-repo-links | prompt=dd047c079f3d65817ec0ba14eefd264fcce4cd730bf8b221ab4a71f6fee77329 | brief=42b6ab6d | handoff=c67b6463 | rulings=30000a3b,af71deb6,3960ac3f | budget=60 (kill 3 FAIL or 120) | cap=3/5 | by=orchestrator"
+  }
+ ],
+ "receipts_log": {
+  "git_blob": "3f8ebf2fffdd68a642e88b85b4c5498b247f9f7e",
+  "lines": 277,
+  "ref": "main@ac0f515d2ee78381e56a923f8f911641abab7bbf",
+  "sha256": "4c7deb99ef707d908c0bcf77ca78a98b12fd39cc44913b7f6c5b93098af880cd"
+ },
+ "receipts_source": "audit/receipts.log@main@ac0f515d2ee78381e56a923f8f911641abab7bbf lines 225,269,270,273",
+ "schema": "fleet-handoff/1.0",
+ "unit": "A2b",
+ "verified": {
+  "imports_from_a2a_files": {
+   "A2a_head": "40ce0ccb167b5eb64e4bd6c0300fcc7f92547feb",
+   "all_exist_at_A2a_head": true,
+   "all_exist_at_base": true,
+   "backed_by": [
+    {
+     "actual": [
+      "GITHUB_AUTH_CORE_PER_HOUR",
+      "GITHUB_UNAUTH_CORE_PER_HOUR",
+      "GithubRateLimits",
+      "RateLimiter"
+     ],
+     "check": "equals",
+     "expected": [
+      "GITHUB_AUTH_CORE_PER_HOUR",
+      "GITHUB_UNAUTH_CORE_PER_HOUR",
+      "GithubRateLimits",
+      "RateLimiter"
+     ],
+     "field": "expected = rate_limits names A2b imports; actual = those of them public at 17a25fc6",
+     "id": "A2b.imports.rate_limits_exist_at_base",
+     "input_blob_sha1": "9c99d84488a505cd16fb6be63982640fd28aa326",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2a/base/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+     "input_sha256": "5915b6ba8622b04f7cab33391e74b62987a29190bf52c13a607f48b7d5a52eb8",
+     "ok": true
+    },
+    {
+     "actual": [
+      "GITHUB_AUTH_CORE_PER_HOUR",
+      "GITHUB_UNAUTH_CORE_PER_HOUR",
+      "GithubRateLimits",
+      "RateLimiter"
+     ],
+     "check": "equals",
+     "expected": [
+      "GITHUB_AUTH_CORE_PER_HOUR",
+      "GITHUB_UNAUTH_CORE_PER_HOUR",
+      "GithubRateLimits",
+      "RateLimiter"
+     ],
+     "field": "expected = rate_limits names A2b imports; actual = those of them public at A2a head",
+     "id": "A2b.imports.rate_limits_exist_at_A2a_head",
+     "input_blob_sha1": "097cd6f5f3df8cc5d53cfe3e9ff85916b7006c76",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2a/head/mvp/meta-ai-v0/impl/poller/rate_limits.py",
+     "input_sha256": "72177b8370afa459c1fc38d9de11f06c3a7010a4124847cc3269a65cf4804974",
+     "ok": true
+    },
+    {
+     "actual": [
+      "ArxivPoller",
+      "Https"
+     ],
+     "check": "equals",
+     "expected": [
+      "ArxivPoller",
+      "Https"
+     ],
+     "field": "expected = poller names A2b imports; actual = those of them public at A2a head",
+     "id": "A2b.imports.poller_exist_at_A2a_head",
+     "input_blob_sha1": "9ddbd10a2460a64cfdd979d30f82f50721df389c",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2a/head/mvp/meta-ai-v0/impl/poller/poller.py",
+     "input_sha256": "77fade08b52b2a998785326a0bd6cc96cb260a4fb2a8c09e541a61da35cfff06",
+     "ok": true
+    }
+   ],
+   "brief_import_only_list": [
+    "GithubRateLimits",
+    "RateLimiter",
+    "WindowLimiter"
+   ],
+   "imported_but_not_on_brief_list": [
+    "GITHUB_AUTH_CORE_PER_HOUR",
+    "GITHUB_UNAUTH_CORE_PER_HOUR"
+   ],
+   "poller_names_exist_at_A2a_head": true,
+   "poller_names_imported": [
+    "ArxivPoller",
+    "Https"
+   ],
+   "rate_limits_names_imported": [
+    "GITHUB_AUTH_CORE_PER_HOUR",
+    "GITHUB_UNAUTH_CORE_PER_HOUR",
+    "GithubRateLimits",
+    "RateLimiter"
+   ],
+   "source": "ast over A2b .py files at ab023a2a; rate_limits.py/poller.py at 17a25fc6 and A2a head"
+  },
+  "manifest_json": {
+   "backed_by": [
+    {
+     "actual": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+     "check": "equals",
+     "expected": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+     "field": "base_sha",
+     "id": "A2b.manifest.base_sha",
+     "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/manifest.json",
+     "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+     "ok": true
+    },
+    {
+     "actual": "42b6ab6dea7ef5c10efac52c151285d1faaaafde222d1bc291bda23a3e9f2426",
+     "check": "equals",
+     "expected": "42b6ab6dea7ef5c10efac52c151285d1faaaafde222d1bc291bda23a3e9f2426",
+     "field": "brief.sha256; expected = sha256 of spec/briefs/A2b.md at main",
+     "id": "A2b.manifest.brief_sha256",
+     "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/manifest.json",
+     "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+     "ok": true
+    },
+    {
+     "actual": "18bf5c3759aaf1fcccea9682fe1028a13c83f400",
+     "check": "startswith",
+     "expected": "18bf5c3",
+     "field": "[0].sha; expected prefix = audit/data/A2b/manifest.json code_commit",
+     "id": "A2b.manifest.code_commit",
+     "input_blob_sha1": "bfc2dab60b48cd0f3f131c2e20368dea19624a0e",
+     "input_kind": "GitHub API response",
+     "input_path": "A2b/prcommits.json",
+     "input_sha256": "096380a92eac2cda941abaa154e3389be04296c4f911f49cd23499cbdd6949e6",
+     "ok": true
+    },
+    {
+     "actual": "A2b",
+     "check": "equals",
+     "expected": "A2b",
+     "field": "unit",
+     "id": "A2b.manifest.unit",
+     "input_blob_sha1": "35afa1b598abf5928bda8b876ed04320f9bd8926",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/manifest.json",
+     "input_sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858",
+     "ok": true
+    },
+    {
+     "actual": "eb0521c091edc63855ef65e29afb61ce34b602c244c3be55ad76414c1359309a",
+     "check": "equals",
+     "expected": "eb0521c091edc63855ef65e29afb61ce34b602c244c3be55ad76414c1359309a",
+     "field": "sha256 of file bytes; expected = audit/data/A2b/manifest.json files[live_run.py].sha256",
+     "id": "A2b.manifest.files.live_run.py.sha256",
+     "input_blob_sha1": "a25cfcf1a824739882391bcd6886bf840d495657",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/live_run.py",
+     "input_sha256": "eb0521c091edc63855ef65e29afb61ce34b602c244c3be55ad76414c1359309a",
+     "ok": true
+    },
+    {
+     "actual": 3365,
+     "check": "equals",
+     "expected": 3365,
+     "field": "tree entry audit/data/A2b/live_run.py size; expected = audit/data/A2b/manifest.json files[live_run.py].bytes",
+     "id": "A2b.manifest.files.live_run.py.bytes",
+     "input_blob_sha1": "6fef2c1e0ba1e365bfe10b22ac464db9e470affb",
+     "input_kind": "GitHub API response",
+     "input_path": "A2b/headtree.json",
+     "input_sha256": "11b58fcf26b85feaf8bcc3ff1a4774c6c63392ce4c6081b57be75d495ce5ae82",
+     "ok": true
+    },
+    {
+     "actual": "cdf69984388e75185f3f12b7fd536ea57a2570bdd44e64ec2be3932a9ac8a7db",
+     "check": "equals",
+     "expected": "cdf69984388e75185f3f12b7fd536ea57a2570bdd44e64ec2be3932a9ac8a7db",
+     "field": "sha256 of file bytes; expected = audit/data/A2b/manifest.json files[live_summary.json].sha256",
+     "id": "A2b.manifest.files.live_summary.json.sha256",
+     "input_blob_sha1": "89c0b8bfad6bac098f54f5b3a97286ab6aeda4b2",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/live_summary.json",
+     "input_sha256": "cdf69984388e75185f3f12b7fd536ea57a2570bdd44e64ec2be3932a9ac8a7db",
+     "ok": true
+    },
+    {
+     "actual": 285,
+     "check": "equals",
+     "expected": 285,
+     "field": "tree entry audit/data/A2b/live_summary.json size; expected = audit/data/A2b/manifest.json files[live_summary.json].bytes",
+     "id": "A2b.manifest.files.live_summary.json.bytes",
+     "input_blob_sha1": "6fef2c1e0ba1e365bfe10b22ac464db9e470affb",
+     "input_kind": "GitHub API response",
+     "input_path": "A2b/headtree.json",
+     "input_sha256": "11b58fcf26b85feaf8bcc3ff1a4774c6c63392ce4c6081b57be75d495ce5ae82",
+     "ok": true
+    },
+    {
+     "actual": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+     "check": "equals",
+     "expected": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+     "field": "sha256 of file bytes; expected = audit/data/A2b/manifest.json files[run_log_sample.jsonl].sha256",
+     "id": "A2b.manifest.files.run_log_sample.jsonl.sha256",
+     "input_blob_sha1": "39c5eeefe7329928b5cfda9c3f0be13c08d9c797",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/run_log_sample.jsonl",
+     "input_sha256": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+     "ok": true
+    },
+    {
+     "actual": 2797,
+     "check": "equals",
+     "expected": 2797,
+     "field": "tree entry audit/data/A2b/run_log_sample.jsonl size; expected = audit/data/A2b/manifest.json files[run_log_sample.jsonl].bytes",
+     "id": "A2b.manifest.files.run_log_sample.jsonl.bytes",
+     "input_blob_sha1": "6fef2c1e0ba1e365bfe10b22ac464db9e470affb",
+     "input_kind": "GitHub API response",
+     "input_path": "A2b/headtree.json",
+     "input_sha256": "11b58fcf26b85feaf8bcc3ff1a4774c6c63392ce4c6081b57be75d495ce5ae82",
+     "ok": true
+    },
+    {
+     "actual": "fc686cccbcd8decfb6025707ba04b5ed531dbc9540c0ba530c5646e43c5119fc",
+     "check": "equals",
+     "expected": "fc686cccbcd8decfb6025707ba04b5ed531dbc9540c0ba530c5646e43c5119fc",
+     "field": "sha256 of file bytes; expected = audit/data/A2b/manifest.json files[store_after.json].sha256",
+     "id": "A2b.manifest.files.store_after.json.sha256",
+     "input_blob_sha1": "9b71b35465d775ea0a0c3789e55d1ccb0a7fbbc3",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/store_after.json",
+     "input_sha256": "fc686cccbcd8decfb6025707ba04b5ed531dbc9540c0ba530c5646e43c5119fc",
+     "ok": true
+    },
+    {
+     "actual": 5400,
+     "check": "equals",
+     "expected": 5400,
+     "field": "tree entry audit/data/A2b/store_after.json size; expected = audit/data/A2b/manifest.json files[store_after.json].bytes",
+     "id": "A2b.manifest.files.store_after.json.bytes",
+     "input_blob_sha1": "6fef2c1e0ba1e365bfe10b22ac464db9e470affb",
+     "input_kind": "GitHub API response",
+     "input_path": "A2b/headtree.json",
+     "input_sha256": "11b58fcf26b85feaf8bcc3ff1a4774c6c63392ce4c6081b57be75d495ce5ae82",
+     "ok": true
+    }
+   ],
+   "base_sha_matches": true,
+   "brief_sha256_matches": true,
+   "code_commit_matches": "18bf5c3759aaf1fcccea9682fe1028a13c83f400",
+   "files_hashes_match": [
+    "live_run.py",
+    "live_summary.json",
+    "run_log_sample.jsonl",
+    "store_after.json"
+   ],
+   "gaps_count": 10,
+   "path": "audit/data/A2b/manifest.json",
+   "sha256": "02b4f8c7a73b59cddeb3534a1ce11703d80221f719c6a4123a3042d3e04ee858"
+  },
+  "rate_limits_untouched": {
+   "backed_by": [
+    {
+     "actual": false,
+     "check": "equals",
+     "expected": false,
+     "field": "[].filename contains mvp/meta-ai-v0/impl/poller/rate_limits.py",
+     "id": "A2b.rate_limits.not_in_pr_files",
+     "input_blob_sha1": "5ff0eb8798c7147bbd65947bfd81d6efce8cb49e",
+     "input_kind": "GitHub API response",
+     "input_path": "A2b/prfiles.json",
+     "input_sha256": "2250134264c5dab6ec8b2e185956e8c376821c5d452219f27a2ae67ced078418",
+     "ok": true
+    },
+    {
+     "actual": "9c99d84488a505cd16fb6be63982640fd28aa326",
+     "check": "equals",
+     "expected": "9c99d84488a505cd16fb6be63982640fd28aa326",
+     "field": "tree entry mvp/meta-ai-v0/impl/poller/rate_limits.py sha; expected = base_tree_17a25fc6.json entry",
+     "id": "A2b.rate_limits.head_blob_eq_base",
+     "input_blob_sha1": "6fef2c1e0ba1e365bfe10b22ac464db9e470affb",
+     "input_kind": "GitHub API response",
+     "input_path": "A2b/headtree.json",
+     "input_sha256": "11b58fcf26b85feaf8bcc3ff1a4774c6c63392ce4c6081b57be75d495ce5ae82",
+     "ok": true
+    }
+   ],
+   "base_git_blob": "9c99d84488a505cd16fb6be63982640fd28aa326",
+   "head_git_blob": "9c99d84488a505cd16fb6be63982640fd28aa326",
+   "in_pr_files": false,
+   "path": "mvp/meta-ai-v0/impl/poller/rate_limits.py",
+   "unchanged": true
+  },
+  "run_log_sample_jsonl": {
+   "backed_by": [
+    {
+     "actual": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+     "check": "equals",
+     "expected": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+     "field": "sha256 of file bytes; expected = audit/data/A2b/manifest.json files[\"run_log_sample.jsonl\"].sha256",
+     "id": "A2b.run_log_sample.sha256_vs_manifest",
+     "input_blob_sha1": "39c5eeefe7329928b5cfda9c3f0be13c08d9c797",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "A2b/head/audit/data/A2b/run_log_sample.jsonl",
+     "input_sha256": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+     "ok": true
+    }
+   ],
+   "matches_manifest": true,
+   "path": "audit/data/A2b/run_log_sample.jsonl",
+   "run_id": "51dbfb0132014376ac3ca5931ce83e1c",
+   "sha256": "4daead6ffd63c700a92ca11074d381f588eacb3ab398959fc31e2e0a07793772",
+   "sources": [
+    "hf",
+    "github",
+    "openalex",
+    "s2"
+   ]
+  }
+ }
+}

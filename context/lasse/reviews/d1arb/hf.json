@@ -1,0 +1,1782 @@
+{
+ "2501.09223": {
+  "gh": "https://github.com/NiuTrans/NLPBook",
+  "proj": null,
+  "stars": 895
+ },
+ "2605.09742": {
+  "gh": "https://github.com/TaylanSoydan/TIDES",
+  "proj": null,
+  "stars": 1
+ },
+ "2605.16817": {
+  "gh": "https://github.com/yifeipet/AFP_GIC",
+  "proj": "https://huggingface.co/spaces/yifeipet/AFP-GIC",
+  "stars": 7
+ },
+ "2605.21318": {
+  "gh": "https://github.com/luchengfu6/TextReg",
+  "proj": "https://textreg.github.io/",
+  "stars": 0
+ },
+ "2605.22949": {
+  "gh": null,
+  "proj": "https://jossarmstrong.org/works/margin/",
+  "stars": null
+ },
+ "2606.03335": {
+  "gh": "https://github.com/hebero-rl/Hebero",
+  "proj": "https://hebero-rl.github.io/",
+  "stars": 6
+ },
+ "2609.13730": {
+  "gh": "https://github.com/RAIVNLab/jumpstart",
+  "proj": "https://jumpstart.cs.washington.edu/",
+  "stars": 1
+ },
+ "2609.23136": {
+  "gh": "https://github.com/OniReimu/6G-JEV",
+  "proj": "https://delong-l.github.io/Jev-Research/",
+  "stars": 0
+ },
+ "2609.24890": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.29123": {
+  "gh": "https://github.com/yoomee-cho/accent-analogy-guidance",
+  "proj": "https://yoomee-cho.github.io/accent-analogy-guidance/",
+  "stars": 6
+ },
+ "2609.29792": {
+  "gh": "https://github.com/CharonWangg/TimeBraid",
+  "proj": "https://xinyuewangg.com/projects/timebraid/",
+  "stars": 11
+ },
+ "2609.30541": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.31507": {
+  "gh": "https://github.com/Eku127/SatNav",
+  "proj": "https://eku127.github.io/SatNav/",
+  "stars": 16
+ },
+ "2609.31662": {
+  "gh": "https://github.com/gurayozgur/CARPM-FIQA",
+  "proj": null,
+  "stars": 0
+ },
+ "2609.32423": {
+  "gh": "https://github.com/syr-cn/PluginRSI",
+  "proj": null,
+  "stars": 3
+ },
+ "2609.32510": {
+  "gh": "https://github.com/KAIST-VICLab/GeoCR",
+  "proj": "https://kaist-viclab.github.io/GeoCR_site/",
+  "stars": 3
+ },
+ "2609.32921": {
+  "gh": null,
+  "proj": "https://arm-research.github.io/AAIR-ALeWM",
+  "stars": null
+ },
+ "2609.33659": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.33678": {
+  "gh": "https://github.com/Charly-chan/SWE-Game",
+  "proj": "https://github.com/Charly-chan/SWE-Game",
+  "stars": 7
+ },
+ "2609.33987": {
+  "gh": "https://github.com/dongyuanjushi/Opera",
+  "proj": null,
+  "stars": 9
+ },
+ "2609.34117": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.34227": {
+  "gh": "https://github.com/ris3abh/Engram",
+  "proj": "https://arxiv.org/abs/2609.34227",
+  "stars": 2
+ },
+ "2609.34344": {
+  "gh": "https://github.com/caiyuchen-ustc/On_Policy_Vector_Training",
+  "proj": null,
+  "stars": 44
+ },
+ "2609.35378": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.35433": {
+  "gh": "https://github.com/yhangchen/ReSPO-code",
+  "proj": "https://yhangchen.github.io/ReSPO/",
+  "stars": 0
+ },
+ "2609.35652": {
+  "gh": null,
+  "proj": "https://mm-abc.github.io/",
+  "stars": null
+ },
+ "2609.35751": {
+  "gh": "https://github.com/SR-A-W/how-to-loop-moe",
+  "proj": null,
+  "stars": 5
+ },
+ "2609.35855": {
+  "gh": "https://github.com/ant-research/AntOmniEvo",
+  "proj": null,
+  "stars": 1172
+ },
+ "2609.36099": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.36641": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.36684": {
+  "gh": null,
+  "proj": "https://andyzworks.github.io/progresscompass/",
+  "stars": null
+ },
+ "2609.36691": {
+  "gh": null,
+  "proj": "https://andyzworks.github.io/video2skill/",
+  "stars": null
+ },
+ "2609.36760": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.36995": {
+  "gh": "https://github.com/XingtongGe/Saltpp",
+  "proj": "https://xingtongge.github.io/Saltpp/",
+  "stars": 24
+ },
+ "2609.37267": {
+  "gh": null,
+  "proj": "https://harryoh99.github.io/foundations_of_proactive_agents/",
+  "stars": null
+ },
+ "2609.37334": {
+  "gh": null,
+  "proj": "https://sohyun-l.github.io/SelfCompensatingVLA_project_page/",
+  "stars": null
+ },
+ "2609.37359": {
+  "gh": "https://github.com/YIFANK/encore",
+  "proj": "https://yifank.github.io/encore/",
+  "stars": 4
+ },
+ "2609.37496": {
+  "gh": "https://github.com/KAIST-VICLab/GeoSET",
+  "proj": "https://kaist-viclab.github.io/GeoSET_site/",
+  "stars": 5
+ },
+ "2609.37712": {
+  "gh": "https://github.com/inclusionAI/PolyOCR-Venus",
+  "proj": null,
+  "stars": 61
+ },
+ "2609.37950": {
+  "gh": "https://github.com/bingjunluo/Video-RSI",
+  "proj": "https://bingjunluo.github.io/Video-RSI/",
+  "stars": 40
+ },
+ "2609.38169": {
+  "gh": "https://github.com/Dreamer-Toby/STEPQuant",
+  "proj": null,
+  "stars": 98
+ },
+ "2609.38173": {
+  "gh": "https://github.com/simpleicl/simple-icl",
+  "proj": "https://simpleicl.github.io/simpleicl",
+  "stars": 20
+ },
+ "2609.38466": {
+  "gh": "https://github.com/Coral79/PAMI-Code",
+  "proj": "https://coral79.github.io/pami/",
+  "stars": 86
+ },
+ "2609.38527": {
+  "gh": "https://github.com/ferdiex/essim",
+  "proj": null,
+  "stars": 0
+ },
+ "2609.38562": {
+  "gh": "https://github.com/bw-park/LongTake",
+  "proj": "https://bw-park.github.io/LongTake/",
+  "stars": 2
+ },
+ "2609.38680": {
+  "gh": null,
+  "proj": "https://shubhangb97.github.io/regain/",
+  "stars": null
+ },
+ "2609.38748": {
+  "gh": "https://github.com/vivoCameraResearch/StereoBind",
+  "proj": "https://vivocameraresearch.github.io/Stereo-Bind-Project/",
+  "stars": 14
+ },
+ "2609.38972": {
+  "gh": "https://github.com/yihuaihong/CIA-minimal-repro",
+  "proj": null,
+  "stars": 2
+ },
+ "2609.39068": {
+  "gh": "https://github.com/CURRENTF/SparseEngine",
+  "proj": null,
+  "stars": 103
+ },
+ "2609.39306": {
+  "gh": "https://github.com/ShengjieJin/ReSAIL",
+  "proj": "https://shengjiejin.github.io/projects/resail/",
+  "stars": 22
+ },
+ "2609.39420": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.39490": {
+  "gh": "https://github.com/PKU-VaLuE-Lab/OmniReasoning",
+  "proj": "https://pku-value-lab.github.io/OmniReasoning-Homepage/",
+  "stars": 134
+ },
+ "2609.39566": {
+  "gh": "https://github.com/VinyehShaw/CASE",
+  "proj": "https://vinyehshaw.github.io/case-project/",
+  "stars": 7
+ },
+ "2609.39635": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.39822": {
+  "gh": "https://github.com/MagiclabRobotics/Inference",
+  "proj": "https://embodied.magiclab.top/works/inference/index.html",
+  "stars": 3
+ },
+ "2609.39870": {
+  "gh": "https://github.com/MagiclabRobotics/Magic-W0",
+  "proj": "https://embodied.magiclab.top/works/wam/magic-w0/index.html",
+  "stars": 5
+ },
+ "2609.40127": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2609.40360": {
+  "gh": "https://github.com/DtYXs/SCAPO",
+  "proj": null,
+  "stars": 1
+ },
+ "2610.00417": {
+  "gh": null,
+  "proj": "https://jossarmstrong.org/works/source-identification/",
+  "stars": null
+ },
+ "2610.00423": {
+  "gh": "https://github.com/apd-smcclendon/massive_activations_2",
+  "proj": "https://arxiv.org/pdf/2610.00423",
+  "stars": 1
+ },
+ "2610.00864": {
+  "gh": "https://github.com/IntelChina-AI/K-MF",
+  "proj": null,
+  "stars": 4
+ },
+ "2610.00898": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.00923": {
+  "gh": null,
+  "proj": "https://canopy-project-page.github.io/",
+  "stars": null
+ },
+ "2610.00948": {
+  "gh": "https://github.com/GaryYang12345/GUI-HARVEST",
+  "proj": null,
+  "stars": 5
+ },
+ "2610.00994": {
+  "gh": "https://github.com/TIGER-AI-Lab/VIEScore2",
+  "proj": "https://tiger-ai-lab.github.io/VIEScore2/",
+  "stars": 6
+ },
+ "2610.01218": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.01789": {
+  "gh": "https://github.com/Saugat2002/iADD",
+  "proj": "https://saugat2002.github.io/iadd/",
+  "stars": 0
+ },
+ "2610.01892": {
+  "gh": "https://github.com/zfy0314/ssr-unofficial",
+  "proj": "https://zfy0314.github.io/ssr-webpage/",
+  "stars": 11
+ },
+ "2610.01921": {
+  "gh": "https://github.com/lucasbandarkar/xl_moe_alignment",
+  "proj": null,
+  "stars": 0
+ },
+ "2610.02054": {
+  "gh": "https://github.com/UniWAM/UniWAM",
+  "proj": "https://uniwam.github.io/",
+  "stars": 136
+ },
+ "2610.02076": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.02150": {
+  "gh": "https://github.com/luchengfu6/SourceLearn",
+  "proj": "https://sourcelearn.github.io/",
+  "stars": 1
+ },
+ "2610.02188": {
+  "gh": "https://github.com/Yzmblog/DMAD",
+  "proj": "https://yzmblog.github.io/projects/DMAD/",
+  "stars": 220
+ },
+ "2610.02191": {
+  "gh": "https://github.com/taco-group/Math-Primitive",
+  "proj": "https://taco-group.github.io/Math-Primitive/",
+  "stars": 10
+ },
+ "2610.02320": {
+  "gh": "https://github.com/Saidgurbuz/deskforge",
+  "proj": "https://saidgurbuz.github.io/deskforge/",
+  "stars": 13
+ },
+ "2610.02331": {
+  "gh": "https://github.com/vinesmsuic/IGMWorld",
+  "proj": "https://vinesmsuic.github.io/IGMWorld/",
+  "stars": 4
+ },
+ "2610.02368": {
+  "gh": "https://github.com/DAGroup-PKU/ViGAR",
+  "proj": "https://dagroup-pku.github.io/ViGAR/#",
+  "stars": 105
+ },
+ "2610.02396": {
+  "gh": "https://github.com/CrazyMint/Inherit-MAS",
+  "proj": null,
+  "stars": 4
+ },
+ "2610.02417": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.02459": {
+  "gh": "https://github.com/terminalworld/OpenRUA",
+  "proj": null,
+  "stars": 18
+ },
+ "2610.02480": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.02586": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.02781": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.02832": {
+  "gh": null,
+  "proj": "https://fastopd.github.io/",
+  "stars": null
+ },
+ "2610.02858": {
+  "gh": "https://github.com/moon4sake/harness-aware-distillation",
+  "proj": "https://moon4sake.github.io/harness-aware-distillation/",
+  "stars": 3
+ },
+ "2610.02959": {
+  "gh": "https://github.com/ShyFoo/TerraVis",
+  "proj": "https://shyfoo.github.io/TerraVis-web/",
+  "stars": 10
+ },
+ "2610.02967": {
+  "gh": null,
+  "proj": "https://arena.ai/blog/post-training-text-to-image-models",
+  "stars": null
+ },
+ "2610.02999": {
+  "gh": "https://github.com/RongHuiQiang/OmniConfess",
+  "proj": null,
+  "stars": 3
+ },
+ "2610.03036": {
+  "gh": "https://github.com/jianganghan/WebFovea",
+  "proj": null,
+  "stars": 0
+ },
+ "2610.03120": {
+  "gh": "https://github.com/In-Distribution-Forcing/ID-Forcing",
+  "proj": "https://in-distribution-forcing.github.io/",
+  "stars": 7
+ },
+ "2610.03123": {
+  "gh": "https://github.com/thenaivekid/foresight",
+  "proj": "https://thenaivekid.github.io/foresight/",
+  "stars": 1
+ },
+ "2610.03136": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.03185": {
+  "gh": "https://github.com/HancCui/opd_hacking",
+  "proj": "https://hancui.site/opd_hacking/",
+  "stars": 8
+ },
+ "2610.03252": {
+  "gh": "https://github.com/ptrvilya/cosmi",
+  "proj": "https://ptrvilya.github.io/cosmi/",
+  "stars": 48
+ },
+ "2610.03543": {
+  "gh": "https://github.com/JohnZhan2023/DuoMatching",
+  "proj": "https://johnzhan2023.github.io/DuoMatching/",
+  "stars": 56
+ },
+ "2610.03607": {
+  "gh": null,
+  "proj": "https://mikuz12.github.io/wing/",
+  "stars": null
+ },
+ "2610.03617": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.03799": {
+  "gh": "https://github.com/ghadinehme/StepCAD",
+  "proj": "https://ghadinehme.com/stepcad.github.io/",
+  "stars": 12
+ },
+ "2610.03858": {
+  "gh": "https://github.com/paradigms-of-intelligence/rcdl",
+  "proj": null,
+  "stars": 14
+ },
+ "2610.03872": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.03978": {
+  "gh": "https://github.com/mahdip72/latent_protein_languages",
+  "proj": "https://mahdip72.github.io/latent-protein-languages.github.io/",
+  "stars": 1
+ },
+ "2610.04002": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.04012": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.04047": {
+  "gh": "https://github.com/mohammad2012191/Periscope",
+  "proj": "https://github.com/mohammad2012191/Periscope",
+  "stars": 1
+ },
+ "2610.04109": {
+  "gh": "https://github.com/BennyTMT/SEER",
+  "proj": null,
+  "stars": 4
+ },
+ "2610.04128": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.04137": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.04198": {
+  "gh": "https://github.com/amazon-science/ALoDLM",
+  "proj": "https://alo-dlm.github.io/",
+  "stars": 53
+ },
+ "2610.04211": {
+  "gh": "https://github.com/AIGAnimation/AnimationCodec",
+  "proj": "https://rubbly.cn/publications/curvecodec/",
+  "stars": 6
+ },
+ "2610.04226": {
+  "gh": "https://github.com/liyuxuan-github/PaLoRA",
+  "proj": null,
+  "stars": 2
+ },
+ "2610.04292": {
+  "gh": "https://github.com/Lumos-Jiateng/LMBuild",
+  "proj": "https://lumos-jiateng.github.io/LMBuild/",
+  "stars": 7
+ },
+ "2610.04299": {
+  "gh": null,
+  "proj": "https://jinyuanli0012.github.io/R-Quest/",
+  "stars": null
+ },
+ "2610.04318": {
+  "gh": "https://github.com/Ironieser/LongVideo-Eval",
+  "proj": "https://sixundong.com/projects/lohi",
+  "stars": 6
+ },
+ "2610.04426": {
+  "gh": "https://github.com/abdulmuizz0903/UnAct",
+  "proj": null,
+  "stars": 3
+ },
+ "2610.04596": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.04605": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.04616": {
+  "gh": "https://github.com/aim-uofa/PerturBot",
+  "proj": null,
+  "stars": 11
+ },
+ "2610.04631": {
+  "gh": "https://github.com/abdelkader-baggag/LinearAlgebra4LLMs",
+  "proj": "https://abdelkader-baggag.github.io/LinearAlgebra4LLMs/",
+  "stars": 0
+ },
+ "2610.04703": {
+  "gh": "https://github.com/aalto-icl/DiscriminativeGeometryforDrifting",
+  "proj": null,
+  "stars": 5
+ },
+ "2610.04722": {
+  "gh": "https://github.com/corl-team/namvis",
+  "proj": "https://corl-team.github.io/namvis/",
+  "stars": 10
+ },
+ "2610.04749": {
+  "gh": "https://github.com/SeffiCohen/gat_agent_tool",
+  "proj": null,
+  "stars": 1
+ },
+ "2610.04875": {
+  "gh": "https://github.com/chungen04/specfold",
+  "proj": null,
+  "stars": 3
+ },
+ "2610.04929": {
+  "gh": "https://github.com/robotuse-team/RobotUse",
+  "proj": "https://robotuse-team.github.io/",
+  "stars": 6
+ },
+ "2610.04933": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.04977": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.05003": {
+  "gh": "https://github.com/hhjj233/P-control-SG",
+  "proj": "https://hhjj233.github.io/CornerPercentile/",
+  "stars": 3
+ },
+ "2610.05014": {
+  "gh": "https://github.com/YIGE24/MetaKernelBench",
+  "proj": "https://yige24.github.io/MetaKernelBench/",
+  "stars": 8
+ },
+ "2610.05030": {
+  "gh": "https://github.com/Zhouyaner/Eviskill",
+  "proj": "https://github.com/Zhouyaner/Eviskill",
+  "stars": 28
+ },
+ "2610.05033": {
+  "gh": "https://github.com/AIGeeksGroup/Code2Games",
+  "proj": "https://aigeeksgroup.github.io/Code2Games/",
+  "stars": 64
+ },
+ "2610.05034": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.05076": {
+  "gh": "https://github.com/lingjivoo/ttt-ouroboros",
+  "proj": "https://ttt-ouroboros.github.io/",
+  "stars": 1
+ },
+ "2610.05107": {
+  "gh": "https://github.com/EvoScientist/SearchJev",
+  "proj": "https://huggingface.co/SearchJev/models",
+  "stars": 34
+ },
+ "2610.05140": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.05162": {
+  "gh": "https://github.com/DEEP-JLU/MemAdapter",
+  "proj": "https://github.com/DEEP-JLU/MemAdapter.git",
+  "stars": 30
+ },
+ "2610.05166": {
+  "gh": null,
+  "proj": "https://tumeteor.github.io/safety-chores-rl/",
+  "stars": null
+ },
+ "2610.05289": {
+  "gh": "https://github.com/xiaobiaodu/mobile-4dgs",
+  "proj": "https://xiaobiaodu.github.io/mobile-4dgs-project/",
+  "stars": 12
+ },
+ "2610.05303": {
+  "gh": null,
+  "proj": "https://artificer-ai-lab.github.io/ASCENT/",
+  "stars": null
+ },
+ "2610.05324": {
+  "gh": "https://github.com/generalroboticslab/codance",
+  "proj": "https://generalroboticslab.com/CoDance",
+  "stars": 14
+ },
+ "2610.05336": {
+  "gh": null,
+  "proj": "https://map-yue2.github.io/",
+  "stars": null
+ },
+ "2610.05416": {
+  "gh": "https://github.com/Tencent-Hunyuan/Prism",
+  "proj": "https://francis-rings.github.io/Prism/",
+  "stars": 1092
+ },
+ "2610.05538": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.05608": {
+  "gh": "https://github.com/kandinskylab/kandinsky-6",
+  "proj": "https://kandinskylab.ai/",
+  "stars": 335
+ },
+ "2610.05622": {
+  "gh": "https://github.com/tradertanmay/undobench",
+  "proj": null,
+  "stars": 3
+ },
+ "2610.05719": {
+  "gh": "https://github.com/Seonghoon-Yu/RACE-VLA",
+  "proj": null,
+  "stars": 6
+ },
+ "2610.05739": {
+  "gh": "https://github.com/Caesarhhh/HLA_",
+  "proj": "https://caesarhhh.github.io/hla-wm/",
+  "stars": 13
+ },
+ "2610.05750": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.05790": {
+  "gh": "https://github.com/aminurhossain/FairRSFM",
+  "proj": null,
+  "stars": 1
+ },
+ "2610.05842": {
+  "gh": null,
+  "proj": "https://caesarhhh.github.io/hla/",
+  "stars": null
+ },
+ "2610.05870": {
+  "gh": "https://github.com/Sarim-MBZUAI/content-authentication",
+  "proj": "https://sarim-mbzuai.github.io/content-authentication/",
+  "stars": 3
+ },
+ "2610.05879": {
+  "gh": "https://github.com/cbl/prior-fitted-language-model",
+  "proj": null,
+  "stars": 3
+ },
+ "2610.05894": {
+  "gh": "https://github.com/Sarim-MBZUAI/dlm_bias",
+  "proj": "https://sarim-mbzuai.github.io/dlm_bias/",
+  "stars": 4
+ },
+ "2610.05898": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.05912": {
+  "gh": null,
+  "proj": "https://agents-minicorp.com/",
+  "stars": null
+ },
+ "2610.05949": {
+  "gh": "https://github.com/open-turba/turba-models",
+  "proj": "https://github.com/open-turba/",
+  "stars": 5
+ },
+ "2610.05954": {
+  "gh": "https://github.com/shreshthsaini/MEND-RL",
+  "proj": "https://shreshthsaini.github.io/MEND-RL/",
+  "stars": 5
+ },
+ "2610.05966": {
+  "gh": "https://github.com/FreedomIntelligence/HuatuoGPT-3",
+  "proj": null,
+  "stars": 29
+ },
+ "2610.05967": {
+  "gh": "https://github.com/shreshthsaini/jld",
+  "proj": "https://shreshthsaini.github.io/jld/",
+  "stars": 4
+ },
+ "2610.06090": {
+  "gh": null,
+  "proj": "https://embodied.magiclab.top/works/eapn/index.html",
+  "stars": null
+ },
+ "2610.06100": {
+  "gh": "https://github.com/ruyue0001/trace2env",
+  "proj": "https://quanyulong.net/trace2env/",
+  "stars": 119
+ },
+ "2610.06104": {
+  "gh": null,
+  "proj": "https://embodied.magiclab.top/works/ctp/index.html",
+  "stars": null
+ },
+ "2610.06184": {
+  "gh": null,
+  "proj": "https://zhangzaibin.github.io/evolving-machines/research/arm-wise-cg/",
+  "stars": null
+ },
+ "2610.06191": {
+  "gh": "https://github.com/bennidict23/judged-useless-queried-anyway",
+  "proj": null,
+  "stars": 4
+ },
+ "2610.06293": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.06354": {
+  "gh": "https://github.com/VictorYXL/GraphDecisionBench",
+  "proj": null,
+  "stars": 6
+ },
+ "2610.06361": {
+  "gh": null,
+  "proj": "https://fionna-yrfeng.github.io/PrisMem/",
+  "stars": null
+ },
+ "2610.06406": {
+  "gh": "https://github.com/zhk-lab/EBG",
+  "proj": "https://zhk-lab.github.io/agentmonbench-ebg/",
+  "stars": 4
+ },
+ "2610.06425": {
+  "gh": "https://github.com/OniReimu/SoK-JEV",
+  "proj": "https://delong-l.github.io/Jev-Research/",
+  "stars": 0
+ },
+ "2610.06496": {
+  "gh": "https://github.com/junle-chen/intent",
+  "proj": "https://junle-chen.github.io/intent-site/",
+  "stars": 2
+ },
+ "2610.06505": {
+  "gh": null,
+  "proj": "https://jinsuby.github.io/ProactiveCoach/",
+  "stars": null
+ },
+ "2610.06545": {
+  "gh": "https://github.com/mapooon/EVA",
+  "proj": "https://mapooon.github.io/EVAPage/",
+  "stars": 12
+ },
+ "2610.06577": {
+  "gh": "https://github.com/vdeshchenya/autosella",
+  "proj": null,
+  "stars": 4
+ },
+ "2610.06617": {
+  "gh": "https://github.com/ModelTC/LightX2V",
+  "proj": null,
+  "stars": 2954
+ },
+ "2610.06647": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.06648": {
+  "gh": "https://github.com/yandex-research/dlm-mmd",
+  "proj": null,
+  "stars": 14
+ },
+ "2610.06666": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.06679": {
+  "gh": "https://github.com/yoel-zeldes/tabalign",
+  "proj": "https://yoel-zeldes.github.io/tabalign",
+  "stars": 4
+ },
+ "2610.06693": {
+  "gh": "https://github.com/Maximilianb1/zen-focus-tabular-anomaly-detection",
+  "proj": "https://maximilianb1.github.io/research.html#zen-focus",
+  "stars": 1
+ },
+ "2610.06801": {
+  "gh": "https://github.com/dodododddo/mcsparse",
+  "proj": "https://dodododddo.github.io/mcsparse-project-page/",
+  "stars": 47
+ },
+ "2610.06804": {
+  "gh": "https://github.com/ArminAzizi98/OPPD",
+  "proj": null,
+  "stars": 5
+ },
+ "2610.06833": {
+  "gh": "https://github.com/ifm-ai/xllm-loop",
+  "proj": "https://x.com/huskydogewoof/status/2106130737007091939",
+  "stars": 53
+ },
+ "2610.06844": {
+  "gh": null,
+  "proj": "https://omer11a.github.io/learning_to_read/",
+  "stars": null
+ },
+ "2610.06847": {
+  "gh": "https://github.com/jefequien/S2PD",
+  "proj": "https://jefequien.github.io/S2PD/",
+  "stars": 13
+ },
+ "2610.06850": {
+  "gh": null,
+  "proj": "https://sirui-xu.github.io/InterMimicGen/",
+  "stars": null
+ },
+ "2610.06851": {
+  "gh": "https://github.com/sophicle/cues",
+  "proj": "https://www.sophielwang.com/cues",
+  "stars": 43
+ },
+ "2610.06960": {
+  "gh": null,
+  "proj": "https://coolbeam.github.io/DistScene/",
+  "stars": null
+ },
+ "2610.07018": {
+  "gh": "https://github.com/misswayguy/Motive",
+  "proj": null,
+  "stars": 1
+ },
+ "2610.07043": {
+  "gh": "https://github.com/InfiXAI/TRIAGE",
+  "proj": null,
+  "stars": 8
+ },
+ "2610.07121": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.07207": {
+  "gh": "https://github.com/MAPS-research/DRMoET",
+  "proj": "https://drmoet.github.io",
+  "stars": 1
+ },
+ "2610.07226": {
+  "gh": "https://github.com/TSUITUENYUE/MWRL",
+  "proj": "https://tytsui.com/blog/correct-minimal-and-all/",
+  "stars": 1
+ },
+ "2610.07250": {
+  "gh": "https://github.com/Yummytanmo/D-OPCD-CoEvolution",
+  "proj": "https://yummytanmo.github.io/D-OPCD-CoEvolution/",
+  "stars": 11
+ },
+ "2610.07258": {
+  "gh": "https://github.com/sangaraju1988/Lineage-Aware-Memory",
+  "proj": null,
+  "stars": 1
+ },
+ "2610.07332": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.07342": {
+  "gh": "https://github.com/VietHoang1512/rgpo",
+  "proj": null,
+  "stars": 1
+ },
+ "2610.07348": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.07384": {
+  "gh": "https://github.com/turhancan97/WildMatch",
+  "proj": "https://wildmatch.gmum.net/",
+  "stars": 3
+ },
+ "2610.07510": {
+  "gh": "https://github.com/uiuc-kang-lab/PersistBD",
+  "proj": "https://zqs1943.github.io/PersistBD",
+  "stars": 1
+ },
+ "2610.07557": {
+  "gh": "https://github.com/ahang0712/CheckerBench-Dataset",
+  "proj": null,
+  "stars": 2
+ },
+ "2610.07588": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.07591": {
+  "gh": "https://github.com/yifanzhang-pro/recurrent-looped-tranformer",
+  "proj": "https://github.com/yifanzhang-pro/recurrent-looped-tranformer",
+  "stars": 946
+ },
+ "2610.07625": {
+  "gh": "https://github.com/Alex-q-z/stateless-language-agents",
+  "proj": null,
+  "stars": 11
+ },
+ "2610.07641": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.07659": {
+  "gh": "https://github.com/naver-ai/DLoop",
+  "proj": null,
+  "stars": 7
+ },
+ "2610.07727": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.07730": {
+  "gh": "https://github.com/minnesotanlp/Sansi",
+  "proj": "https://minnesotanlp.github.io/Sansi/",
+  "stars": 3
+ },
+ "2610.07753": {
+  "gh": "https://github.com/caoshidong66/safeact",
+  "proj": "https://safeact.github.io",
+  "stars": 9
+ },
+ "2610.07767": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.07785": {
+  "gh": "https://github.com/attacca-project/attacca",
+  "proj": "https://attacca-project.github.io/",
+  "stars": 4
+ },
+ "2610.07832": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.07862": {
+  "gh": "https://github.com/DeltaGanjiang/XDecomposer",
+  "proj": "https://ganjiang.asia/",
+  "stars": 0
+ },
+ "2610.07874": {
+  "gh": "https://github.com/naver-ai/np-opd",
+  "proj": null,
+  "stars": 1
+ },
+ "2610.07967": {
+  "gh": "https://github.com/functy/DECEPEVAL",
+  "proj": null,
+  "stars": 5
+ },
+ "2610.07969": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.07987": {
+  "gh": "https://github.com/FFY0/VisionWeave",
+  "proj": null,
+  "stars": 93
+ },
+ "2610.08048": {
+  "gh": "https://github.com/illuin-tech/daedalus",
+  "proj": "https://illuin-tech.github.io/daedalus/",
+  "stars": 9
+ },
+ "2610.08077": {
+  "gh": "https://github.com/SalesforceAIResearch/SRD",
+  "proj": null,
+  "stars": 11
+ },
+ "2610.08215": {
+  "gh": "https://github.com/liushiliushi/Learn2Play-Bench",
+  "proj": "https://liushiliushi.github.io/learn2play-bench-website/",
+  "stars": 13
+ },
+ "2610.08244": {
+  "gh": "https://github.com/yang-ai-lab/OpenSLA",
+  "proj": "https://yang-ai-lab.github.io/OpenSLA/",
+  "stars": 45
+ },
+ "2610.08430": {
+  "gh": "https://github.com/NVIDIA-NeMo/RL",
+  "proj": "https://docs.nvidia.com/nemo/rl/nightly/guides/refit.html",
+  "stars": 2080
+ },
+ "2610.08448": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.08463": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.08585": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.08621": {
+  "gh": "https://github.com/IMBALDY/RecursiveGameCreator",
+  "proj": "https://imbaldy.github.io/recursive-game-creator",
+  "stars": 77
+ },
+ "2610.08630": {
+  "gh": "https://github.com/HKUST-KnowComp/Awesome-In-Parameter-Memory",
+  "proj": null,
+  "stars": 7
+ },
+ "2610.08699": {
+  "gh": "https://github.com/nano-muse/nanoMuse",
+  "proj": "https://nanomuse.cn/",
+  "stars": 2549
+ },
+ "2610.08760": {
+  "gh": "https://github.com/NoizAI/WorldSonus",
+  "proj": "https://noizai.github.io/WorldSonus/",
+  "stars": 235
+ },
+ "2610.08761": {
+  "gh": null,
+  "proj": "https://veri-fine.github.io/",
+  "stars": null
+ },
+ "2610.08773": {
+  "gh": "https://github.com/Sarim-MBZUAI/advsim2real",
+  "proj": "https://sarim-mbzuai.github.io/advsim2real/",
+  "stars": 6
+ },
+ "2610.08777": {
+  "gh": "https://github.com/wrecklong/CtrlCache",
+  "proj": "https://wrecklong.github.io/CtrlCache/",
+  "stars": 0
+ },
+ "2610.08778": {
+  "gh": "https://github.com/SALT-NLP/Sherpa",
+  "proj": null,
+  "stars": 11
+ },
+ "2610.08779": {
+  "gh": "https://github.com/zhouzhenghong-gt/ALIVE-code",
+  "proj": "https://real-time-video-research.github.io/alive/",
+  "stars": 3
+ },
+ "2610.08790": {
+  "gh": null,
+  "proj": "https://build-rome.github.io/",
+  "stars": null
+ },
+ "2610.08791": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.08884": {
+  "gh": null,
+  "proj": "https://jossarmstrong.org/works/tsc/",
+  "stars": null
+ },
+ "2610.08902": {
+  "gh": null,
+  "proj": "https://harmandotpy.github.io/agent-plasticity/",
+  "stars": null
+ },
+ "2610.08917": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.08927": {
+  "gh": "https://github.com/dualverse-ai/station-open-reseach",
+  "proj": "https://dualverse-ai.github.io/station-open-reseach_data/",
+  "stars": 5
+ },
+ "2610.08941": {
+  "gh": null,
+  "proj": "https://alaya-lab.github.io/SPW-Nav",
+  "stars": null
+ },
+ "2610.08963": {
+  "gh": "https://github.com/yifanzhang-pro/KLPO",
+  "proj": "https://github.com/yifanzhang-pro/KLPO",
+  "stars": 188
+ },
+ "2610.08966": {
+  "gh": null,
+  "proj": "https://labs.scale.com/blog/introducing-humanitys-sixth-sense",
+  "stars": null
+ },
+ "2610.08995": {
+  "gh": null,
+  "proj": "https://anonymous-report-777.github.io/",
+  "stars": null
+ },
+ "2610.09059": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.09087": {
+  "gh": "https://github.com/s2labres/U-Space",
+  "proj": "https://s2lab.org/U-Space/",
+  "stars": 12
+ },
+ "2610.09127": {
+  "gh": "https://github.com/kulibinai/cadfather",
+  "proj": null,
+  "stars": 24
+ },
+ "2610.09146": {
+  "gh": null,
+  "proj": "https://lucidreamer9.github.io/FrozenModels-EvolvingExpertise/",
+  "stars": null
+ },
+ "2610.09228": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.09243": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.09280": {
+  "gh": "https://github.com/ferdiex/essim2d3d",
+  "proj": null,
+  "stars": 0
+ },
+ "2610.09450": {
+  "gh": "https://github.com/speridlabs/iris-3b",
+  "proj": "https://github.com/speridlabs/iris-3b",
+  "stars": 204
+ },
+ "2610.09455": {
+  "gh": "https://github.com/seungjun-moon/rlhnd",
+  "proj": "https://seungjun-moon.github.io/rlhnd/",
+  "stars": 20
+ },
+ "2610.09457": {
+  "gh": "https://github.com/kunwuz/dsreg",
+  "proj": "https://dsreg.github.io",
+  "stars": 14
+ },
+ "2610.09484": {
+  "gh": "https://github.com/VietHoang1512/mimesis",
+  "proj": "https://github.com/VietHoang1512/mimesis",
+  "stars": 10
+ },
+ "2610.09607": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.09633": {
+  "gh": "https://github.com/JetBrains-Research/SWE-TaskFlow-Generation-Public",
+  "proj": "https://huggingface.co/datasets/JetBrains-Research/SWE-TaskFlow-SWE-Bench-Pro",
+  "stars": 1
+ },
+ "2610.09639": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.09683": {
+  "gh": "https://github.com/dexmac221/system-switch",
+  "proj": "https://medium.com/towards-artificial-intelligence/when-should-a-fast-ai-stop-and-think-56e202a0afdd",
+  "stars": 0
+ },
+ "2610.09684": {
+  "gh": "https://github.com/WangXinglin/PersonTTS",
+  "proj": null,
+  "stars": 2
+ },
+ "2610.09788": {
+  "gh": "https://github.com/EADMO/LatentGRM",
+  "proj": null,
+  "stars": 7
+ },
+ "2610.09823": {
+  "gh": "https://github.com/LINs-lab/UltraText_Bench",
+  "proj": null,
+  "stars": 112
+ },
+ "2610.09832": {
+  "gh": "https://github.com/YuyaoGe/SkillForge",
+  "proj": "https://geyuyao.com/publication/ge2026skillforge/",
+  "stars": 19
+ },
+ "2610.09920": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.10047": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.10114": {
+  "gh": "https://github.com/OpenMOSS/Hybrid-Mechanics",
+  "proj": null,
+  "stars": 8
+ },
+ "2610.10164": {
+  "gh": "https://github.com/LimOkii/UniSKill",
+  "proj": null,
+  "stars": 2
+ },
+ "2610.10288": {
+  "gh": "https://github.com/phai-lab/touchscale",
+  "proj": "https://touch-scale.github.io",
+  "stars": 13
+ },
+ "2610.10355": {
+  "gh": "https://github.com/mirareview/MIRA",
+  "proj": "https://mirareview.github.io/",
+  "stars": 3
+ },
+ "2610.10388": {
+  "gh": "https://github.com/declare-lab/RoboQuest",
+  "proj": "https://declare-lab.github.io/RoboQuest/",
+  "stars": 8
+ },
+ "2610.10409": {
+  "gh": "https://github.com/robotworldai/robotworld",
+  "proj": "https://robotworldai.github.io/",
+  "stars": 46
+ },
+ "2610.10429": {
+  "gh": "https://github.com/Zihan-Su/Self_Gradient_Forcing_Plus",
+  "proj": "https://zihan-su.github.io/self-gradient-forcing-plus/",
+  "stars": 218
+ },
+ "2610.10437": {
+  "gh": "https://github.com/yonghdong/sqam",
+  "proj": "https://yonghdong.github.io/blog/sqam/",
+  "stars": 8
+ },
+ "2610.10444": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.10460": {
+  "gh": "https://github.com/HJSang/Delta-MOPD",
+  "proj": "https://github.com/HJSang/Delta-MOPD",
+  "stars": 1
+ },
+ "2610.10497": {
+  "gh": "https://github.com/myc634/QuadTok",
+  "proj": null,
+  "stars": 14
+ },
+ "2610.10512": {
+  "gh": "https://github.com/HypnosXC/JoHan",
+  "proj": "https://hypnosxc.github.io/JoHan-project/",
+  "stars": 3
+ },
+ "2610.10515": {
+  "gh": null,
+  "proj": "http://robojepa.github.io/",
+  "stars": null
+ },
+ "2610.10524": {
+  "gh": "https://github.com/cvlab-kaist/GRACE",
+  "proj": "https://cvlab-kaist.github.io/GRACE/",
+  "stars": 29
+ },
+ "2610.10528": {
+  "gh": "https://github.com/NVlabs/LongLive",
+  "proj": "https://nvlabs.github.io/LongLive/Long-WAM/",
+  "stars": 2834
+ },
+ "2610.10533": {
+  "gh": "https://github.com/ModalityDance/EngramEdit",
+  "proj": "https://modalitydance.github.io/EngramEdit/",
+  "stars": 15
+ },
+ "2610.10539": {
+  "gh": "https://github.com/cvlab-kaist/Tetris3D",
+  "proj": "https://cvlab-kaist.github.io/Tetris3D/",
+  "stars": 44
+ },
+ "2610.10549": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.10845": {
+  "gh": null,
+  "proj": "https://www.corbenic.ai",
+  "stars": null
+ },
+ "2610.10893": {
+  "gh": "https://github.com/lmsdss/SAVER",
+  "proj": "https://wenfangsun.cn/SAVER/",
+  "stars": 3
+ },
+ "2610.11069": {
+  "gh": "https://github.com/nyuolab/RCQ-Map",
+  "proj": null,
+  "stars": 2
+ },
+ "2610.11169": {
+  "gh": "https://github.com/FahdSeddik/Skill-Constellations",
+  "proj": "https://fahdseddik.github.io/Skill-Constellations/",
+  "stars": 1
+ },
+ "2610.11215": {
+  "gh": null,
+  "proj": "https://research.nvidia.com/labs/lpr/gator/",
+  "stars": null
+ },
+ "2610.11216": {
+  "gh": "https://github.com/TSUITUENYUE/The-Lattice-of-Transition-Laws",
+  "proj": "https://tytsui.com/publication/lattice-of-transition-laws/",
+  "stars": 1
+ },
+ "2610.11251": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.11287": {
+  "gh": "https://github.com/1ring2rta/Remory",
+  "proj": "https://huggingface.co/mocoV3/Qwen3.8-27B-REMORY-1.9B",
+  "stars": 485
+ },
+ "2610.11291": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.11322": {
+  "gh": null,
+  "proj": "https://xingyoujun.github.io/usdcraft/",
+  "stars": null
+ },
+ "2610.11361": {
+  "gh": "https://github.com/AviadDahan/SepGen",
+  "proj": "https://sepgen.github.io/",
+  "stars": 12
+ },
+ "2610.11366": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.11566": {
+  "gh": null,
+  "proj": "https://ioedr-project.github.io/",
+  "stars": null
+ },
+ "2610.11570": {
+  "gh": "https://github.com/pixeli99/InfiLoop",
+  "proj": null,
+  "stars": 12
+ },
+ "2610.11794": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.11816": {
+  "gh": "https://github.com/OpenBMB/Trident",
+  "proj": "https://chaos-in-texts.github.io/",
+  "stars": 11
+ },
+ "2610.11959": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.11975": {
+  "gh": "https://github.com/avihaig/dlogps",
+  "proj": null,
+  "stars": 0
+ },
+ "2610.11993": {
+  "gh": "https://github.com/HKUSTDial/DataVista",
+  "proj": "https://github.com/HKUSTDial/DataVista",
+  "stars": 2
+ },
+ "2610.12102": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.12114": {
+  "gh": null,
+  "proj": "https://alexlu99.github.io/UTT/",
+  "stars": null
+ },
+ "2610.12126": {
+  "gh": "https://github.com/zju3dv/SuperNav",
+  "proj": "https://zju3dv.github.io/SuperNav/",
+  "stars": 207
+ },
+ "2610.12183": {
+  "gh": "https://github.com/lamda-bbo/agentic-bbo",
+  "proj": null,
+  "stars": 4
+ },
+ "2610.12229": {
+  "gh": "https://github.com/ZhaoJingjing713/VibeEdit",
+  "proj": "https://zhaojingjing713.github.io/VibeEdit/",
+  "stars": 19
+ },
+ "2610.12230": {
+  "gh": "https://github.com/snowflakewang/Compo",
+  "proj": "https://snowflakewang.github.io/Compo-Page/",
+  "stars": 10
+ },
+ "2610.12242": {
+  "gh": "https://github.com/thu-nics/TokenRouter",
+  "proj": "https://fuvty.github.io/thinking_yard_project_page/projects/tokenrouter/",
+  "stars": 64
+ },
+ "2610.12289": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.12299": {
+  "gh": "https://github.com/cvlab-kaist/ME-World",
+  "proj": "https://cvlab-kaist.github.io/ME-World/",
+  "stars": 24
+ },
+ "2610.12307": {
+  "gh": null,
+  "proj": "https://karaozgur.com/BudgetPix/",
+  "stars": null
+ },
+ "2610.12327": {
+  "gh": null,
+  "proj": "https://wang-qitong.github.io/SparseDecoding/",
+  "stars": null
+ },
+ "2610.12341": {
+  "gh": "https://github.com/THU-CST-SAST/AAArena",
+  "proj": "https://aaarena.net",
+  "stars": 43
+ },
+ "2610.12343": {
+  "gh": "https://github.com/VisionXLab/RISEBench",
+  "proj": null,
+  "stars": 164
+ },
+ "2610.12355": {
+  "gh": "https://github.com/ZJU-REAL/GPD",
+  "proj": null,
+  "stars": 9
+ },
+ "2610.12360": {
+  "gh": "https://github.com/KaiserWhoLearns/EpistemicHumilityLLMAgents",
+  "proj": null,
+  "stars": 1
+ },
+ "2610.12369": {
+  "gh": null,
+  "proj": "https://etmcode-bit.github.io/",
+  "stars": null
+ },
+ "2610.12374": {
+  "gh": "https://github.com/MirroS-Lab/AgentGarten",
+  "proj": "https://mirros-lab.github.io/agent-garten/",
+  "stars": 202
+ },
+ "2610.12399": {
+  "gh": "https://github.com/SpaceFlow3D/spaceflow",
+  "proj": "https://spaceflow3d.github.io/",
+  "stars": 15
+ },
+ "2610.12402": {
+  "gh": "https://github.com/ZJU-REAL/SpaceCast-Bench",
+  "proj": null,
+  "stars": 10
+ },
+ "2610.12403": {
+  "gh": "https://github.com/ZJU-REAL/ViSkill",
+  "proj": null,
+  "stars": 12
+ },
+ "2610.12416": {
+  "gh": "https://github.com/LeiMingyuan/MAMHOI",
+  "proj": "https://github.com/LeiMingyuan/MAMHOI-project-page",
+  "stars": 1
+ },
+ "2610.12419": {
+  "gh": "https://github.com/appletea233/OneSearch-VL",
+  "proj": "https://github.com/appletea233/OneSearch-VL",
+  "stars": 126
+ },
+ "2610.12421": {
+  "gh": "https://github.com/luping-liu/FreeMatching",
+  "proj": null,
+  "stars": 10
+ },
+ "2610.12423": {
+  "gh": "https://github.com/SpatialVision/Pumpire",
+  "proj": "https://pumpire.github.io/",
+  "stars": 6
+ },
+ "2610.12442": {
+  "gh": "https://github.com/suhwan-cho/LEGO",
+  "proj": "https://suhwan-cho.github.io/LEGO/",
+  "stars": 27
+ },
+ "2610.12448": {
+  "gh": null,
+  "proj": "https://www.adrianbulat.com/universal-recurrent-vit",
+  "stars": null
+ },
+ "2610.12452": {
+  "gh": "https://github.com/kulits/BrickAgent",
+  "proj": "https://brickben.ch/",
+  "stars": 13
+ },
+ "2610.12453": {
+  "gh": "https://github.com/hananshafi/Mental-Models",
+  "proj": "https://hananshafi.github.io/Mental-Models/",
+  "stars": 11
+ },
+ "2610.12458": {
+  "gh": "https://github.com/Tencent-Hunyuan/OmniCapBench",
+  "proj": "https://01yzzyu.github.io/OmniCapBench/",
+  "stars": 7
+ },
+ "2610.12459": {
+  "gh": "https://github.com/mbzuai-oryx/WorldGuide",
+  "proj": "https://mbzuai-oryx.github.io/WorldGuide",
+  "stars": 27
+ },
+ "2610.12461": {
+  "gh": "https://github.com/youzhe0305/OuroWorld",
+  "proj": "https://ouroworld.userwei.com/",
+  "stars": 46
+ },
+ "2610.12468": {
+  "gh": "https://github.com/brave-eai/DreamTrue",
+  "proj": "https://brave-eai.github.io/DreamTrue/",
+  "stars": 9
+ },
+ "2610.12470": {
+  "gh": null,
+  "proj": "https://dex-one2many.github.io/",
+  "stars": null
+ },
+ "2610.12569": {
+  "gh": "https://github.com/sweduel/SWE-Duel",
+  "proj": "https://sweduel.github.io",
+  "stars": 7
+ },
+ "2610.12570": {
+  "gh": "https://github.com/two-delta/DCOCO",
+  "proj": null,
+  "stars": 31
+ },
+ "2610.12572": {
+  "gh": "https://github.com/vanzll/DiffusionART",
+  "proj": "https://vanzll.github.io/diffusionart-project/",
+  "stars": 178
+ },
+ "2610.12582": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.12602": {
+  "gh": "https://github.com/umamicode/self-preservation",
+  "proj": "https://sites.google.com/view/self-preservation/home",
+  "stars": 1
+ },
+ "2610.12611": {
+  "gh": "https://github.com/MrKiing-Jin/SoftwareGym",
+  "proj": null,
+  "stars": 20
+ },
+ "2610.12668": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.12772": {
+  "gh": "https://github.com/ToberJ/reflex",
+  "proj": "https://toberj.github.io/reflex/",
+  "stars": 37
+ },
+ "2610.12939": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.12978": {
+  "gh": "https://github.com/Pan-Zihao/Representation-Guidance",
+  "proj": "https://pan-zihao.github.io/Representation-Guidance",
+  "stars": 16
+ },
+ "2610.12984": {
+  "gh": "https://github.com/china-qijizhifeng/Work2Skill",
+  "proj": "https://china-qijizhifeng.github.io/Work2Skill/",
+  "stars": 37
+ },
+ "2610.13021": {
+  "gh": "https://github.com/PKU-VaLuE-Lab/EmbodiedCLBench",
+  "proj": "https://pku-value-lab.github.io/EmbodiedCLBench-homepage/",
+  "stars": 17
+ },
+ "2610.13113": {
+  "gh": null,
+  "proj": null,
+  "stars": null
+ },
+ "2610.13118": {
+  "gh": "https://github.com/ferdiex/easagru",
+  "proj": null,
+  "stars": 0
+ },
+ "2610.13171": {
+  "gh": "https://github.com/Nan-Jiang-Group/PreSTO",
+  "proj": "https://nan-jiang-group.github.io/PreSTO/",
+  "stars": 2
+ },
+ "2610.13181": {
+  "gh": "https://github.com/LCGLiChenge/MixTok",
+  "proj": "https://lcglichenge.github.io/MixTok-page/",
+  "stars": 9
+ },
+ "2610.13205": {
+  "gh": "https://github.com/KnowledgeXLab/A2-OPD",
+  "proj": null,
+  "stars": 5
+ },
+ "2610.13316": {
+  "gh": "https://github.com/atfortes/ThinkDrag",
+  "proj": "https://atfortes.github.io/projects/thinkdrag/",
+  "stars": 7
+ },
+ "2610.13395": {
+  "gh": "https://github.com/Acm1011/ProgramGym",
+  "proj": "https://programgym.github.io/",
+  "stars": 13
+ },
+ "2610.13527": {
+  "gh": "https://github.com/mirros-lab/s-space",
+  "proj": "https://mirros.ai/blog/s-space",
+  "stars": 178
+ },
+ "2610.13627": {
+  "gh": "https://github.com/nat-nischw/AMLworld-Compact",
+  "proj": null,
+  "stars": 0
+ },
+ "2610.13912": {
+  "gh": "https://github.com/Gen-Verse/RSI-Anything",
+  "proj": "https://huggingface.co/datasets/Gen-Verse/RSI-Anything",
+  "stars": 828
+ },
+ "2610.13944": {
+  "gh": "https://github.com/InternLM/InstantFusion",
+  "proj": "https://internlm.github.io/InstantFusion/",
+  "stars": 22
+ },
+ "2610.13947": {
+  "gh": "https://github.com/physicalvision/Artisan",
+  "proj": "https://physicalvision.github.io/artisan/",
+  "stars": 115
+ }
+}

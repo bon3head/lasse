@@ -1,0 +1,11 @@
+# v4.1 test suite run with HANDOFF_TEST_GEN=gen_handoff.py v4 93151aa8 (v4.1 repo units)
+FAILED tests/test_gen_handoff.py::test_v4_minutes_known_forms_parse_and_units_are_the_source
+FAILED tests/test_gen_handoff.py::test_v4_png_is_blob_only_and_manifest_sha256_is_a_backed_claim
+FAILED tests/test_gen_handoff.py::test_v4_non_utf8_file_returned_lossy_is_blob_only
+FAILED tests/test_gen_handoff.py::test_v4_brief_entries_resolve_under_code_root_prefixes_from_the_units_file
+FAILED tests/test_gen_handoff.py::test_v4_missing_input_file_is_a_clean_exit_2
+FAILED tests/test_gen_handoff.py::test_v41_merged_onto_main_head_passes_with_updated_base
+FAILED tests/test_gen_handoff.py::test_v41_merged_head_without_updated_base_exits_2
+FAILED tests/test_gen_handoff.py::test_v41_missing_updated_base_result_line_exits_2
+FAILED tests/test_gen_handoff.py::test_v41_wrong_merge_parent_exits_2
+9 failed, 22 passed in 2.56s

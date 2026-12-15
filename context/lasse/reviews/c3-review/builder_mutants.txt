@@ -1,0 +1,16 @@
+CAUGHT   unsave writes no event (the item persists)
+CAUGHT   unsave events are ignored when reading state
+CAUGHT   a repeated save moves saved_at
+CAUGHT   like clears saved
+CAUGHT   order is inverted
+CAUGHT   filter ignores authors
+CAUGHT   filter is case sensitive
+CAUGHT   unsave of an unsaved paper succeeds
+CAUGHT   every user's events count
+CAUGHT   unsave rec_version is hard-coded
+CAUGHT   unsave uses the wrong feed_id
+CAUGHT   sort ignores listed_at
+CAUGHT   sort compares strings, not instants
+CAUGHT   no tie-break by paper id
+CAUGHT   unsave writes a meta row
+caught 15 of 15

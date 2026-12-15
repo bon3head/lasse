@@ -1,0 +1,70 @@
+{
+ "schema": "fleet-handoff/1.0",
+ "generated_at": "2026-10-13T14:49:48Z",
+ "unit": "U2b.5",
+ "plan_sha": "5f9c53514585797e07a21af01bafbf763ba9d3fc20f3c249286543a3ece61c85",
+ "branch": "cursor/u2b5-phase-a-labels-c9af",
+ "head_sha": "9714579e4305efb7213dd71409b9376fb71ac1c0",
+ "ci_output_sha256": "30149a22ab8f05620f492bf9d087e5320d1b0fcfd41b78fec177684ecb0e5384",
+ "receipts": [
+  "2026-10-12 03:45 PM ET PLAN.md v1.12 sha256=bc32c1042b3c94cca1eefb2852a57fe24c2a7e76cdc49863259b8366ec4c0f38 change=U2b.5 independent specialist judgment collection (Justin order), no locked bar changes, written_by=Plan Auditor; gate=PASS gate_hash=bc32c1042b3c94cca1eefb2852a57fe24c2a7e76cdc49863259b8366ec4c0f38 by=Plan Auditor",
+  "2026-10-12 03:48 PM ET U2B5_RESEARCH.md sha256=2e47b8912b7c3e99badc45b884bbd6ec960c0d0a4eeb553c4d77ea5395a10f83 change=U2b.5 claim research (Krippendorff alpha, hold-out power, canary), PLAN at first read bc32c1042b3c94cca1eefb2852a57fe24c2a7e76cdc49863259b8366ec4c0f38, now v1.13b 5e1cc704dafc3b2890cca4e7777c54dc02b12530e904f6497e917d11612ec704, written_by=Research Arbiter; verdicts=V7/R2/U2 by=Research Arbiter",
+  "2026-10-12 03:49 PM ET PLAN.md v1.15 sha256=cb50ff8a3dec27dbe6ad6146a41fea0e0254a7bc52a139f8919fd714f85eef07 change=U2b.5 amended per U2B5_RESEARCH 2e47b891 (alpha floor, sizing from U2b.2, gold set), written_by=Plan Auditor; gate=PASS gate_hash=cb50ff8a3dec27dbe6ad6146a41fea0e0254a7bc52a139f8919fd714f85eef07 by=Plan Auditor",
+  "2026-10-12 05:23 PM ET review FLEET_DIRECTIVE.md sha256=e43cb41eb2cf95a79acd659668261c10f0969ca6efbeee3e45cb51867e37d5e8 main=2a1487c plan=ba3faf6f lb=f6d1581d class=brief-addendum (Justin directive, no plan version); gate=PASS gate_hash=e43cb41eb2cf95a79acd659668261c10f0969ca6efbeee3e45cb51867e37d5e8 by=Plan Auditor, reconciliations: (1) stall: LB 20-min stall = log+FIFO; directive 30-min no-heartbeat = STALLED, Justin decides; both apply, directive governs on overlap (2) token budget/abort: token counts UNKNOWN on subscription; proxy = agent-minutes + Opus dispatch caps; parallel stages (U3||U2b.1, U2b.2||U2b.3) cannot satisfy gate until Justin approves minute budgets; U2 single-agent not blocked (3) U2b.5 five collectors exceeds R2 cap 3: covered by Justin's direct U2b.5 order, at hard ceiling 5, never more; R5 gain line required pre-spawn (4) quota poller + weekly rollup: owner unassigned, flag to Justin",
+  "2026-10-12 05:23 PM ET approval LOAD_BALANCE f6d1581d agent-minute budgets APPROVED as proposed (430 total on budget, ~860 at 2x abort) by=Justin (verbatim 'approve as proposed (A)'); conditions per Justin: migrate to real tokens when quota poller lands; U2b.5 at ceiling 5 has zero headroom (replace a stalled labeler only after killing it); parallel U3||U2b.1 only if independence confirmed; logged_by=Grok Bot",
+  "2026-10-12 05:27 PM ET note Justin 5:23 PM (via Grok Bot 921c765): agent-minutes migrate to real tokens once quota poller lands; U2b.5 at ceiling 5, a stalled labeler is replaced only after it is killed. by=Plan Auditor",
+  "2026-10-12 07:08 PM ET rulings U2b.2 by=Plan Auditor plan=e2ad59cf: (1) Verdict-authored additional test_u2b2_bars_strict.py ALLOWED as brief-level, no plan version: it operationalizes existing PLAN L31 bars, not new ones (fresh-process replay = 'reproduces from its seed'; seed-sensitivity + non-empty/non-trivial = anti-vacuous reading, a constant output must not pass); sha256 locked into main receipts before iter2 review; test_u2b2_bars.py 723389fc untouched; builder edits neither; builder may read it; counts within U2b.2's 3 iterations, no reset. (2) sigma_d per U2B5_RESEARCH L30-32: SD of paired per-query difference d_q = NDCG@8(visible) - NDCG@8(hold-out) for the same recommender, pooled over query units q = (persona, seed/session); NOT across personas alone; >=3 seeds per persona; per-persona SDs reported as secondary.",
+  "2026-10-12 07:32 PM ET review U2b.2 PR#7 iter2 head=da2d68509a55c02ea6f3f35ec3868c035e210b99 plan=e2ad59cf strict=b456338a verdict=FAIL diff_files=14 by=Verdict (locks intact; strict+locked+all suites pass both cwds; sha256 RNG harness.py:73-76,129; 4 runs byte-identical under hashseed 0/1/8675309/random; FAIL: sigma_d degenerate = 0.0 at seeds 42/7 (0.0174 at 123/20261012), every d_q in {0}, NDCG saturated 1.0/0.0 because d_q is in-sample (harness.py:196-203 profile and relevance from same split, :156) and per-round relevance = category the cold-start slate is pre-filtered to (:84-89,:229) -> meaningless for U2b.5 sizing (PLAN.md:115); probes 4/8 killed, T5 survives via d_q record path (strict-test gap); seal 94fb621c intact, no holdout path)",
+  "2026-10-12 11:38 PM ET PLAN.md v1.20 sha256=5f9c53514585797e07a21af01bafbf763ba9d3fc20f3c249286543a3ece61c85 prev=e2ad59cf main=738bdfc change=U2b.5 two-phase start (Phase A parallel w/ U2b.2 restart: canary, gold, 355 floor labels; Phase B after Verdict CONFIRM of U2b.2 sigma_d: top-up, hold-out split, alpha); <=5 agents total; written_by=Plan Auditor; gate=PASS gate_hash=5f9c53514585797e07a21af01bafbf763ba9d3fc20f3c249286543a3ece61c85 by=Plan Auditor. U2b.5 Phase A gate=PASS; Phase B BLOCKED pending U2b.2 sigma_d CONFIRM.",
+  "2026-10-13T14:39:02Z | unit=U2b.5 | phase=A | pre-label-lock | agent=bc-64ef7df6-4c73-5415-98c9-4cb999eac9af | model=grok-4.7-high-fast | plan_sha256=5f9c53514585797e07a21af01bafbf763ba9d3fc20f3c249286543a3ece61c85 | mindsets_sha256=51a797052e814082d122e8049072a8d01f836bc92ca13ad21e5e04b895c82b3f | gold_key_sha256=da856f0377aa86e32ebda2c67fcb286b713caad9ca6ecab642815ee8befe8e23 | canary_key_sha256=337f52edc10c1808e954e08436d847a84e8db718c427a9451aaa29a22f1f80e8 | pass1_cards_sha256=9f3624e341ace66a26dfcb3422ce144e91f727116d1817e08bb423ca8c657b13 | phase_a_cards_sha256=63bbdbae11183202db50d8d19ec1e990169edfc6501ef8adbdd883f6cdbeda27 | agents=1 | collector=pending | phase_b=BLOCKED | receipts.log=untouched",
+  "2026-10-13T14:48:49Z | unit=U2b.5 | phase=A | QA-2b5 | collector=bc-1cc8a278-e1cf-59ae-ae3b-04a91170caad | model=claude-sonnet-5-5-high | gold=M1:24/25,M2:22/25,M3:21/25,M4:21/25,M5:23/25 | excluded=0 | canary=10/10 each 5/5 at grade 0 | stop=no | agents=2 | ids=bc-64ef7df6-4c73-5415-98c9-4cb999eac9af,bc-1cc8a278-e1cf-59ae-ae3b-04a91170caad",
+  "2026-10-13T14:48:49Z | unit=U2b.5 | phase=A | labels | file=audit/data/u2b5_labels.json | sha256=972a29fcdd792a8f00b4a8851343a6aa065cf1793adb5c2e9c8be48ee1afbe45 | count=355 | units=71 | grades=0:320,1:33,2:2,3:0 | hold_out=none | alpha=none | ci_output_sha256=30149a22ab8f05620f492bf9d087e5320d1b0fcfd41b78fec177684ecb0e5384 | receipts.log=untouched"
+ ],
+ "open_findings": [
+  {
+   "source": "audit/data/U2b.5.json",
+   "kind": "phase_b",
+   "line": "BLOCKED until Verdict confirms U2b.2 sigma_d (U2B2_DQ_SPEC). Not started. No hold-out split. No Krippendorff alpha."
+  },
+  {
+   "source": "audit/data/U2b.5.json",
+   "kind": "finding",
+   "line": "QA-2b5 excluded 0 mindsets. Gold accuracies are 0.96, 0.88, 0.84, 0.84, 0.92. Every miss is off by one grade."
+  },
+  {
+   "source": "audit/data/U2b.5.json",
+   "kind": "finding",
+   "line": "Canary: all 10 physics papers scored 0 from all 5 mindsets."
+  },
+  {
+   "source": "audit/data/U2b.5.json",
+   "kind": "finding",
+   "line": "Of the 71 phase-A units, 64 are synthetic snapshot cards. All 320 judgments on those cards are grade 0. The 7 real-titled units carry the 35 non-zero grades (33 ones and 2 twos). No phase-A grade is 3."
+  },
+  {
+   "source": "audit/data/U2b.5.json",
+   "kind": "finding",
+   "line": "Phase B is not started. sigma_d is not confirmed here, so there is no top-up, no hold-out split, and no alpha."
+  },
+  {
+   "source": "audit/data/U2b.5.json",
+   "kind": "limitation",
+   "line": "Five mindsets ran as sequential passes of one collector (bc-1cc8a278). Isolation is the instruction not to open another mindset's file, not a separate session per mindset. The run cap is 2 agents."
+  },
+  {
+   "source": "audit/data/U2b.5.json",
+   "kind": "limitation",
+   "line": "Pass-1 cards are live arXiv records. Phase-A cards are the frozen snapshot, whose 10 real titles have templated abstracts."
+  },
+  {
+   "source": "audit/data/U2b.5.json",
+   "kind": "limitation",
+   "line": "The gold key was outside the inbox during labeling and matches the pre-label sha256 da856f03. This file does not confirm the unit."
+  }
+ ],
+ "agent_count": 2,
+ "agent_ids": [
+  "bc-64ef7df6-4c73-5415-98c9-4cb999eac9af",
+  "bc-1cc8a278-e1cf-59ae-ae3b-04a91170caad"
+ ]
+}

@@ -1,0 +1,8 @@
+OK  baseline exit 0 want 0 | leak guard ok (0 exempt identifiers)
+OK  blind patterns missing exit 2 want 2 | gen_handoff: ERROR: leak guard list missing: /workspace/c4-review/probes/nope.txt does not exist (set $HANDOFF_BLIND_PATTERNS or restore the file). Refusing to 
+OK  blind patterns empty exit 2 want 2 | gen_handoff: ERROR: leak guard list is empty: /workspace/c4-review/probes/empty_guard.txt has no patterns. Refusing to generate a packet without the leak guard.
+OK  python -O exit 2 want 2 | gen_handoff: ERROR: do not run with python -O: refused so that a stripped interpreter is never mistaken for a checked run (v4 has no control-flow assert stateme
+OK  unbacked claim (units minutes 8/60 vs receipt 7/60) exit 3 want 3 |   verified.agent_minutes: backing evidence C4.minutes.self_reported failed (equals on main/receipts.log line 358 N in "about N of M agent-min"; expected = units
+OK  main-tip mismatch (tip.json sha != maintree) exit 2 want 2 | gen_handoff: ERROR: main input commit eb60f469951f87b6252cc9b40063e047fe3f9f63 is not the main tip ffffffffffffffffffffffffffffffffffffffff recorded at input-fe
+OK  head mismatch (units head != PR head) exit 2 want 2 | gen_handoff: ERROR: check failed: HEAD == C['head'] == pr['head']['sha'] == prc[-1]['sha'] and pr['number'] == C['pr'] and pr['head']['ref'] == C['branch']
+OK  head mismatch (pr.json head.sha changed) exit 2 want 2 | gen_handoff: ERROR: check failed: HEAD == C['head'] == pr['head']['sha'] == prc[-1]['sha'] and pr['number'] == C['pr'] and pr['head']['ref'] == C['branch']

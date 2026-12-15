@@ -1,0 +1,22 @@
+KILLED   K1 toy/unsave: unsave event written as skip (item persists) | fail:no:cacheprovider ; fail:c3_live.test.mjs
+KILLED   K2 default 1: unsaved paper -> 409 not 404 | fail:no:cacheprovider
+KILLED   K3 default 1: unknown paper -> 400 not 404 | fail:no:cacheprovider
+KILLED   K4 default 1: unknown-paper guard dropped (falls to not-saved path) | fail:no:cacheprovider
+KILLED   K5 default 2: saved_at = first save ever (not reset by unsave) | fail:no:cacheprovider
+KILLED   K6 default 2: rec_version from newest save, not the save that set saved_at | fail:no:cacheprovider
+KILLED   K7 unsave shape: rank 2 | fail:no:cacheprovider
+KILLED   K8 filter: abstract ignored | fail:no:cacheprovider
+KILLED   K9 filter: exact match not substring | fail:no:cacheprovider
+KILLED   K10 sort: default sort listed_at | fail:no:cacheprovider
+KILLED   K11 sort: default order asc | fail:no:cacheprovider
+KILLED   K12 sort: listed_at order inverted only | fail:no:cacheprovider
+KILLED   K13 shape: item lacks saved_at | fail:no:cacheprovider ; pass:c3_support.test.mjs
+KILLED   K14 UI: Generate handoff -> #/detail/ | fail:c3_support.test.mjs
+KILLED   K15 UI: handoff click does not navigate | fail:c3_support.test.mjs
+KILLED   K16 UI empty: text changed | fail:c3_support.test.mjs
+KILLED   K17 UI empty: Go to feed link -> #/ | fail:c3_support.test.mjs
+KILLED   K18 UI error: Retry does not refetch | fail:c3_support.test.mjs
+KILLED   K19 UI unsave: list not reloaded after unsave | fail:c3_support.test.mjs ; fail:c3_live.test.mjs
+KILLED   K20 UI filter: q not sent | fail:c3_support.test.mjs ; fail:c3_live.test.mjs
+KILLED   K21 UI sort: order select ignored | fail:c3_support.test.mjs
+KILLED   K22 flag: ui_v2 false still mounts | fail:c3_support.test.mjs

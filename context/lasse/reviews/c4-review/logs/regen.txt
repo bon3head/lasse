@@ -1,0 +1,2 @@
+leak guard ok (0 exempt identifiers)
+C4 23ef6c22bf104cb1d1d16be3b79334aa81b6b9974419e2c6f1cbc4a95c2be853 2026-10-25T22:59:52Z receipts [225, 310, 314, 331, 335, 337, 358] findings 4 discrepancies 2 claims 16 evidence 63

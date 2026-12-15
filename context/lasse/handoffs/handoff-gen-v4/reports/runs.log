@@ -1,0 +1,15 @@
+leak guard ok (0 exempt identifiers)
+B2 501ee45aa87fbedf0aff962c26cbbc3454d7729c799fc60979edd532fcc35afc 2026-10-25T21:01:31Z receipts [225, 293, 295, 296] findings 8 discrepancies 0 claims 19 evidence 60
+exit 0
+leak guard ok (0 exempt identifiers)
+B2 dd9bdd3c5481e14345e19403a4db86390e21fabeb89da0dffe1843019833f384 2026-10-25T21:01:31Z receipts [225, 293, 295, 296] findings 8 discrepancies 0 claims 19 evidence 60
+exit 0
+leak guard ok (0 exempt identifiers)
+D1 256a41cb2ed6e2d98842cb436ef7c0a8534ac182c03e21c1edcae9fec57722d3 2026-10-25T21:35:25Z receipts [225, 309, 312, 317, 320, 321] findings 9 discrepancies 0 claims 19 evidence 49
+exit 0
+leak guard ok (0 exempt identifiers)
+D1 51bcb2ad3dce6aada97a901cff2cdf9ba8df0f114fa83b3f3e1980f71b048837 2026-10-25T21:35:25Z receipts [225, 309, 312, 317, 320, 321] findings 9 discrepancies 0 claims 19 evidence 49
+exit 0
+leak guard ok (0 exempt identifiers)
+C4 dfff43001170ea572b0b3f9fc6471edaa40c511c162a19a993fe2813b85c943d 2026-10-25T22:13:24Z receipts [225, 310, 314, 331, 335, 337] findings 5 discrepancies 0 claims 14 evidence 49
+exit 0

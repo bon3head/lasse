@@ -1,0 +1,42 @@
+{
+ "schema": "fleet-handoff/1.0",
+ "generated_at": "2026-10-13T15:25:22Z",
+ "unit": "U7",
+ "plan_sha": "f3c7c8c3571ec89693b7a646b307a97fe7e471c0d309d1921de1062af6ce9bc3",
+ "branch": "cursor/u7-recommender-v2-flag-5087",
+ "head_sha": "5131598beea031ff81036779d1c3c32a77e858e0",
+ "main_sha": "bbf437c35083cd6b14e0c831fb61bb50cad03902",
+ "data_file": "audit/data/U7.json:0e9870afa3db29ab31f5f54f1c3efefad243e9ce97d22a8852e9a17f395c5c81",
+ "rounds_file": "audit/data/U7_rounds.jsonl:2d49b0bac745057f100019b6b33b4a733607bcfc19951078976a58d4a0bae585",
+ "agents": {
+  "cap": "5 concurrent fleet-wide, 1 in use elsewhere; this run: builder + at most 2 personas",
+  "peak_concurrent_this_run": 3,
+  "builder": "this cloud agent (see PR)",
+  "personas": {
+   "P1": "bc-80a242d1-4df7-5ae2-a1bc-089c2f7e8da1",
+   "P2": "bc-46a31d39-56d8-5341-83d4-ea77452a25cc",
+   "P3": "bc-9834638c-0a39-54cc-bb83-207df40520ad",
+   "P4": "bc-d2388414-3e53-5c16-a7ba-ea642483f086",
+   "P5": "bc-31f66818-f708-55c2-b8a3-1bb06c7084c5"
+  },
+  "launch_log": "audit/data/U7/agents.jsonl",
+  "judge": "launched separately by the orchestrator; builder never saw its prompt"
+ },
+ "receipts": [
+  "U7 plan=f3c7c8c3 start=1cf6722 pool=427d8373 rounds=2d49b0ba served=592e7015 actions=e6f0e793 replay_drift=0 cap=5 concurrent peak=3 (builder+2 personas) iteration=1 judge_marks=pending relay seal 94fb621c untouched"
+ ],
+ "open_findings": [
+  "Pooled right rate rose 0.3083 -> 0.4083 -> 0.4917 over rounds 1-3; keep rule (i) d mean +0.1833, one-sided 95% bootstrap LB +0.1083 over 15 units (seed 20261013, 10k).",
+  "Gain is all in exploit slots (30/90 -> 56/90 hits); explore slots fell 7/30 -> 3/30.",
+  "Harness-local split (train rounds 1-2, re-rank round-3 served cards, relevance = round-3 hits): v1 0.8638 vs v2 0.8597 mean NDCG@8 over 15 units. v2 orders those 8 cards no better than v1; this is in-sample to v2's own serving and does not measure what v1 would have served.",
+  "P5: a single round-1 like (audio-video generation) steered v2's round-2 exploit deck to that topic, 0/24 hits; v2 weighs one like at 1.0 against all dislikes at 0.5.",
+  "P3 fell 0.2917 -> 0.125 -> 0.2917: its round-1 likes were 2 generic LLM cards from the shared cold-start deck.",
+  "U2b.1/U2b.3 harness cannot separate v1 and v2: U2b.3 has 0 dislikes in 150 judgments and NDCG@8 is 1.0 for both on P1, P2, P4.",
+  "No v1 live arm: trend (i) is v2 round 3 vs round 1, which also includes cold start -> any profile. Paired v2 vs v1 (bar b) and v2 vs random (bar c) on the same swipe log are Verdict's sealed hold-out run.",
+  "arXiv API returned 429 and unauthenticated GitHub 403 from this VM; pool is HF Papers only and code links are UNRESOLVED.",
+  "Personas saw the builder-spec persona text including all 6 seeds (per orchestrator instruction); PLAN v1.21 says personas get an H_p-stripped copy. No seed was served or recorded as a save.",
+  "Judge marks not yet relayed; U7_rounds.jsonl rows carry judge.status='pending relay'.",
+  "No feed screenshots taken; PLAN QA assigns them to Verdict against the running app.",
+  "Sealed hold-out NDCG@8 vs 0.7269 not computed by builder."
+ ]
+}

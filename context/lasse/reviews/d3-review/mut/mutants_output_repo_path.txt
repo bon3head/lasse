@@ -1,0 +1,15 @@
+
+## V31 repo_path: both checks AND render 400 mapping removed (bad path accepted) | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_repo_path_validation_gives_400_naming_the_path
+FAILED impl/backend/tests/test_api_handoff.py::test_download_md_validates_agent_and_repo_path_like_render
+FAILED impl/backend/tests/test_api_handoff.py::test_end_to_end_over_http - as...
+3 failed, 35 passed in 1.58s
+
+## V32 repo_path: both _repo_path checks removed (render guard only) | mutant | PASS (SURVIVED)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+38 passed in 1.47s
+
+## V33 repo_path: render 400 mapping becomes 200 {} (checks kept) | mutant | PASS (SURVIVED)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+38 passed in 1.44s

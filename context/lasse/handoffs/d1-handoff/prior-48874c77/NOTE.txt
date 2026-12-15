@@ -1,0 +1,7 @@
+D1 outbound handoff build, 2026-10-25 05:32 PM EDT
+Official run: gen_handoff.py v3 from main 48874c77 (sha256 fc8ca66a..., blob 9ef2de3b), generated_at 2026-10-25T21:31:44Z
+  -> exit 1, IndexError at line 339: no picked receipt line contains 'phase=launch'.
+  receipts line 312 (D1 launch, by Lingxi) uses '| LAUNCH | D1 | agent=... model=... prompt=... budget=...' (space-separated),
+  not the '| unit=D1 | phase=launch | ... | prompt=X | model=Y | budget=N' form v3 parses. No D1_handoff.json written by v3.
+Dry run (NOT an official packet): dryrun/gen_handoff_d1patch.py = v3 + 4 launch-line parsing changes (dryrun/gen_handoff_d1patch.diff),
+  generated_at in dryrun/generated_at.txt; run_a == run_b byte-identical.

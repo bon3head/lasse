@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.071" timestamp="2026-10-25T18:44:21.593763-04:00" hostname="grok-bot-vm-318507959"><testcase classname="impl.backend.tests.test_api_v2" name="test_behavior_6_api_v2_health_modules_and_fault_gating" time="0.002"><failure message="AssertionError: assert ['api_profile...handoff', ...] == []&#10;  &#10;  Left contains 7 more items, first extra item: 'api_profile'&#10;  Use -v to get more diff">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f9f1c0eb360&gt;
+
+    def test_behavior_6_api_v2_health_modules_and_fault_gating(monkeypatch):
+        store = Store(":memory:")
+        loaded, _routes = _load_routes()
+&gt;       assert loaded == []
+E       AssertionError: assert ['api_profile...handoff', ...] == []
+E         
+E         Left contains 7 more items, first extra item: 'api_profile'
+E         Use -v to get more diff
+
+impl/backend/tests/test_api_v2.py:24: AssertionError</failure></testcase><testcase classname="impl.backend.tests.test_api_v2" name="test_modules_tuple_matches_spec" time="0.000" /></testsuite></testsuites>

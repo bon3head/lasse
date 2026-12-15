@@ -1,0 +1,60 @@
+
+[gestures] MP-Q6: documented gesture semantics
+
+[virtualization] MP-Q1: max 30 cards in DOM, infinite scroll
+
+[deck] MP-Q2 single action per card; MP-Q6 callback ordering
+
+[accessibility] MP-Q4: WCAG 2.1 AA
+
+[tokens] MP-B5: cards/chips/sheets/toasts; contrast AA
+ok   - GESTURE_ACTION_MAP: right=like, left=dismiss, up=save, down=null
+ok   - getActionForDirection mirrors the documented map
+ok   - classifyGesture: right/left/up/down by dominant axis
+ok   - classifyGesture: small quick press is a tap (expand)
+ok   - classifyGesture: short slow drag is not a swipe (spring back)
+ok   - classifyGesture: fast flick commits below the distance threshold
+ok   - dragRotation is clamped for 60fps-safe transforms
+ok   - gestureSemanticsTable documents all five outcomes
+ok   - 500-card feed mounts at most 30 nodes
+ok   - small feed mounts exactly its size
+ok   - shift() removes the head and tracks recycled ids for node reuse
+ok   - append() grows the feed without growing the DOM window
+ok   - onNeedMore fires once per level at the low watermark (infinite scroll)
+ok   - swipe right commits like: onSwipe -> onCardLeftScreen, in order
+ok   - swipe left commits dismiss; swipe up commits save
+ok   - swipe down springs back: no callbacks, card stays on top
+ok   - tap expands: onExpand fires, no swipe callbacks
+ok   - one swipe action per card: settled card cannot swipe again
+ok   - pointerDown on a non-top card is rejected (one gesture at a time)
+ok   - keyboard: arrows swipe, Enter/Space expand (WCAG operability)
+ok   - swipeProgrammatically uses the same commit path as gestures
+ok   - MP-Q2: exactly one swipe affordance per card; nested swipeables rejected
+ok   - announcer records the committed action for screen readers
+ok   - infinite scroll: deck forwards onNeedMore when the feed runs low
+ok   - ANTI-GAMING: deck config cannot raise the DOM cap above 30
+ok   - ANTI-GAMING: frozen gesture map resists mutation
+ok   - commitSwipe rejects undocumented directions with zero callbacks
+       300 swipes over 500-card feed in 1ms (0.00ms/swipe controller overhead)
+ok   - STRESS: 300 rapid swipes keep every invariant (throughput evidence)
+ok   - ACTION_LABELS names all four actions
+ok   - KEYBOARD_DIRECTION_MAP covers the full gesture map
+ok   - describeCardPosition is screen-reader friendly
+ok   - prefersReducedMotion is safe without a DOM (defaults to false)
+ok   - createLiveAnnouncer records messages without a DOM
+ok   - designTokens covers cards, chips, sheets, toasts
+ok   - chip license states cover allow / flag / block
+       text on surface: 17.13:1
+       muted text on surface: 9.30:1
+       text on page: 15.19:1
+       muted text on page: 8.24:1
+       accent link on surface: 6.39:1
+       button label on accent: 6.39:1
+       license allow chip: 6.34:1
+       license flag chip: 6.35:1
+       license block chip: 6.68:1
+       no-code flag: 8.68:1
+       toast: 11.72:1
+ok   - all a11yPairs meet WCAG 2.1 AA contrast (>= 4.5:1)
+
+36 passed, 0 failed

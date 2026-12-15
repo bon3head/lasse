@@ -1,0 +1,670 @@
+{
+ "agent_id": "bc-5fbca13f-8836-50f2-90f1-4ac894e758bd",
+ "agent_minutes": {
+  "budget": 45,
+  "self_reported": 10,
+  "source": "PR body (self-reported); budget from launch receipt"
+ },
+ "base_sha": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+ "branch": "cursor/v2-b1-embedding-cache",
+ "brief_file_list": [
+  "mvp/meta-ai-v0/impl/recommender/embeddings.py",
+  "mvp/meta-ai-v0/impl/recommender/requirements-v2.txt",
+  "mvp/meta-ai-v0/impl/recommender/tests/test_embeddings.py",
+  "audit/data/B1/"
+ ],
+ "brief_path": "spec/briefs/B1.md",
+ "brief_sha256": "78a9b8cda821bbe68da97915243a0b2c1b7b6383bc14f536c4c7b796aabf3645",
+ "changed_files": [
+  {
+   "additions": 1,
+   "deletions": 0,
+   "git_blob": "4d2554de9e305115d5e0513e02e20ef51837601c",
+   "on_brief_file_list": true,
+   "path": "audit/data/B1/index.json",
+   "sha256": "6ebe03025cc0e396962967212f6375549f551b0fc0d8fd91a70c75211df456ad",
+   "size": 28826,
+   "status": "added"
+  },
+  {
+   "additions": 8121,
+   "deletions": 0,
+   "git_blob": "6534aa9d0600655a3c4991e97097484d6d6508b2",
+   "on_brief_file_list": true,
+   "path": "audit/data/B1/pool.json",
+   "sha256": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+   "size": 725070,
+   "status": "added"
+  },
+  {
+   "additions": 0,
+   "deletions": 0,
+   "git_blob": "4bf3c5928c152a31664cbd7f3b237526affadea9",
+   "on_brief_file_list": true,
+   "path": "audit/data/B1/vectors.f32",
+   "sha256": null,
+   "sha256_note": "binary: the API contents read returns lossy text, so bytes are not hashed here; see verified.vectors_f32",
+   "size": 1093632,
+   "status": "added"
+  },
+  {
+   "additions": 347,
+   "deletions": 0,
+   "git_blob": "403ddad002fd1ebb1d2377040faf0fef0b02cd1e",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/recommender/embeddings.py",
+   "sha256": "95d112f0b28e9c5a54f099bf487c4afe638bc757f8bde0036c49b3ef34f1cd10",
+   "size": 13079,
+   "status": "added"
+  },
+  {
+   "additions": 5,
+   "deletions": 0,
+   "git_blob": "6ac8bca01c7a92bbd50d0257626a02226fe29791",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/recommender/requirements-v2.txt",
+   "sha256": "520c661625f1fa5e73cbbd4b0383c6dec7a9acd9d43ab3ec0467b59bc1cd1c2e",
+   "size": 118,
+   "status": "added"
+  },
+  {
+   "additions": 244,
+   "deletions": 0,
+   "git_blob": "e71259d6a3bc46334c76d3a7baf7891c95bdeec5",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/recommender/tests/test_embeddings.py",
+   "sha256": "f6ed47dbc2a844252f0f5022f06b56acec24cce5d9f81764cf5fac733e5ba2f8",
+   "size": 9044,
+   "status": "added"
+  }
+ ],
+ "ci_output_note": "no CI output file or check run on the PR; test output is self-reported in the PR body",
+ "ci_output_sha256": null,
+ "direction": "outbound",
+ "discrepancies": [],
+ "evidence": [
+  {
+   "actual": "I kept the ascending-order invariant",
+   "at_line_of_field": 68,
+   "check": "contains",
+   "expected": "I kept the ascending-order invariant",
+   "field": "body",
+   "id": "B1.body.ascending_order_kept",
+   "input_blob_sha1": "91ac215021a4641994f98bf5364cc1d2ae3910a0",
+   "input_kind": "GitHub API response",
+   "input_path": "B1/pr.json",
+   "input_sha256": "dc816025e23a67dd4d39728227b747c977d2ab0517f0517640f120fd0e75948f",
+   "ok": true
+  },
+  {
+   "actual": "`load` and `vector` are read-only and not gated",
+   "at_line_of_field": 69,
+   "check": "contains",
+   "expected": "`load` and `vector` are read-only and not gated",
+   "field": "body",
+   "id": "B1.body.load_vector_not_gated",
+   "input_blob_sha1": "91ac215021a4641994f98bf5364cc1d2ae3910a0",
+   "input_kind": "GitHub API response",
+   "input_path": "B1/pr.json",
+   "input_sha256": "dc816025e23a67dd4d39728227b747c977d2ab0517f0517640f120fd0e75948f",
+   "ok": true
+  },
+  {
+   "actual": "The `active_adapters` assertion at load is skipped only when `index.model` is `malteos/scincl`",
+   "at_line_of_field": 70,
+   "check": "contains",
+   "expected": "The `active_adapters` assertion at load is skipped only when `index.model` is `malteos/scincl`",
+   "field": "body",
+   "id": "B1.body.scincl_skip",
+   "input_blob_sha1": "91ac215021a4641994f98bf5364cc1d2ae3910a0",
+   "input_kind": "GitHub API response",
+   "input_path": "B1/pr.json",
+   "input_sha256": "dc816025e23a67dd4d39728227b747c977d2ab0517f0517640f120fd0e75948f",
+   "ok": true
+  },
+  {
+   "actual": "PytestUnknownMarkWarning: Unknown pytest.mark.slow",
+   "at_line_of_field": 55,
+   "check": "contains",
+   "expected": "PytestUnknownMarkWarning: Unknown pytest.mark.slow",
+   "field": "body",
+   "id": "B1.body.unknown_mark_warning",
+   "input_blob_sha1": "91ac215021a4641994f98bf5364cc1d2ae3910a0",
+   "input_kind": "GitHub API response",
+   "input_path": "B1/pr.json",
+   "input_sha256": "dc816025e23a67dd4d39728227b747c977d2ab0517f0517640f120fd0e75948f",
+   "ok": true
+  },
+  {
+   "actual": "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42",
+   "at_line_of_field": 19,
+   "check": "contains",
+   "expected": "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42",
+   "field": "body",
+   "id": "B1.body.vectors_sha256",
+   "input_blob_sha1": "91ac215021a4641994f98bf5364cc1d2ae3910a0",
+   "input_kind": "GitHub API response",
+   "input_path": "B1/pr.json",
+   "input_sha256": "dc816025e23a67dd4d39728227b747c977d2ab0517f0517640f120fd0e75948f",
+   "ok": true
+  },
+  {
+   "actual": "embeds misses only, appends them, rewrites the index",
+   "at_line_of_field": 9,
+   "check": "contains",
+   "expected": "embeds misses only, appends them, rewrites the index",
+   "field": "file text",
+   "id": "B1.brief.ensure_appends",
+   "input_blob_sha1": "f25177b7b54ad4806af08b7d0c4b8d8bec2d7bd4",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "main/files/spec/briefs/B1.md",
+   "input_sha256": "78a9b8cda821bbe68da97915243a0b2c1b7b6383bc14f536c4c7b796aabf3645",
+   "ok": true
+  },
+  {
+   "actual": "FLAG = \"rec_v3\"",
+   "at_line_of_field": 31,
+   "check": "contains",
+   "expected": "FLAG = \"rec_v3\"",
+   "field": "file text",
+   "id": "B1.embeddings.flag_rec_v3",
+   "input_blob_sha1": "403ddad002fd1ebb1d2377040faf0fef0b02cd1e",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/embeddings.py",
+   "input_sha256": "95d112f0b28e9c5a54f099bf487c4afe638bc757f8bde0036c49b3ef34f1cd10",
+   "ok": true
+  },
+  {
+   "actual": "vectors.f32 sha256 does not match index.file_sha256",
+   "at_line_of_field": 185,
+   "check": "contains",
+   "expected": "vectors.f32 sha256 does not match index.file_sha256",
+   "field": "file text",
+   "id": "B1.embeddings.load_checks_file_sha256",
+   "input_blob_sha1": "403ddad002fd1ebb1d2377040faf0fef0b02cd1e",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/embeddings.py",
+   "input_sha256": "95d112f0b28e9c5a54f099bf487c4afe638bc757f8bde0036c49b3ef34f1cd10",
+   "ok": true
+  },
+  {
+   "actual": "_require_flag()",
+   "at_line_of_field": 238,
+   "check": "contains",
+   "expected": "_require_flag()",
+   "field": "file text",
+   "id": "B1.embeddings.require_flag_call",
+   "input_blob_sha1": "403ddad002fd1ebb1d2377040faf0fef0b02cd1e",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/embeddings.py",
+   "input_sha256": "95d112f0b28e9c5a54f099bf487c4afe638bc757f8bde0036c49b3ef34f1cd10",
+   "ok": true
+  },
+  {
+   "actual": "malteos/scincl",
+   "at_line_of_field": 38,
+   "check": "contains",
+   "expected": "malteos/scincl",
+   "field": "file text",
+   "id": "B1.embeddings.scincl_fallback",
+   "input_blob_sha1": "403ddad002fd1ebb1d2377040faf0fef0b02cd1e",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/embeddings.py",
+   "input_sha256": "95d112f0b28e9c5a54f099bf487c4afe638bc757f8bde0036c49b3ef34f1cd10",
+   "ok": true
+  },
+  {
+   "actual": "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42",
+   "check": "equals",
+   "expected": "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42",
+   "field": "file_sha256",
+   "id": "B1.index.file_sha256",
+   "input_blob_sha1": "4d2554de9e305115d5e0513e02e20ef51837601c",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "B1/head/audit/data/B1/index.json",
+   "input_sha256": "6ebe03025cc0e396962967212f6375549f551b0fc0d8fd91a70c75211df456ad",
+   "ok": true
+  },
+  {
+   "actual": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+   "check": "equals",
+   "expected": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+   "field": "pool_sha256",
+   "id": "B1.index.pool_sha256",
+   "input_blob_sha1": "4d2554de9e305115d5e0513e02e20ef51837601c",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "B1/head/audit/data/B1/index.json",
+   "input_sha256": "6ebe03025cc0e396962967212f6375549f551b0fc0d8fd91a70c75211df456ad",
+   "ok": true
+  },
+  {
+   "actual": "6534aa9d0600655a3c4991e97097484d6d6508b2",
+   "check": "equals",
+   "expected": "6534aa9d0600655a3c4991e97097484d6d6508b2",
+   "field": "tree entry audit/data/U7r3/pool.json sha (expected) vs B1 head tree entry audit/data/B1/pool.json sha (actual)",
+   "id": "B1.pool_json.same_blob_as_main_U7r3",
+   "input_blob_sha1": "0c6c96b5d936c4cabb5ff914d4979430a7dfe0ca",
+   "input_kind": "GitHub API response",
+   "input_path": "main/maintree.json",
+   "input_sha256": "af6b4a043d8cef2acf736133ad9fb9e17e345793e9103d9dec7c0acf74534783",
+   "ok": true
+  },
+  {
+   "actual": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+   "check": "equals",
+   "expected": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+   "field": "sha256 of file bytes",
+   "id": "B1.pool_json.sha256",
+   "input_blob_sha1": "6534aa9d0600655a3c4991e97097484d6d6508b2",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "B1/head/audit/data/B1/pool.json",
+   "input_sha256": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+   "ok": true
+  },
+  {
+   "actual": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+   "at_line_of_field": 33,
+   "check": "contains",
+   "expected": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+   "field": "file text",
+   "id": "B1.test.POOL_SHA256",
+   "input_blob_sha1": "e71259d6a3bc46334c76d3a7baf7891c95bdeec5",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/tests/test_embeddings.py",
+   "input_sha256": "f6ed47dbc2a844252f0f5022f06b56acec24cce5d9f81764cf5fac733e5ba2f8",
+   "ok": true
+  },
+  {
+   "actual": "@pytest.mark.slow",
+   "at_line_of_field": 224,
+   "check": "contains",
+   "expected": "@pytest.mark.slow",
+   "field": "file text",
+   "id": "B1.test.slow_mark",
+   "input_blob_sha1": "e71259d6a3bc46334c76d3a7baf7891c95bdeec5",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/tests/test_embeddings.py",
+   "input_sha256": "f6ed47dbc2a844252f0f5022f06b56acec24cce5d9f81764cf5fac733e5ba2f8",
+   "ok": true
+  },
+  {
+   "actual": 1093632,
+   "check": "equals",
+   "expected": 1093632,
+   "field": "tree entry audit/data/B1/vectors.f32 size; expected = len(index.ids) * index.dim * 4",
+   "id": "B1.vectors_f32.size",
+   "input_blob_sha1": "14942a001f3a914155fdbefd0fd38c3545499e65",
+   "input_kind": "GitHub API response",
+   "input_path": "B1/headtree.json",
+   "input_sha256": "72cb60bde93e962bceb4e36e80a42ba0736456e030ba53ffdcfeeb97c31f7863",
+   "ok": true
+  }
+ ],
+ "evidence_check": {
+  "all_claims_backed": true,
+  "claims": 6,
+  "evidence_entries": 17,
+  "rule": "each claim (open_findings[], discrepancies[], verified.*, cross_check) cites >=1 passing evidence[] entry in backed_by[]"
+ },
+ "file_list_check": {
+  "brief_entries_untouched": [],
+  "count": 6,
+  "expected": 6,
+  "off_brief_list": [],
+  "pr_files_equal_compare_from_base": true
+ },
+ "gate_receipt_line": 268,
+ "generated_at": "2026-10-25T19:53:13Z",
+ "generated_by": "audit/tools/gen_handoff.py",
+ "generator_args": [
+  "B1",
+  "2026-10-25T19:53:13Z"
+ ],
+ "generator_sha256": "9e6012da0371f652dfa7c3b92db22988ea511de560c83a9fda714e81bc47ee81",
+ "head_sha": "97514858582cd70133cf20cecfa7cbbbc8f53b6e",
+ "launch_receipt_line": 272,
+ "main_commit": {
+  "committer_date": "2026-10-25T19:46:42Z",
+  "sha": "ac0f515d2ee78381e56a923f8f911641abab7bbf",
+  "subject": "receipts: U5 handoff FAIL"
+ },
+ "model": "claude-sonnet-5-5 (Tier B)",
+ "open_findings": [
+  {
+   "backed_by": [
+    {
+     "actual": "embeds misses only, appends them, rewrites the index",
+     "at_line_of_field": 9,
+     "check": "contains",
+     "expected": "embeds misses only, appends them, rewrites the index",
+     "field": "file text",
+     "id": "B1.brief.ensure_appends",
+     "input_blob_sha1": "f25177b7b54ad4806af08b7d0c4b8d8bec2d7bd4",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "main/files/spec/briefs/B1.md",
+     "input_sha256": "78a9b8cda821bbe68da97915243a0b2c1b7b6383bc14f536c4c7b796aabf3645",
+     "ok": true
+    },
+    {
+     "actual": "I kept the ascending-order invariant",
+     "at_line_of_field": 68,
+     "check": "contains",
+     "expected": "I kept the ascending-order invariant",
+     "field": "body",
+     "id": "B1.body.ascending_order_kept",
+     "input_blob_sha1": "91ac215021a4641994f98bf5364cc1d2ae3910a0",
+     "input_kind": "GitHub API response",
+     "input_path": "B1/pr.json",
+     "input_sha256": "dc816025e23a67dd4d39728227b747c977d2ab0517f0517640f120fd0e75948f",
+     "ok": true
+    }
+   ],
+   "brief_says": "embeds misses only, appends them, rewrites the index",
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #27 body (head 97514858)",
+   "text": "ensure rewrites the cache to keep ascending id order, though the brief says append"
+  },
+  {
+   "backed_by": [
+    {
+     "actual": "FLAG = \"rec_v3\"",
+     "at_line_of_field": 31,
+     "check": "contains",
+     "expected": "FLAG = \"rec_v3\"",
+     "field": "file text",
+     "id": "B1.embeddings.flag_rec_v3",
+     "input_blob_sha1": "403ddad002fd1ebb1d2377040faf0fef0b02cd1e",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/embeddings.py",
+     "input_sha256": "95d112f0b28e9c5a54f099bf487c4afe638bc757f8bde0036c49b3ef34f1cd10",
+     "ok": true
+    },
+    {
+     "actual": "_require_flag()",
+     "at_line_of_field": 238,
+     "check": "contains",
+     "expected": "_require_flag()",
+     "field": "file text",
+     "id": "B1.embeddings.require_flag_call",
+     "input_blob_sha1": "403ddad002fd1ebb1d2377040faf0fef0b02cd1e",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/embeddings.py",
+     "input_sha256": "95d112f0b28e9c5a54f099bf487c4afe638bc757f8bde0036c49b3ef34f1cd10",
+     "ok": true
+    },
+    {
+     "actual": "`load` and `vector` are read-only and not gated",
+     "at_line_of_field": 69,
+     "check": "contains",
+     "expected": "`load` and `vector` are read-only and not gated",
+     "field": "body",
+     "id": "B1.body.load_vector_not_gated",
+     "input_blob_sha1": "91ac215021a4641994f98bf5364cc1d2ae3910a0",
+     "input_kind": "GitHub API response",
+     "input_path": "B1/pr.json",
+     "input_sha256": "dc816025e23a67dd4d39728227b747c977d2ab0517f0517640f120fd0e75948f",
+     "ok": true
+    }
+   ],
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #27 body (head 97514858)",
+   "text": "ensure/ensure_store are gated on rec_v3, but load/vector are not"
+  },
+  {
+   "backed_by": [
+    {
+     "actual": "@pytest.mark.slow",
+     "at_line_of_field": 224,
+     "check": "contains",
+     "expected": "@pytest.mark.slow",
+     "field": "file text",
+     "id": "B1.test.slow_mark",
+     "input_blob_sha1": "e71259d6a3bc46334c76d3a7baf7891c95bdeec5",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/tests/test_embeddings.py",
+     "input_sha256": "f6ed47dbc2a844252f0f5022f06b56acec24cce5d9f81764cf5fac733e5ba2f8",
+     "ok": true
+    },
+    {
+     "actual": "PytestUnknownMarkWarning: Unknown pytest.mark.slow",
+     "at_line_of_field": 55,
+     "check": "contains",
+     "expected": "PytestUnknownMarkWarning: Unknown pytest.mark.slow",
+     "field": "body",
+     "id": "B1.body.unknown_mark_warning",
+     "input_blob_sha1": "91ac215021a4641994f98bf5364cc1d2ae3910a0",
+     "input_kind": "GitHub API response",
+     "input_path": "B1/pr.json",
+     "input_sha256": "dc816025e23a67dd4d39728227b747c977d2ab0517f0517640f120fd0e75948f",
+     "ok": true
+    }
+   ],
+   "evidence": "PR body test output shows 1 PytestUnknownMarkWarning",
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #27 body (head 97514858)",
+   "text": "the 'slow' pytest marker is not registered"
+  },
+  {
+   "backed_by": [
+    {
+     "actual": "malteos/scincl",
+     "at_line_of_field": 38,
+     "check": "contains",
+     "expected": "malteos/scincl",
+     "field": "file text",
+     "id": "B1.embeddings.scincl_fallback",
+     "input_blob_sha1": "403ddad002fd1ebb1d2377040faf0fef0b02cd1e",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/embeddings.py",
+     "input_sha256": "95d112f0b28e9c5a54f099bf487c4afe638bc757f8bde0036c49b3ef34f1cd10",
+     "ok": true
+    },
+    {
+     "actual": "The `active_adapters` assertion at load is skipped only when `index.model` is `malteos/scincl`",
+     "at_line_of_field": 70,
+     "check": "contains",
+     "expected": "The `active_adapters` assertion at load is skipped only when `index.model` is `malteos/scincl`",
+     "field": "body",
+     "id": "B1.body.scincl_skip",
+     "input_blob_sha1": "91ac215021a4641994f98bf5364cc1d2ae3910a0",
+     "input_kind": "GitHub API response",
+     "input_path": "B1/pr.json",
+     "input_sha256": "dc816025e23a67dd4d39728227b747c977d2ab0517f0517640f120fd0e75948f",
+     "ok": true
+    }
+   ],
+   "kind": "deviation",
+   "label": "self-reported",
+   "source": "PR #27 body (head 97514858)",
+   "text": "the active_adapters assert is skipped only on the SciNCL fallback (malteos/scincl)"
+  }
+ ],
+ "plan_format_ref": "audit/phase1/PLAN.md line 65",
+ "plan_path": "audit/phase1/PLAN_V2_TRACK.md",
+ "plan_receipt_line": 225,
+ "plan_sha": "8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4",
+ "pr": {
+  "additions": 8718,
+  "ahead_by": 1,
+  "base_ref": "main",
+  "behind_by": 0,
+  "body_sha256": "bf7ae6b583d68485b38ef3f437e240b392219fa40a7071178e14ec478b9be91b",
+  "changed_files": 6,
+  "commits": [
+   {
+    "committer_date": "2026-10-25T19:40:58Z",
+    "sha": "97514858582cd70133cf20cecfa7cbbbc8f53b6e",
+    "subject": "B1: SPECTER2 embedding cache, tests, pool cache (356 x 768)"
+   }
+  ],
+  "deletions": 0,
+  "draft": true,
+  "merge_base": "17a25fc68333aa7c0057b95dc0b89f173a3a3f66",
+  "number": 27,
+  "state": "open",
+  "title": "B1: SPECTER2 embedding cache (draft)"
+ },
+ "prompt_sha256_at_launch": "50f988dd195f7adca5a4a189feedbd767e6e58a454c8566655c3e776254ae232",
+ "receipts": [
+  {
+   "line": 225,
+   "sha256": "2b612110199520d4e4649cb96e025d12d971a73f1f32d73d92fd930230981a3c",
+   "text": "2026-10-25 2:34 PM ET PLAN_V2_TRACK.md v2.3 FROZEN sha256=8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4 supersedes e7daaeb3/2513867b/7b40cdd9/7b9a0994 (never committed) | end-to-end units V0,X0,U0,A1-A2b,B1-B3,C1-C6,D1-D4,E; lanes+tiers+file ownership; load table peak 4/5; MSG_PROTOCOL v1.0 e92d0b57 adopted; merge rule conditional on Justin DECISION; budget 1080 agent-min PROPOSED, only V0+X0 may run | source=Justin 2:24-2:29 PM ET relayed by Grok Bot | written_by=Plan Auditor | gate=PASS gate_hash=8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4 by=Plan Auditor"
+  },
+  {
+   "line": 268,
+   "sha256": "c90eab67e9e3534c3024064b9f292871c930becbb53aef2d93b05a10b2219925",
+   "text": "2026-10-25 3:34 PM ET | GATE-PASS | B1 | 50f988dd | launch prompt, brief 78a9b8cd, main 17a25fc6 | by=Plan Auditor"
+  },
+  {
+   "line": 272,
+   "sha256": "a3def75b328f3efd148616b0f998e1e02608b7f26cf139ee0b2f79f3c2682e86",
+   "text": "2026-10-25 3:34 PM ET | unit=B1 | phase=launch | agent=bc-5fbca13f-8836-50f2-90f1-4ac894e758bd | model=claude-sonnet-5-5 (Tier B) | base=17a25fc6 | branch=cursor/v2-b1-embedding-cache | prompt=50f988dd195f7adca5a4a189feedbd767e6e58a454c8566655c3e776254ae232 | brief=78a9b8cd | handoff=0643a17e | rulings=30000a3b,af71deb6,3960ac3f | budget=45 (kill 3 FAIL or 90) | cap=3/5 | by=orchestrator"
+  }
+ ],
+ "receipts_log": {
+  "git_blob": "3f8ebf2fffdd68a642e88b85b4c5498b247f9f7e",
+  "lines": 277,
+  "ref": "main@ac0f515d2ee78381e56a923f8f911641abab7bbf",
+  "sha256": "4c7deb99ef707d908c0bcf77ca78a98b12fd39cc44913b7f6c5b93098af880cd"
+ },
+ "receipts_source": "audit/receipts.log@main@ac0f515d2ee78381e56a923f8f911641abab7bbf lines 225,268,272",
+ "schema": "fleet-handoff/1.0",
+ "unit": "B1",
+ "units_file": "/workspace/units-refactor/units_old_a2b.json",
+ "units_sha256": "6eb80a36be61578e0fa024e78a60660393540d66759d71bf015c5d6bcc2fd2f1",
+ "verified": {
+  "pool_json": {
+   "also_recorded_in": [
+    "audit/data/B1/index.json pool_sha256",
+    "test_embeddings.py POOL_SHA256"
+   ],
+   "backed_by": [
+    {
+     "actual": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+     "check": "equals",
+     "expected": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+     "field": "sha256 of file bytes",
+     "id": "B1.pool_json.sha256",
+     "input_blob_sha1": "6534aa9d0600655a3c4991e97097484d6d6508b2",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "B1/head/audit/data/B1/pool.json",
+     "input_sha256": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+     "ok": true
+    },
+    {
+     "actual": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+     "check": "equals",
+     "expected": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+     "field": "pool_sha256",
+     "id": "B1.index.pool_sha256",
+     "input_blob_sha1": "4d2554de9e305115d5e0513e02e20ef51837601c",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "B1/head/audit/data/B1/index.json",
+     "input_sha256": "6ebe03025cc0e396962967212f6375549f551b0fc0d8fd91a70c75211df456ad",
+     "ok": true
+    },
+    {
+     "actual": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+     "at_line_of_field": 33,
+     "check": "contains",
+     "expected": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa",
+     "field": "file text",
+     "id": "B1.test.POOL_SHA256",
+     "input_blob_sha1": "e71259d6a3bc46334c76d3a7baf7891c95bdeec5",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/tests/test_embeddings.py",
+     "input_sha256": "f6ed47dbc2a844252f0f5022f06b56acec24cce5d9f81764cf5fac733e5ba2f8",
+     "ok": true
+    },
+    {
+     "actual": "6534aa9d0600655a3c4991e97097484d6d6508b2",
+     "check": "equals",
+     "expected": "6534aa9d0600655a3c4991e97097484d6d6508b2",
+     "field": "tree entry audit/data/U7r3/pool.json sha (expected) vs B1 head tree entry audit/data/B1/pool.json sha (actual)",
+     "id": "B1.pool_json.same_blob_as_main_U7r3",
+     "input_blob_sha1": "0c6c96b5d936c4cabb5ff914d4979430a7dfe0ca",
+     "input_kind": "GitHub API response",
+     "input_path": "main/maintree.json",
+     "input_sha256": "af6b4a043d8cef2acf736133ad9fb9e17e345793e9103d9dec7c0acf74534783",
+     "ok": true
+    }
+   ],
+   "matches_expected": true,
+   "path": "audit/data/B1/pool.json",
+   "same_git_blob_as_main": "audit/data/U7r3/pool.json",
+   "sha256": "427d83730aeeb114ed01049016fe75dfbec954fff6df70386e1f5e092d4e37fa"
+  },
+  "vectors_f32": {
+   "backed_by": [
+    {
+     "actual": "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42",
+     "check": "equals",
+     "expected": "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42",
+     "field": "file_sha256",
+     "id": "B1.index.file_sha256",
+     "input_blob_sha1": "4d2554de9e305115d5e0513e02e20ef51837601c",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "B1/head/audit/data/B1/index.json",
+     "input_sha256": "6ebe03025cc0e396962967212f6375549f551b0fc0d8fd91a70c75211df456ad",
+     "ok": true
+    },
+    {
+     "actual": "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42",
+     "at_line_of_field": 19,
+     "check": "contains",
+     "expected": "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42",
+     "field": "body",
+     "id": "B1.body.vectors_sha256",
+     "input_blob_sha1": "91ac215021a4641994f98bf5364cc1d2ae3910a0",
+     "input_kind": "GitHub API response",
+     "input_path": "B1/pr.json",
+     "input_sha256": "dc816025e23a67dd4d39728227b747c977d2ab0517f0517640f120fd0e75948f",
+     "ok": true
+    },
+    {
+     "actual": 1093632,
+     "check": "equals",
+     "expected": 1093632,
+     "field": "tree entry audit/data/B1/vectors.f32 size; expected = len(index.ids) * index.dim * 4",
+     "id": "B1.vectors_f32.size",
+     "input_blob_sha1": "14942a001f3a914155fdbefd0fd38c3545499e65",
+     "input_kind": "GitHub API response",
+     "input_path": "B1/headtree.json",
+     "input_sha256": "72cb60bde93e962bceb4e36e80a42ba0736456e030ba53ffdcfeeb97c31f7863",
+     "ok": true
+    },
+    {
+     "actual": "vectors.f32 sha256 does not match index.file_sha256",
+     "at_line_of_field": 185,
+     "check": "contains",
+     "expected": "vectors.f32 sha256 does not match index.file_sha256",
+     "field": "file text",
+     "id": "B1.embeddings.load_checks_file_sha256",
+     "input_blob_sha1": "403ddad002fd1ebb1d2377040faf0fef0b02cd1e",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "B1/head/mvp/meta-ai-v0/impl/recommender/embeddings.py",
+     "input_sha256": "95d112f0b28e9c5a54f099bf487c4afe638bc757f8bde0036c49b3ef34f1cd10",
+     "ok": true
+    }
+   ],
+   "dim": 768,
+   "direct_note": "not computed: the API contents read returns binary as lossy text; Embeddings.load checks file_sha256 at load time",
+   "direct_sha256_of_bytes": null,
+   "git_blob": "4bf3c5928c152a31664cbd7f3b237526affadea9",
+   "ids": 356,
+   "path": "audit/data/B1/vectors.f32",
+   "recorded_in": [
+    "audit/data/B1/index.json file_sha256",
+    "PR #27 body"
+   ],
+   "recorded_sha256": "7669804a234e04397c39380e45c6fca99746cc39cb6cb585ae192b98d4986a42",
+   "records_agree": true,
+   "size": 1093632,
+   "size_equals_ids_x_dim_x_4": true
+  }
+ }
+}

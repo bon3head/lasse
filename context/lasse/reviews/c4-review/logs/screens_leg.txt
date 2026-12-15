@@ -1,0 +1,6 @@
+UNVERIFIABLE detail-normal__390x844.png blob 01873f76 size 61791 | no connector output reproduces the blob
+UNVERIFIABLE detail-empty__390x844.png blob 5facbd51 size 52006 | no connector output reproduces the blob
+UNVERIFIABLE detail-error__390x844.png blob fa93d36c size 11387 | no connector output reproduces the blob
+UNVERIFIABLE detail-normal__1280x800.png blob 00b93e9d size 78881 | no connector output reproduces the blob
+UNVERIFIABLE detail-empty__1280x800.png blob f3167968 size 56294 | no connector output reproduces the blob
+UNVERIFIABLE detail-error__1280x800.png blob af2742e7 size 13346 | no connector output reproduces the blob

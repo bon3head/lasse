@@ -1,0 +1,259 @@
+
+## B1 retry no re-fetch app.js:209 | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test tests/v2/c1_router.test.mjs)
+not ok 14 - profile API 500 shows an error with Retry, and Retry recovers
+# tests 18
+# pass 17
+# fail 1
+
+## B2 truncated copy | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 8 - copy: the clipboard gets the rendered prompt byte for byte, and its sha256 equals text_sha256
+not ok 9 - copy toy: a truncated copy FAILS the hash check, a whole copy PASSES it
+# tests 26
+# pass 24
+# fail 2
+
+## B3 .json embeds package_sha256 | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_download_json_is_the_hash_body_and_its_sha256_equals_package_sha256
+FAILED impl/backend/tests/test_api_handoff.py::test_download_with_package_sha256_embedded_cannot_hash_to_package_sha256
+FAILED impl/backend/tests/test_api_handoff.py::test_end_to_end_over_http - as...
+3 failed, 35 passed in 1.44s
+
+## B4 package cache removed | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_second_post_for_the_same_id_and_version_does_not_refetch
+FAILED impl/backend/tests/test_api_handoff.py::test_a_new_paper_version_builds_a_new_package
+2 failed, 36 passed in 1.04s
+
+## B5 flag gate removed POST /package | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_every_route_is_403_when_the_flag_is_off_and_calls_nothing_in_handoff
+FAILED impl/backend/tests/test_api_handoff.py::test_flag_off_over_http_is_403_for_all_four_routes
+2 failed, 36 passed in 0.96s
+
+## B6 .md truncated 1 byte | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_download_md_is_the_rendered_text_bytes[cursor]
+FAILED impl/backend/tests/test_api_handoff.py::test_download_md_is_the_rendered_text_bytes[claude_code]
+FAILED impl/backend/tests/test_api_handoff.py::test_download_md_is_the_rendered_text_bytes[codex]
+FAILED impl/backend/tests/test_api_handoff.py::test_download_md_is_the_rendered_text_bytes[generic]
+FAILED impl/backend/tests/test_api_handoff.py::test_end_to_end_over_http - As...
+5 failed, 33 passed in 1.48s
+
+## V1 flag gate removed GET .md | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_every_route_is_403_when_the_flag_is_off_and_calls_nothing_in_handoff
+FAILED impl/backend/tests/test_api_handoff.py::test_flag_off_over_http_is_403_for_all_four_routes
+2 failed, 36 passed in 1.99s
+
+## V2 flag gate removed POST /render | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_every_route_is_403_when_the_flag_is_off_and_calls_nothing_in_handoff
+FAILED impl/backend/tests/test_api_handoff.py::test_flag_off_over_http_is_403_for_all_four_routes
+2 failed, 36 passed in 1.03s
+
+## V3 flag gate removed GET .json | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_every_route_is_403_when_the_flag_is_off_and_calls_nothing_in_handoff
+FAILED impl/backend/tests/test_api_handoff.py::test_flag_off_over_http_is_403_for_all_four_routes
+2 failed, 36 passed in 1.93s
+
+## V4 cache ignores version | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_a_new_paper_version_builds_a_new_package
+1 failed, 37 passed in 0.88s
+
+## V5 repo_path isdir check removed | mutant | PASS (SURVIVED)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+38 passed in 0.89s
+
+## V6 repo_path exists check removed | mutant | PASS (SURVIVED)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+38 passed in 0.85s
+
+## V7 agent check accepts anything | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_agent_outside_the_four_is_400[None]
+FAILED impl/backend/tests/test_api_handoff.py::test_agent_outside_the_four_is_400[]
+FAILED impl/backend/tests/test_api_handoff.py::test_agent_outside_the_four_is_400[emacs]
+FAILED impl/backend/tests/test_api_handoff.py::test_agent_outside_the_four_is_400[Cursor]
+FAILED impl/backend/tests/test_api_handoff.py::test_agent_outside_the_four_is_400[3]
+FAILED impl/backend/tests/test_api_handoff.py::test_agent_outside_the_four_is_400[agent5]
+FAILED impl/backend/tests/test_api_handoff.py::test_download_md_validates_agent_and_repo_path_like_render
+7 failed, 31 passed in 1.47s
+
+## V8 failed build cached (store fallback) | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0 && python3 -m pytest -q -p no:cacheprovider impl/backend/tests/test_api_handoff.py)
+FAILED impl/backend/tests/test_api_handoff.py::test_a_failed_build_is_500_and_stores_and_caches_nothing
+1 failed, 37 passed in 1.40s
+
+## V9 .json filename prefix | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 11 - download .json: file name, bytes, and sha256 equal to package_sha256 PASS; a body with the hash embedded FAILS
+not ok 14 - file names match the brief exactly
+# tests 26
+# pass 24
+# fail 2
+
+## V10 .md filename sha7 | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 12 - download .md: bytes equal the rendered prompt, file name uses the first 8 of package_sha256 and the agent
+not ok 14 - file names match the brief exactly
+not ok 15 - launch strings: only the brief forms, per agent
+not ok 17 - the export screen shows the launch strings for the chosen agent and nothing for generic
+# tests 26
+# pass 22
+# fail 4
+
+## V11 cursor cap <= to < | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 16 - cursor link: at most 8,000 characters is a link, longer says Too long for a link, use Copy
+# tests 26
+# pass 25
+# fail 1
+
+## V12 cursor cap 8000 -> 16000 | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 16 - cursor link: at most 8,000 characters is a link, longer says Too long for a link, use Copy
+not ok 17 - the export screen shows the launch strings for the chosen agent and nothing for generic
+# tests 26
+# pass 24
+# fail 2
+
+## V13 codex form changed | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_*.test.mjs")
+not ok 32 - live: copy, .md and .json all agree with the server, byte for byte and hash for hash
+not ok 33 - live: the default agent comes from stored settings, and a different stored value wins on the next mount
+not ok 34 - live: no profile yet (settings 404) preselects generic
+not ok 35 - live: a second Generate for the same paper and version does not call the fetchers again
+not ok 36 - live: a bad repo path is a 400 on Target naming the path, and nothing is rendered
+not ok 37 - live: with the server flag handoff off, Generate is an error that says so and nothing is built
+not ok 38 - live: an unknown paper id is an error screen with Retry
+# tests 40
+# pass 28
+# fail 12
+
+## V14 default agent no fallback | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 19 - default agent falls back to generic when settings fail, 404, are missing or are not an agent
+not ok 20 - default agent: settings 404, 500 and network failure all preselect generic; a manual pick is kept
+# tests 26
+# pass 24
+# fail 2
+
+## V15 manual pick overwritten | mutant | PASS (SURVIVED)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+# tests 26
+# pass 26
+# fail 0
+
+## V16 flag off ignored (always on) | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 3 - flag handoff off: the screen is non-blank, says Handoff is off, and makes no fetch
+not ok 7 - the real module through the router with only ui_v2 on shows the off state and fetches nothing
+# tests 26
+# pass 24
+# fail 2
+
+## V17 text_sha256 check removed | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 24 - a prompt whose text does not match its text_sha256 is refused
+# tests 26
+# pass 25
+# fail 1
+
+## V18 download hash check removed | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 11 - download .json: file name, bytes, and sha256 equal to package_sha256 PASS; a body with the hash embedded FAILS
+not ok 13 - a truncated .md download is refused, not saved
+# tests 26
+# pass 24
+# fail 2
+
+## V19 outcome placeholder never shown | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 25 - Mark outcome shows only after an export, shows a placeholder while outcome.js fails, and mounts it once it exists
+# tests 26
+# pass 25
+# fail 1
+
+## V20 Mark outcome shown before export | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 10 - a clipboard error is shown, Download stays available, and Mark outcome stays hidden
+not ok 25 - Mark outcome shows only after an export, shows a placeholder while outcome.js fails, and mounts it once it exists
+# tests 26
+# pass 24
+# fail 2
+
+## V21 clipboard error hides downloads | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 10 - a clipboard error is shown, Download stays available, and Mark outcome stays hidden
+# tests 26
+# pass 25
+# fail 1
+
+## V22 planted vscode:// link in model.js | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_allowlist.test.mjs")
+not ok 1 - every file in src/handoff/ holds only the allowed deep link and CLI strings
+not ok 3 - toy: planted deep links and CLI strings in a temp copy FAIL the scan, the clean copy PASSES
+# tests 3
+# pass 1
+# fail 2
+
+## V23 planted aider CLI in render.js | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_allowlist.test.mjs")
+not ok 1 - every file in src/handoff/ holds only the allowed deep link and CLI strings
+not ok 3 - toy: planted deep links and CLI strings in a temp copy FAIL the scan, the clean copy PASSES
+# tests 3
+# pass 1
+# fail 2
+
+## V24 planted ollama run (unlisted CLI name) | mutant | PASS (SURVIVED)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_allowlist.test.mjs")
+# tests 3
+# pass 3
+# fail 0
+
+## V25 planted claude-code -p (hyphenated) | mutant | PASS (SURVIVED)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_allowlist.test.mjs")
+# tests 3
+# pass 3
+# fail 0
+
+## V26 md download drops repo_path | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 12 - download .md: bytes equal the rendered prompt, file name uses the first 8 of package_sha256 and the agent
+# tests 26
+# pass 25
+# fail 1
+
+## V27 off state fetches settings | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 3 - flag handoff off: the screen is non-blank, says Handoff is off, and makes no fetch
+# tests 26
+# pass 25
+# fail 1
+
+## V28 Retry not wired | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 21 - package failure shows an error with Retry, and Retry recovers
+# tests 26
+# pass 25
+# fail 1
+
+## V29 destroy keeps click listener | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 26 - destroy removes every listener and later clicks do nothing
+# tests 26
+# pass 25
+# fail 1
+
+## V30 empty repo_path sent as '' | mutant | FAIL (killed)
+$ (cd mvp/meta-ai-v0/impl/swipe-ui && node --test "tests/v2/d3_handoff.test.mjs")
+not ok 5 - steps run Generate, Target, Preview, Export and each step names itself
+# tests 26
+# pass 25
+# fail 1
+EXIT 0

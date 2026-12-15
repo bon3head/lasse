@@ -1,0 +1,25 @@
+✔ mount(rootEl, ctx) is exported and fills the root (2.21873ms)
+✔ badge text follows the license state for MIT, GPL-3.0, null and NOASSERTION (2.254591ms)
+✔ toy: null spdx shows UNKNOWN and no code action (0.325873ms)
+✔ code actions render only when the repo allows them (0.695801ms)
+✔ a mutated payload that lists actions on a block repo is the only way to see them (0.391141ms)
+✔ only a flag repo shows the clean-room notice (0.761932ms)
+✔ a paper with no repo shows "No code linked" and the empty state (0.422237ms)
+✔ provenance rows are exactly the non-null sources with fetched_at (1.375821ms)
+✔ Generate handoff links to #/handoff/<paper_id> (0.331974ms)
+✔ unknown id renders not-found, not a blank root (0.345201ms)
+✔ a 500 shows the error state with Retry; Retry reloads and recovers (7.949997ms)
+✔ a network failure also shows error with Retry (0.507577ms)
+✔ the paper id comes from the #/detail/<id> hash, including old-style ids (0.214104ms)
+✔ paper text is HTML-escaped (0.310929ms)
+✔ with ui_v2 false in ctx.flags the screen stays off and never fetches (0.204679ms)
+✔ copy clone URL writes the clone URL to the clipboard (0.466234ms)
+✔ destroy removes the click listener (0.344661ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.076291

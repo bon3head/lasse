@@ -1,0 +1,34 @@
+ROOT=/workspace/d3-review/run_base HOME=/tmp/d3home.v4Fw
+v22.23.4
+Python 3.13.5
+numpy 2.5.4 scipy 1.18.1 sklearn 1.9.1
+== pytest impl/backend/tests/test_api_handoff.py
+MISSING
+== pytest impl/backend/tests/test_api_v2.py
+...                                                                      [100%]
+3 passed in 0.60s
+== pytest impl/handoff
+........................................................................ [ 34%]
+........................................................................ [ 69%]
+...............................................................          [100%]
+207 passed in 3.20s
+== pytest impl/backend
+...........................                                              [100%]
+=========================== short test summary info ============================
+SKIPPED [1] impl/backend/tests/test_api_settings.py:210: DEFERRED under RULINGS_10: v1 makes no explore items, so 'exploration_on: false gives 0 explore' cannot fail
+SKIPPED [1] impl/backend/tests/test_api_settings.py:215: DEFERRED under RULINGS_10: exploration toy (PLAN_V2_TRACK:229) cannot fail on v1
+SKIPPED [1] impl/backend/tests/test_live.py:18: live: set LASSE_LIVE=1 to hit arXiv, HF Papers and GitHub
+312 passed, 3 skipped in 13.28s
+== node d3
+none
+== node v2
+# tests 212
+# pass 212
+# fail 0
+# skipped 0
+== v1
+36 passed, 0 failed
+.
+..
+ls: cannot access '/home/box/.lasse': No such file or directory
+DONE

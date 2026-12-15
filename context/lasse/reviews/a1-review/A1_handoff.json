@@ -1,0 +1,27 @@
+{
+ "schema": "fleet-handoff/1.0",
+ "generated_at": "2026-10-25T19:24:03Z",
+ "generated_by": "Verdict reviewer (subagent) from main receipts.log + git via connector; not committed",
+ "unit": "A1",
+ "plan_sha": "8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4",
+ "brief_sha256": "620582b06c4bba506f6b83dd871aabb161af4680a1ab37eb8e91fe9174eb89a2",
+ "branch": "cursor/v2-a1-store",
+ "base_sha": "f75419d31294b1675a3015068403112f204cc58f",
+ "head_sha": "7d880a29f65f90042834fe86d69c441ee02cafee",
+ "pr": 26,
+ "ci_output_sha256": "0208997590f93cc437ac1d798968869ccbd5cf006f30c3ce891fe310d1aca977",
+ "receipts": [
+  "2026-10-25 3:12 PM ET | MERGED | V2-U0 PR #24 ef62a154 into main | 31 files, SPEC 73cb396f re-verified post-merge, A1 brief 620582b0 verified | under Justin standing merge rule (870101e2) | by=Grok Bot",
+  "2026-10-25 3:12 PM ET | GATE-REVISE | A1 launch | 1582e99f | header misrooted audit/ paths | by=Plan Auditor",
+  "2026-10-25 3:13 PM ET | GATE-PASS | A1 launch | 617598c4 | brief 620582b0 verbatim, main f75419d3, tier C, 45 min, 2/5 | by=Plan Auditor",
+  "2026-10-25 3:13 PM ET | unit=A1 | phase=launch | agent=bc-1ea2cea8-44a5-5174-8ed7-98352c2d167c | model=composer-2.5 | base=f75419d3 | branch=cursor/v2-a1-store | prompt=617598c4302e520a03cb3de39a3f3ce6535824ac6bd92ecba219c6f04916a255 | brief=620582b0 | budget=45 agent-min (kill at 3 FAIL or 90) | cap=2/5 (U5 bc-db3c9c2b + A1) | by=orchestrator",
+  "2026-10-25 3:14 PM ET | unit=U5 | phase=result | agent=bc-db3c9c2b-cb56-5bbe-aa5b-2a477fb3f003 | pr=25 | head=36a15699 | start=764d3b30 | brief=2c3443ad | manifest=f7799338 | agent_min=~33 | cap=2/5 at launch, 1/5 now (A1 running) | self-reported=suites 126+26 pass (1 skip), swipe 36/36, license-card 8/8, mutation 11/11, 14 PNGs hashed | gaps=U1.json missing; U2b.5.json parked; loading PNG matches empty | by=orchestrator",
+  "2026-10-25 3:16 PM ET | unit=A1 | phase=result | agent=bc-1ea2cea8-44a5-5174-8ed7-98352c2d167c | pr=26 | head=7d880a29 | base=f75419d3 | prompt=617598c4 | brief=620582b0 | files=9 (+891/-0) | self-reported=behavior 1-6 13 passed; behavior 7 125 passed 1 skipped; v1 api.py/pipeline.py unchanged | agent_min=~12/45 | model=composer-2.5 | cap=1/5 now (0 running after A1) | by=orchestrator",
+  "commit=7d880a29f65f90042834fe86d69c441ee02cafee | committer 2026-10-25T19:15:52Z | 9 files added +891/-0"
+ ],
+ "open_findings": [
+  "set_meta takes pre-serialized str; ruling 2 item 2 passes an object -> sqlite3.ProgrammingError",
+  "test gaps: canonical reference tautological; 'only rec_v3', 'health lists loaded', 'writes nothing' (non-paper kinds), package_sha256 check untested",
+  "api_v2 loader swallows ImportError raised inside a present module"
+ ]
+}
