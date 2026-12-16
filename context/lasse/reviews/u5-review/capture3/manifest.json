@@ -1,0 +1,146 @@
+[
+  {
+    "state": "feed-top-card",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "feed-top-card__1280x800.png",
+    "sha256": "971837314d7dba9a8e460fa424a1e0e1cf11b10651ee3062d95c4e99496df9f2",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "feed-top-card",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "feed-top-card__390x844.png",
+    "sha256": "61b5808947c5eac19efb7c8384e8919973d5a69530adc4ca85cb9842b55366ca",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "card-expanded",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "card-expanded__1280x800.png",
+    "sha256": "f769a9024081b467784d4f916c9b27383e76726fa8b3208633df920afb686c80",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "card-expanded",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "card-expanded__390x844.png",
+    "sha256": "1d1e90e2211061de939575fbd5185cbf0d24ec3867362567fad4898d5b68da29",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "card-no-code-chip",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "card-no-code-chip__1280x800.png",
+    "sha256": "971837314d7dba9a8e460fa424a1e0e1cf11b10651ee3062d95c4e99496df9f2",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "card-no-code-chip",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "card-no-code-chip__390x844.png",
+    "sha256": "61b5808947c5eac19efb7c8384e8919973d5a69530adc4ca85cb9842b55366ca",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "card-license-chip",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "card-license-chip__1280x800.png",
+    "sha256": "24f760ede7025bc72187e099c2e8199e4e134c6eb1d55822b9bcd40f9ae02371",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "card-license-chip",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "card-license-chip__390x844.png",
+    "sha256": "590da16efc7f76565958f756f3be3f25a2e33ff3b0a1b8c776741e32c7d8dd1c",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "swipe-preview-overlay",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "swipe-preview-overlay__1280x800.png",
+    "sha256": "ec20db4d87517926f83970893af0e84fd6244c4e6e62daba6785ee2d608e42c8",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "swipe-preview-overlay",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "swipe-preview-overlay__390x844.png",
+    "sha256": "29947899fb8a07d6a095a2efa744a0fb205dace8120afc283942cef4c571c3ba",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "loading",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "loading__1280x800.png",
+    "sha256": "43bdd92cb5814e2fdbbd49d24ba42ae905690d84e06ab0ff151daf6865690b44",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "loading",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "loading__390x844.png",
+    "sha256": "e729e3eaa3e14b1d8d9ef7711150f05e48269e7c89fb7b0008fe9aba6a4214ae",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "empty",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "empty__1280x800.png",
+    "sha256": "26aee3bf9074fa53e290d6f0c4a6972047a591ad328d70234422e1f9c5a7974c",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "empty",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "empty__390x844.png",
+    "sha256": "fda3d8a00131aeece119a2aebac6a12d207640ca35d99597d9385789f4dbdadf",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "error",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "error__1280x800.png",
+    "sha256": "25d226d7f639f537c9c70488a2556993eaae5fa555adcdee7a5761c7abcad143",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "error",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "error__390x844.png",
+    "sha256": "6d0d6aed96328b5d6bcda92a7d4faeb5ad1065c3057f15a4b389b0874696d732",
+    "commit": "764d3b30"
+  }
+]

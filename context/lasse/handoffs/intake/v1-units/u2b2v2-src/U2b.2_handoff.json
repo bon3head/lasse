@@ -1,0 +1,45 @@
+{
+  "schema": "fleet-handoff/1.0",
+  "generated_at": "2026-10-25T15:42:20Z",
+  "unit": "U2b.2",
+  "plan_sha": "8796ef4f0b48e04e77a2dfdcafc252449f7d40915531cb01f8fff19856aa9fa7",
+  "spec_sha": "dfa8cc6516c62cf03a58aa81df7d251935fc94fc27dc9044d0b8cef7d8039df5",
+  "branch": "cursor/u2b2-v2-either-2216",
+  "head_sha": "04afbd60be37386979aa2fe5491da9d3e1847a14",
+  "base_sha": "bbf437c35083cd6b14e0c831fb61bb50cad03902",
+  "agent_id": "bc-a009915d-e79b-5f91-9757-7ca41fc22216",
+  "agent_count": 1,
+  "test_command": "cd mvp/meta-ai-v0 && python3 -m pytest impl/u2b2/tests impl/u2b_headless/tests/test_score_parity.py -q --tb=line",
+  "tests_passed": 14,
+  "tests_failed": 0,
+  "ci_output_sha256": "ee629e603f482caf9ed9d7416d152506b5b88869d77dd0e9346952b7aa21560b",
+  "degeneracy": {
+    "rule": "either side empty after exclusion",
+    "n_units": 84,
+    "n_degenerate": 28,
+    "share": 0.3333333333333333,
+    "percent": 33.33333333333333,
+    "bar": "pass at 40% or less",
+    "stops": false,
+    "dry_run_before_ndcg": true
+  },
+  "ndcg_at_8": {
+    "kept_units": 56,
+    "visible_mean": 0.9325453305965056,
+    "holdout_mean": 0.03809605220617945,
+    "sigma_d_pooled": 0.10317710226402696,
+    "visible_exactly_1": 19
+  },
+  "adv_single_topic_holdout_positives": {"min": 1, "max": 4, "units": 12, "degenerate_units": 0},
+  "snapshot_now": {
+    "value": "2026-10-15T18:00:00+00:00",
+    "split_function_reads_now": false,
+    "recency_weighting_changes": true,
+    "cold_start_window_papers_at_snapshot_now": 154,
+    "cold_start_window_papers_at_2026-10-13T15:18Z": 216
+  },
+  "receipts": [
+    "2026-10-25T15:42:11Z | unit=U2b.2 | phase=measure | commit=d4cfdbddf3a313e190d522d45e96c00398a0ff54 | base=bbf437c35083cd6b14e0c831fb61bb50cad03902 | plan=8796ef4f | dry_run=28/84 share=0.3333333333333333 before NDCG | sigma_d=0.10317710226402696 | ndcg_visible=0.9325453305965056 | ndcg_holdout=0.03809605220617945 | tests=14 passed | ci_output_sha256=ee629e603f482caf9ed9d7416d152506b5b88869d77dd0e9346952b7aa21560b | agent=bc-a009915d-e79b-5f91-9757-7ca41fc22216",
+    "2026-10-25T15:42:20Z | unit=U2b.2 | phase=receipt | commit=04afbd60be37386979aa2fe5491da9d3e1847a14 | cites=d4cfdbddf3a313e190d522d45e96c00398a0ff54 | agent=bc-a009915d-e79b-5f91-9757-7ca41fc22216"
+  ]
+}

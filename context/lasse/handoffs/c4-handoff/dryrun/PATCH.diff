@@ -1,0 +1,12 @@
+351c351
+<     mins = re.search(r'about (\d+) of (?:the )?(\d+)', body); assert (int(mins.group(1)), budget) == C['minutes']
+---
+>     mins = re.search(r'about (\d+) (?:of (?:the )?|wall-clock .*? the )(\d+)', body); assert (int(mins.group(1)), budget) == C['minutes']
+358c358
+<     allowed = [(ROOT + p if p.startswith('impl/') else p) for p in re.findall(r'`([^`]+)`', flist)]
+---
+>     allowed = [(ROOT + p if p.startswith('impl/') else ROOT + 'impl/' + p if p.startswith('swipe-ui/') else p) for p in re.findall(r'`([^`]+)`', flist)]
+366c366
+<         if p.endswith('.f32'):
+---
+>         if p.endswith(('.f32', '.png')):

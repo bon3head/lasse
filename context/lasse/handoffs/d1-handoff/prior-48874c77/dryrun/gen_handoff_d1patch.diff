@@ -1,0 +1,20 @@
+339c339
+<     launch = [n for n in pick if 'phase=launch' in L(n)][-1]; LL = L(launch)
+---
+>     launch = [n for n in pick if 'phase=launch' in L(n) or re.search(r'\| LAUNCH \| %s \| ' % re.escape(UNIT), L(n))][-1]; LL = L(launch)  # D1PATCH
+343c343
+<     prompt_sha = re.search(r'\| prompt=([0-9a-f]{8,64}) ', LL).group(1); assert prompt_sha.startswith(C['prompt8'])
+---
+>     prompt_sha = re.search(r'(?:\| | )prompt=([0-9a-f]{8,64}) ', LL).group(1); assert prompt_sha.startswith(C['prompt8'])  # D1PATCH
+345c345
+<     model = re.search(r'\| model=([^|]+?) \|', LL).group(1); assert model.startswith(C['model']), model
+---
+>     model = (re.search(r'\| model=([^|]+?) \|', LL) or re.search(r' model=(\S+) ', LL)).group(1); assert model.startswith(C['model']), model  # D1PATCH
+350c350
+<     budget = int(re.search(r'\| budget=(\d+)', LL).group(1))
+---
+>     budget = int(re.search(r'(?:\| | )budget=(\d+)', LL).group(1))  # D1PATCH
+404c404
+<             refs.append(ev('%s.launch.L%d.prompt_prefix' % (UNIT, launch), REC, 'regex', r'\| prompt=%s \|' % prompt_sha, text=LL, field='line %d' % launch))
+---
+>             refs.append(ev('%s.launch.L%d.prompt_prefix' % (UNIT, launch), REC, 'regex', r'(?:\| | )prompt=%s(?: \|| )' % prompt_sha, text=LL, field='line %d' % launch))

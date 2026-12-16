@@ -1,0 +1,45 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_behavior_6_api_v2_health_modules_and_fault_gating ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fe9f1db36f0>
+
+    def test_behavior_6_api_v2_health_modules_and_fault_gating(monkeypatch):
+        store = Store(":memory:")
+        expected = [
+            m for m in MODULES if importlib.util.find_spec("impl.backend." + m) is not None
+        ]
+        loaded, _routes = _load_routes()
+>       assert loaded == expected
+E       AssertionError: assert ['api_profile...handoff', ...] == []
+E         
+E         Left contains 7 more items, first extra item: 'api_profile'
+E         Use -v to get more diff
+
+impl/backend/tests/test_api_v2.py:29: AssertionError
+________________________ test_behavior_6b_skip_and_list ________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fe9f2a81ba0>
+
+    def test_behavior_6b_skip_and_list(monkeypatch):
+        fake_modules = ("api_lasse_fake_present", "api_lasse_fake_missing")
+        monkeypatch.setattr(
+            "impl.backend.api_v2.MODULES",
+            fake_modules,
+        )
+        stub = type(sys)("impl.backend.api_lasse_fake_present")
+        stub.ROUTES = []
+        monkeypatch.setitem(sys.modules, "impl.backend.api_lasse_fake_present", stub)
+        loaded, _routes = _load_routes()
+>       assert loaded == ["api_lasse_fake_present"]
+E       AssertionError: assert ['api_lasse_f...fake_missing'] == ['api_lasse_fake_present']
+E         
+E         Left contains one more item: 'api_lasse_fake_missing'
+E         Use -v to get more diff
+
+impl/backend/tests/test_api_v2.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating
+FAILED impl/backend/tests/test_api_v2.py::test_behavior_6b_skip_and_list - As...
+2 failed, 1 passed in 0.07s
+exit=1

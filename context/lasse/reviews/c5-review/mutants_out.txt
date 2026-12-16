@@ -1,0 +1,16 @@
+KILLED   V1 PUT invalid -> 400: ValidationError swallowed as 200 | fail:no:cacheprovider
+KILLED   V2 GET no profile -> 404: returns 200 {} | fail:no:cacheprovider
+KILLED   V3 persistence toy (R10 item 3): stored exploration_on forced True, response says False | fail:no:cacheprovider ; fail:c5_live.test.mjs
+KILLED   V4 stale 48h boundary: >= becomes > | fail:no:cacheprovider
+KILLED   V5 by_source 5 keys: github dropped | fail:no:cacheprovider
+KILLED   V6 export shape: handoff_outcomes key renamed | fail:no:cacheprovider
+KILLED   V7 delete user rows only: also deletes other users | fail:no:cacheprovider
+KILLED   V8 delete confirm exact: strip() accepted | fail:no:cacheprovider
+KILLED   V9 sources_on ["hf"] next feed: source presence ignored | fail:no:cacheprovider
+KILLED   V10 feed_size next feed: setting ignored (8) | fail:no:cacheprovider
+KILLED   V11 default_agent round-trip UI: draft forced generic | fail:c5_support.test.mjs ; pass:c5_live.test.mjs
+KILLED   V12 UI empty Never run: banner on any never-run source | fail:c5_support.test.mjs ; fail:c5_live.test.mjs
+KILLED   V13 UI error 500+Retry: status 500 ignored | fail:c5_support.test.mjs ; pass:c5_live.test.mjs
+KILLED   V14 flag default-off: ui_v2 false still mounts | fail:c5_support.test.mjs
+KILLED   V15 UI export round-trip: downloaded bytes altered | fail:c5_support.test.mjs ; fail:c5_live.test.mjs
+KILLED   V16 UI delete confirm: sends lowercase | fail:c5_support.test.mjs ; fail:c5_live.test.mjs

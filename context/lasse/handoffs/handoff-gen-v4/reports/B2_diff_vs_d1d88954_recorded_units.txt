@@ -1,0 +1,13 @@
+LIST     evidence len 56 -> 60; added 4, removed 0
+   +  {"actual": "about 15 of the 90", "at_line_of_field": 13, "check": "regex", "expected": "about (\\d+) of (?:the )?(\\d+)", "field": "body", "id": "B2.minutes.body_form", "input_blob_sha1": "a0af68b3049c069ad2660091ef005aaf627afb92", "input_kind": "GitHub API response", "input_path": "B2/pr.json", "in
+   +  {"actual": 90, "check": "equals", "expected": 90, "field": "body M in \"about N of M\"; expected = units minutes[1]", "id": "B2.minutes.budget_in_body", "input_blob_sha1": "a0af68b3049c069ad2660091ef005aaf627afb92", "input_kind": "GitHub API response", "input_path": "B2/pr.json", "input_sha256": "fb
+   +  {"actual": 90, "check": "equals", "expected": 90, "field": "line 296 budget=; expected = units minutes[1]", "id": "B2.minutes.launch_budget", "input_blob_sha1": "e96d6d4dc285010bf719795f8048989db935f4b3", "input_kind": "git blob, checked against main/maintree.json", "input_path": "main/receipts.log"
+   +  {"actual": 15, "check": "equals", "expected": 15, "field": "body N in \"about N of M\"; expected = units minutes[0]", "id": "B2.minutes.self_reported", "input_blob_sha1": "a0af68b3049c069ad2660091ef005aaf627afb92", "input_kind": "GitHub API response", "input_path": "B2/pr.json", "input_sha256": "fb2
+CHANGED  evidence_check.claims : 18 -> 19
+CHANGED  evidence_check.evidence_entries : 56 -> 60
+ADDED    file_list_check.code_root_prefixes = {"mvp/meta-ai-v0/": ["impl/"]}
+LIST     generator_args len 2 -> 3; added 1, removed 0
+   +  "--units-path-override"
+CHANGED  generator_sha256 : "fc8ca66a97fdc23e1eeddfaa3b35258b641e8160722191205b106ba9f0fab78a" -> "93151aa8895729dcf0dfec586aa97f5bc5422a2635fb26187efed7a2730a6686"
+ADDED    units_file_override = {"flag": "--units-path-override", "note": "units file given with --units-path-override; its box path is recorded instead of the repo-relative audit/tools/handoff_units.json", "path": "/workspace/handoff-gen/audit/tools/handoff_units.json"}
+ADDED    verified.agent_minutes = {"backed_by": [{"actual": "about 15 of the 90", "at_line_of_field": 13, "check": "regex", "expected": "about (\\d+) of (?:the )?(\\d+)", "field": "body", "id": "B2.minutes.body_form", "input_blob_sha1": "a0af68b3049c069ad2660091ef005aaf627afb92", "input_kind": "GitHub API response", "input_path": "B

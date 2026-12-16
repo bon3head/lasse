@@ -1,0 +1,333 @@
+# gh api repos/bon3head/lasse/commits?sha=main (fetched 2026-12-15 06:39 PM ET)
+e31d1470	2026-10-26T16:57:02Z	B2r: RULINGS_20 62e26b29, seal rev3 public design e2e053ed
+f84869c8	2026-10-26T16:50:16Z	C6 launch package (prompt 9ea104ee), gate and launch receipts
+4ff8400f	2026-10-26T16:47:36Z	B2r: RULINGS_19 7efaf568 (bar (c) governing text, VOID scan scope)
+6ba4f718	2026-10-26T16:43:24Z	B2r: RULINGS_18 9271d8ab (seal scope, blindness scan, no fill file)
+803c8a3a	2026-10-26T16:42:01Z	Merge PR #40 (D3 handoff export) at 560dbf15; packet e377db64
+1143ef04	2026-10-26T16:33:42Z	B2r: RULINGS_17 dd1ecf3a (bar (c) evaluability, RecV3 construction, seating)
+a84b846c	2026-10-26T16:30:36Z	B2r: seal public design 0024db46; Axiom METRIC-OK (J*=43) and Verdict SEALED receipts
+8f24f1cb	2026-10-26T16:14:01Z	B2r: RULINGS_16 e035aaeb (J* 43 pinned, guard evaluated once, kind mix logged)
+5fcafb57	2026-10-26T16:13:06Z	B2r: RULINGS_15 267ec9a3 (<6 usable units = degenerate, skip forward)
+723553bc	2026-10-26T16:08:06Z	B2r: RULINGS_14 25585974 (reconciles R11-R13 contradictions, one reachability rule)
+1c6548cc	2026-10-26T16:06:08Z	MSG_PROTOCOL v1.1 14cb66fe: required header seq/prev, footer, sequencing check, ruling conflict lines (Justin 12:05 PM ET)
+9bf6acdc	2026-10-26T16:05:04Z	B2r: RULINGS_13 d5f600ab (degenerate-persona skip rule), B2r_gen SHA256SUMS, 11:55 and 12:05 RULING receipts
+2c42caee	2026-10-26T15:54:58Z	Merge PR #39 (B2r persona generator) at 41c64393; catalog 7ef352fb frozen
+560dbf15	2026-10-26T15:52:51Z	D3: toys, mutants, screens, test output
+329a91ff	2026-10-26T15:49:32Z	D3: handoff API, Generate/Target/Preview/Export screen, tests, c1_router carry
+5eed2430	2026-10-26T15:44:10Z	Parseable launch + GATE-PASS restatements for D3 and B2r-gen (format only)
+be646de1	2026-10-26T15:39:39Z	B2r-gen launch package b6dfd89e + gate and launch receipts
+41c64393	2026-10-26T15:38:26Z	B2r step 1: pinned persona generator, output and self-test (RULINGS_12 item 2)
+b6adf920	2026-10-26T15:30:48Z	RULINGS_12 c9362168 (B2r generator) + D3 launch package a1979d08 + B2r/D3 receipts
+c370b712	2026-10-26T15:26:11Z	B2r pilot 9b7dbe8c + METRIC-BAD, ASK-JUSTIN, conditional DECISION receipts
+6b2557e2	2026-10-26T15:21:02Z	Merge PR #38 (C5 settings) at 67d54efa with packet and receipts
+123043e5	2026-10-26T15:06:12Z	RULINGS_11 7e958dae (B2r sizing pilot) + B2 DECISION and METRIC-BAD receipts
+5f3e7091	2026-10-26T15:00:43Z	Merge PR #37 (C3 library) at 4bedee8e with packet and receipts
+67d54efa	2026-10-26T14:46:19Z	C5: screens, capture scripts, test output and mutation evidence
+4bedee8e	2026-10-26T14:32:53Z	C3: point the C1 retry test at #/handoff (one line), add toy and rerun output
+75b0e533	2026-10-26T14:30:46Z	C5: settings API (settings, ingest status, export, delete) and settings screen with tests
+eb76f76d	2026-10-26T14:26:34Z	C3: screens, fixture, mutation run and test output evidence
+14a942bc	2026-10-26T14:26:34Z	C3: saved library backend routes and screen with behavior tests
+4d7b680f	2026-10-26T14:21:05Z	C5 launch receipts + prompt 11782361
+aade7dbc	2026-10-26T14:17:10Z	C3 launch receipts + prompt 1a33e92d
+89a4cc30	2026-10-26T14:16:30Z	C5: RULINGS_10 8b5f72c2 (log-only) + receipt
+4f349f96	2026-10-26T14:03:16Z	Merge PR #36 (C2 feed swipes) at 15b2c3a0 + CONFIRM, packet, receipts
+15b2c3a0	2026-10-26T13:40:26Z	C2: screens, capture scripts, test output and mutation evidence
+20c3d89a	2026-10-26T13:36:41Z	C2: v2 feed screen, gestures and SwipeDeck hooks with Node tests
+7cfacfb8	2026-10-26T13:32:12Z	C2: feed, events and undo routes with backend tests
+c406dfd2	2026-10-26T13:27:41Z	C2 launch receipts + prompt 57f60487
+ac2bb64b	2026-10-26T13:23:07Z	C2: RULINGS_9 fe71d9de (log-only) + receipt
+77045d8b	2026-10-26T13:12:37Z	Merge PR #35 (C1 onboarding) at af9e5c93 + CONFIRM, packet, receipts
+2dd02b8a	2026-10-26T12:53:29Z	C1 launch receipts + prompt 4d2b4075 for packet
+af9e5c93	2026-10-26T12:41:49Z	C1: self-test output
+cdd20ae9	2026-10-26T12:41:18Z	C1: onboarding and v1 screenshot evidence
+a53a50ed	2026-10-26T12:41:18Z	C1: shared capture tool and onboarding/router tests
+e0eca3f8	2026-10-26T12:41:18Z	C1: v2 router behind ui_v2 and the onboarding screen
+3f93f883	2026-10-26T12:41:18Z	C1: profile API with topics, seed search, and the cold-start seam
+e89abcb3	2026-10-26T12:14:41Z	C1: RULINGS_8 9f09a059 (v1 fallback) + held B2 receipts
+a322b3e9	2026-10-26T02:16:09Z	B2 seal prerequisites: Axiom METRIC-OK 10:07 PM + Justin DECISION 10:15 PM
+e73b8ff0	2026-10-26T02:06:23Z	B2: RULINGS_7 6d0d0fb1 + Justin decisions (baseline b0047741; cut audit loops)
+0bb43b54	2026-10-25T23:18:37Z	receipts: C4 CONFIRM verbatim
+aa3922a4	2026-10-25T23:18:16Z	receipts: C4 MERGED
+e7c88c23	2026-10-25T23:18:15Z	Merge PR #32 (C4) at c1e38013 after Verdict CONFIRM 7:18 PM ET
+55e5e952	2026-10-25T23:16:12Z	receipts: C4 FAIL verbatim, b64 RESULT, HOLD
+c1e38013	2026-10-25T23:15:12Z	C4: add base64 siblings of the 6 screenshots (evidence only)
+14c537b1	2026-10-25T23:15:12Z	receipts: C4 screens b64
+bfc5b3a4	2026-10-25T23:15:12Z	C4 screens: base64 copies of the 6 PNGs from PR#32 head 9f6e58e3 (evidence only)
+15412d8a	2026-10-25T23:02:17Z	gen v4.1 + C4 handoff packet
+eb60f469	2026-10-25T22:48:28Z	receipts: C4 post-merge RESULT
+9f6e58e3	2026-10-25T22:46:59Z	Merge main (59449452) into cursor/v2-c4-paper-detail
+59449452	2026-10-25T22:46:19Z	receipts: D2/A1fix CONFIRM verbatim, A1fix MERGED, C4 HOLD
+34852e09	2026-10-25T22:46:19Z	Merge PR #34 (A1fix) after Verdict CONFIRM 6:47 PM ET
+93997256	2026-10-25T22:45:38Z	receipts: D2 MERGED
+8dcae7ae	2026-10-25T22:45:38Z	Merge PR #33 (D2) after Verdict CONFIRM 6:45 PM ET
+e46b2b1b	2026-10-25T22:35:42Z	receipts: stamp correction
+ddac4c0f	2026-10-25T22:35:33Z	audit: handoff gen v4; D2 packet; A1fix result
+7200dd66	2026-10-25T22:23:41Z	test(api_v2): align behavior 6 with importable MODULES (A1fix)
+0e923880	2026-10-25T22:22:08Z	receipts: A1fix launch
+5615049b	2026-10-25T22:21:22Z	receipts: D2 result
+1acfde87	2026-10-25T22:17:48Z	D2: store verbatim pytest output
+c5fd1be2	2026-10-25T22:17:37Z	D2: self-check data, sample prompts, detection helper and test output
+27e84b37	2026-10-25T22:16:46Z	D2: environment detection and per-agent prompt rendering
+930a9d81	2026-10-25T22:15:21Z	receipts: A1fix GATE-PASS; stamp correction
+72c4f8a7	2026-10-25T22:14:43Z	receipts: D2 bar-3 count clarification
+cfcb996a	2026-10-25T22:14:11Z	audit: A1fix launch package; seal line correction
+a1ecaa2b	2026-10-25T22:14:02Z	receipts: D2 bar-3 SEAL verbatim
+497ccdb9	2026-10-25T22:13:39Z	receipts: D2 bar-3 set seal
+b848cab0	2026-10-25T22:08:50Z	audit: RULINGS_6 (A1 test 6 fix)
+ae3a6b1f	2026-10-25T22:08:30Z	receipts: D2 launch
+65716756	2026-10-25T22:07:15Z	receipts: C4 result
+8d29f866	2026-10-25T22:05:12Z	C4: paper detail route, detail screen, harness, screens manifest
+6341b773	2026-10-25T22:01:29Z	audit: RULINGS_5 (D2 bar-3 picks); D2 GATE-PASS
+9b8e3bd4	2026-10-25T22:00:00Z	audit: D2 launch package; C4 launch receipt
+b3ea11cf	2026-10-25T21:49:31Z	receipts: verbatim D1 CONFIRM, batch, disclosure
+3b0cf79c	2026-10-25T21:49:02Z	receipts: D1 CONFIRM + MERGED; correct line 321
+f1fef5d7	2026-10-25T21:49:02Z	Merge PR #31: D1 paper-to-agent handoff package (Verdict CONFIRM 5:49 PM ET)
+d81e5b8e	2026-10-25T21:36:26Z	audit: D1 handoff packet + units D1 entry
+ae8fe10a	2026-10-25T21:33:58Z	receipts: D1 canonical launch line, relay, result
+e9628a03	2026-10-25T21:22:28Z	D1: acceptance run 2 (extractor v2), experiment results, run log; pick 1 blocked by TabPFN license gate
+85fe1014	2026-10-25T21:17:22Z	D1: acceptance run 1 (extractor v1): 0 eval targets on all 3 real PDFs
+48874c77	2026-10-25T21:15:03Z	audit: D1 acceptance picks VERIFIED
+d2a7590f	2026-10-25T21:13:00Z	receipts: gen v3 FAIL + restated claim; D1 stall on picks
+aad4b51f	2026-10-25T21:11:40Z	D1: handoff package generator, schema copy, fixtures and behavior tests (flag handoff)
+dcf4c3aa	2026-10-25T21:10:31Z	receipts: C4 GATE-PASS
+5d99a096	2026-10-25T21:09:46Z	audit: C4 revised launch package
+4e520a77	2026-10-25T21:05:28Z	receipts: D1 launch
+dfe25b71	2026-10-25T21:05:18Z	receipts: withdraw B2 pre-seal check
+a0eeb4e5	2026-10-25T21:04:40Z	receipts: D1 GATE-PASS, C4 GATE-REVISE
+dd8fb700	2026-10-25T21:04:02Z	audit: handoff generator v3; B2 pre-seal handoff
+01fd3ce6	2026-10-25T21:02:44Z	audit: pin b0047741 recompute script; wave 3 launch packages; rho_hat stop
+5190321a	2026-10-25T20:53:47Z	receipts: B2 rho_hat METRIC-OK
+1d11ce8c	2026-10-25T20:53:02Z	receipts: B2 seal-hold, rulings 4 7cf4bbc5 (rho_hat estimator)
+375c27fd	2026-10-25T20:51:42Z	receipts: A2b CONFIRM + MERGED
+450aca09	2026-10-25T20:51:42Z	Merge PR #29: V2-A2b repo links (GATE-PASS dd047c07 + Verdict CONFIRM)
+a394e227	2026-10-25T20:34:56Z	audit: B2 launch + A2b redo result, gen_handoff 9e6012da
+51eb5eac	2026-10-25T20:23:47Z	A2b: clamp OpenAlex, HF and S2 run caps to the SPEC ceilings
+1e7ee65e	2026-10-25T20:23:36Z	audit: gen_handoff 507b36d8 + B2 launch package
+2c451d4e	2026-10-25T20:19:00Z	receipts: A2a CONFIRM + MERGED, A2b FAIL
+9dc8adbf	2026-10-25T20:19:00Z	Merge PR #28: V2-A2a arXiv+HF ingest (GATE-PASS bd4afc0d + Verdict CONFIRM)
+a6cd170b	2026-10-25T20:06:24Z	receipts: B1 CONFIRM + MERGED
+e1f5e021	2026-10-25T20:06:24Z	Merge PR #27: V2-B1 embedding cache (GATE-PASS 50f988dd + Verdict CONFIRM)
+3f028891	2026-10-25T19:58:03Z	receipts: U5 CONFIRM + MERGED
+542af206	2026-10-25T19:57:57Z	Merge PR #25: U5 v1 baseline QA (Verdict CONFIRM)
+c519a13f	2026-10-25T19:55:03Z	audit: handoff generator + U5/B1/A2a/A2b packets + wave 2 results
+ac0f515d	2026-10-25T19:46:42Z	receipts: U5 handoff FAIL
+ab023a2a	2026-10-25T19:45:22Z	A2b: live Phase A run log sample (caps of 2 per source) and manifest
+18bf5c37	2026-10-25T19:44:09Z	A2b: repo links, license state, OpenAlex and S2 metadata behind ingest_v2
+40ce0ccb	2026-10-25T19:41:31Z	A2a: Phase A artifact, live flag-on run log (2 requests per source) and manifest
+39644c6b	2026-10-25T19:41:08Z	A2a: v2 ingest from arXiv and HF Papers (flag ingest_v2), RequestBudget, behavior tests
+97514858	2026-10-25T19:40:58Z	B1: SPECTER2 embedding cache, tests, pool cache (356 x 768)
+a1025a23	2026-10-25T19:39:28Z	audit: U5 handoff packet + redo result
+cee61825	2026-10-25T19:37:16Z	U5: set manifest_sha256 in U5.json (fix PLACEHOLDER)
+68539365	2026-10-25T19:36:30Z	audit: wave 2 launch prompts, handoffs, generators + receipts
+895cdc16	2026-10-25T19:32:57Z	U5 redo: fix loading capture, add card-license-chip (|E|=16)
+a1efac60	2026-10-25T19:30:16Z	receipts: U5 Verdict FAIL
+17a25fc6	2026-10-25T19:27:17Z	receipts: A1 CONFIRM + MERGED
+2e2b0e0c	2026-10-25T19:27:17Z	Merge PR #26: V2-A1 store (GATE-PASS 617598c4 + Verdict CONFIRM)
+b8b6b7db	2026-10-25T19:26:25Z	receipts: rulings 3 3960ac3f (set_meta str)
+cc8b1653	2026-10-25T19:25:20Z	receipts: A1 Verdict FAIL
+18766f93	2026-10-25T19:16:33Z	receipts: A1 result PR #26
+7d880a29	2026-10-25T19:15:52Z	A1: v2 SQLite store, flags, and api_v2 route registry
+da586b11	2026-10-25T19:15:10Z	receipts: U5 result PR #25
+36a15699	2026-10-25T19:14:13Z	U5: v1 baseline QA artifacts and v2 before-set screenshots
+a3c814ce	2026-10-25T19:13:37Z	receipts: A1 gate + launch
+f75419d3	2026-10-25T19:10:50Z	receipts: U0 CONFIRM + MERGED
+06fa3950	2026-10-25T19:10:44Z	Merge PR #24: V2-U0 SPEC_V2 73cb396f (GATE-PASS + Verdict CONFIRM)
+44b0be8b	2026-10-25T19:09:42Z	receipts: U0 Verdict FAIL, rulings 2 af71deb6 (rho_hat pin)
+3292803a	2026-10-25T19:03:35Z	receipts: X0 METRIC-OK, U0 GATE-PASS 73cb396f, rulings 30000a3b
+7248ef74	2026-10-25T19:01:32Z	U0 result + land U7r3 pool.json 427d8373
+ef62a154	2026-10-25T18:58:45Z	V2 U0: SPEC_V2.md with per-unit briefs, section hashes and dependency graph
+f230e326	2026-10-25T18:58:45Z	V2 U0: JSON Schemas for the 7 core shapes + SPECTER2 adapter-active CPU re-measure
+9b84e9b2	2026-10-25T18:40:49Z	receipts: U5 launch
+764d3b30	2026-10-25T18:39:48Z	U5_BRIEF 2c3443ad (gated)
+1c167ccb	2026-10-25T18:39:24Z	receipts: V2-U0 launch
+eb38f5a7	2026-10-25T18:38:28Z	receipts: Justin DECISION budget 1080 approved
+8c2d7cf3	2026-10-25T18:38:01Z	PLAN_V2_AMENDMENT_3 46ec1b9f (X0 errata); X0 closed
+b25f2abb	2026-10-25T18:37:25Z	receipts: U7r3 result + U7 close (FAIL, v1 stays)
+81a16d0e	2026-10-25T18:36:09Z	PLAN_V2_AMENDMENT_2 a49d8b5b (X0 fixes, re-gated)
+1e360d54	2026-10-25T18:35:29Z	X0 stats_check re-ref 7867578f
+048add91	2026-10-25T18:35:02Z	X0 METRIC-BAD 02d803be (5 FIX bars)
+636dca1b	2026-10-25T18:34:30Z	V0 sources 1c385c96 + PLAN_V2_AMENDMENT_1 (log-only)
+870101e2	2026-10-25T18:33:51Z	receipts: Justin DECISION v2 merge rule
+7867578f	2026-10-25T18:33:14Z	PLAN_V2_TRACK v2.3 FROZEN 8f1e711e (PA gate)
+bd5d5c68	2026-10-25T18:32:25Z	PLAN_V2_TRACK v2.2 frozen 7b9a0994
+db7fb03a	2026-10-25T18:29:54Z	audit: fleet message protocol v1.0 (e92d0b57)
+e4c266a3	2026-10-25T18:28:45Z	receipts: U2b.5 park (cap waiver declined)
+3bd5b67c	2026-10-25T18:26:41Z	receipts: U2b.5 Phase A redo result batch (Verdict FAIL: cap 7/5)
+3c2a556b	2026-10-25T18:22:30Z	PLAN v1.22g 9b18143d: gate once, U7r3 final
+fe8a571e	2026-10-25T18:21:46Z	receipts: U7r3 amendment 1 REVISE, amendment 2, amendment 2 PASS
+56475220	2026-10-25T18:19:23Z	receipts: U7r3 brief amendment 1
+cd845eb4	2026-10-25T18:17:41Z	receipts: U7r3 builder + U2b.5 M5 replacement launches
+8ca5b7fe	2026-10-25T18:16:27Z	receipts: U7r3 pre-run lock (iter 3/3 final)
+11cdb65c	2026-10-25T17:07:12Z	receipts: Plan Auditor correction, seal_v122f.py 19e0bee0 accepted
+8cadb15d	2026-10-25T17:06:19Z	receipts: drop duplicate 01:05 seal line (kept verbatim 1:05 line)
+e355e0e0	2026-10-25T17:06:04Z	receipts: Verdict seal U7 H_p v2 6766698c
+63963fca	2026-10-25T16:30:43Z	PLAN v1.22f a03190ec: U7 H_p source amended
+75b5f7d7	2026-10-25T16:30:10Z	receipts: Verdict STOP U7 H_p v2 re-seal (0/28 clean)
+1eab92ee	2026-10-25T16:18:57Z	PLAN v1.22e b0821374: U7 H_p re-seal, iter 3/3 final
+2d11e2ae	2026-10-25T16:17:38Z	receipts: Verdict U7r2 FAIL-redo; park PR #20/#21
+0eeea82f	2026-10-25T16:15:16Z	PLAN v1.22d 12f34e61 + U2B2_DQ_SPEC v2.1 f57a7843 (Plan Auditor gate PASS)
+7ae3d426	2026-10-25T16:14:44Z	receipts: merge PR #14
+6b05148b	2026-10-25T16:14:36Z	Merge PR #14: U2b.2 v2 (Verdict CONFIRM a6d7d83)
+90b388c7	2026-10-25T16:11:06Z	receipts: Verdict U2b.2v2 PR#14 CONFIRM
+9be2616b	2026-10-25T16:09:15Z	receipts: Verdict U2b.5 Phase A redo collect/exclude/QA FAIL
+f8705ce9	2026-10-25T16:08:32Z	receipts: Verdict U2b.5 Phase A redo FAIL; U2b.2v2 L181 correction + packet regen
+a6d7d83c	2026-10-25T16:08:30Z	U2b.2v2: handoff 6b539b23 regenerated from main receipts d86b458 (replaces c0961b61)
+e71c3be8	2026-10-25T16:05:43Z	U7r2 judge inputs + prompt-lock receipt
+e9f5d57b	2026-10-25T15:59:51Z	receipts: U2b.2v2 packet regenerated
+48325ffd	2026-10-25T15:59:50Z	U2b.2v2: orchestrator-generated handoff c0961b61 + generator 1259834f (replaces hand-written 54f64073)
+d86b458b	2026-10-25T15:59:48Z	receipts: U2b.2v2 test-lock + evidence (PR #14)
+f032cf30	2026-10-25T15:58:27Z	receipts: Verdict U7-judge PR#13 MOOT-park
+0198861a	2026-10-25T15:55:16Z	PLAN v1.22c 1eb24e14 + U2B2_DQ_SPEC_v2 cf865861 (Plan Auditor gate PASS); Verdict U2b.2v2 PR#14 receipt
+2bfa2f12	2026-10-25T15:47:32Z	receipts: U2b.5 Phase A redo pre-label lock a285a4e9
+d71b6428	2026-10-25T15:42:39Z	U2b.2 v2: fleet-handoff/1.0 packet generated last
+04afbd60	2026-10-25T15:42:18Z	U2b.2 v2: receipt for d4cfdbd after that commit
+d4cfdbdd	2026-10-25T15:42:03Z	U2b.2 v2: EITHER-side d_q on locked fixtures 2d1e802a
+cecf953b	2026-10-13T15:38:19Z	receipts: U7 H_p seal e478ad48 (Verdict)
+9be2740b	2026-10-13T15:37:23Z	receipts: U7 pool/persona/packet locks, budget correction
+bbf437c3	2026-10-13T15:18:15Z	U2b.2 v2 fixtures: snapshot 2d1e802a, personas 451598de (Research Arbiter)
+8dfe5d92	2026-10-13T15:08:23Z	PLAN v1.22b 8796ef4f (Plan Auditor PASS): U2b.2 redesign, degenerate<=40%
+1cf67229	2026-10-13T15:06:36Z	PLAN v1.22 8c9fda83 + v1.22a f3c7c8c3 (Plan Auditor PASS): U7 judged steering rounds, blind hold-out
+908666d1	2026-10-13T15:04:42Z	PLAN v1.21 1cf0b52e (Plan Auditor PASS): U7 persona-loop recommender v2
+1e9732ca	2026-10-13T03:38:21Z	PLAN v1.20 5f9c5351 (Plan Auditor PASS): U2b.5 split into Phase A/B
+738bdfc3	2026-10-13T03:28:11Z	U2b.2 d_q spec dfa8cc65 (Plan Auditor PASS) + receipt
+714de153	2026-10-13T03:27:37Z	receipts: merges U3fix e2782b7, U4 dcc13e9, U2b.3 82315b8
+82315b85	2026-10-13T03:27:26Z	U2b.3: persona swipes (Verdict CONFIRM ff6fa3e)
+dcc13e94	2026-10-13T03:27:18Z	U4: swipe UI (Verdict CONFIRM 9a6e9f2)
+e2782b79	2026-10-13T03:27:09Z	U3fix: license-gate BLOCK filter (Verdict CONFIRM 95924ca)
+e488d939	2026-10-13T03:25:02Z	receipts: Verdict reviews U3fix CONFIRM, U2b.3 iter2 FAIL/iter3 CONFIRM, U2b.2 iter3 FAIL
+ff6fa3ed	2026-10-12T23:42:07Z	U2b.3 iter3: fleet-handoff/1.0 packet (generated last)
+32eceab3	2026-10-12T23:42:06Z	U2b.3 iter3: re-run P2, P3, P5 in fresh single-persona agents, keep P1/P4, merged judgments; R2 line; packet lists agents per persona
+9b19220b	2026-10-12T23:34:36Z	receipts: U3fix packet regenerated
+95924ca0	2026-10-12T23:34:35Z	U3fix packet regenerated orchestrator-side (ci 098ae0a5, handoff cd3f258b)
+07ac9d3b	2026-10-12T23:33:52Z	U2b.3 iter2: regenerate fleet-handoff/1.0 packet (generated last)
+63b3504a	2026-10-12T23:33:51Z	U2b.3 iter2: cap lines (5 at 7:22 PM, 3 at 7:28 PM ET) and final agent count
+a3e2142a	2026-10-12T23:32:47Z	U2b.3 iter2: regenerate fleet-handoff/1.0 packet (generated last)
+44bf0b1f	2026-10-12T23:32:47Z	U2b.3 iter2: R2 line (Justin max 5 agents, 7:22 PM ET), agents used 3
+224b5c79	2026-10-12T23:31:47Z	U2b.3 iter2: fleet-handoff/1.0 packet (generated last)
+267a24eb	2026-10-12T23:31:47Z	U2b.3 iter2: fleet-handoff/1.0 generator
+e7d03758	2026-10-12T23:31:22Z	U2b.3 iter2: blind-stream persona judgments (540, 3 agents total), CI output, U2b.3.json iteration-2 record
+9a6e9f25	2026-10-12T23:24:45Z	U4 iter 3: regenerate fleet-handoff/1.0 packet
+d49eb374	2026-10-12T23:24:26Z	U4 iter 3 receipts: code_done_at from git commit times
+53f5091f	2026-10-12T23:23:51Z	U4 iter 3 receipts: audit/data/U4.json
+4ab9e1eb	2026-10-12T23:23:45Z	U2b.3 iter2: blind-stream citation check, tests, stream order, arXiv registry (before persona run)
+01a06e85	2026-10-12T23:23:21Z	U4 iter 3: HANDOFF lists the real swipe-ui files, run-tests.cjs, working swipe-cap check
+7c54b90a	2026-10-12T23:23:21Z	U4 iter 3: render-layer tests through app.js codeRow with a DOM stub; mutant runner
+a769ed6e	2026-10-12T23:20:55Z	receipts: U3fix receipt hashes at 5c1268d
+033b1677	2026-10-12T23:20:42Z	receipts: Verdict relock U2b.3 canary 82baea40
+5c1268d4	2026-10-12T23:19:59Z	U3fix: fleet-handoff/1.0 packet
+df8f0a7e	2026-10-12T23:19:41Z	receipts: Verdict lock U2b.3 canary 169bc23a (files sealed)
+94f562ea	2026-10-12T23:15:41Z	U4 iter 2: fleet-handoff/1.0 packet audit/data/U4_handoff.json
+30b092ef	2026-10-12T23:15:23Z	U4 iter 2 receipts: audit/data/U4.json
+83c03e55	2026-10-12T23:15:02Z	receipts: Verdict seal U2b.2 strict test b456338a (file withheld)
+3f479fca	2026-10-12T23:14:48Z	U3fix receipts: phase 2 hashes and model id
+4e3fff1b	2026-10-12T23:14:48Z	U3 license-gate fix-up phase 2: filter BLOCK papers from the feed before scoring
+946db460	2026-10-12T23:14:20Z	U4 iter 2: live audit checks copy actions and clean-room notices against the API
+15ac5512	2026-10-12T23:14:20Z	U4 iter 2: drop src/types.ts from HANDOFF file lists
+57974147	2026-10-12T23:14:20Z	U4 iter 2: FLAG cards show the clean-room notice; copy actions gated on code_actions_enabled
+bf8dc78e	2026-10-12T23:13:50Z	receipts: U3fix test relock 3451387b, concurrency correction
+e6bc73f0	2026-10-12T23:11:50Z	U3 license-gate fix-up phase 1 iter 2: BUSL-1.1 BLOCK case, assert FLAG chip label
+1aca20a1	2026-10-12T23:11:25Z	U2b.3: persona swipe run (5 personas x 3 rounds, 150 judgments), replay driver, live arXiv registry, results
+f2ed78e5	2026-10-12T23:09:16Z	receipts: R5 U2b.2+U2b.3, U2b.2 relaunch, U3fix test lock df1bfb5a
+3260c59e	2026-10-12T23:08:16Z	U3 license-gate fix-up phase 1: failing test for BLOCK filter (RECSYS_SPEC L54)
+1e610988	2026-10-12T23:06:18Z	U4 receipts: fix reproduce commands in U4.json
+b9f3470b	2026-10-12T23:06:09Z	U4 receipts: audit/data/U4.json
+1b6ff087	2026-10-12T23:05:49Z	U2b.3: pre-run lock (persona specs, validator, snapshot, run config)
+dcbca43d	2026-10-12T23:05:48Z	U4: clamp abstract by lines so the no-code flag stays on the card
+64c5a7c7	2026-10-12T23:05:15Z	U2b.3: citation validator (arXiv ID + live title match) and behavior tests
+e1e31009	2026-10-12T23:04:00Z	U4: swipe UI against the U3 feed API, license filter, no-code flag, live QA audit
+9338bb2e	2026-10-12T23:01:42Z	U2b.3 builder persona copy 65e0c528 + receipts: persona PASS, U2b.1 relock CONFIRM, suspension lifted
+71b96972	2026-10-12T23:00:18Z	U2b.3 persona specs c3c2c667 (Research Arbiter) + receipts: Verdict U2b.1 drift CLEAN, Plan Auditor re-lock
+4c5b7190	2026-10-12T23:00:03Z	Untrack __pycache__ and ignore __pycache__/, *.pyc
+2a264c0f	2026-10-12T22:57:07Z	receipts: pre-start locks U4, U2b.2, U2b.3 (src sha256 5e773be7)
+91d218b9	2026-10-12T22:53:38Z	receipts: U3 merge 6ef1d87, U2b.1 merge 05135a7
+05135a79	2026-10-12T22:53:29Z	U2b.1: headless scoring copy (Verdict CONFIRM ee88b13)
+6ef1d878	2026-10-12T22:53:22Z	U3: backend e2e (Verdict CONFIRM 26d1f4a)
+26d1f4ab	2026-10-12T22:21:07Z	U3 receipts: CI hash + READY_FOR_VERDICT in audit/data/U3.json; fleet-handoff/1.0 packet audit/data/U3_handoff.json
+bd3a3d90	2026-10-12T22:21:00Z	U3 evidence: CI output, audit/data/U3.json, builder findings
+ee88b131	2026-10-12T22:20:06Z	U2b.1 iteration 3: demotion fleet-handoff/1.0 packet
+ca8f3029	2026-10-12T22:19:59Z	U2b.1 iteration 3: receipts, READY_FOR_VERDICT, demotion line
+eb2e4167	2026-10-12T22:19:46Z	U2b.1 iteration 3: U2b.1.json iteration field -> 3
+40324b12	2026-10-12T22:19:37Z	merge origin/main (7168e8f) so audit/receipts.log matches main
+648791e2	2026-10-12T22:19:22Z	U3: untrack .pyc files added by this branch
+35f55127	2026-10-12T22:19:17Z	U2b.1 iteration 3: restore receipts.log:89 iter-1 handoff packet to original bare JSON
+59578721	2026-10-12T22:19:10Z	U3: poller requires defusedxml
+9f35ea10	2026-10-12T22:19:02Z	U3: JSON HTTP API + CLI, HTTP snapshot tests, opt-in live test; receipts moved to audit/data/U3.json, receipts.log restored to main, stray pyc untracked
+3d0f45eb	2026-10-12T22:19:00Z	U2b.1 iteration 3: promotion swap line (composer-2.5 -> claude-sonnet-5-5)
+d3eb435d	2026-10-12T22:15:24Z	U2b.1 iteration 2: receipts and fleet-handoff packet
+7f7f5ff2	2026-10-12T22:15:19Z	U2b.1 iter2: non-vacuous cold-start snapshot, 10-slate parity, dual-cwd CI
+58e27100	2026-10-12T22:15:13Z	receipts: U3 QA-3a
+de346035	2026-10-12T22:15:13Z	U3: store-to-recommender feed, recorded live snapshot (arXiv+HF+GitHub, 2026-10-12T22:14Z) and snapshot E2E tests
+c0442d3e	2026-10-12T22:14:50Z	U2b.1 iteration 2: pre-edit hash lock (before fixes)
+8405c46e	2026-10-12T22:14:36Z	U2b.1: receipts QA-2b1, READY_FOR_VERDICT, fleet-handoff packet
+16277837	2026-10-12T22:14:03Z	U2b.1: headless scoring copy with frozen snapshot parity
+d623f1fb	2026-10-12T22:12:57Z	receipts: U3 QA-3b
+d9f6cd83	2026-10-12T22:12:56Z	U3: defusedxml Atom parsing, https-only opener, GitHub per-bucket limits, seed id_list fetch, ingest pipeline; v1.2 rate-limit tests
+7c4dd36f	2026-10-12T22:08:47Z	receipts: U3 R5 gain line and pre-edit hash lock
+7168e8f0	2026-10-12T22:04:17Z	receipts: U2 merge a4f092b
+a4f092b6	2026-10-12T22:04:08Z	U2: recommender A1-A7 (Verdict CONFIRM ca4b9fd)
+ca4b9fd8	2026-10-12T21:42:55Z	receipts: U2 iteration 2 fleet-handoff/1.0 packet (supersedes 6a637cb packet: prior-packet line excluded)
+6ce85ac9	2026-10-12T21:42:55Z	U2 evidence tool: exclude prior packets from handoff receipts
+2be2e0ec	2026-10-12T21:42:55Z	receipts: U2 iteration 2 fleet-handoff/1.0 packet
+f3106fe3	2026-10-12T21:42:55Z	receipts: U2 iteration 2 STALL
+fbb55afd	2026-10-12T21:42:55Z	U2 iteration 2: capped-vocabulary diagnostic (STALL evidence); handoff carries STALL/FAIL lines
+0038fa99	2026-10-12T21:42:55Z	receipts: U2 fleet-handoff/1.0 packet
+bc28ec41	2026-10-12T21:42:55Z	receipts: U2 READY_FOR_VERDICT
+a23a7cfd	2026-10-12T21:42:55Z	receipts: U2 QA-2a and QA-2c
+297641cf	2026-10-12T21:42:55Z	U2: CI output and audit/data/U2.json (A1-A7 green both cwds, A6 NDCG@8 0.7698 vs 0.3834)
+ecee3746	2026-10-12T21:42:55Z	receipts: U2 QA-2b mutation receipt
+4d8f35ae	2026-10-12T21:42:55Z	U2: QA-2b mutation receipt (RC3/RC5/RC6 killed; A6 deselected) + evidence tool
+8a5470a4	2026-10-12T21:42:55Z	U2: ranked_slate with freshness, seeded exploration, cold-start routing; NDCG@k; pinned SVM seed
+b4f8f1d4	2026-10-12T21:42:55Z	receipts: U2 test lock
+5df4c0e4	2026-10-12T21:42:55Z	U2: add RECSYS_SPEC A1-A7 acceptance tests (locked before impl)
+25278bf6	2026-10-12T21:42:55Z	receipts: U2 pre-edit lock (plan ba3faf6f, bars c130b918)
+c5ee424f	2026-10-12T21:35:57Z	PLAN v1.19 e2ad59cf (includes v1.18; hold-out harness vectorizer matched to A6)
+cf4a1cdd	2026-10-12T21:29:07Z	receipts: Justin picks halved kill budgets
+921c7652	2026-10-12T21:23:18Z	receipts: Justin approves minute budgets
+2a1487c7	2026-10-12T21:20:24Z	FLEET_DIRECTIVE v1.0 (Justin 5:20 PM)
+920f563a	2026-10-12T20:47:35Z	receipts: Plan Auditor PASS LOAD_BALANCE v3 f6d1581d
+a9a17967	2026-10-12T20:47:01Z	LOAD_BALANCE v3: subscription units, no USD (Justin 4:45 PM)
+7ae860ea	2026-10-12T20:42:19Z	receipts: Plan Auditor PASS LOAD_BALANCE v2 5fb857c0
+a65c784a	2026-10-12T20:41:54Z	receipts: Plan Auditor PASS LOAD_BALANCE ddd1f28e
+29b0a602	2026-10-12T20:41:49Z	LOAD_BALANCE: apply Plan Auditor 4:43 PM conditions
+1bd96ef7	2026-10-12T20:40:11Z	LOAD_BALANCE.md ddd1f28e (Lingxi; pending Plan Auditor addendum)
+cc6e0699	2026-10-12T20:36:24Z	receipts: U1 merge e9e0873
+e9e0873a	2026-10-12T20:36:16Z	U1: rename and imports (Verdict CONFIRM 15fd596b)
+15fd596b	2026-10-12T20:34:44Z	U1: remove stale license-gate __pycache__ (complete rename)
+144f591f	2026-10-12T20:30:58Z	fix: restore PLAN.md and non-U1 paths to main @ 4b60cb0
+2a8790ca	2026-10-12T20:29:13Z	receipts: U1 re-lock and iteration 2 READY (rebase onto d03851f)
+b8a33856	2026-10-12T20:29:10Z	U1: remove requestAnimationFrame harness stub (bar c)
+9090e197	2026-10-12T20:29:10Z	U1: rename license_gate, fix imports, swipe-ui node:test discovery
+4b60cb03	2026-10-12T20:27:26Z	PLAN v1.17 ba3faf6f (Plan Auditor gate PASS; execution index + in-unit QA)
+d03851f2	2026-10-12T20:06:54Z	PLAN v1.16b e70fb012 (Plan Auditor gate PASS; mid-tier model rule)
+d43e31b9	2026-10-12T20:00:40Z	PLAN v1.16 bfa0993b (Plan Auditor gate PASS; model-promotion rule)
+e568b149	2026-10-12T19:49:30Z	PLAN v1.15 cb50ff8a (Plan Auditor gate PASS; U2B5_RESEARCH folded)
+684c03ba	2026-10-12T19:48:37Z	PLAN v1.14 effa032e (Plan Auditor gate PASS)
+9eacb6a9	2026-10-12T19:47:39Z	PLAN v1.13b 5e1cc704 (Plan Auditor gate PASS)
+0df47f0f	2026-10-12T19:45:45Z	PLAN v1.12: U2b.5 judgment collection (Plan Auditor PASS)
+9de21154	2026-10-12T19:44:25Z	PLAN v1.11b: encourage data-backed proposals (Plan Auditor PASS)
+811bf95f	2026-10-12T19:43:51Z	PLAN v1.11: data mandate, earned add-ons (Plan Auditor PASS)
+d0300249	2026-10-12T19:43:04Z	PLAN v1.10: any agent may propose earned pivots (Plan Auditor PASS)
+669e0bdf	2026-10-12T19:41:51Z	PLAN v1.9: research pass before pivots (Plan Auditor PASS)
+d3d4fbe0	2026-10-12T19:40:41Z	PLAN v1.8: lock units, earned-pivot rule (Plan Auditor PASS)
+e32a5a1d	2026-10-12T19:35:10Z	PLAN v1.7: lean code/UI, handoff packet, U6 direction (Plan Auditor PASS)
+8e926723	2026-10-12T19:29:48Z	PLAN v1.6: U1 kill ruling, spawn rule (Plan Auditor PASS)
+f26514cd	2026-10-12T19:23:59Z	PLAN v1.5: U6 direction (Plan Auditor PASS)
+8c4137e8	2026-10-12T19:15:17Z	ROLES: No role duplication; PLAN 6092cfa7 (Plan Auditor PASS)
+b4bc5392	2026-10-12T19:09:33Z	receipts: Justin approval
+f5a7aef8	2026-10-12T19:09:13Z	receipts: Plan Auditor PASS a4a80f08
+3ef4edff	2026-10-12T19:08:43Z	PLAN: bump ROLES input hash (pending gate)
+cf6367e4	2026-10-12T19:07:40Z	log gate PASS 4d9df8cc (Plan Auditor)
+205729f3	2026-10-12T19:07:25Z	receipts: correct gate attribution, 4d9df8cc pending
+c1d972af	2026-10-12T19:06:50Z	log gate c0e03c91
+fa620855	2026-10-12T19:06:32Z	PLAN v1.4: hold-out threshold, gate PASS
+cc989ab6	2026-10-12T19:06:16Z	PLAN v1.4 label
+7f81ab67	2026-10-12T19:05:52Z	PLAN v1.3: anti reward/plan hacking rules
+20149bbb	2026-10-12T19:05:27Z	PLAN v1.3: add U2b data collection
+140405b8	2026-10-12T19:02:37Z	PLAN v1.2 gate PASS + nits
+024b06c0	2026-10-12T19:02:03Z	PLAN v1.2: fold verified Meta claims into U3
+2ceed767	2026-10-12T19:00:47Z	Meta session capture + verified claims
+0f489047	2026-10-12T18:54:20Z	Phase 1: roles, scope, recsys spec, gated plan v1.1, receipts
+9ac59f59	2026-10-12T18:51:24Z	Phase 0 audit findings
+0ed73355	2026-10-12T18:34:21Z	Audit: record swipe-ui 0/36
+2b043e45	2026-10-12T18:33:20Z	Ingest raw Meta.ai MVP v0 + ingest audit
+75fb955a	2026-10-12T18:22:39Z	Scaffold repo: README, research brief, MVP drop zone

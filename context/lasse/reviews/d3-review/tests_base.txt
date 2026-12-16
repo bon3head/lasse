@@ -1,0 +1,36 @@
+ROOT=/workspace/d3-review/base HOME=/tmp/d3home.6n3C
+v22.23.4
+Python 3.13.5
+numpy 2.5.4 scipy 1.18.1 sklearn 1.9.1
+== pytest impl/backend/tests/test_api_handoff.py
+MISSING
+== pytest impl/backend/tests/test_api_v2.py
+...                                                                      [100%]
+3 passed in 0.11s
+== pytest impl/handoff
+    def extract_pages(pdf_bytes: bytes) -> List[str]:
+>       from pypdf import PdfReader
+E       ModuleNotFoundError: No module named 'pypdf'
+
+impl/handoff/package.py:81: ModuleNotFoundError
+25 failed, 97 passed, 85 errors in 2.72s
+== pytest impl/backend
+...........................                                              [100%]
+=========================== short test summary info ============================
+SKIPPED [1] impl/backend/tests/test_api_settings.py:210: DEFERRED under RULINGS_10: v1 makes no explore items, so 'exploration_on: false gives 0 explore' cannot fail
+SKIPPED [1] impl/backend/tests/test_api_settings.py:215: DEFERRED under RULINGS_10: exploration toy (PLAN_V2_TRACK:229) cannot fail on v1
+SKIPPED [1] impl/backend/tests/test_live.py:18: live: set LASSE_LIVE=1 to hit arXiv, HF Papers and GitHub
+312 passed, 3 skipped in 13.72s
+== node d3
+none
+== node v2
+not ok 3 - tests/v2/c1_router.test.mjs
+# tests 206
+# pass 205
+# fail 1
+# skipped 0
+== v1
+36 passed, 0 failed
+.
+..
+ls: cannot access '/home/box/.lasse': No such file or directory

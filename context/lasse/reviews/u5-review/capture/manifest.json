@@ -1,0 +1,128 @@
+[
+  {
+    "state": "feed-top-card",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "feed-top-card__390x844.png",
+    "sha256": "61b5808947c5eac19efb7c8384e8919973d5a69530adc4ca85cb9842b55366ca",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "card-expanded",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "card-expanded__390x844.png",
+    "sha256": "1d1e90e2211061de939575fbd5185cbf0d24ec3867362567fad4898d5b68da29",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "card-no-code-chip",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "card-no-code-chip__390x844.png",
+    "sha256": "61b5808947c5eac19efb7c8384e8919973d5a69530adc4ca85cb9842b55366ca",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "swipe-preview-overlay",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "swipe-preview-overlay__390x844.png",
+    "sha256": "5f4c5542c0519948d1299756a4140c69d654fcb6a36dd56dff5baf67588621f5",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "loading",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "loading__390x844.png",
+    "sha256": "fda3d8a00131aeece119a2aebac6a12d207640ca35d99597d9385789f4dbdadf",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "empty",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "empty__390x844.png",
+    "sha256": "fda3d8a00131aeece119a2aebac6a12d207640ca35d99597d9385789f4dbdadf",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "error",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "error__390x844.png",
+    "sha256": "6d0d6aed96328b5d6bcda92a7d4faeb5ad1065c3057f15a4b389b0874696d732",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "feed-top-card",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "feed-top-card__1280x800.png",
+    "sha256": "2b6af264c326ee703c2cb254b67e9378aa3855cb71aa886818d9c83823e1d454",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "card-expanded",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "card-expanded__1280x800.png",
+    "sha256": "20daa3f239cc6a07aa434369c3be931c4728fb997f0db1eb30e2a1608d3028d4",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "card-no-code-chip",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "card-no-code-chip__1280x800.png",
+    "sha256": "2b6af264c326ee703c2cb254b67e9378aa3855cb71aa886818d9c83823e1d454",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "swipe-preview-overlay",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "swipe-preview-overlay__1280x800.png",
+    "sha256": "076bfd9158d52340d13d29a44a93664c5fe3092329931721bae46a027672e216",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "loading",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "loading__1280x800.png",
+    "sha256": "26aee3bf9074fa53e290d6f0c4a6972047a591ad328d70234422e1f9c5a7974c",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "empty",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "empty__1280x800.png",
+    "sha256": "26aee3bf9074fa53e290d6f0c4a6972047a591ad328d70234422e1f9c5a7974c",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  },
+  {
+    "state": "error",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "error__1280x800.png",
+    "sha256": "25d226d7f639f537c9c70488a2556993eaae5fa555adcdee7a5761c7abcad143",
+    "commit": "764d3b301e4a4226d19a2937c380df974dd2e386"
+  }
+]

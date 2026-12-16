@@ -1,0 +1,20 @@
+P1_no_api_modules exit 0
+   PASSED impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating
+   PASSED impl/backend/tests/test_api_v2.py::test_behavior_6b_skip_and_list
+   PASSED impl/backend/tests/test_api_v2.py::test_modules_tuple_matches_spec
+P2_with_c4 exit 0
+   PASSED impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating
+   PASSED impl/backend/tests/test_api_v2.py::test_behavior_6b_skip_and_list
+   PASSED impl/backend/tests/test_api_v2.py::test_modules_tuple_matches_spec
+F1_load_returns_MODULES exit 1
+   PASSED impl/backend/tests/test_api_v2.py::test_modules_tuple_matches_spec
+   FAILED impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating
+   FAILED impl/backend/tests/test_api_v2.py::test_behavior_6b_skip_and_list - As...
+F2_load_returns_empty exit 1
+   PASSED impl/backend/tests/test_api_v2.py::test_modules_tuple_matches_spec
+   FAILED impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating
+   FAILED impl/backend/tests/test_api_v2.py::test_behavior_6b_skip_and_list - As...
+F3_health_empty exit 1
+   PASSED impl/backend/tests/test_api_v2.py::test_behavior_6b_skip_and_list
+   PASSED impl/backend/tests/test_api_v2.py::test_modules_tuple_matches_spec
+   FAILED impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating

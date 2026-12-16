@@ -1,0 +1,27 @@
+B written+verified 553 of 579 omitted 26
+  omit audit/data/C4/screens/detail-empty__1280x800.png.b64
+  omit audit/data/C4/screens/detail-empty__390x844.png.b64
+  omit audit/data/C4/screens/detail-error__1280x800.png.b64
+  omit audit/data/C4/screens/detail-error__390x844.png.b64
+  omit audit/data/C4/screens/detail-normal__1280x800.png.b64
+  omit audit/data/C4/screens/detail-normal__390x844.png.b64
+  omit audit/data/C4_screens_b64/detail-empty__1280x800.png.b64
+  omit audit/data/C4_screens_b64/detail-empty__390x844.png.b64
+  omit audit/data/C4_screens_b64/detail-error__1280x800.png.b64
+  omit audit/data/C4_screens_b64/detail-error__390x844.png.b64
+  omit audit/data/C4_screens_b64/detail-normal__1280x800.png.b64
+  omit audit/data/C4_screens_b64/detail-normal__390x844.png.b64
+  omit audit/data/U5/card-expanded__1280x800.png
+  omit audit/data/U5/card-expanded__390x844.png
+  omit audit/data/U5/card-license-chip__1280x800.png
+  omit audit/data/U5/card-license-chip__390x844.png
+  omit audit/data/U5/card-no-code-chip__1280x800.png
+  omit audit/data/U5/empty__1280x800.png
+  omit audit/data/U5/empty__390x844.png
+  omit audit/data/U5/error__1280x800.png
+  omit audit/data/U5/error__390x844.png
+  omit audit/data/U5/feed-top-card__1280x800.png
+  omit audit/data/U5/loading__1280x800.png
+  omit audit/data/U5/loading__390x844.png
+  omit audit/data/U5/swipe-preview-overlay__1280x800.png
+  omit audit/data/U5/swipe-preview-overlay__390x844.png

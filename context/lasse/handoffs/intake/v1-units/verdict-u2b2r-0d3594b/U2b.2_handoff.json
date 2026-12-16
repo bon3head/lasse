@@ -1,0 +1,21 @@
+{
+  "agent_id": "bc-a62ba42d-d68a-567b-bcf4-be41b6b61e7c",
+  "branch": "cursor/u2b2-dq-restart-1e7c",
+  "ci_output_sha256": "51db9dafcf4f03d9feb4696fb36b58cd3e7fd5cf5e16e7a46217ff6fe8a9ace0",
+  "data_file": "audit/data/U2b.2.json:76f46ec8b9abb620dc8b6646b8d6256f9de5b569dd94797944446514e585859d",
+  "generated_at": "2026-10-13T14:35:37Z",
+  "head_sha": "af3d31e52c094fa214b1dbf3a74af44463537484",
+  "open_findings": [
+    {
+      "detail": "target_age_days is 6.75 with a 0.5 day window. The frozen snapshot has no paper in that window, so adv_timing_extreme contributes 3 degenerate units. With all_skip and cold_start that is 9/21, under the 50% stop.",
+      "kind": "timing_extreme_has_no_positive_on_this_snapshot"
+    }
+  ],
+  "plan_sha": "5f9c53514585797e07a21af01bafbf763ba9d3fc20f3c249286543a3ece61c85",
+  "receipts": [
+    "2026-10-13 10:34 AM ET | unit=U2b.2 | run=restart | order=Justin | counter=killed-run 3/3 not reset or reused | agent=bc-a62ba42d-d68a-567b-bcf4-be41b6b61e7c | model=grok-4.7-high-fast | plan=5f9c5351 | spec=dfa8cc65 | salt=u2b2-dq-restart-v120 | n_units_by_run_seed={\"123\": 21, \"20261012\": 21, \"42\": 21, \"7\": 21} | n_degenerate_by_run_seed={\"123\": 9, \"20261012\": 9, \"42\": 9, \"7\": 9} | sigma_d_by_run_seed={\"123\": 0.3703051551134404, \"20261012\": 0.39228147159054044, \"42\": 0.39742477292923095, \"7\": 0.4067044807759478} | sigma_d_pooled_over_4_run_seeds=0.3820038840386342 | n_units_pooled=84 | n_degenerate_pooled=36 | visible_ndcg_nonzero_units=48 | acceptance_tests=5 passed | receipts.log untouched"
+  ],
+  "schema": "fleet-handoff/1.0",
+  "spec_sha256": "dfa8cc6516c62cf03a58aa81df7d251935fc94fc27dc9044d0b8cef7d8039df5",
+  "unit": "U2b.2"
+}

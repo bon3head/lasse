@@ -1,0 +1,41 @@
+....s................................................................... [ 33%]
+........................................................................ [ 67%]
+.......................................... [ 87%]
+F..........................                                              [100%]
+=================================== FAILURES ===================================
+_____________ test_real_model_two_loads_give_identical_row_hashes ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-72/test_real_model_two_loads_give0')
+flag_on = None
+
+    @pytest.mark.slow
+    def test_real_model_two_loads_give_identical_row_hashes(tmp_path, flag_on):
+        papers = [
+            {"id": c["arxiv_id"], "title": c["title"], "abstract": c["abstract"]}
+            for c in json.loads((B1_DIR / "pool.json").read_text(encoding="utf-8"))["cards"][:3]
+        ]
+        hashes = []
+        for run in ("one", "two"):
+>           enc = Specter2Encoder()
+                  ^^^^^^^^^^^^^^^^^
+
+impl/recommender/tests/test_embeddings.py:232: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <impl.recommender.embeddings.Specter2Encoder object at 0x7f27d53feba0>
+model_name = 'allenai/specter2_base', device = 'cpu'
+
+    def __init__(self, model_name: str = SPECTER2_BASE, device: str = "cpu") -> None:
+>       import torch
+E       ModuleNotFoundError: No module named 'torch'
+
+impl/recommender/embeddings.py:92: ModuleNotFoundError
+=============================== warnings summary ===============================
+impl/recommender/tests/test_embeddings.py:224
+  /workspace/c4-review/runmain/mvp/meta-ai-v0/impl/recommender/tests/test_embeddings.py:224: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] impl/backend/tests/test_live.py:18: live: set LASSE_LIVE=1 to hit arXiv, HF Papers and GitHub
+1 failed, 211 passed, 1 skipped, 1 warning, 30 subtests passed in 11.22s

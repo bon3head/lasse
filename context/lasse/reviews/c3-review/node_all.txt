@@ -1,0 +1,988 @@
+TAP version 13
+# Subtest: bounds are 3 and 5
+ok 1 - bounds are 3 and 5
+  ---
+  duration_ms: 0.730881
+  type: 'test'
+  ...
+# Subtest: canFinish is true only for 3 to 5 unique seeds
+ok 2 - canFinish is true only for 3 to 5 unique seeds
+  ---
+  duration_ms: 1.923551
+  type: 'test'
+  ...
+# Subtest: toy: 3 seeds lets the user finish, 0 seeds does not, 6 seeds does not
+ok 3 - toy: 3 seeds lets the user finish, 0 seeds does not, 6 seeds does not
+  ---
+  duration_ms: 0.169289
+  type: 'test'
+  ...
+# Subtest: canFinish rejects duplicates, blanks and non-arrays
+ok 4 - canFinish rejects duplicates, blanks and non-arrays
+  ---
+  duration_ms: 0.105817
+  type: 'test'
+  ...
+# Subtest: addSeed stops at five and ignores repeats
+ok 5 - addSeed stops at five and ignores repeats
+  ---
+  duration_ms: 0.208631
+  type: 'test'
+  ...
+# Subtest: removeSeed and toggleSeed walk finish on and off
+ok 6 - removeSeed and toggleSeed walk finish on and off
+  ---
+  duration_ms: 0.164247
+  type: 'test'
+  ...
+# Subtest: state helpers do not mutate their input
+ok 7 - state helpers do not mutate their input
+  ---
+  duration_ms: 0.198787
+  type: 'test'
+  ...
+# Subtest: buildPayload matches the POST /api/v2/profile body
+ok 8 - buildPayload matches the POST /api/v2/profile body
+  ---
+  duration_ms: 0.198213
+  type: 'test'
+  ...
+# Subtest: searchPath encodes the query and topics
+ok 9 - searchPath encodes the query and topics
+  ---
+  duration_ms: 0.283141
+  type: 'test'
+  ...
+# Subtest: finishHint counts what is missing
+ok 10 - finishHint counts what is missing
+  ---
+  duration_ms: 0.387931
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+ok 11 - support: button lookup reads action, key and disabled from rendered HTML
+  ---
+  duration_ms: 1.405033
+  type: 'test'
+  ...
+# Subtest: toy: 3 seeds enable Finish and Finish posts the profile then goes to the feed
+ok 12 - toy: 3 seeds enable Finish and Finish posts the profile then goes to the feed
+  ---
+  duration_ms: 15.018192
+  type: 'test'
+  ...
+# Subtest: toy: with 0, 1 or 2 seeds Finish is disabled and clicking it posts nothing
+ok 13 - toy: with 0, 1 or 2 seeds Finish is disabled and clicking it posts nothing
+  ---
+  duration_ms: 1.262483
+  type: 'test'
+  ...
+# Subtest: toy: with 5 seeds Finish stays enabled, more Add buttons lock, and 6 seeds can never enable Finish
+ok 14 - toy: with 5 seeds Finish stays enabled, more Add buttons lock, and 6 seeds can never enable Finish
+  ---
+  duration_ms: 1.291312
+  type: 'test'
+  ...
+# Subtest: removing a seed turns Finish off again
+ok 15 - removing a seed turns Finish off again
+  ---
+  duration_ms: 1.117341
+  type: 'test'
+  ...
+# Subtest: search narrows results and sends the topic filter
+ok 16 - search narrows results and sends the topic filter
+  ---
+  duration_ms: 16.448364
+  type: 'test'
+  ...
+# Subtest: titles are escaped
+ok 17 - titles are escaped
+  ---
+  duration_ms: 0.681301
+  type: 'test'
+  ...
+# Subtest: empty store shows No papers yet with a Settings link
+ok 18 - empty store shows No papers yet with a Settings link
+  ---
+  duration_ms: 0.339316
+  type: 'test'
+  ...
+# Subtest: API 500 shows a message and Retry, and Retry recovers
+ok 19 - API 500 shows a message and Retry, and Retry recovers
+  ---
+  duration_ms: 10.414623
+  type: 'test'
+  ...
+# Subtest: an unreachable server reads as an error, not a blank screen
+ok 20 - an unreachable server reads as an error, not a blank screen
+  ---
+  duration_ms: 0.835014
+  type: 'test'
+  ...
+# Subtest: a failed save keeps the seeds and offers Retry
+ok 21 - a failed save keeps the seeds and offers Retry
+  ---
+  duration_ms: 10.805218
+  type: 'test'
+  ...
+# Subtest: destroy removes the root listeners
+ok 22 - destroy removes the root listeners
+  ---
+  duration_ms: 0.478711
+  type: 'test'
+  ...
+# Subtest: live api_v2: finishing writes a profile that survives a server restart
+ok 23 - live api_v2: finishing writes a profile that survives a server restart
+  ---
+  duration_ms: 2439.440901
+  type: 'test'
+  ...
+# Subtest: live api_v2: 0 seeds is refused by the server too
+ok 24 - live api_v2: 0 seeds is refused by the server too
+  ---
+  duration_ms: 1256.169522
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+ok 25 - support: button lookup reads action, key and disabled from rendered HTML
+  ---
+  duration_ms: 1.479897
+  type: 'test'
+  ...
+# Subtest: route table lists the six routes with the contract module paths
+ok 26 - route table lists the six routes with the contract module paths
+  ---
+  duration_ms: 0.819086
+  type: 'test'
+  ...
+# Subtest: route \#/onboarding renders non-blank
+ok 27 - route \#/onboarding renders non-blank
+  ---
+  duration_ms: 10534.395369
+  type: 'test'
+  ...
+# Subtest: route \#/feed renders non-blank
+ok 28 - route \#/feed renders non-blank
+  ---
+  duration_ms: 10496.088718
+  type: 'test'
+  ...
+# Subtest: route \#/library renders non-blank
+ok 29 - route \#/library renders non-blank
+  ---
+  duration_ms: 10498.189485
+  type: 'test'
+  ...
+# Subtest: route \#/detail/2401.00001 renders non-blank
+ok 30 - route \#/detail/2401.00001 renders non-blank
+  ---
+  duration_ms: 10496.99824
+  type: 'test'
+  ...
+# Subtest: route \#/settings renders non-blank
+ok 31 - route \#/settings renders non-blank
+  ---
+  duration_ms: 1.558839
+  type: 'test'
+  ...
+# Subtest: route \#/handoff/2401.00001 renders non-blank
+ok 32 - route \#/handoff/2401.00001 renders non-blank
+  ---
+  duration_ms: 0.581706
+  type: 'test'
+  ...
+# Subtest: matchRoute passes the id for detail and handoff
+ok 33 - matchRoute passes the id for detail and handoff
+  ---
+  duration_ms: 0.418042
+  type: 'test'
+  ...
+# Subtest: no profile redirects every other route to onboarding
+ok 34 - no profile redirects every other route to onboarding
+  ---
+  duration_ms: 52469.109821
+  type: 'test'
+  ...
+# Subtest: onboarding itself does not need a profile
+ok 35 - onboarding itself does not need a profile
+  ---
+  duration_ms: 10493.086754
+  type: 'test'
+  ...
+# Subtest: empty hash goes to the feed with a profile and to onboarding without
+ok 36 - empty hash goes to the feed with a profile and to onboarding without
+  ---
+  duration_ms: 20985.708597
+  type: 'test'
+  ...
+# Subtest: unknown hash renders a placeholder, never a blank root
+ok 37 - unknown hash renders a placeholder, never a blank root
+  ---
+  duration_ms: 0.338628
+  type: 'test'
+  ...
+# Subtest: profile API 500 shows an error with Retry, and Retry recovers
+ok 38 - profile API 500 shows an error with Retry, and Retry recovers
+  ---
+  duration_ms: 20.743233
+  type: 'test'
+  ...
+# Subtest: a network failure on the profile check is an error screen
+ok 39 - a network failure on the profile check is an error screen
+  ---
+  duration_ms: 0.33246
+  type: 'test'
+  ...
+# Subtest: modules that are missing, broken or silent still leave something on screen
+ok 40 - modules that are missing, broken or silent still leave something on screen
+  ---
+  duration_ms: 0.399634
+  type: 'test'
+  ...
+# Subtest: mount receives the contract ctx, and the previous screen is destroyed on navigation
+ok 41 - mount receives the contract ctx, and the previous screen is destroyed on navigation
+  ---
+  duration_ms: 0.365814
+  type: 'test'
+  ...
+# Subtest: loadFlags reads ui_v2 and falls back to off on any failure
+ok 42 - loadFlags reads ui_v2 and falls back to off on any failure
+  ---
+  duration_ms: 0.335831
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action, key and disabled from rendered HTML
+ok 43 - support: button lookup reads action, key and disabled from rendered HTML
+  ---
+  duration_ms: 1.01776
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 44 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.429739
+  type: 'test'
+  ...
+# Subtest: v1 exports survive: Feed and SwipeDeck are still the v1 classes
+ok 45 - v1 exports survive: Feed and SwipeDeck are still the v1 classes
+  ---
+  duration_ms: 1.210902
+  type: 'test'
+  ...
+# Subtest: mount renders the top card, the five buttons, and Undo starts disabled
+ok 46 - mount renders the top card, the five buttons, and Undo starts disabled
+  ---
+  duration_ms: 1.723601
+  type: 'test'
+  ...
+# Subtest: the license chip shows, a block repo card is still in the deck, and no-repo says so
+ok 47 - the license chip shows, a block repo card is still in the deck, and no-repo says so
+  ---
+  duration_ms: 0.480373
+  type: 'test'
+  ...
+# Subtest: explore label: a fixture card with is_explore true shows it; one without does not
+ok 48 - explore label: a fixture card with is_explore true shows it; one without does not
+  ---
+  duration_ms: 0.168023
+  type: 'test'
+  ...
+# Subtest: toy: a like click makes exactly one event POST and the card leaves
+ok 49 - toy: a like click makes exactly one event POST and the card leaves
+  ---
+  duration_ms: 0.813905
+  type: 'test'
+  ...
+# Subtest: toy: a double-fire (two like clicks in the same tick) makes ONE event POST, not two
+ok 50 - toy: a double-fire (two like clicks in the same tick) makes ONE event POST, not two
+  ---
+  duration_ms: 0.420488
+  type: 'test'
+  ...
+# Subtest: a double-fire across input types (key then button) is also one POST
+ok 51 - a double-fire across input types (key then button) is also one POST
+  ---
+  duration_ms: 0.458407
+  type: 'test'
+  ...
+# Subtest: like button writes one like event for the top card
+ok 52 - like button writes one like event for the top card
+  ---
+  duration_ms: 0.525672
+  type: 'test'
+  ...
+# Subtest: dislike button writes one dislike event for the top card
+ok 53 - dislike button writes one dislike event for the top card
+  ---
+  duration_ms: 0.412658
+  type: 'test'
+  ...
+# Subtest: save button writes one save event for the top card
+ok 54 - save button writes one save event for the top card
+  ---
+  duration_ms: 0.243108
+  type: 'test'
+  ...
+# Subtest: skip button writes one skip event for the top card
+ok 55 - skip button writes one skip event for the top card
+  ---
+  duration_ms: 0.575507
+  type: 'test'
+  ...
+# Subtest: key ArrowRight writes one like event
+ok 56 - key ArrowRight writes one like event
+  ---
+  duration_ms: 0.378054
+  type: 'test'
+  ...
+# Subtest: key ArrowLeft writes one dislike event
+ok 57 - key ArrowLeft writes one dislike event
+  ---
+  duration_ms: 0.285963
+  type: 'test'
+  ...
+# Subtest: key ArrowUp writes one save event
+ok 58 - key ArrowUp writes one save event
+  ---
+  duration_ms: 0.179357
+  type: 'test'
+  ...
+# Subtest: key ArrowDown writes one skip event
+ok 59 - key ArrowDown writes one skip event
+  ---
+  duration_ms: 0.162929
+  type: 'test'
+  ...
+# Subtest: keys outside the deck, and other keys, do nothing
+ok 60 - keys outside the deck, and other keys, do nothing
+  ---
+  duration_ms: 0.143354
+  type: 'test'
+  ...
+# Subtest: swiping right writes one like event
+ok 61 - swiping right writes one like event
+  ---
+  duration_ms: 0.309085
+  type: 'test'
+  ...
+# Subtest: swiping left writes one dislike event
+ok 62 - swiping left writes one dislike event
+  ---
+  duration_ms: 0.123263
+  type: 'test'
+  ...
+# Subtest: swiping up writes one save event
+ok 63 - swiping up writes one save event
+  ---
+  duration_ms: 0.147852
+  type: 'test'
+  ...
+# Subtest: swipe down and a short drag spring back with no POST; a tap opens the detail route
+ok 64 - swipe down and a short drag spring back with no POST; a tap opens the detail route
+  ---
+  duration_ms: 0.217354
+  type: 'test'
+  ...
+# Subtest: Enter on the deck opens the detail route with an encoded id and writes nothing
+ok 65 - Enter on the deck opens the detail route with an encoded id and writes nothing
+  ---
+  duration_ms: 0.123441
+  type: 'test'
+  ...
+# Subtest: undo after save posts one undo for the feed and puts the card back on top
+ok 66 - undo after save posts one undo for the feed and puts the card back on top
+  ---
+  duration_ms: 0.48374
+  type: 'test'
+  ...
+# Subtest: undo with nothing to undo posts nothing, and a double-fired undo posts once
+ok 67 - undo with nothing to undo posts nothing, and a double-fired undo posts once
+  ---
+  duration_ms: 0.425561
+  type: 'test'
+  ...
+# Subtest: undo walks back through several actions in reverse order
+ok 68 - undo walks back through several actions in reverse order
+  ---
+  duration_ms: 0.745674
+  type: 'test'
+  ...
+# Subtest: an undone card can be acted on again and writes a fresh event
+ok 69 - an undone card can be acted on again and writes a fresh event
+  ---
+  duration_ms: 0.510126
+  type: 'test'
+  ...
+# Subtest: a failed event POST puts the card back and the retry reuses the same event_id
+ok 70 - a failed event POST puts the card back and the retry reuses the same event_id
+  ---
+  duration_ms: 0.509694
+  type: 'test'
+  ...
+# Subtest: a failed undo keeps the card gone and says so
+ok 71 - a failed undo keeps the card gone and says so
+  ---
+  duration_ms: 0.413326
+  type: 'test'
+  ...
+# Subtest: empty feed: "No more papers right now" with Refresh and Settings, and they work
+ok 72 - empty feed: "No more papers right now" with Refresh and Settings, and they work
+  ---
+  duration_ms: 13.614918
+  type: 'test'
+  ...
+# Subtest: error (500): message plus Retry, and Retry reloads the feed
+ok 73 - error (500): message plus Retry, and Retry reloads the feed
+  ---
+  duration_ms: 11.819774
+  type: 'test'
+  ...
+# Subtest: an unreachable server reads as an error, not a blank screen
+ok 74 - an unreachable server reads as an error, not a blank screen
+  ---
+  duration_ms: 0.428943
+  type: 'test'
+  ...
+# Subtest: renderFeed escapes paper text
+ok 75 - renderFeed escapes paper text
+  ---
+  duration_ms: 0.192763
+  type: 'test'
+  ...
+# Subtest: destroy removes every listener and later events do nothing
+ok 76 - destroy removes every listener and later events do nothing
+  ---
+  duration_ms: 0.363172
+  type: 'test'
+  ...
+# Subtest: v1 gesture map is untouched: right=like, left=dismiss, up=save, down=null
+ok 77 - v1 gesture map is untouched: right=like, left=dismiss, up=save, down=null
+  ---
+  duration_ms: 1.377334
+  type: 'test'
+  ...
+# Subtest: v2 maps the v1 dismiss to dislike and leaves the others alone
+ok 78 - v2 maps the v1 dismiss to dislike and leaves the others alone
+  ---
+  duration_ms: 0.188601
+  type: 'test'
+  ...
+# Subtest: swipe right -> like -> exactly one POST
+ok 79 - swipe right -> like -> exactly one POST
+  ---
+  duration_ms: 0.237463
+  type: 'test'
+  ...
+# Subtest: swipe left -> dislike -> exactly one POST
+ok 80 - swipe left -> dislike -> exactly one POST
+  ---
+  duration_ms: 0.108446
+  type: 'test'
+  ...
+# Subtest: swipe up -> save -> exactly one POST
+ok 81 - swipe up -> save -> exactly one POST
+  ---
+  duration_ms: 0.184137
+  type: 'test'
+  ...
+# Subtest: button like -> like -> exactly one POST
+ok 82 - button like -> like -> exactly one POST
+  ---
+  duration_ms: 0.079129
+  type: 'test'
+  ...
+# Subtest: button dislike -> dislike -> exactly one POST
+ok 83 - button dislike -> dislike -> exactly one POST
+  ---
+  duration_ms: 0.123618
+  type: 'test'
+  ...
+# Subtest: button save -> save -> exactly one POST
+ok 84 - button save -> save -> exactly one POST
+  ---
+  duration_ms: 0.069226
+  type: 'test'
+  ...
+# Subtest: button skip -> skip -> exactly one POST
+ok 85 - button skip -> skip -> exactly one POST
+  ---
+  duration_ms: 1.432409
+  type: 'test'
+  ...
+# Subtest: button undo -> undo -> exactly one POST
+ok 86 - button undo -> undo -> exactly one POST
+  ---
+  duration_ms: 0.273286
+  type: 'test'
+  ...
+# Subtest: key ArrowRight -> like -> exactly one POST
+ok 87 - key ArrowRight -> like -> exactly one POST
+  ---
+  duration_ms: 0.118467
+  type: 'test'
+  ...
+# Subtest: key ArrowLeft -> dislike -> exactly one POST
+ok 88 - key ArrowLeft -> dislike -> exactly one POST
+  ---
+  duration_ms: 0.057248
+  type: 'test'
+  ...
+# Subtest: key ArrowUp -> save -> exactly one POST
+ok 89 - key ArrowUp -> save -> exactly one POST
+  ---
+  duration_ms: 0.036001
+  type: 'test'
+  ...
+# Subtest: key ArrowDown -> skip -> exactly one POST
+ok 90 - key ArrowDown -> skip -> exactly one POST
+  ---
+  duration_ms: 0.028219
+  type: 'test'
+  ...
+# Subtest: key u -> undo -> exactly one POST
+ok 91 - key u -> undo -> exactly one POST
+  ---
+  duration_ms: 0.030508
+  type: 'test'
+  ...
+# Subtest: key U -> undo -> exactly one POST
+ok 92 - key U -> undo -> exactly one POST
+  ---
+  duration_ms: 0.027933
+  type: 'test'
+  ...
+# Subtest: {"type":"swipe","value":"down"} makes no POST
+ok 93 - {"type":"swipe","value":"down"} makes no POST
+  ---
+  duration_ms: 0.059889
+  type: 'test'
+  ...
+# Subtest: {"type":"tap"} makes no POST
+ok 94 - {"type":"tap"} makes no POST
+  ---
+  duration_ms: 0.030182
+  type: 'test'
+  ...
+# Subtest: {"type":"key","value":"Enter"} makes no POST
+ok 95 - {"type":"key","value":"Enter"} makes no POST
+  ---
+  duration_ms: 0.026249
+  type: 'test'
+  ...
+# Subtest: {"type":"key","value":" "} makes no POST
+ok 96 - {"type":"key","value":" "} makes no POST
+  ---
+  duration_ms: 0.027212
+  type: 'test'
+  ...
+# Subtest: {"type":"key","value":"Escape"} makes no POST
+ok 97 - {"type":"key","value":"Escape"} makes no POST
+  ---
+  duration_ms: 0.594133
+  type: 'test'
+  ...
+# Subtest: {"type":"button","value":"dismiss"} makes no POST
+ok 98 - {"type":"button","value":"dismiss"} makes no POST
+  ---
+  duration_ms: 0.074315
+  type: 'test'
+  ...
+# Subtest: {"type":"button","value":"nope"} makes no POST
+ok 99 - {"type":"button","value":"nope"} makes no POST
+  ---
+  duration_ms: 0.032507
+  type: 'test'
+  ...
+# Subtest: {"type":"swipe","value":"diagonal"} makes no POST
+ok 100 - {"type":"swipe","value":"diagonal"} makes no POST
+  ---
+  duration_ms: 0.030816
+  type: 'test'
+  ...
+# Subtest: {} makes no POST
+ok 101 - {} makes no POST
+  ---
+  duration_ms: 0.032943
+  type: 'test'
+  ...
+# Subtest: an event body carries the card, the action, the feed and a client event_id
+ok 102 - an event body carries the card, the action, the feed and a client event_id
+  ---
+  duration_ms: 0.105541
+  type: 'test'
+  ...
+# Subtest: every v2 action and every key action is covered by the table above
+ok 103 - every v2 action and every key action is covered by the table above
+  ---
+  duration_ms: 0.192283
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 104 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.093928
+  type: 'test'
+  ...
+# Subtest: live: the toy. one like writes one event; a double-fire still writes one
+ok 105 - live: the toy. one like writes one event; a double-fire still writes one
+  ---
+  duration_ms: 1483.569771
+  type: 'test'
+  ...
+# Subtest: live: save then undo leaves the paper unsaved; like then undo writes skip
+ok 106 - live: save then undo leaves the paper unsaved; like then undo writes skip
+  ---
+  duration_ms: 1734.831509
+  type: 'test'
+  ...
+# Subtest: live: swipes and keys each write one event, in order
+ok 107 - live: swipes and keys each write one event, in order
+  ---
+  duration_ms: 1451.673657
+  type: 'test'
+  ...
+# Subtest: live: a block-repo paper is in the deck and its chip shows
+ok 108 - live: a block-repo paper is in the deck and its chip shows
+  ---
+  duration_ms: 1208.439464
+  type: 'test'
+  ...
+# Subtest: live: the same event_id posted twice writes one event and one meta row
+ok 109 - live: the same event_id posted twice writes one event and one meta row
+  ---
+  duration_ms: 1331.4202
+  type: 'test'
+  ...
+# Subtest: live: GET /api/v2/feed with a non-integer seed is 400 and an integer seed is 200
+ok 110 - live: GET /api/v2/feed with a non-integer seed is 400 and an integer seed is 200
+  ---
+  duration_ms: 1167.048899
+  type: 'test'
+  ...
+# Subtest: live: LASSE_QA 500 gives the error screen with Retry; an emptied store reads as a 404 error, not a blank page
+ok 111 - live: LASSE_QA 500 gives the error screen with Retry; an emptied store reads as a 404 error, not a blank page
+  ---
+  duration_ms: 332.301485
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 112 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.044598
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 113 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.100297
+  type: 'test'
+  ...
+# Subtest: support: action lookup reads dataset and disabled from rendered HTML
+ok 114 - support: action lookup reads dataset and disabled from rendered HTML
+  ---
+  duration_ms: 0.401052
+  type: 'test'
+  ...
+# Subtest: the screen asks for saved_at desc by default and lists papers newest-saved first
+ok 115 - the screen asks for saved_at desc by default and lists papers newest-saved first
+  ---
+  duration_ms: 2.049416
+  type: 'test'
+  ...
+# Subtest: a saved paper appears: title, authors, dates and both actions render
+ok 116 - a saved paper appears: title, authors, dates and both actions render
+  ---
+  duration_ms: 0.752612
+  type: 'test'
+  ...
+# Subtest: an unsave removes the paper from the screen after the library is re-read
+ok 117 - an unsave removes the paper from the screen after the library is re-read
+  ---
+  duration_ms: 1.27757
+  type: 'test'
+  ...
+# Subtest: the toy: unsaving every saved paper leaves the empty state
+ok 118 - the toy: unsaving every saved paper leaves the empty state
+  ---
+  duration_ms: 1.345996
+  type: 'test'
+  ...
+# Subtest: an empty library shows Nothing saved yet with a Go to feed link
+ok 119 - an empty library shows Nothing saved yet with a Go to feed link
+  ---
+  duration_ms: 0.472621
+  type: 'test'
+  ...
+# Subtest: a double-clicked unsave posts once and disables the button while in flight
+ok 120 - a double-clicked unsave posts once and disables the button while in flight
+  ---
+  duration_ms: 0.651947
+  type: 'test'
+  ...
+# Subtest: a failed unsave keeps the paper and shows a notice; a retry works
+ok 121 - a failed unsave keeps the paper and shows a notice; a retry works
+  ---
+  duration_ms: 0.837731
+  type: 'test'
+  ...
+# Subtest: an unsave the server answers 404 (already unsaved elsewhere) just refreshes the list
+ok 122 - an unsave the server answers 404 (already unsaved elsewhere) just refreshes the list
+  ---
+  duration_ms: 0.630712
+  type: 'test'
+  ...
+# Subtest: the sort and order controls re-query the server with the chosen sort and order
+ok 123 - the sort and order controls re-query the server with the chosen sort and order
+  ---
+  duration_ms: 0.707556
+  type: 'test'
+  ...
+# Subtest: an unknown sort value from the control falls back to the default
+ok 124 - an unknown sort value from the control falls back to the default
+  ---
+  duration_ms: 0.325043
+  type: 'test'
+  ...
+# Subtest: the text filter sends q, keeps its value, and matches title, abstract and author
+ok 125 - the text filter sends q, keeps its value, and matches title, abstract and author
+  ---
+  duration_ms: 0.643864
+  type: 'test'
+  ...
+# Subtest: a filter with no matches says so, keeps the controls, and clearing it restores the list
+ok 126 - a filter with no matches says so, keeps the controls, and clearing it restores the list
+  ---
+  duration_ms: 0.460257
+  type: 'test'
+  ...
+# Subtest: a whitespace-only filter is not sent
+ok 127 - a whitespace-only filter is not sent
+  ---
+  duration_ms: 0.284074
+  type: 'test'
+  ...
+# Subtest: typing is debounced: several keystrokes inside the window make one request
+ok 128 - typing is debounced: several keystrokes inside the window make one request
+  ---
+  duration_ms: 80.496926
+  type: 'test'
+  ...
+# Subtest: Generate handoff navigates to \#/handoff/<paper_id>, URI-encoded
+ok 129 - Generate handoff navigates to \#/handoff/<paper_id>, URI-encoded
+  ---
+  duration_ms: 0.849648
+  type: 'test'
+  ...
+# Subtest: the error state shows the status and Retry reloads
+ok 130 - the error state shows the status and Retry reloads
+  ---
+  duration_ms: 0.81845
+  type: 'test'
+  ...
+# Subtest: a network failure and an unreadable response both give the error state
+ok 131 - a network failure and an unreadable response both give the error state
+  ---
+  duration_ms: 0.804592
+  type: 'test'
+  ...
+# Subtest: titles and abstracts are HTML-escaped
+ok 132 - titles and abstracts are HTML-escaped
+  ---
+  duration_ms: 0.570241
+  type: 'test'
+  ...
+# Subtest: a flag that turns ui_v2 off shows the disabled screen and fetches nothing
+ok 133 - a flag that turns ui_v2 off shows the disabled screen and fetches nothing
+  ---
+  duration_ms: 0.361839
+  type: 'test'
+  ...
+# Subtest: destroy removes every listener and stops late updates
+ok 134 - destroy removes every listener and stops late updates
+  ---
+  duration_ms: 0.909481
+  type: 'test'
+  ...
+# Subtest: view model: states, URL building and bad input
+ok 135 - view model: states, URL building and bad input
+  ---
+  duration_ms: 0.412926
+  type: 'test'
+  ...
+# Subtest: router: \#/library mounts this screen through app.js with no router change
+ok 136 - router: \#/library mounts this screen through app.js with no router change
+  ---
+  duration_ms: 1.28911
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 137 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.158942
+  type: 'test'
+  ...
+# Subtest: support: action lookup reads dataset and disabled from rendered HTML
+ok 138 - support: action lookup reads dataset and disabled from rendered HTML
+  ---
+  duration_ms: 0.499963
+  type: 'test'
+  ...
+# Subtest: live: the toy. save through the feed route, see it, unsave it, library is empty
+ok 139 - live: the toy. save through the feed route, see it, unsave it, library is empty
+  ---
+  duration_ms: 1611.847011
+  type: 'test'
+  ...
+# Subtest: live: like, dislike and skip are not in the library; an undone save is not either
+ok 140 - live: like, dislike and skip are not in the library; an undone save is not either
+  ---
+  duration_ms: 1402.783945
+  type: 'test'
+  ...
+# Subtest: live: saved_at order follows save order in both directions through the screen controls
+ok 141 - live: saved_at order follows save order in both directions through the screen controls
+  ---
+  duration_ms: 1250.464772
+  type: 'test'
+  ...
+# Subtest: live: the filter matches a real title and Generate handoff navigates
+ok 142 - live: the filter matches a real title and Generate handoff navigates
+  ---
+  duration_ms: 1214.804897
+  type: 'test'
+  ...
+# Subtest: live: unsave of a paper that is not saved is 404 and writes nothing
+ok 143 - live: unsave of a paper that is not saved is 404 and writes nothing
+  ---
+  duration_ms: 1291.928797
+  type: 'test'
+  ...
+# Subtest: live: LASSE_QA 500 gives the error screen with Retry; the empty fault gives the empty screen
+ok 144 - live: LASSE_QA 500 gives the error screen with Retry; the empty fault gives the empty screen
+  ---
+  duration_ms: 1186.980243
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 145 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.159718
+  type: 'test'
+  ...
+# Subtest: support: action lookup reads dataset and disabled from rendered HTML
+ok 146 - support: action lookup reads dataset and disabled from rendered HTML
+  ---
+  duration_ms: 1.288315
+  type: 'test'
+  ...
+# Subtest: mount(rootEl, ctx) is exported and fills the root
+ok 147 - mount(rootEl, ctx) is exported and fills the root
+  ---
+  duration_ms: 3.438939
+  type: 'test'
+  ...
+# Subtest: badge text follows the license state for MIT, GPL-3.0, null and NOASSERTION
+ok 148 - badge text follows the license state for MIT, GPL-3.0, null and NOASSERTION
+  ---
+  duration_ms: 1.5968
+  type: 'test'
+  ...
+# Subtest: toy: null spdx shows UNKNOWN and no code action
+ok 149 - toy: null spdx shows UNKNOWN and no code action
+  ---
+  duration_ms: 0.290892
+  type: 'test'
+  ...
+# Subtest: code actions render only when the repo allows them
+ok 150 - code actions render only when the repo allows them
+  ---
+  duration_ms: 0.624702
+  type: 'test'
+  ...
+# Subtest: a mutated payload that lists actions on a block repo is the only way to see them
+ok 151 - a mutated payload that lists actions on a block repo is the only way to see them
+  ---
+  duration_ms: 0.576107
+  type: 'test'
+  ...
+# Subtest: only a flag repo shows the clean-room notice
+ok 152 - only a flag repo shows the clean-room notice
+  ---
+  duration_ms: 0.446318
+  type: 'test'
+  ...
+# Subtest: a paper with no repo shows "No code linked" and the empty state
+ok 153 - a paper with no repo shows "No code linked" and the empty state
+  ---
+  duration_ms: 0.797318
+  type: 'test'
+  ...
+# Subtest: provenance rows are exactly the non-null sources with fetched_at
+ok 154 - provenance rows are exactly the non-null sources with fetched_at
+  ---
+  duration_ms: 0.892459
+  type: 'test'
+  ...
+# Subtest: Generate handoff links to \#/handoff/<paper_id>
+ok 155 - Generate handoff links to \#/handoff/<paper_id>
+  ---
+  duration_ms: 0.402349
+  type: 'test'
+  ...
+# Subtest: unknown id renders not-found, not a blank root
+ok 156 - unknown id renders not-found, not a blank root
+  ---
+  duration_ms: 0.525761
+  type: 'test'
+  ...
+# Subtest: a 500 shows the error state with Retry; Retry reloads and recovers
+ok 157 - a 500 shows the error state with Retry; Retry reloads and recovers
+  ---
+  duration_ms: 5.028044
+  type: 'test'
+  ...
+# Subtest: a network failure also shows error with Retry
+ok 158 - a network failure also shows error with Retry
+  ---
+  duration_ms: 0.383523
+  type: 'test'
+  ...
+# Subtest: the paper id comes from the \#/detail/<id> hash, including old-style ids
+ok 159 - the paper id comes from the \#/detail/<id> hash, including old-style ids
+  ---
+  duration_ms: 0.166915
+  type: 'test'
+  ...
+# Subtest: paper text is HTML-escaped
+ok 160 - paper text is HTML-escaped
+  ---
+  duration_ms: 0.237246
+  type: 'test'
+  ...
+# Subtest: with ui_v2 false in ctx.flags the screen stays off and never fetches
+ok 161 - with ui_v2 false in ctx.flags the screen stays off and never fetches
+  ---
+  duration_ms: 0.174145
+  type: 'test'
+  ...
+# Subtest: copy clone URL writes the clone URL to the clipboard
+ok 162 - copy clone URL writes the clone URL to the clipboard
+  ---
+  duration_ms: 0.28874
+  type: 'test'
+  ...
+# Subtest: destroy removes the click listener
+ok 163 - destroy removes the click listener
+  ---
+  duration_ms: 0.23875
+  type: 'test'
+  ...
+1..163
+# tests 163
+# suites 0
+# pass 163
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 126072.577982

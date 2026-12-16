@@ -1,0 +1,20 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+____________ test_behavior_6_api_v2_health_modules_and_fault_gating ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f9f1c0eb360>
+
+    def test_behavior_6_api_v2_health_modules_and_fault_gating(monkeypatch):
+        store = Store(":memory:")
+        loaded, _routes = _load_routes()
+>       assert loaded == []
+E       AssertionError: assert ['api_profile...handoff', ...] == []
+E         
+E         Left contains 7 more items, first extra item: 'api_profile'
+E         Use -v to get more diff
+
+impl/backend/tests/test_api_v2.py:24: AssertionError
+=========================== short test summary info ============================
+FAILED impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating
+1 failed, 1 passed in 0.07s
+exit=1

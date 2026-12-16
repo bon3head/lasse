@@ -1,0 +1,230 @@
+[
+ {
+  "item": 1,
+  "pinned_ok": true,
+  "clean": true,
+  "mismatch": [],
+  "got": {
+   "ci": "github_actions",
+   "deps": [
+    "flake8",
+    "imbalanced-learn",
+    "joblib",
+    "jupyter",
+    "matplotlib",
+    "notebook",
+    "numpy",
+    "pandas",
+    "pytest",
+    "scikit-learn",
+    "seaborn"
+   ],
+   "gaps": [],
+   "language": "python",
+   "package_manager": "pip",
+   "test_runner": "pytest"
+  },
+  "want": {
+   "language": "python",
+   "package_manager": "pip",
+   "test_runner": "pytest",
+   "ci": "github_actions",
+   "deps": [
+    "flake8",
+    "imbalanced-learn",
+    "joblib",
+    "jupyter",
+    "matplotlib",
+    "notebook",
+    "numpy",
+    "pandas",
+    "pytest",
+    "scikit-learn",
+    "seaborn"
+   ],
+   "gaps": []
+  }
+ },
+ {
+  "item": 2,
+  "pinned_ok": true,
+  "clean": true,
+  "mismatch": [],
+  "got": {
+   "ci": "github_actions",
+   "deps": [
+    "@actions/core",
+    "@actions/github"
+   ],
+   "gaps": [
+    "test_runner"
+   ],
+   "language": "javascript",
+   "package_manager": "npm",
+   "test_runner": null
+  },
+  "want": {
+   "language": "javascript",
+   "package_manager": "npm",
+   "test_runner": null,
+   "ci": "github_actions",
+   "deps": [
+    "@actions/core",
+    "@actions/github"
+   ],
+   "gaps": [
+    "test_runner"
+   ]
+  }
+ },
+ {
+  "item": 3,
+  "pinned_ok": true,
+  "clean": true,
+  "mismatch": [],
+  "got": {
+   "ci": "github_actions",
+   "deps": [
+    "beautifulsoup4",
+    "lxml",
+    "playwright",
+    "pytest",
+    "requests",
+    "urllib3"
+   ],
+   "gaps": [],
+   "language": "python",
+   "package_manager": "pip",
+   "test_runner": "pytest"
+  },
+  "want": {
+   "language": "python",
+   "package_manager": "pip",
+   "test_runner": "pytest",
+   "ci": "github_actions",
+   "deps": [
+    "beautifulsoup4",
+    "lxml",
+    "playwright",
+    "pytest",
+    "requests",
+    "urllib3"
+   ],
+   "gaps": []
+  }
+ },
+ {
+  "item": 4,
+  "pinned_ok": true,
+  "clean": true,
+  "mismatch": [],
+  "got": {
+   "ci": "github_actions",
+   "deps": [],
+   "gaps": [],
+   "language": "go",
+   "package_manager": "go",
+   "test_runner": "go test"
+  },
+  "want": {
+   "language": "go",
+   "package_manager": "go",
+   "test_runner": "go test",
+   "ci": "github_actions",
+   "deps": [],
+   "gaps": []
+  }
+ },
+ {
+  "item": 5,
+  "pinned_ok": true,
+  "clean": true,
+  "mismatch": [],
+  "got": {
+   "ci": "github_actions",
+   "deps": [
+    "backoff",
+    "ratelimit",
+    "requests"
+   ],
+   "gaps": [
+    "test_runner"
+   ],
+   "language": "python",
+   "package_manager": "pip",
+   "test_runner": null
+  },
+  "want": {
+   "language": "python",
+   "package_manager": "pip",
+   "test_runner": null,
+   "ci": "github_actions",
+   "deps": [
+    "backoff",
+    "ratelimit",
+    "requests"
+   ],
+   "gaps": [
+    "test_runner"
+   ]
+  }
+ },
+ {
+  "item": 6,
+  "pinned_ok": true,
+  "clean": true,
+  "mismatch": [],
+  "got": {
+   "ci": "github_actions",
+   "deps": [
+    "flake8",
+    "mccabe",
+    "pycodestyle",
+    "pyflakes"
+   ],
+   "gaps": [
+    "test_runner"
+   ],
+   "language": "python",
+   "package_manager": "pip",
+   "test_runner": null
+  },
+  "want": {
+   "language": "python",
+   "package_manager": "pip",
+   "test_runner": null,
+   "ci": "github_actions",
+   "deps": [
+    "flake8",
+    "mccabe",
+    "pycodestyle",
+    "pyflakes"
+   ],
+   "gaps": [
+    "test_runner"
+   ]
+  }
+ },
+ {
+  "item": 7,
+  "pinned_ok": true,
+  "clean": true,
+  "mismatch": [],
+  "got": {
+   "ci": "github_actions",
+   "deps": [],
+   "gaps": [],
+   "language": "rust",
+   "package_manager": "cargo",
+   "test_runner": "cargo test"
+  },
+  "want": {
+   "language": "rust",
+   "package_manager": "cargo",
+   "test_runner": "cargo test",
+   "ci": "github_actions",
+   "deps": [],
+   "gaps": []
+  }
+ }
+]

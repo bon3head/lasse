@@ -1,0 +1,32 @@
+tree diff 29 == prfiles: True deleted: [] mode changes: []
+body rows 29 set==diff True
+OK  onlist 100644 0ab84ae7 f58c703a audit/data/C3/capture.mjs
+OK  onlist 100644 7e935c2d 17878fb5 audit/data/C3/mutation_run.py
+OK  onlist 100644 fedf8904 e5443ffa audit/data/C3/screens/SHA256SUMS
+OK  onlist 100644 dd4b8c80 3b9a53b8 audit/data/C3/screens/library-empty__1280x800.png
+OK  onlist 100644 91dd8b75 2e4945ff audit/data/C3/screens/library-empty__1280x800.png.b64
+OK  onlist 100644 46f3972d 6a80ad0c audit/data/C3/screens/library-empty__390x844.png
+OK  onlist 100644 fdcb3931 535767ab audit/data/C3/screens/library-empty__390x844.png.b64
+OK  onlist 100644 22e718a5 87757a2e audit/data/C3/screens/library-error__1280x800.png
+OK  onlist 100644 5002e446 d9baeee3 audit/data/C3/screens/library-error__1280x800.png.b64
+OK  onlist 100644 888c83d4 7ca4175f audit/data/C3/screens/library-error__390x844.png
+OK  onlist 100644 2e395f57 e8b16e08 audit/data/C3/screens/library-error__390x844.png.b64
+OK  onlist 100644 05bcd9eb f74a09d9 audit/data/C3/screens/library-normal__1280x800.png
+OK  onlist 100644 7af9dca2 d81694f9 audit/data/C3/screens/library-normal__1280x800.png.b64
+OK  onlist 100644 b397c8e8 1d45804e audit/data/C3/screens/library-normal__390x844.png
+OK  onlist 100644 01e55897 23d0c05c audit/data/C3/screens/library-normal__390x844.png.b64
+OK  onlist 100644 675e7de1 4d0d05d8 audit/data/C3/screens/manifest.json
+OK  onlist 100644 f9536e5c 77998e19 audit/data/C3/seed_fixture.py
+OK  onlist 100644 82dfcaeb 6c3cf695 audit/data/C3/test_output.txt
+OK  onlist 100644 d38180b5 dcc38ed4 audit/data/C3/toy_c1_retry.txt
+OK  onlist 100644 11d622ba 08b428a9 mvp/meta-ai-v0/impl/backend/api_library.py
+OK  onlist 100644 500ba28e 8f6c46ac mvp/meta-ai-v0/impl/backend/tests/test_api_library.py
+OK  onlist 100644 9a3dd465 6bc4018b mvp/meta-ai-v0/impl/swipe-ui/src/library/harness.html
+OK  onlist 100644 15c0ce83 7a032041 mvp/meta-ai-v0/impl/swipe-ui/src/library/index.js
+OK  onlist 100644 bcb1e06d 732b2b67 mvp/meta-ai-v0/impl/swipe-ui/src/library/model.js
+OK  onlist 100644 cc14cc31 8550c684 mvp/meta-ai-v0/impl/swipe-ui/src/library/render.js
+OK  OFFLIST 100644 1d438530 b6fe8b44 mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_router.test.mjs
+OK  onlist 100644 adf2cf2c c6819b00 mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c3_library.test.mjs
+OK  onlist 100644 ea18eb0c a378204a mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c3_live.test.mjs
+OK  onlist 100644 4a6a4f25 7e1b9fa2 mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c3_support.test.mjs
+match 29 / 29

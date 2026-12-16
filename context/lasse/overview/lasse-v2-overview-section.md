@@ -1,0 +1,28 @@
+## Lasse v2 (recommender and paper-to-agent handoff)
+- id: P10-lasse
+- status: PAUSED (D1 paused by Justin)
+- owner_bots: Plan Auditor; Lingxi's Engineer Bot; Verdict; Axiom; Research Arbiter; Grok Bot (main)
+- goal: Build a recommender that generalizes plus a paper-to-agent handoff pipeline, per PLAN_V2_TRACK v2.3 (frozen Oct 25), budget 1080 agent-min approved Oct 25 2:38 PM ET.
+- completion_pct: 50
+- completion_basis: 10 of 20 units in the PLAN_V2_TRACK v2.3 load-balance table have a MERGED receipt in /workspace/status/receipts_filtered.txt: V2-U0, A1, A2a, A2b, B1, C1, C2, C3, C4, D1. Not merged there: V0, X0, B2, B3, C5, C6, D2, D3, D4, E (C5 launched Oct 26 10:20 AM ET, result not in this file).
+- first_seen: 2026-10-12
+- last_activity: 2026-11-22
+- span_days: 41
+- active_days: >=5 (Oct 12, Oct 13, Oct 25, Oct 26, Nov 22)
+- next_step: Hold until Justin reopens. Do not look for a pick 1 replacement or append receipts.
+- blockers:
+  - date_hit: 2026-10-26 | cause: Out of included Sonnet/Opus cloud usage; Opus meant on-demand pay; Lingxi asked about Grok 4.6 swap | how_smoothed_or_open: Outcome UNKNOWN | date_resolved: UNKNOWN | status: UNKNOWN
+  - date_hit: 2026-11-22 | cause: Justin paused Lasse D1 | how_smoothed_or_open: Still open until he reopens it | date_resolved: OPEN | status: open
+  - date_hit: 2026-10-25 | cause: D1 pick 1 tabalign FAIL (TabPFN license gate) | how_smoothed_or_open: Carried into D2/D4 as RA pick fault | date_resolved: UNKNOWN | status: UNKNOWN
+- session_log:
+  - date: 2026-10-12 (time UNKNOWN) | ask: Lasse v1 build with gated plan | action: Phase 0 findings and scope receipts | outcome: Started | source: /workspace/status/receipts_filtered.txt lines 1-3
+  - date: 2026-10-25 2:38 PM ET | ask: Approve v2 budget 1080 agent-min | action: Justin approved; V2-U0 launched | outcome: Approved | source: receipts_filtered.txt line 241
+  - date: 2026-10-25 10:04 PM ET | ask: B2 random baseline choice | action: Justin: 'Yes, use the recovered script' | outcome: Decided | source: receipts_filtered.txt line 368
+  - date: 2026-10-26 8:14 AM to 11:01 AM ET | ask: Build C1 to C5 | action: C1, C2, C3 confirmed and merged; C5 launched | outcome: C5 outcome not in receipts file | source: receipts_filtered.txt lines 376-395
+  - date: 2026-11-22 7:19 PM ET | ask: Pause | action: Justin paused Lasse D1; Research Arbiter told to hold | outcome: Paused | source: Research Arbiter transcript Nov 22
+- friction_incidents:
+  - date: 2026-10-25 | side: assistant | type: receipt_format_error | description: D1 LAUNCH logged in message-stamp form, not canonical form; CORRECTION lines followed | source: receipts_filtered.txt lines 321, 327
+  - date: 2026-10-25 | side: user | type: process_overhead_cut | description: Justin: 'cut out useless audit loops and small envelopes' | source: receipts_filtered.txt line 369
+- artifacts: /workspace/lasse (LOAD_BALANCE*.md, prestart_receipts.txt); /workspace/status/PLAN.md (v2.3)
+- sources: Research Arbiter transcript Nov 22; Plan Auditor, Lingxi, Axiom transcripts (last text Oct 26); RecallMemory /bot/workstream/lasse; Box files
+

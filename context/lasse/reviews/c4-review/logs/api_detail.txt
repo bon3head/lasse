@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.1.1, pluggy-1.7.0 -- /workspace/c4-review/venv/bin/python
+rootdir: /workspace/c4-review/run/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+impl/backend/tests/test_api_detail.py::test_badge_state_equals_resolve_state[MIT] PASSED [  5%]
+impl/backend/tests/test_api_detail.py::test_badge_state_equals_resolve_state[GPL-3.0] PASSED [ 11%]
+impl/backend/tests/test_api_detail.py::test_badge_state_equals_resolve_state[None] PASSED [ 16%]
+impl/backend/tests/test_api_detail.py::test_badge_state_equals_resolve_state[NOASSERTION] PASSED [ 22%]
+impl/backend/tests/test_api_detail.py::test_expected_states_for_the_four_licenses PASSED [ 27%]
+impl/backend/tests/test_api_detail.py::test_toy_null_spdx_is_unknown_with_no_code_actions PASSED [ 33%]
+impl/backend/tests/test_api_detail.py::test_state_ignores_the_stored_license_state PASSED [ 38%]
+impl/backend/tests/test_api_detail.py::test_code_actions_hidden_for_flag_and_block_present_for_allow PASSED [ 44%]
+impl/backend/tests/test_api_detail.py::test_clean_room_notice_only_for_flag PASSED [ 50%]
+impl/backend/tests/test_api_detail.py::test_provenance_lists_exactly_the_non_null_sources PASSED [ 55%]
+impl/backend/tests/test_api_detail.py::test_unknown_id_gives_404 PASSED  [ 61%]
+impl/backend/tests/test_api_detail.py::test_paper_without_repo_has_empty_repos PASSED [ 66%]
+impl/backend/tests/test_api_detail.py::test_repo_id_missing_from_store_is_skipped PASSED [ 72%]
+impl/backend/tests/test_api_detail.py::test_old_style_id_with_slash_resolves_encoded_or_raw PASSED [ 77%]
+impl/backend/tests/test_api_detail.py::test_flag_off_by_default PASSED   [ 83%]
+impl/backend/tests/test_api_detail.py::test_search_path_is_not_claimed PASSED [ 88%]
+impl/backend/tests/test_api_detail.py::test_module_imports_directly_and_registers PASSED [ 94%]
+impl/backend/tests/test_api_detail.py::test_over_http_with_fault_injection PASSED [100%]
+
+============================== 18 passed in 0.13s ==============================

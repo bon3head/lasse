@@ -1,0 +1,1412 @@
+{
+ "agent_id": "bc-4965beb7-7bc8-5e51-bd02-8c0623a64c7a",
+ "agent_minutes": {
+  "budget": 60,
+  "self_reported": 15,
+  "source": "PR body (self-reported); budget from launch receipt"
+ },
+ "base_sha": "e89abcb33ed877ffc8232dd038a391abf3fa3e8f",
+ "branch": "cursor/v2-c1-onboarding",
+ "brief_file_list": [
+  "mvp/meta-ai-v0/impl/swipe-ui/src/app.js",
+  "mvp/meta-ai-v0/impl/swipe-ui/index.html",
+  "mvp/meta-ai-v0/impl/swipe-ui/src/onboarding/*",
+  "mvp/meta-ai-v0/impl/swipe-ui/qa/capture.mjs",
+  "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_*.test.mjs",
+  "mvp/meta-ai-v0/impl/backend/api_profile.py",
+  "mvp/meta-ai-v0/impl/backend/tests/test_api_profile.py",
+  "audit/data/C1/"
+ ],
+ "brief_path": "spec/briefs/C1.md",
+ "brief_sha256": "ea70ceaeda687a74f6d297cf509629398dce156120d9ea0443666e390013a7a9",
+ "changed_files": [
+  {
+   "additions": 41,
+   "deletions": 0,
+   "git_blob": "fade53f3a5ace981c676fd3ac69c388ccda1a550",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/capture_run.sh",
+   "sha256": "1ba1d573f956c53ced034e559ea65a4fe92b515adf7a3839d60f1ce79587f8ff",
+   "size": 1891,
+   "status": "added"
+  },
+  {
+   "additions": 7,
+   "deletions": 0,
+   "git_blob": "615087dc21fbfe1fa50b4b1968362619e57bfd03",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/SHA256SUMS",
+   "sha256": "b1f21bd790e8489d679647b22723d9a24f8395f88286e4dd39adcb962add9438",
+   "size": 685,
+   "status": "added"
+  },
+  {
+   "additions": 51,
+   "deletions": 0,
+   "git_blob": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/manifest.json",
+   "sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+   "size": 1513,
+   "status": "added"
+  },
+  {
+   "additions": 0,
+   "deletions": 0,
+   "git_blob": "ff114056b1c9169626f81161e9e6cf8db116058c",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-empty__1280x800.png",
+   "sha256": null,
+   "sha256_note": "binary: the API contents read returns lossy text, so bytes are not hashed here",
+   "sha256_source": null,
+   "size": 17409,
+   "status": "added"
+  },
+  {
+   "additions": 1,
+   "deletions": 0,
+   "git_blob": "ec75ee26ef9019c4b8e314f92b73241e8892c203",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-empty__1280x800.png.b64",
+   "sha256": "87f73ec77ff8b3dde47060a72173ffe43891fa259a6d1fa804d63c39e003502b",
+   "size": 23212,
+   "status": "added"
+  },
+  {
+   "additions": 0,
+   "deletions": 0,
+   "git_blob": "c2b1cac7cb45422d77ec512f01f8c5d5316f2758",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-empty__390x844.png",
+   "sha256": null,
+   "sha256_note": "binary: the API contents read returns lossy text, so bytes are not hashed here",
+   "sha256_source": null,
+   "size": 15222,
+   "status": "added"
+  },
+  {
+   "additions": 1,
+   "deletions": 0,
+   "git_blob": "c49833f3a0026b80ec99af8b603338d15d62bfa6",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-empty__390x844.png.b64",
+   "sha256": "7130f3ca2c108a0b2acf83168aafcf65a587702f194f61c4a412d4152a3fca03",
+   "size": 20296,
+   "status": "added"
+  },
+  {
+   "additions": 0,
+   "deletions": 0,
+   "git_blob": "349d28e93ff31f523f6932e485d85df61a679e9f",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-error__1280x800.png",
+   "sha256": null,
+   "sha256_note": "binary: the API contents read returns lossy text, so bytes are not hashed here",
+   "sha256_source": null,
+   "size": 15963,
+   "status": "added"
+  },
+  {
+   "additions": 1,
+   "deletions": 0,
+   "git_blob": "4b3080b8363d363db511408cc31134b1f2eabc4c",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-error__1280x800.png.b64",
+   "sha256": "6fa4a926484b2d69e86da061c5bb4f96bc60667d79eeaf500a3d65f874e1340d",
+   "size": 21284,
+   "status": "added"
+  },
+  {
+   "additions": 0,
+   "deletions": 0,
+   "git_blob": "9abc43e3ce6edbbd593a8ee40347197f5dcf03ba",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-error__390x844.png",
+   "sha256": null,
+   "sha256_note": "binary: the API contents read returns lossy text, so bytes are not hashed here",
+   "sha256_source": null,
+   "size": 13540,
+   "status": "added"
+  },
+  {
+   "additions": 1,
+   "deletions": 0,
+   "git_blob": "437b025d37f2e65798a837ac79a1b0bd1d04fdbf",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-error__390x844.png.b64",
+   "sha256": "5e6486616479a5f12a20ecd0ead7a1964603a50597880cdaa54878ccd43b4ed5",
+   "size": 18056,
+   "status": "added"
+  },
+  {
+   "additions": 0,
+   "deletions": 0,
+   "git_blob": "d6f097cf9b00ae65eb5a4ff6f5946dcb6fcf3c13",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-normal__1280x800.png",
+   "sha256": null,
+   "sha256_note": "binary: the API contents read returns lossy text, so bytes are not hashed here",
+   "sha256_source": null,
+   "size": 60681,
+   "status": "added"
+  },
+  {
+   "additions": 1,
+   "deletions": 0,
+   "git_blob": "f8ae02b1ecd1272c0b0c9df4bd0c351af9162041",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-normal__1280x800.png.b64",
+   "sha256": "e7c34e0b517e792aa41a3a1199356d035b7cd472bd4fafb2450610273b9f3c46",
+   "size": 80908,
+   "status": "added"
+  },
+  {
+   "additions": 0,
+   "deletions": 0,
+   "git_blob": "f401cf41661afa3946f6f9cc3ac11a8d73236820",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-normal__390x844.png",
+   "sha256": null,
+   "sha256_note": "binary: the API contents read returns lossy text, so bytes are not hashed here",
+   "sha256_source": null,
+   "size": 54530,
+   "status": "added"
+  },
+  {
+   "additions": 1,
+   "deletions": 0,
+   "git_blob": "db9aec290849e1eb85c782244a45f40ca664b07f",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/onboarding-normal__390x844.png.b64",
+   "sha256": "46b462d9e7432bd52f4d79821f85e523a5b271ebbffcb489d25ccfbca8bde843",
+   "size": 72708,
+   "status": "added"
+  },
+  {
+   "additions": 0,
+   "deletions": 0,
+   "git_blob": "dd24790221dc4685c7e3f698c17083f35b08b7e1",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/v1-feed-ui_v2-off-normal__390x844.png",
+   "sha256": null,
+   "sha256_note": "binary: the API contents read returns lossy text, so bytes are not hashed here",
+   "sha256_source": null,
+   "size": 60761,
+   "status": "added"
+  },
+  {
+   "additions": 1,
+   "deletions": 0,
+   "git_blob": "560629d26ee3cfbe3459c4e3729f40ad7e40ff5b",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/screens/v1-feed-ui_v2-off-normal__390x844.png.b64",
+   "sha256": "b37adc995e2e7c00773b68fbd5b934b68ad7e74ce53fb5c4c30eb031d0758a60",
+   "size": 81016,
+   "status": "added"
+  },
+  {
+   "additions": 147,
+   "deletions": 0,
+   "git_blob": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+   "on_brief_file_list": true,
+   "path": "audit/data/C1/test_output.txt",
+   "sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+   "size": 7529,
+   "status": "added"
+  },
+  {
+   "additions": 177,
+   "deletions": 0,
+   "git_blob": "83341c21d05b6ee6b16dd34d3665dca6848e63a5",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/backend/api_profile.py",
+   "sha256": "d117586020577f589ddc346c1e2d26335a2d3944b3f53b676289c9049b9a5198",
+   "size": 6629,
+   "status": "added"
+  },
+  {
+   "additions": 305,
+   "deletions": 0,
+   "git_blob": "868fd7979f40ec14ebd9abcd05863a9d43677eb1",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/backend/tests/test_api_profile.py",
+   "sha256": "a645e968351657482bb8d7036e55f9058c076f61bccd68e6fb12239516d34f6a",
+   "size": 12644,
+   "status": "added"
+  },
+  {
+   "additions": 5,
+   "deletions": 0,
+   "git_blob": "f15046fbff81a3bb02183eadc76b6dc200c2e30a",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/swipe-ui/index.html",
+   "sha256": "2ce5b76043241b6185ff352fd90ae63466dc7fd64ab892fd89dffe846fbb9efc",
+   "size": 4278,
+   "status": "modified"
+  },
+  {
+   "additions": 181,
+   "deletions": 0,
+   "git_blob": "5898a8dbe5ead10ada55d72e6fc21407ac87f35a",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/swipe-ui/qa/capture.mjs",
+   "sha256": "b6a039d1827bedebbf80bbffaa53c303ad58740c95c89697334753cc0c74d98b",
+   "size": 7986,
+   "status": "added"
+  },
+  {
+   "additions": 316,
+   "deletions": 104,
+   "git_blob": "8cf3973735c43d014a5024a45066fe387febf248",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/swipe-ui/src/app.js",
+   "sha256": "b58a2a8520060cda6f5f1a3fff225ce51e8ea478a1e2fe2340a20da5fde7ef43",
+   "size": 12731,
+   "status": "modified"
+  },
+  {
+   "additions": 172,
+   "deletions": 0,
+   "git_blob": "373f8a1973eeb281d2eb103a55d772a2a5e174af",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/swipe-ui/src/onboarding/index.js",
+   "sha256": "fae6ca8c90dd1de9fe0256935a046b193af2b8152f135b1157a15883531ae672",
+   "size": 5633,
+   "status": "added"
+  },
+  {
+   "additions": 55,
+   "deletions": 0,
+   "git_blob": "c55af0b0adfe64ef34d79c00e32ad0dbfb288f93",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/swipe-ui/src/onboarding/model.js",
+   "sha256": "0ec2cba69cd8ed666f116a68c716e5048cfe4331e20df4dbcedfc3cc9ab75f4a",
+   "size": 2097,
+   "status": "added"
+  },
+  {
+   "additions": 104,
+   "deletions": 0,
+   "git_blob": "a2d8391e2ab0ecb0ec3cb9fb843e0af46e1b863e",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/swipe-ui/src/onboarding/render.js",
+   "sha256": "dc170861a395809b9c7be06a8a78876bb0e5366661e80619c5ec3bee1e84f344",
+   "size": 7217,
+   "status": "added"
+  },
+  {
+   "additions": 80,
+   "deletions": 0,
+   "git_blob": "e67319ddd25c7d536a021669aa41e12027f55d03",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_model.test.mjs",
+   "sha256": "7e2dda222f8e85b47460128e9091e05de8c897c074b2140e8280286fe8d98db7",
+   "size": 3453,
+   "status": "added"
+  },
+  {
+   "additions": 203,
+   "deletions": 0,
+   "git_blob": "06041e7b85111ea5df2ccd86f176c592c74eaf07",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_onboarding.test.mjs",
+   "sha256": "3a97617d55e4c9c536867bccde77ca15e86ed03228fba4fb96bca3c570defe97",
+   "size": 9117,
+   "status": "added"
+  },
+  {
+   "additions": 185,
+   "deletions": 0,
+   "git_blob": "d6bdb1303a63934fcc39e7e2d27bdfcab2133e07",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_router.test.mjs",
+   "sha256": "4354037ad893139259ea8aeebd4f6783c8e9b126efffa963c8b98ff7bae73272",
+   "size": 7751,
+   "status": "added"
+  },
+  {
+   "additions": 107,
+   "deletions": 0,
+   "git_blob": "f8c5d96e4460388286273799c57150b0be7df649",
+   "on_brief_file_list": true,
+   "path": "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_support.test.mjs",
+   "sha256": "9449225919ae2604e9d44b17203e51cdf6c6ac60146be57bb325ae00bcd1a8df",
+   "size": 3895,
+   "status": "added"
+  }
+ ],
+ "ci_output_note": "no CI output file or check run on the PR; test output is self-reported in the PR body",
+ "ci_output_sha256": null,
+ "direction": "outbound",
+ "discrepancies": [],
+ "evidence": [
+  {
+   "actual": "About 15 of 60 agent-min",
+   "at_line_of_field": 114,
+   "check": "contains",
+   "expected": "About 15 of 60 agent-min",
+   "field": "body",
+   "id": "C1.body.minutes",
+   "input_blob_sha1": "14c4b23de666f3fc87455f1567ed9a36105eabcf",
+   "input_kind": "GitHub API response",
+   "input_path": "C1/pr.json",
+   "input_sha256": "c7986aad4833d330c47b452848ac0f03bf736bfb8c4f11df995df7f0a8cd7406",
+   "ok": true
+  },
+  {
+   "actual": "Model: claude-sonnet-5-5",
+   "at_line_of_field": 114,
+   "check": "contains",
+   "expected": "Model: claude-sonnet-5-5",
+   "field": "body",
+   "id": "C1.body.model",
+   "input_blob_sha1": "14c4b23de666f3fc87455f1567ed9a36105eabcf",
+   "input_kind": "GitHub API response",
+   "input_path": "C1/pr.json",
+   "input_sha256": "c7986aad4833d330c47b452848ac0f03bf736bfb8c4f11df995df7f0a8cd7406",
+   "ok": true
+  },
+  {
+   "actual": "| GATE-PASS | C1 | 4d2b4075 ",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "| GATE-PASS | C1 | 4d2b4075 ",
+   "field": "line 378",
+   "id": "C1.gate.L378.prompt",
+   "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+   "input_kind": "git blob, checked against main/maintree.json",
+   "input_path": "main/receipts.log",
+   "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+   "ok": true
+  },
+  {
+   "actual": "prompt=4d2b4075 ",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "prompt=4d2b4075 ",
+   "field": "line 377",
+   "id": "C1.launch.L377.prompt",
+   "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+   "input_kind": "git blob, checked against main/maintree.json",
+   "input_path": "main/receipts.log",
+   "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+   "ok": true
+  },
+  {
+   "actual": "| prompt=4d2b4075 |",
+   "at_line_of_field": 1,
+   "check": "regex",
+   "expected": "\\| prompt=4d2b4075 \\|",
+   "field": "line 377",
+   "id": "C1.launch.L377.prompt_prefix",
+   "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+   "input_kind": "git blob, checked against main/maintree.json",
+   "input_path": "main/receipts.log",
+   "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+   "ok": true
+  },
+  {
+   "actual": "budget=60 agent-min",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "budget=60 agent-min",
+   "field": "line 377",
+   "id": "C1.launch.budget",
+   "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+   "input_kind": "git blob, checked against main/maintree.json",
+   "input_path": "main/receipts.log",
+   "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+   "ok": true
+  },
+  {
+   "actual": "rulings8=9f09a059",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "rulings8=9f09a059",
+   "field": "line 377",
+   "id": "C1.launch.rulings8",
+   "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+   "input_kind": "git blob, checked against main/maintree.json",
+   "input_path": "main/receipts.log",
+   "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+   "ok": true
+  },
+  {
+   "actual": "tier=B ",
+   "at_line_of_field": 1,
+   "check": "contains",
+   "expected": "tier=B ",
+   "field": "line 377",
+   "id": "C1.launch.tier",
+   "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+   "input_kind": "git blob, checked against main/maintree.json",
+   "input_path": "main/receipts.log",
+   "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+   "ok": true
+  },
+  {
+   "actual": "\"file\": \"onboarding-empty__1280x800.png\",\n    \"sha256\": \"92eb7b1e83e79647bc8b6d89e3ee141aba8b97394ae2478c57cd41c09271668e\"",
+   "at_line_of_field": 34,
+   "check": "contains",
+   "expected": "\"file\": \"onboarding-empty__1280x800.png\",\n    \"sha256\": \"92eb7b1e83e79647bc8b6d89e3ee141aba8b97394ae2478c57cd41c09271668e\"",
+   "field": "file text",
+   "id": "C1.manifest.onboarding-empty__1280x800",
+   "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+   "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+   "ok": true
+  },
+  {
+   "actual": "\"file\": \"onboarding-empty__390x844.png\",\n    \"sha256\": \"3bd1414d08c02c69de1f328cb8c4c19c7d70eb374ae5e68d1a40a1ef509313cb\"",
+   "at_line_of_field": 13,
+   "check": "contains",
+   "expected": "\"file\": \"onboarding-empty__390x844.png\",\n    \"sha256\": \"3bd1414d08c02c69de1f328cb8c4c19c7d70eb374ae5e68d1a40a1ef509313cb\"",
+   "field": "file text",
+   "id": "C1.manifest.onboarding-empty__390x844",
+   "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+   "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+   "ok": true
+  },
+  {
+   "actual": "\"file\": \"onboarding-error__1280x800.png\",\n    \"sha256\": \"d732f78e47d6a1b73416a84e49cd8169915cb32005f2329409ed808a5aa62586\"",
+   "at_line_of_field": 41,
+   "check": "contains",
+   "expected": "\"file\": \"onboarding-error__1280x800.png\",\n    \"sha256\": \"d732f78e47d6a1b73416a84e49cd8169915cb32005f2329409ed808a5aa62586\"",
+   "field": "file text",
+   "id": "C1.manifest.onboarding-error__1280x800",
+   "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+   "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+   "ok": true
+  },
+  {
+   "actual": "\"file\": \"onboarding-error__390x844.png\",\n    \"sha256\": \"3dfc6aa6d17b01ea9a8e5d45b049e237880c3765f7b6d071d31ce2338d84771d\"",
+   "at_line_of_field": 20,
+   "check": "contains",
+   "expected": "\"file\": \"onboarding-error__390x844.png\",\n    \"sha256\": \"3dfc6aa6d17b01ea9a8e5d45b049e237880c3765f7b6d071d31ce2338d84771d\"",
+   "field": "file text",
+   "id": "C1.manifest.onboarding-error__390x844",
+   "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+   "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+   "ok": true
+  },
+  {
+   "actual": "\"file\": \"onboarding-normal__1280x800.png\",\n    \"sha256\": \"2048f95cf9e23331d25acb955761624813681f183e5bd8064caf14dd92b5a604\"",
+   "at_line_of_field": 27,
+   "check": "contains",
+   "expected": "\"file\": \"onboarding-normal__1280x800.png\",\n    \"sha256\": \"2048f95cf9e23331d25acb955761624813681f183e5bd8064caf14dd92b5a604\"",
+   "field": "file text",
+   "id": "C1.manifest.onboarding-normal__1280x800",
+   "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+   "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+   "ok": true
+  },
+  {
+   "actual": "\"file\": \"onboarding-normal__390x844.png\",\n    \"sha256\": \"db27d355c94964e10886e9ba07e1ed481bd3f013b6ae04a3df9dcb04d8cc3acc\"",
+   "at_line_of_field": 6,
+   "check": "contains",
+   "expected": "\"file\": \"onboarding-normal__390x844.png\",\n    \"sha256\": \"db27d355c94964e10886e9ba07e1ed481bd3f013b6ae04a3df9dcb04d8cc3acc\"",
+   "field": "file text",
+   "id": "C1.manifest.onboarding-normal__390x844",
+   "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+   "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+   "ok": true
+  },
+  {
+   "actual": "\"file\": \"v1-feed-ui_v2-off-normal__390x844.png\",\n    \"sha256\": \"5d74c3f0a3c0fe14c381006d54ae406509599008fde86b4f6e28fbb0b1f225ed\"",
+   "at_line_of_field": 48,
+   "check": "contains",
+   "expected": "\"file\": \"v1-feed-ui_v2-off-normal__390x844.png\",\n    \"sha256\": \"5d74c3f0a3c0fe14c381006d54ae406509599008fde86b4f6e28fbb0b1f225ed\"",
+   "field": "file text",
+   "id": "C1.manifest.v1-feed-ui_v2-off-normal__390x844",
+   "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+   "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+   "ok": true
+  },
+  {
+   "actual": "15 of 60 agent-min",
+   "at_line_of_field": 114,
+   "check": "regex",
+   "expected": "\\b(\\d+) of (\\d+) agent-min",
+   "field": "body",
+   "id": "C1.minutes.body_form",
+   "input_blob_sha1": "14c4b23de666f3fc87455f1567ed9a36105eabcf",
+   "input_kind": "GitHub API response",
+   "input_path": "C1/pr.json",
+   "input_sha256": "c7986aad4833d330c47b452848ac0f03bf736bfb8c4f11df995df7f0a8cd7406",
+   "ok": true
+  },
+  {
+   "actual": 60,
+   "check": "equals",
+   "expected": 60,
+   "field": "body M in \"N of M agent-min\"; expected = units minutes[1]",
+   "id": "C1.minutes.budget_in_body",
+   "input_blob_sha1": "14c4b23de666f3fc87455f1567ed9a36105eabcf",
+   "input_kind": "GitHub API response",
+   "input_path": "C1/pr.json",
+   "input_sha256": "c7986aad4833d330c47b452848ac0f03bf736bfb8c4f11df995df7f0a8cd7406",
+   "ok": true
+  },
+  {
+   "actual": 60,
+   "check": "equals",
+   "expected": 60,
+   "field": "line 377 budget=; expected = units minutes[1]",
+   "id": "C1.minutes.launch_budget",
+   "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+   "input_kind": "git blob, checked against main/maintree.json",
+   "input_path": "main/receipts.log",
+   "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+   "ok": true
+  },
+  {
+   "actual": 15,
+   "check": "equals",
+   "expected": 15,
+   "field": "body N in \"N of M agent-min\"; expected = units minutes[0]",
+   "id": "C1.minutes.self_reported",
+   "input_blob_sha1": "14c4b23de666f3fc87455f1567ed9a36105eabcf",
+   "input_kind": "GitHub API response",
+   "input_path": "C1/pr.json",
+   "input_sha256": "c7986aad4833d330c47b452848ac0f03bf736bfb8c4f11df995df7f0a8cd7406",
+   "ok": true
+  },
+  {
+   "actual": [
+    "audit/data/C1/capture_run.sh",
+    "audit/data/C1/screens/SHA256SUMS",
+    "audit/data/C1/screens/manifest.json",
+    "audit/data/C1/screens/onboarding-empty__1280x800.png",
+    "audit/data/C1/screens/onboarding-empty__1280x800.png.b64",
+    "audit/data/C1/screens/onboarding-empty__390x844.png",
+    "audit/data/C1/screens/onboarding-empty__390x844.png.b64",
+    "audit/data/C1/screens/onboarding-error__1280x800.png",
+    "audit/data/C1/screens/onboarding-error__1280x800.png.b64",
+    "audit/data/C1/screens/onboarding-error__390x844.png",
+    "audit/data/C1/screens/onboarding-error__390x844.png.b64",
+    "audit/data/C1/screens/onboarding-normal__1280x800.png",
+    "audit/data/C1/screens/onboarding-normal__1280x800.png.b64",
+    "audit/data/C1/screens/onboarding-normal__390x844.png",
+    "audit/data/C1/screens/onboarding-normal__390x844.png.b64",
+    "audit/data/C1/screens/v1-feed-ui_v2-off-normal__390x844.png",
+    "audit/data/C1/screens/v1-feed-ui_v2-off-normal__390x844.png.b64",
+    "audit/data/C1/test_output.txt",
+    "mvp/meta-ai-v0/impl/backend/api_profile.py",
+    "mvp/meta-ai-v0/impl/backend/tests/test_api_profile.py",
+    "mvp/meta-ai-v0/impl/swipe-ui/index.html",
+    "mvp/meta-ai-v0/impl/swipe-ui/qa/capture.mjs",
+    "mvp/meta-ai-v0/impl/swipe-ui/src/app.js",
+    "mvp/meta-ai-v0/impl/swipe-ui/src/onboarding/index.js",
+    "mvp/meta-ai-v0/impl/swipe-ui/src/onboarding/model.js",
+    "mvp/meta-ai-v0/impl/swipe-ui/src/onboarding/render.js",
+    "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_model.test.mjs",
+    "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_onboarding.test.mjs",
+    "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_router.test.mjs",
+    "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_support.test.mjs"
+   ],
+   "check": "none_on_list",
+   "expected": [
+    "mvp/meta-ai-v0/impl/recommender/rec_v3.py",
+    "mvp/meta-ai-v0/impl/recommender/tests/test_rec_v3.py",
+    "mvp/meta-ai-v0/impl/recommender/recommender.py",
+    "audit/receipts.log",
+    "audit/data/U5/",
+    "audit/data/C4/",
+    "audit/data/B2/"
+   ],
+   "field": "[].filename",
+   "id": "C1.prfiles.none_forbidden",
+   "input_blob_sha1": "98423cb89176dc10ad512dc4d3ff52672b8186c9",
+   "input_kind": "GitHub API response",
+   "input_path": "C1/prfiles.json",
+   "input_sha256": "92cb0093f261ecfe524da17087b83fec8afa477a965b33b3da5acde1d525a4ca",
+   "ok": true
+  },
+  {
+   "actual": true,
+   "check": "equals",
+   "expected": true,
+   "field": "some tree entry has blob 4e8ac4b57da320d4468064573aee279203336200 (path not emitted)",
+   "id": "C1.prompt.main_tree_blob",
+   "input_blob_sha1": "63fe70807bd3b22f8be19ec716560eb7fd4d26cc",
+   "input_kind": "GitHub API response",
+   "input_path": "main/maintree.json",
+   "input_sha256": "e05b53dcf79ca499bf46257a6b0fbee4056ce61b73982b0b318c055871fd14b4",
+   "ok": true
+  },
+  {
+   "actual": [
+    "4d2b4075a27a0b61375d6d1a049ab5ce4409a343eb66add30a793164619956cb"
+   ],
+   "check": "equals",
+   "expected": [
+    "4d2b4075a27a0b61375d6d1a049ab5ce4409a343eb66add30a793164619956cb"
+   ],
+   "field": "64-hex entries starting with 4d2b4075 (the file name on that entry is not emitted)",
+   "id": "C1.prompt.manifest_sha256",
+   "input_blob_sha1": "ec3da81a27c58f427fc4e5d4781676f2a6f2c3b0",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "main/files/audit/phase2/c1/SHA256SUMS",
+   "input_sha256": "4e91420e54e36457ed25f9d7c9262624606e9d4881939ae7e1e4450ea57ec6e4",
+   "ok": true
+  },
+  {
+   "actual": "9f09a0590c967a6380dfa49ed246f512409ed08964ef6176e1a85105c6cc1bcc",
+   "check": "startswith",
+   "expected": "9f09a059",
+   "field": "sha256 of file bytes",
+   "id": "C1.rulings8.sha256",
+   "input_blob_sha1": "cd9b91474cfcfc77810aa76e15ac356f308828bd",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "main/files/audit/phase1/U0_GATE_RULINGS_8.md",
+   "input_sha256": "9f09a0590c967a6380dfa49ed246f512409ed08964ef6176e1a85105c6cc1bcc",
+   "ok": true
+  },
+  {
+   "actual": "96 passed, 1 skipped in 5.30s",
+   "at_line_of_field": 25,
+   "check": "contains",
+   "expected": "96 passed, 1 skipped in 5.30s",
+   "field": "file text",
+   "id": "C1.test_output.backend_96",
+   "input_blob_sha1": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/test_output.txt",
+   "input_sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+   "ok": true
+  },
+  {
+   "actual": "ℹ pass 43",
+   "at_line_of_field": 80,
+   "check": "contains",
+   "expected": "ℹ pass 43",
+   "field": "file text",
+   "id": "C1.test_output.node_43",
+   "input_blob_sha1": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/test_output.txt",
+   "input_sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+   "ok": true
+  },
+  {
+   "actual": "ℹ fail 0",
+   "at_line_of_field": 81,
+   "check": "contains",
+   "expected": "ℹ fail 0",
+   "field": "file text",
+   "id": "C1.test_output.node_fail0",
+   "input_blob_sha1": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/test_output.txt",
+   "input_sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+   "ok": true
+  },
+  {
+   "actual": "30 passed in 1.38s",
+   "at_line_of_field": 10,
+   "check": "contains",
+   "expected": "30 passed in 1.38s",
+   "field": "file text",
+   "id": "C1.test_output.pytest_30",
+   "input_blob_sha1": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/test_output.txt",
+   "input_sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+   "ok": true
+  },
+  {
+   "actual": "36 passed, 0 failed",
+   "at_line_of_field": 147,
+   "check": "contains",
+   "expected": "36 passed, 0 failed",
+   "field": "file text",
+   "id": "C1.test_output.v1_36",
+   "input_blob_sha1": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+   "input_kind": "git blob, checked against a tree input",
+   "input_path": "C1/head/audit/data/C1/test_output.txt",
+   "input_sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+   "ok": true
+  },
+  {
+   "actual": {
+    "audit/receipts.log": "672e137680bc5045ffdb19f099f58b6fcbe966bf",
+    "mvp/meta-ai-v0/impl/recommender/recommender.py": "67168b6f117935a0911c30ff75a53c02911fe5e9"
+   },
+   "check": "equals",
+   "expected": {
+    "audit/receipts.log": "672e137680bc5045ffdb19f099f58b6fcbe966bf",
+    "mvp/meta-ai-v0/impl/recommender/recommender.py": "67168b6f117935a0911c30ff75a53c02911fe5e9"
+   },
+   "field": "tree entry shas at head af9e5c93; expected = base_tree_e89abcb3.json",
+   "id": "C1.tree.receipts_recommender_unchanged",
+   "input_blob_sha1": "9bcf8b0ebd46589e117d835e38444e12ea656de4",
+   "input_kind": "GitHub API response",
+   "input_path": "C1/headtree.json",
+   "input_sha256": "7d26b0fe826e44fc91358d55243735aa188d32207f91477c94f304796a89b2c9",
+   "ok": true
+  },
+  {
+   "actual": "2dd02b8a5fcd75a7df00fa0c0ad01f3d22a462d9",
+   "check": "equals",
+   "expected": "2dd02b8a5fcd75a7df00fa0c0ad01f3d22a462d9",
+   "field": "commit.sha (branches/main at input-fetch time); expected = main/maintree.json sha",
+   "id": "main.tip_snapshot",
+   "input_blob_sha1": "ae6c9f78b4a4dab0f02a904da6a72ee9826bc673",
+   "input_kind": "GitHub API response",
+   "input_path": "main/tip.json",
+   "input_sha256": "0c0c1e5fdf27c230954e662378f9092e75b5593f7910fd5e3e2eea84396270ed",
+   "ok": true
+  }
+ ],
+ "evidence_check": {
+  "all_claims_backed": true,
+  "claims": 8,
+  "evidence_entries": 30,
+  "rule": "each claim (open_findings[], discrepancies[], verified.*, cross_check) cites >=1 passing evidence[] entry in backed_by[]"
+ },
+ "file_list_check": {
+  "brief_entries_untouched": [],
+  "code_root_prefixes": {
+   "mvp/meta-ai-v0/": [
+    "impl/"
+   ],
+   "mvp/meta-ai-v0/impl/": [
+    "backend/",
+    "handoff/",
+    "poller/",
+    "recommender/",
+    "swipe-ui/"
+   ]
+  },
+  "count": 30,
+  "expected": 30,
+  "off_brief_list": [],
+  "pr_files_equal_compare_from_base": true
+ },
+ "gate_receipt_line": 378,
+ "generated_at": "2026-10-26T12:54:43Z",
+ "generated_by": "audit/tools/gen_handoff.py",
+ "generator_args": [
+  "C1",
+  "2026-10-26T12:54:43Z"
+ ],
+ "generator_sha256": "040ff0846e6a41d8b3fe155089065e12a00f7e306f2954202508b632d72a7732",
+ "head_sha": "af9e5c939597869d2e0447a8ad4bcc7d9aec1503",
+ "launch_receipt_line": 377,
+ "main_commit": {
+  "committer_date": "2026-10-26T12:53:29Z",
+  "sha": "2dd02b8a5fcd75a7df00fa0c0ad01f3d22a462d9",
+  "subject": "C1 launch receipts + prompt 4d2b4075 for packet"
+ },
+ "main_tip_check": {
+  "backed_by": [
+   {
+    "actual": "2dd02b8a5fcd75a7df00fa0c0ad01f3d22a462d9",
+    "check": "equals",
+    "expected": "2dd02b8a5fcd75a7df00fa0c0ad01f3d22a462d9",
+    "field": "commit.sha (branches/main at input-fetch time); expected = main/maintree.json sha",
+    "id": "main.tip_snapshot",
+    "input_blob_sha1": "ae6c9f78b4a4dab0f02a904da6a72ee9826bc673",
+    "input_kind": "GitHub API response",
+    "input_path": "main/tip.json",
+    "input_sha256": "0c0c1e5fdf27c230954e662378f9092e75b5593f7910fd5e3e2eea84396270ed",
+    "ok": true
+   }
+  ],
+  "is_main_tip_at_fetch": true,
+  "main_input_sha": "2dd02b8a5fcd75a7df00fa0c0ad01f3d22a462d9",
+  "override": null,
+  "snapshot_path": "main/tip.json",
+  "snapshot_sha": "2dd02b8a5fcd75a7df00fa0c0ad01f3d22a462d9"
+ },
+ "model": "claude-sonnet-5-5 effort=high",
+ "open_findings": [
+  {
+   "backed_by": [
+    {
+     "actual": "| prompt=4d2b4075 |",
+     "at_line_of_field": 1,
+     "check": "regex",
+     "expected": "\\| prompt=4d2b4075 \\|",
+     "field": "line 377",
+     "id": "C1.launch.L377.prompt_prefix",
+     "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+     "input_kind": "git blob, checked against main/maintree.json",
+     "input_path": "main/receipts.log",
+     "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+     "ok": true
+    }
+   ],
+   "kind": "receipt_format",
+   "label": "checked",
+   "line": 377,
+   "source": "receipts.log",
+   "text": "launch receipt line 377 has the prompt as a 8-hex prefix (4d2b4075)"
+  }
+ ],
+ "plan_format_ref": "audit/phase1/PLAN.md line 65",
+ "plan_path": "audit/phase1/PLAN_V2_TRACK.md",
+ "plan_receipt_line": 225,
+ "plan_sha": "8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4",
+ "pr": {
+  "additions": 2143,
+  "ahead_by": 5,
+  "base_ref": "main",
+  "behind_by": 0,
+  "body_sha256": "9e15a27dec70cf124ec3529cbae2b4b1ae09b9c60c9763f6f79d8702bac4defb",
+  "changed_files": 30,
+  "commits": [
+   {
+    "committer_date": "2026-10-26T12:41:18Z",
+    "sha": "3f93f8833f5d9418b9988eb6af5c9ab035795660",
+    "subject": "C1: profile API with topics, seed search, and the cold-start seam"
+   },
+   {
+    "committer_date": "2026-10-26T12:41:18Z",
+    "sha": "e0eca3f8a9cd5820ce5c578f77da22b767701d8e",
+    "subject": "C1: v2 router behind ui_v2 and the onboarding screen"
+   },
+   {
+    "committer_date": "2026-10-26T12:41:18Z",
+    "sha": "a53a50ed78d653a83242ce46f9f18f1c59baa576",
+    "subject": "C1: shared capture tool and onboarding/router tests"
+   },
+   {
+    "committer_date": "2026-10-26T12:41:18Z",
+    "sha": "cdd20ae9cbf0ff938759d7e17f26ce1eda797211",
+    "subject": "C1: onboarding and v1 screenshot evidence"
+   },
+   {
+    "committer_date": "2026-10-26T12:41:49Z",
+    "sha": "af9e5c939597869d2e0447a8ad4bcc7d9aec1503",
+    "subject": "C1: self-test output"
+   }
+  ],
+  "deletions": 104,
+  "draft": true,
+  "merge_base": "e89abcb33ed877ffc8232dd038a391abf3fa3e8f",
+  "number": 35,
+  "state": "open",
+  "title": "C1: onboarding, v2 router, profile API, capture tool"
+ },
+ "prompt_sha256_at_launch": "4d2b4075",
+ "receipts": [
+  {
+   "line": 225,
+   "sha256": "2b612110199520d4e4649cb96e025d12d971a73f1f32d73d92fd930230981a3c",
+   "text": "2026-10-25 2:34 PM ET PLAN_V2_TRACK.md v2.3 FROZEN sha256=8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4 supersedes e7daaeb3/2513867b/7b40cdd9/7b9a0994 (never committed) | end-to-end units V0,X0,U0,A1-A2b,B1-B3,C1-C6,D1-D4,E; lanes+tiers+file ownership; load table peak 4/5; MSG_PROTOCOL v1.0 e92d0b57 adopted; merge rule conditional on Justin DECISION; budget 1080 agent-min PROPOSED, only V0+X0 may run | source=Justin 2:24-2:29 PM ET relayed by Grok Bot | written_by=Plan Auditor | gate=PASS gate_hash=8f1e711e94241bf4176380b041b0dd0d255e95386cd14358257c5544029c02c4 by=Plan Auditor"
+  },
+  {
+   "line": 376,
+   "sha256": "b942b15e8d9982bf62da9eeb2482d502ddcf25f96b14cae8962d450a3818ca7e",
+   "text": "2026-10-26 8:14 AM ET | GATE-PASS | C1 ruling | RULINGS_8 9f09a059 | C1 may build and be scored with B2 flag off against v1 cold_start_rank (recommender.py 67168b6f at a322b3e), per PLAN_V2_TRACK 8f1e711e L197/L202; L306 is order only, log-only ruling; C1 bars L200-201 unchanged; 60 min from Phase C 315; launch prompt not yet gated | by=Plan Auditor"
+  },
+  {
+   "line": 377,
+   "sha256": "39041f66218adaf5445de7f9c5d69197cab16d1cdb158e4e5f0248d20371b82c",
+   "text": "2026-10-26 8:26 AM ET | unit=C1 | phase=launch | agent=bc-4965beb7-7bc8-5e51-bd02-8c0623a64c7a | model=claude-sonnet-5-5 effort=high | tier=B | base=e89abcb3 | branch=cursor/v2-c1-onboarding | prompt=4d2b4075 | brief=ea70ceae | rulings8=9f09a059 | budget=60 agent-min | by=Lingxi"
+  },
+  {
+   "line": 378,
+   "sha256": "37736542533fd62381bca3db290110f749856ada12d1524bc55ec0c217e9c97e",
+   "text": "2026-10-26 8:28 AM ET | GATE-PASS | C1 | 4d2b4075 | prompt sha256 4d2b4075a27a0b61375d6d1a049ab5ce4409a343eb66add30a793164619956cb; claude-sonnet-5-5, 60 agent-min, base e89abcb3, branch cursor/v2-c1-onboarding; brief ea70ceae and RULINGS 8/1/2/3/6 quotes verified; rec-v3 assertion deferred to the unit that wires B2 (log-only) | by=Plan Auditor (stamp relayed by Lingxi 8:52 AM ET)"
+  }
+ ],
+ "receipts_log": {
+  "git_blob": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+  "lines": 378,
+  "ref": "main@2dd02b8a5fcd75a7df00fa0c0ad01f3d22a462d9",
+  "sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92"
+ },
+ "receipts_source": "audit/receipts.log@main@2dd02b8a5fcd75a7df00fa0c0ad01f3d22a462d9 lines 225,376,377,378",
+ "schema": "fleet-handoff/1.0",
+ "unit": "C1",
+ "units_file": "audit/tools/handoff_units.json",
+ "units_sha256": "96edaf150501aaff13cb8c287ed6341e05b84ebeaa72ff770dcc3097301b06f2",
+ "verified": {
+  "agent_minutes": {
+   "backed_by": [
+    {
+     "actual": "15 of 60 agent-min",
+     "at_line_of_field": 114,
+     "check": "regex",
+     "expected": "\\b(\\d+) of (\\d+) agent-min",
+     "field": "body",
+     "id": "C1.minutes.body_form",
+     "input_blob_sha1": "14c4b23de666f3fc87455f1567ed9a36105eabcf",
+     "input_kind": "GitHub API response",
+     "input_path": "C1/pr.json",
+     "input_sha256": "c7986aad4833d330c47b452848ac0f03bf736bfb8c4f11df995df7f0a8cd7406",
+     "ok": true
+    },
+    {
+     "actual": 15,
+     "check": "equals",
+     "expected": 15,
+     "field": "body N in \"N of M agent-min\"; expected = units minutes[0]",
+     "id": "C1.minutes.self_reported",
+     "input_blob_sha1": "14c4b23de666f3fc87455f1567ed9a36105eabcf",
+     "input_kind": "GitHub API response",
+     "input_path": "C1/pr.json",
+     "input_sha256": "c7986aad4833d330c47b452848ac0f03bf736bfb8c4f11df995df7f0a8cd7406",
+     "ok": true
+    },
+    {
+     "actual": 60,
+     "check": "equals",
+     "expected": 60,
+     "field": "body M in \"N of M agent-min\"; expected = units minutes[1]",
+     "id": "C1.minutes.budget_in_body",
+     "input_blob_sha1": "14c4b23de666f3fc87455f1567ed9a36105eabcf",
+     "input_kind": "GitHub API response",
+     "input_path": "C1/pr.json",
+     "input_sha256": "c7986aad4833d330c47b452848ac0f03bf736bfb8c4f11df995df7f0a8cd7406",
+     "ok": true
+    },
+    {
+     "actual": 60,
+     "check": "equals",
+     "expected": 60,
+     "field": "line 377 budget=; expected = units minutes[1]",
+     "id": "C1.minutes.launch_budget",
+     "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+     "input_kind": "git blob, checked against main/maintree.json",
+     "input_path": "main/receipts.log",
+     "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+     "ok": true
+    }
+   ],
+   "body_form": "N of M agent-min",
+   "body_text": "15 of 60 agent-min",
+   "budget": 60,
+   "self_reported": 15,
+   "source": "units entry minutes; cross-checked against the PR body and the launch receipt"
+  },
+  "model_and_tier": {
+   "backed_by": [
+    {
+     "actual": "tier=B ",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "tier=B ",
+     "field": "line 377",
+     "id": "C1.launch.tier",
+     "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+     "input_kind": "git blob, checked against main/maintree.json",
+     "input_path": "main/receipts.log",
+     "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+     "ok": true
+    },
+    {
+     "actual": "budget=60 agent-min",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "budget=60 agent-min",
+     "field": "line 377",
+     "id": "C1.launch.budget",
+     "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+     "input_kind": "git blob, checked against main/maintree.json",
+     "input_path": "main/receipts.log",
+     "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+     "ok": true
+    },
+    {
+     "actual": "rulings8=9f09a059",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "rulings8=9f09a059",
+     "field": "line 377",
+     "id": "C1.launch.rulings8",
+     "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+     "input_kind": "git blob, checked against main/maintree.json",
+     "input_path": "main/receipts.log",
+     "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+     "ok": true
+    },
+    {
+     "actual": "9f09a0590c967a6380dfa49ed246f512409ed08964ef6176e1a85105c6cc1bcc",
+     "check": "startswith",
+     "expected": "9f09a059",
+     "field": "sha256 of file bytes",
+     "id": "C1.rulings8.sha256",
+     "input_blob_sha1": "cd9b91474cfcfc77810aa76e15ac356f308828bd",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "main/files/audit/phase1/U0_GATE_RULINGS_8.md",
+     "input_sha256": "9f09a0590c967a6380dfa49ed246f512409ed08964ef6176e1a85105c6cc1bcc",
+     "ok": true
+    },
+    {
+     "actual": "About 15 of 60 agent-min",
+     "at_line_of_field": 114,
+     "check": "contains",
+     "expected": "About 15 of 60 agent-min",
+     "field": "body",
+     "id": "C1.body.minutes",
+     "input_blob_sha1": "14c4b23de666f3fc87455f1567ed9a36105eabcf",
+     "input_kind": "GitHub API response",
+     "input_path": "C1/pr.json",
+     "input_sha256": "c7986aad4833d330c47b452848ac0f03bf736bfb8c4f11df995df7f0a8cd7406",
+     "ok": true
+    },
+    {
+     "actual": "Model: claude-sonnet-5-5",
+     "at_line_of_field": 114,
+     "check": "contains",
+     "expected": "Model: claude-sonnet-5-5",
+     "field": "body",
+     "id": "C1.body.model",
+     "input_blob_sha1": "14c4b23de666f3fc87455f1567ed9a36105eabcf",
+     "input_kind": "GitHub API response",
+     "input_path": "C1/pr.json",
+     "input_sha256": "c7986aad4833d330c47b452848ac0f03bf736bfb8c4f11df995df7f0a8cd7406",
+     "ok": true
+    }
+   ],
+   "budget": 60,
+   "model": "claude-sonnet-5-5",
+   "tier": "B"
+  },
+  "other_units_untouched": {
+   "backed_by": [
+    {
+     "actual": [
+      "audit/data/C1/capture_run.sh",
+      "audit/data/C1/screens/SHA256SUMS",
+      "audit/data/C1/screens/manifest.json",
+      "audit/data/C1/screens/onboarding-empty__1280x800.png",
+      "audit/data/C1/screens/onboarding-empty__1280x800.png.b64",
+      "audit/data/C1/screens/onboarding-empty__390x844.png",
+      "audit/data/C1/screens/onboarding-empty__390x844.png.b64",
+      "audit/data/C1/screens/onboarding-error__1280x800.png",
+      "audit/data/C1/screens/onboarding-error__1280x800.png.b64",
+      "audit/data/C1/screens/onboarding-error__390x844.png",
+      "audit/data/C1/screens/onboarding-error__390x844.png.b64",
+      "audit/data/C1/screens/onboarding-normal__1280x800.png",
+      "audit/data/C1/screens/onboarding-normal__1280x800.png.b64",
+      "audit/data/C1/screens/onboarding-normal__390x844.png",
+      "audit/data/C1/screens/onboarding-normal__390x844.png.b64",
+      "audit/data/C1/screens/v1-feed-ui_v2-off-normal__390x844.png",
+      "audit/data/C1/screens/v1-feed-ui_v2-off-normal__390x844.png.b64",
+      "audit/data/C1/test_output.txt",
+      "mvp/meta-ai-v0/impl/backend/api_profile.py",
+      "mvp/meta-ai-v0/impl/backend/tests/test_api_profile.py",
+      "mvp/meta-ai-v0/impl/swipe-ui/index.html",
+      "mvp/meta-ai-v0/impl/swipe-ui/qa/capture.mjs",
+      "mvp/meta-ai-v0/impl/swipe-ui/src/app.js",
+      "mvp/meta-ai-v0/impl/swipe-ui/src/onboarding/index.js",
+      "mvp/meta-ai-v0/impl/swipe-ui/src/onboarding/model.js",
+      "mvp/meta-ai-v0/impl/swipe-ui/src/onboarding/render.js",
+      "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_model.test.mjs",
+      "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_onboarding.test.mjs",
+      "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_router.test.mjs",
+      "mvp/meta-ai-v0/impl/swipe-ui/tests/v2/c1_support.test.mjs"
+     ],
+     "check": "none_on_list",
+     "expected": [
+      "mvp/meta-ai-v0/impl/recommender/rec_v3.py",
+      "mvp/meta-ai-v0/impl/recommender/tests/test_rec_v3.py",
+      "mvp/meta-ai-v0/impl/recommender/recommender.py",
+      "audit/receipts.log",
+      "audit/data/U5/",
+      "audit/data/C4/",
+      "audit/data/B2/"
+     ],
+     "field": "[].filename",
+     "id": "C1.prfiles.none_forbidden",
+     "input_blob_sha1": "98423cb89176dc10ad512dc4d3ff52672b8186c9",
+     "input_kind": "GitHub API response",
+     "input_path": "C1/prfiles.json",
+     "input_sha256": "92cb0093f261ecfe524da17087b83fec8afa477a965b33b3da5acde1d525a4ca",
+     "ok": true
+    },
+    {
+     "actual": {
+      "audit/receipts.log": "672e137680bc5045ffdb19f099f58b6fcbe966bf",
+      "mvp/meta-ai-v0/impl/recommender/recommender.py": "67168b6f117935a0911c30ff75a53c02911fe5e9"
+     },
+     "check": "equals",
+     "expected": {
+      "audit/receipts.log": "672e137680bc5045ffdb19f099f58b6fcbe966bf",
+      "mvp/meta-ai-v0/impl/recommender/recommender.py": "67168b6f117935a0911c30ff75a53c02911fe5e9"
+     },
+     "field": "tree entry shas at head af9e5c93; expected = base_tree_e89abcb3.json",
+     "id": "C1.tree.receipts_recommender_unchanged",
+     "input_blob_sha1": "9bcf8b0ebd46589e117d835e38444e12ea656de4",
+     "input_kind": "GitHub API response",
+     "input_path": "C1/headtree.json",
+     "input_sha256": "7d26b0fe826e44fc91358d55243735aa188d32207f91477c94f304796a89b2c9",
+     "ok": true
+    }
+   ],
+   "paths": [
+    "mvp/meta-ai-v0/impl/recommender/rec_v3.py",
+    "mvp/meta-ai-v0/impl/recommender/tests/test_rec_v3.py",
+    "mvp/meta-ai-v0/impl/recommender/recommender.py",
+    "audit/receipts.log",
+    "audit/data/U5/",
+    "audit/data/C4/",
+    "audit/data/B2/"
+   ]
+  },
+  "prompt_by_sha": {
+   "backed_by": [
+    {
+     "actual": "prompt=4d2b4075 ",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "prompt=4d2b4075 ",
+     "field": "line 377",
+     "id": "C1.launch.L377.prompt",
+     "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+     "input_kind": "git blob, checked against main/maintree.json",
+     "input_path": "main/receipts.log",
+     "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+     "ok": true
+    },
+    {
+     "actual": "| GATE-PASS | C1 | 4d2b4075 ",
+     "at_line_of_field": 1,
+     "check": "contains",
+     "expected": "| GATE-PASS | C1 | 4d2b4075 ",
+     "field": "line 378",
+     "id": "C1.gate.L378.prompt",
+     "input_blob_sha1": "df787b01a878bee9838e1a4a934e4e8f70bbbb37",
+     "input_kind": "git blob, checked against main/maintree.json",
+     "input_path": "main/receipts.log",
+     "input_sha256": "c4d1e210bb08179142595376d25664adc9f0c57bd8de37af496cd305f44efd92",
+     "ok": true
+    },
+    {
+     "actual": [
+      "4d2b4075a27a0b61375d6d1a049ab5ce4409a343eb66add30a793164619956cb"
+     ],
+     "check": "equals",
+     "expected": [
+      "4d2b4075a27a0b61375d6d1a049ab5ce4409a343eb66add30a793164619956cb"
+     ],
+     "field": "64-hex entries starting with 4d2b4075 (the file name on that entry is not emitted)",
+     "id": "C1.prompt.manifest_sha256",
+     "input_blob_sha1": "ec3da81a27c58f427fc4e5d4781676f2a6f2c3b0",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "main/files/audit/phase2/c1/SHA256SUMS",
+     "input_sha256": "4e91420e54e36457ed25f9d7c9262624606e9d4881939ae7e1e4450ea57ec6e4",
+     "ok": true
+    },
+    {
+     "actual": true,
+     "check": "equals",
+     "expected": true,
+     "field": "some tree entry has blob 4e8ac4b57da320d4468064573aee279203336200 (path not emitted)",
+     "id": "C1.prompt.main_tree_blob",
+     "input_blob_sha1": "63fe70807bd3b22f8be19ec716560eb7fd4d26cc",
+     "input_kind": "GitHub API response",
+     "input_path": "main/maintree.json",
+     "input_sha256": "e05b53dcf79ca499bf46257a6b0fbee4056ce61b73982b0b318c055871fd14b4",
+     "ok": true
+    }
+   ],
+   "bytes_fetched": false,
+   "gate_receipt_line": 378,
+   "git_blob": "4e8ac4b57da320d4468064573aee279203336200",
+   "git_blob_source": "units entry (sha1 of the prompt bytes, recorded when the launch package was reviewed)",
+   "launch_receipt_line": 377,
+   "launch_receipt_prefix": "4d2b4075",
+   "main_tree_entries_with_blob": 1,
+   "manifest": "audit/phase2/c1/SHA256SUMS",
+   "method": "sha only: the prompt path matches the leak guard, so its bytes are not an input and its path is withheld",
+   "path_blind_matched": true,
+   "sha256": "4d2b4075a27a0b61375d6d1a049ab5ce4409a343eb66add30a793164619956cb"
+  },
+  "screens_manifest": {
+   "backed_by": [
+    {
+     "actual": "\"file\": \"onboarding-normal__390x844.png\",\n    \"sha256\": \"db27d355c94964e10886e9ba07e1ed481bd3f013b6ae04a3df9dcb04d8cc3acc\"",
+     "at_line_of_field": 6,
+     "check": "contains",
+     "expected": "\"file\": \"onboarding-normal__390x844.png\",\n    \"sha256\": \"db27d355c94964e10886e9ba07e1ed481bd3f013b6ae04a3df9dcb04d8cc3acc\"",
+     "field": "file text",
+     "id": "C1.manifest.onboarding-normal__390x844",
+     "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+     "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+     "ok": true
+    },
+    {
+     "actual": "\"file\": \"onboarding-empty__390x844.png\",\n    \"sha256\": \"3bd1414d08c02c69de1f328cb8c4c19c7d70eb374ae5e68d1a40a1ef509313cb\"",
+     "at_line_of_field": 13,
+     "check": "contains",
+     "expected": "\"file\": \"onboarding-empty__390x844.png\",\n    \"sha256\": \"3bd1414d08c02c69de1f328cb8c4c19c7d70eb374ae5e68d1a40a1ef509313cb\"",
+     "field": "file text",
+     "id": "C1.manifest.onboarding-empty__390x844",
+     "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+     "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+     "ok": true
+    },
+    {
+     "actual": "\"file\": \"onboarding-error__390x844.png\",\n    \"sha256\": \"3dfc6aa6d17b01ea9a8e5d45b049e237880c3765f7b6d071d31ce2338d84771d\"",
+     "at_line_of_field": 20,
+     "check": "contains",
+     "expected": "\"file\": \"onboarding-error__390x844.png\",\n    \"sha256\": \"3dfc6aa6d17b01ea9a8e5d45b049e237880c3765f7b6d071d31ce2338d84771d\"",
+     "field": "file text",
+     "id": "C1.manifest.onboarding-error__390x844",
+     "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+     "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+     "ok": true
+    },
+    {
+     "actual": "\"file\": \"onboarding-normal__1280x800.png\",\n    \"sha256\": \"2048f95cf9e23331d25acb955761624813681f183e5bd8064caf14dd92b5a604\"",
+     "at_line_of_field": 27,
+     "check": "contains",
+     "expected": "\"file\": \"onboarding-normal__1280x800.png\",\n    \"sha256\": \"2048f95cf9e23331d25acb955761624813681f183e5bd8064caf14dd92b5a604\"",
+     "field": "file text",
+     "id": "C1.manifest.onboarding-normal__1280x800",
+     "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+     "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+     "ok": true
+    },
+    {
+     "actual": "\"file\": \"onboarding-empty__1280x800.png\",\n    \"sha256\": \"92eb7b1e83e79647bc8b6d89e3ee141aba8b97394ae2478c57cd41c09271668e\"",
+     "at_line_of_field": 34,
+     "check": "contains",
+     "expected": "\"file\": \"onboarding-empty__1280x800.png\",\n    \"sha256\": \"92eb7b1e83e79647bc8b6d89e3ee141aba8b97394ae2478c57cd41c09271668e\"",
+     "field": "file text",
+     "id": "C1.manifest.onboarding-empty__1280x800",
+     "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+     "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+     "ok": true
+    },
+    {
+     "actual": "\"file\": \"onboarding-error__1280x800.png\",\n    \"sha256\": \"d732f78e47d6a1b73416a84e49cd8169915cb32005f2329409ed808a5aa62586\"",
+     "at_line_of_field": 41,
+     "check": "contains",
+     "expected": "\"file\": \"onboarding-error__1280x800.png\",\n    \"sha256\": \"d732f78e47d6a1b73416a84e49cd8169915cb32005f2329409ed808a5aa62586\"",
+     "field": "file text",
+     "id": "C1.manifest.onboarding-error__1280x800",
+     "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+     "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+     "ok": true
+    },
+    {
+     "actual": "\"file\": \"v1-feed-ui_v2-off-normal__390x844.png\",\n    \"sha256\": \"5d74c3f0a3c0fe14c381006d54ae406509599008fde86b4f6e28fbb0b1f225ed\"",
+     "at_line_of_field": 48,
+     "check": "contains",
+     "expected": "\"file\": \"v1-feed-ui_v2-off-normal__390x844.png\",\n    \"sha256\": \"5d74c3f0a3c0fe14c381006d54ae406509599008fde86b4f6e28fbb0b1f225ed\"",
+     "field": "file text",
+     "id": "C1.manifest.v1-feed-ui_v2-off-normal__390x844",
+     "input_blob_sha1": "fb055143cc81b3ad2c928ef37a9162a8840b0595",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/screens/manifest.json",
+     "input_sha256": "a20357d1d9904146a7f4e502eff7b976739d1f5fbc10ca81cecc55a19776606a",
+     "ok": true
+    }
+   ],
+   "entries": 7,
+   "note": "PNG bytes come back lossy over the connector; each committed .png.b64 was decoded off-generator and matched this manifest, SHA256SUMS and the PNG git blob",
+   "path": "audit/data/C1/screens/manifest.json",
+   "png_bytes_hashed_here": false,
+   "sha256_by_file": {
+    "onboarding-empty__1280x800.png": "92eb7b1e83e79647bc8b6d89e3ee141aba8b97394ae2478c57cd41c09271668e",
+    "onboarding-empty__390x844.png": "3bd1414d08c02c69de1f328cb8c4c19c7d70eb374ae5e68d1a40a1ef509313cb",
+    "onboarding-error__1280x800.png": "d732f78e47d6a1b73416a84e49cd8169915cb32005f2329409ed808a5aa62586",
+    "onboarding-error__390x844.png": "3dfc6aa6d17b01ea9a8e5d45b049e237880c3765f7b6d071d31ce2338d84771d",
+    "onboarding-normal__1280x800.png": "2048f95cf9e23331d25acb955761624813681f183e5bd8064caf14dd92b5a604",
+    "onboarding-normal__390x844.png": "db27d355c94964e10886e9ba07e1ed481bd3f013b6ae04a3df9dcb04d8cc3acc",
+    "v1-feed-ui_v2-off-normal__390x844.png": "5d74c3f0a3c0fe14c381006d54ae406509599008fde86b4f6e28fbb0b1f225ed"
+   }
+  },
+  "self_tests": {
+   "backed_by": [
+    {
+     "actual": "30 passed in 1.38s",
+     "at_line_of_field": 10,
+     "check": "contains",
+     "expected": "30 passed in 1.38s",
+     "field": "file text",
+     "id": "C1.test_output.pytest_30",
+     "input_blob_sha1": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/test_output.txt",
+     "input_sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+     "ok": true
+    },
+    {
+     "actual": "96 passed, 1 skipped in 5.30s",
+     "at_line_of_field": 25,
+     "check": "contains",
+     "expected": "96 passed, 1 skipped in 5.30s",
+     "field": "file text",
+     "id": "C1.test_output.backend_96",
+     "input_blob_sha1": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/test_output.txt",
+     "input_sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+     "ok": true
+    },
+    {
+     "actual": "ℹ pass 43",
+     "at_line_of_field": 80,
+     "check": "contains",
+     "expected": "ℹ pass 43",
+     "field": "file text",
+     "id": "C1.test_output.node_43",
+     "input_blob_sha1": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/test_output.txt",
+     "input_sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+     "ok": true
+    },
+    {
+     "actual": "ℹ fail 0",
+     "at_line_of_field": 81,
+     "check": "contains",
+     "expected": "ℹ fail 0",
+     "field": "file text",
+     "id": "C1.test_output.node_fail0",
+     "input_blob_sha1": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/test_output.txt",
+     "input_sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+     "ok": true
+    },
+    {
+     "actual": "36 passed, 0 failed",
+     "at_line_of_field": 147,
+     "check": "contains",
+     "expected": "36 passed, 0 failed",
+     "field": "file text",
+     "id": "C1.test_output.v1_36",
+     "input_blob_sha1": "f2b17e1de8e2bf8ea7a89edbba17b77487126b93",
+     "input_kind": "git blob, checked against a tree input",
+     "input_path": "C1/head/audit/data/C1/test_output.txt",
+     "input_sha256": "17a0c3005420281a759c4bfcf1b544857bbf78a698d2dfb2ef6f7c5ea5ec6644",
+     "ok": true
+    }
+   ],
+   "source": "audit/data/C1/test_output.txt (builder-written); self-test, not a Verdict score"
+  }
+ }
+}

@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 1 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.392748
+  type: 'test'
+  ...
+# Subtest: support: action lookup reads dataset and disabled from rendered HTML
+ok 2 - support: action lookup reads dataset and disabled from rendered HTML
+  ---
+  duration_ms: 0.520029
+  type: 'test'
+  ...
+# Subtest: the screen asks for saved_at desc by default and lists papers newest-saved first
+ok 3 - the screen asks for saved_at desc by default and lists papers newest-saved first
+  ---
+  duration_ms: 3.43664
+  type: 'test'
+  ...
+# Subtest: a saved paper appears: title, authors, dates and both actions render
+ok 4 - a saved paper appears: title, authors, dates and both actions render
+  ---
+  duration_ms: 0.640665
+  type: 'test'
+  ...
+# Subtest: an unsave removes the paper from the screen after the library is re-read
+ok 5 - an unsave removes the paper from the screen after the library is re-read
+  ---
+  duration_ms: 2.331987
+  type: 'test'
+  ...
+# Subtest: the toy: unsaving every saved paper leaves the empty state
+ok 6 - the toy: unsaving every saved paper leaves the empty state
+  ---
+  duration_ms: 0.701276
+  type: 'test'
+  ...
+# Subtest: an empty library shows Nothing saved yet with a Go to feed link
+ok 7 - an empty library shows Nothing saved yet with a Go to feed link
+  ---
+  duration_ms: 2.178402
+  type: 'test'
+  ...
+# Subtest: a double-clicked unsave posts once and disables the button while in flight
+ok 8 - a double-clicked unsave posts once and disables the button while in flight
+  ---
+  duration_ms: 0.775893
+  type: 'test'
+  ...
+# Subtest: a failed unsave keeps the paper and shows a notice; a retry works
+ok 9 - a failed unsave keeps the paper and shows a notice; a retry works
+  ---
+  duration_ms: 1.170137
+  type: 'test'
+  ...
+# Subtest: an unsave the server answers 404 (already unsaved elsewhere) just refreshes the list
+ok 10 - an unsave the server answers 404 (already unsaved elsewhere) just refreshes the list
+  ---
+  duration_ms: 0.765622
+  type: 'test'
+  ...
+# Subtest: the sort and order controls re-query the server with the chosen sort and order
+ok 11 - the sort and order controls re-query the server with the chosen sort and order
+  ---
+  duration_ms: 0.976418
+  type: 'test'
+  ...
+# Subtest: an unknown sort value from the control falls back to the default
+ok 12 - an unknown sort value from the control falls back to the default
+  ---
+  duration_ms: 0.595731
+  type: 'test'
+  ...
+# Subtest: the text filter sends q, keeps its value, and matches title, abstract and author
+ok 13 - the text filter sends q, keeps its value, and matches title, abstract and author
+  ---
+  duration_ms: 0.774557
+  type: 'test'
+  ...
+# Subtest: a filter with no matches says so, keeps the controls, and clearing it restores the list
+ok 14 - a filter with no matches says so, keeps the controls, and clearing it restores the list
+  ---
+  duration_ms: 0.600404
+  type: 'test'
+  ...
+# Subtest: a whitespace-only filter is not sent
+ok 15 - a whitespace-only filter is not sent
+  ---
+  duration_ms: 0.345825
+  type: 'test'
+  ...
+# Subtest: typing is debounced: several keystrokes inside the window make one request
+ok 16 - typing is debounced: several keystrokes inside the window make one request
+  ---
+  duration_ms: 80.750346
+  type: 'test'
+  ...
+# Subtest: Generate handoff navigates to \#/handoff/<paper_id>, URI-encoded
+ok 17 - Generate handoff navigates to \#/handoff/<paper_id>, URI-encoded
+  ---
+  duration_ms: 1.018536
+  type: 'test'
+  ...
+# Subtest: the error state shows the status and Retry reloads
+ok 18 - the error state shows the status and Retry reloads
+  ---
+  duration_ms: 0.599426
+  type: 'test'
+  ...
+# Subtest: a network failure and an unreadable response both give the error state
+ok 19 - a network failure and an unreadable response both give the error state
+  ---
+  duration_ms: 0.990875
+  type: 'test'
+  ...
+# Subtest: titles and abstracts are HTML-escaped
+ok 20 - titles and abstracts are HTML-escaped
+  ---
+  duration_ms: 0.382458
+  type: 'test'
+  ...
+# Subtest: a flag that turns ui_v2 off shows the disabled screen and fetches nothing
+ok 21 - a flag that turns ui_v2 off shows the disabled screen and fetches nothing
+  ---
+  duration_ms: 0.219961
+  type: 'test'
+  ...
+# Subtest: destroy removes every listener and stops late updates
+ok 22 - destroy removes every listener and stops late updates
+  ---
+  duration_ms: 1.352045
+  type: 'test'
+  ...
+# Subtest: view model: states, URL building and bad input
+ok 23 - view model: states, URL building and bad input
+  ---
+  duration_ms: 1.381609
+  type: 'test'
+  ...
+# Subtest: router: \#/library mounts this screen through app.js with no router change
+ok 24 - router: \#/library mounts this screen through app.js with no router change
+  ---
+  duration_ms: 3.716777
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 25 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 1.192734
+  type: 'test'
+  ...
+# Subtest: support: action lookup reads dataset and disabled from rendered HTML
+ok 26 - support: action lookup reads dataset and disabled from rendered HTML
+  ---
+  duration_ms: 0.486951
+  type: 'test'
+  ...
+# Subtest: live: the toy. save through the feed route, see it, unsave it, library is empty
+ok 27 - live: the toy. save through the feed route, see it, unsave it, library is empty
+  ---
+  duration_ms: 1423.371089
+  type: 'test'
+  ...
+# Subtest: live: like, dislike and skip are not in the library; an undone save is not either
+ok 28 - live: like, dislike and skip are not in the library; an undone save is not either
+  ---
+  duration_ms: 1133.263433
+  type: 'test'
+  ...
+# Subtest: live: saved_at order follows save order in both directions through the screen controls
+ok 29 - live: saved_at order follows save order in both directions through the screen controls
+  ---
+  duration_ms: 1106.827132
+  type: 'test'
+  ...
+# Subtest: live: the filter matches a real title and Generate handoff navigates
+ok 30 - live: the filter matches a real title and Generate handoff navigates
+  ---
+  duration_ms: 1140.386817
+  type: 'test'
+  ...
+# Subtest: live: unsave of a paper that is not saved is 404 and writes nothing
+ok 31 - live: unsave of a paper that is not saved is 404 and writes nothing
+  ---
+  duration_ms: 1222.485731
+  type: 'test'
+  ...
+# Subtest: live: LASSE_QA 500 gives the error screen with Retry; the empty fault gives the empty screen
+ok 32 - live: LASSE_QA 500 gives the error screen with Retry; the empty fault gives the empty screen
+  ---
+  duration_ms: 1123.033897
+  type: 'test'
+  ...
+# Subtest: support: button lookup reads action and disabled from rendered HTML
+ok 33 - support: button lookup reads action and disabled from rendered HTML
+  ---
+  duration_ms: 2.546549
+  type: 'test'
+  ...
+# Subtest: support: action lookup reads dataset and disabled from rendered HTML
+ok 34 - support: action lookup reads dataset and disabled from rendered HTML
+  ---
+  duration_ms: 4.270858
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7255.697995

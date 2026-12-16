@@ -1,0 +1,20 @@
+[
+  {
+    "state": "loading",
+    "viewport": "390x844",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "loading__390x844.png",
+    "sha256": "e729e3eaa3e14b1d8d9ef7711150f05e48269e7c89fb7b0008fe9aba6a4214ae",
+    "commit": "764d3b30"
+  },
+  {
+    "state": "loading",
+    "viewport": "1280x800",
+    "persona": "p_baseline",
+    "seed": 42,
+    "file": "loading__1280x800.png",
+    "sha256": "43bdd92cb5814e2fdbbd49d24ba42ae905690d84e06ab0ff151daf6865690b44",
+    "commit": "764d3b30"
+  }
+]

@@ -1,0 +1,7 @@
+PASS detail-normal__390x844.png b64blob=8dcc38a5 ascii=True alphabet=True trailing_nl=False | blob=01873f76==01873f76:True size=61791/61791 | sha256:True | png:True ihdr_crc:True 390x844 vs 390x844:True
+PASS detail-empty__390x844.png b64blob=63e0b99e ascii=True alphabet=True trailing_nl=False | blob=5facbd51==5facbd51:True size=52006/52006 | sha256:True | png:True ihdr_crc:True 390x844 vs 390x844:True
+PASS detail-error__390x844.png b64blob=d3ef457a ascii=True alphabet=True trailing_nl=False | blob=fa93d36c==fa93d36c:True size=11387/11387 | sha256:True | png:True ihdr_crc:True 390x844 vs 390x844:True
+PASS detail-normal__1280x800.png b64blob=efd892ad ascii=True alphabet=True trailing_nl=False | blob=00b93e9d==00b93e9d:True size=78881/78881 | sha256:True | png:True ihdr_crc:True 1280x800 vs 1280x800:True
+PASS detail-empty__1280x800.png b64blob=9ae4f24b ascii=True alphabet=True trailing_nl=False | blob=f3167968==f3167968:True size=56294/56294 | sha256:True | png:True ihdr_crc:True 1280x800 vs 1280x800:True
+PASS detail-error__1280x800.png b64blob=a2087cf2 ascii=True alphabet=True trailing_nl=False | blob=af2742e7==af2742e7:True size=13346/13346 | sha256:True | png:True ihdr_crc:True 1280x800 vs 1280x800:True
+SCREENS BAR PASS

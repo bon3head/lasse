@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.1.1, pluggy-1.7.0 -- /workspace/c4-review/venv/bin/python
+rootdir: /workspace/c4-review/run/mvp/meta-ai-v0
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+impl/backend/tests/test_api_v2.py::test_behavior_6_api_v2_health_modules_and_fault_gating PASSED [ 33%]
+impl/backend/tests/test_api_v2.py::test_behavior_6b_skip_and_list PASSED [ 66%]
+impl/backend/tests/test_api_v2.py::test_modules_tuple_matches_spec PASSED [100%]
+
+============================== 3 passed in 0.59s ===============================
